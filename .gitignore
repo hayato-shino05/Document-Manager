@@ -380,6 +380,6 @@ scripts/
 scripts/*
 !scripts/build-windows-setup.ps1
 !scripts/verify-windows-installer.ps1
-tmp/
-PLAN.md
-TODO.md
+/tmp/
+/PLAN.md
+/TODO.md

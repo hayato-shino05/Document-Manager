@@ -8,7 +8,7 @@
 
   <Border Classes="page-wrapper" Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
     <DockPanel>
-      <!-- Header -->
+      <!-- ヘッダー -->
       <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
         <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
           <Image Source="{DynamicResource IconImport}" Width="20" Height="20" VerticalAlignment="Center"/>
@@ -21,7 +21,7 @@
         </StackPanel>
       </DockPanel>
 
-      <!-- Filter Toolbar Card -->
+      <!-- フィルターツールバーカード -->
       <Border DockPanel.Dock="Top"
               Background="{DynamicResource CardBackground}"
               CornerRadius="{DynamicResource RadiusMd}"
@@ -63,7 +63,7 @@
         </Grid>
       </Border>
 
-      <!-- Bottom Status & Actions -->
+      <!-- 下部のステータスとアクション -->
       <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
         <TextBlock AutomationProperties.AutomationId="ImportInbox_Status"
                    AutomationProperties.LiveSetting="Polite"
@@ -95,7 +95,7 @@
                     AutomationProperties.Name="{loc:Localize ImportInbox_Retry}"
                     Classes="secondary"
                     Command="{Binding RetrySelectedCommand}"
-                    IsEnabled="{Binding HasSelection}"
+                    IsEnabled="{Binding CanRetry}"
                     Padding="{DynamicResource PaddingBtnMd}">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Image Source="{DynamicResource IconRefresh}" Width="14" Height="14" VerticalAlignment="Center"/>
@@ -103,7 +103,7 @@
               </StackPanel>
             </Button>
             <Button AutomationProperties.AutomationId="ImportInbox_ResolveHeld"
-                    AutomationProperties.Name="{loc:Localize ImportInbox_State_Processed}"
+                    AutomationProperties.Name="{loc:Localize ImportInbox_ResolveHeld}"
                     Classes="secondary"
                     Command="{Binding ResolveHeldCommand}"
                     IsEnabled="{Binding CanResolveHeld}"
@@ -111,7 +111,7 @@
                     Padding="{DynamicResource PaddingBtnMd}">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Image Source="{DynamicResource IconCheck}" Width="14" Height="14" VerticalAlignment="Center"/>
-                <TextBlock Text="{loc:Localize ImportInbox_State_Processed}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
+                <TextBlock Text="{loc:Localize ImportInbox_ResolveHeld}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
               </StackPanel>
             </Button>
             <Button AutomationProperties.AutomationId="ImportInbox_Reveal"
@@ -154,7 +154,7 @@
         </Border>
       </StackPanel>
 
-      <!-- DataGrid Card & Empty State -->
+      <!-- DataGrid カードと空状態 -->
       <Border Background="{DynamicResource CardBackground}"
               CornerRadius="{DynamicResource RadiusMd}"
               BorderBrush="{DynamicResource CardBorder}"
@@ -183,7 +183,7 @@
             </DataGrid.Columns>
           </DataGrid>
 
-          <!-- Empty State -->
+          <!-- 空状態 -->
           <StackPanel Classes="empty-state"
                       IsVisible="{Binding IsEmpty}"
                       HorizontalAlignment="Center"

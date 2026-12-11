@@ -6,17 +6,32 @@ using Xunit;
 namespace StudyDocumentManager.Tests;
 
 /// <summary>
-/// SCR-13 / C-6: the catch-up scan must not block the caller, must cap the
-/// number of inbox inserts per batch, and must skip temporary/unsupported
-/// files shared with drag-drop via FileTypeDetector.
+/// SCR-13 / C-6: 追いつきスキャンは呼び出し側をブロックせず、
+/// <see cref="WatchedFolderWatcher.ScanBatchLimit"/> を超えても後続バッチで継続し、
+/// ドラッグ＆ドロップと共有する FileTypeDetector 経由で一時ファイルと未対応ファイルを
+/// スキップしなければならない。
 /// </summary>
-public sealed class WatchedFolderScanPhase19Tests
+public sealed class WatchedFolderScanPhase19Tests : IDisposable
 {
-    private static string TempDir()
+    private readonly List<string> _tempDirs = new();
+
+    private string TempDir()
     {
         var dir = Path.Combine(Path.GetTempPath(), $"sdm_scan19_{Guid.NewGuid():N}");
         Directory.CreateDirectory(dir);
+        _tempDirs.Add(dir);
         return dir;
+    }
+
+    // 以前は OS 一時ディレクトリに最大 700 ファイル × テスト数が残っていた。
+    // 失敗時も含めて必ず削除する。
+    public void Dispose()
+    {
+        foreach (var dir in _tempDirs)
+        {
+            try { Directory.Delete(dir, recursive: true); }
+            catch (Exception) { }
+        }
     }
 
     private sealed class NoopAdapter : IFileSystemWatcherAdapter
@@ -50,8 +65,8 @@ public sealed class WatchedFolderScanPhase19Tests
         private readonly HashSet<string> _sources = new(StringComparer.OrdinalIgnoreCase);
         public List<ImportInboxItem> Added { get; } = new();
 
-        // Held open by BlockFirstAdd so the test can prove the caller does not
-        // wait for the background scan to finish.
+        // BlockFirstAdd が開いたままにし、呼び出し側がバックグラウンドスキャンの
+        // 完了を待たないことを検証できるようにする。
         public ManualResetEventSlim? FirstAddGate { get; set; }
         public ManualResetEventSlim FirstAddEntered { get; } = new(false);
 
@@ -71,8 +86,7 @@ public sealed class WatchedFolderScanPhase19Tests
         }
 
         public bool Update(ImportInboxItem item) => true;
-        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null) => true;
-        public int BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes) => 0;
+        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null, ImportInboxState? expectedState = null) => true;        public int BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes) => 0;
     }
 
     private sealed class NoopFolderRepo : IWatchedFolderRepository
@@ -115,17 +129,26 @@ public sealed class WatchedFolderScanPhase19Tests
     }
 
     [Fact]
-    public void ScanNow_CapsInsertsPerBatch_AtTheSharedLimit()
+    public void ScanNow_ContinuesBatches_SoEverySupportedFileIsEnqueued()
     {
         var dir = TempDir();
-        for (var i = 0; i < 700; i++)
-            File.WriteAllText(Path.Combine(dir, $"f{i:D4}.pdf"), "x");
-        var inbox = new RecordingInbox();
-        using var watcher = Build(dir, inbox);
+        try
+        {
+            for (var i = 0; i < 700; i++)
+                File.WriteAllText(Path.Combine(dir, $"f{i:D4}.pdf"), "x");
+            var inbox = new RecordingInbox();
+            using var watcher = Build(dir, inbox);
 
-        watcher.ScanNow();
+            watcher.ScanNow();
 
-        Assert.Equal(WatchedFolderWatcher.ScanBatchLimit, inbox.Added.Count);
+            // 旧実装は ScanBatchLimit 件で打ち切っていた。残余バッチは自動継続される。
+            Assert.Equal(700, inbox.Added.Count);
+            Assert.True(inbox.Added.Count > WatchedFolderWatcher.ScanBatchLimit);
+        }
+        finally
+        {
+            Directory.Delete(dir, true);
+        }
     }
 
     [Fact]
@@ -141,8 +164,8 @@ public sealed class WatchedFolderScanPhase19Tests
         watcher.StartScanInBackground();
         stopwatch.Stop();
 
-        // The scan is blocked inside inbox.Add on a thread-pool thread, yet the
-        // caller already returned well below the gate timeout.
+        // スキャンはスレッドプールのスレッドで inbox.Add 内でブロックしているが、
+        // 呼び出し側はすでにゲートのタイムアウトより十分早く戻っている。
         Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(3),
             $"StartScanInBackground blocked the caller for {stopwatch.Elapsed}");
 
@@ -163,7 +186,7 @@ public sealed class WatchedFolderScanPhase19Tests
 
         watcher.Start();
 
-        // Sync Start completes the catch-up scan before returning.
+        // 同期 Start は戻る前に追いつきスキャンを完了する。
         Assert.Single(inbox.Added);
     }
 }

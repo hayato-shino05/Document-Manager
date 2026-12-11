@@ -103,7 +103,7 @@
                         </Border>
 
                         <Panel>
-                            <!-- Initial Prompt State (before scan) -->
+                            <!-- 初期プロンプト状態（スキャン前） -->
                             <StackPanel IsVisible="{Binding IsInitialState}"
                                         VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" Margin="0,40">
                                 <Image Source="{DynamicResource IconIntegrity}" Width="48" Height="48" Opacity="0.4" HorizontalAlignment="Center"/>
@@ -121,7 +121,7 @@
                                 </Button>
                             </StackPanel>
 
-                            <!-- Healthy State (scanned, all files intact) -->
+                            <!-- 正常状態（スキャン済み、すべてのファイルが無傷） -->
                             <StackPanel IsVisible="{Binding IsHealthyState}"
                                         VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10" Margin="0,40">
                                 <Image Source="{DynamicResource IconCheckSuccess}" Width="44" Height="44" HorizontalAlignment="Center"/>

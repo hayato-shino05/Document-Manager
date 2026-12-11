@@ -84,7 +84,7 @@ public partial class BulkDeleteModel : ModelBase
     }
 
     /// <summary>
-    /// Called from code-behind after the view is fully loaded (deferred initialization).
+    /// ビューが完全に読み込まれた後、コードビハインドから呼ばれる（遅延初期化）。
     /// </summary>
     public void Initialize()
     {

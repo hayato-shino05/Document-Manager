@@ -5,9 +5,9 @@ using System.Runtime.CompilerServices;
 namespace StudyDocumentManager.Core.Entities;
 
 /// <summary>
-/// A user-selected folder the application watches for new documents.
-/// The watcher never moves or deletes the source files; it only records
-/// discovered files as Import Inbox entries for later confirmation.
+/// アプリケーションが新しい文書を監視する、ユーザーが選択したフォルダー。
+/// 監視処理はソースファイルを移動も削除もしない。検出したファイルを
+/// インポート受信箱のエントリとして記録し、確認を後回しにするだけ。
 /// </summary>
 public sealed class WatchedFolder : INotifyPropertyChanged
 {
@@ -31,8 +31,8 @@ public sealed class WatchedFolder : INotifyPropertyChanged
         }
     }
 
-    // Transient runtime state (not persisted). Observable so the UI updates
-    // when the model changes status/error after the item is already bound.
+    // 実行時の一時状態（永続化しない）。アイテムがバインドされた後に
+    // モデルが状態やエラーを変えても UI が更新されるように、変更通知する。
     private WatcherStatus _watcherStatus = WatcherStatus.Unknown;
     public WatcherStatus WatcherStatus
     {
@@ -57,8 +57,8 @@ public sealed class WatchedFolder : INotifyPropertyChanged
         }
     }
 
-    // Key of the localized error (not the rendered string) so the displayed
-    // text can be recomputed when the UI language changes.
+    // ローカライズ済みエラーのキー（描画済み文字列ではない）。UI の言語が
+    // 変わったときに表示テキストを再計算できるようにする。
     private string? _watcherErrorKey;
     public string? WatcherErrorKey
     {

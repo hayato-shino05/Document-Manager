@@ -5,9 +5,9 @@ using StudyDocumentManager.Core.Services;
 namespace StudyDocumentManager.Services;
 
 /// <summary>
-/// Production <see cref="ILog"/>: warnings and errors persist to crash.log so a
-/// watcher/backup/analytics failure leaves evidence after the app exits. Information
-/// stays trace-only to keep the file small.
+/// 本番用の <see cref="ILog"/> 実装。警告とエラーは crash.log へ永続化し、
+/// ウォッチャ／バックアップ／アナリティクスの失敗をアプリ終了後も追跡できるようにする。
+/// 情報レベルはファイルを小さく保つためトレース出力のみとする。
 /// </summary>
 public sealed class CrashLog : ILog
 {
@@ -20,5 +20,5 @@ public sealed class CrashLog : ILog
         => CrashLogger.Log("error", Format(message, exception));
 
     private static string Format(string message, Exception? exception)
-        => exception is null ? message : $"{message} {exception.GetType().Name}: {exception.Message}";
+        => exception is null ? message : $"{message} {CrashLogger.Describe(exception)}";
 }

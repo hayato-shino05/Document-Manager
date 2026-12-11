@@ -226,33 +226,33 @@ public partial class AddEditModel : ModelBase
         }
 
         var filePath = FilePath.Trim();
-        var pathConflict = _repository.FindPathConflict(filePath, IsEditing ? _editingId : null);
-        if (pathConflict != DocumentPathConflict.Ok)
-        {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc[
-                pathConflict == DocumentPathConflict.DuplicateInBin
-                    ? "AddEdit_PathDuplicateInBin"
-                    : "AddEdit_PathDuplicateActive"]);
-            return;
-        }
-
-        var doc = new StudyDocument
-        {
-            Name = Name.Trim(),
-            Subject = Subject.Trim(),
-            Type = Type.Trim(),
-            FilePath = filePath,
-            Notes = Notes.Trim(),
-            Author = Author.Trim(),
-            Tags = Tags.Trim(),
-            IsImportant = IsImportant,
-            Deadline = Deadline?.DateTime,
-            FileSize = GetFileSize(filePath),
-            Status = SelectedStatus
-        };
-
         try
         {
+            var pathConflict = _repository.FindPathConflict(filePath, IsEditing ? _editingId : null);
+            if (pathConflict != DocumentPathConflict.Ok)
+            {
+                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc[
+                    pathConflict == DocumentPathConflict.DuplicateInBin
+                        ? "AddEdit_PathDuplicateInBin"
+                        : "AddEdit_PathDuplicateActive"]);
+                return;
+            }
+
+            var doc = new StudyDocument
+            {
+                Name = Name.Trim(),
+                Subject = Subject.Trim(),
+                Type = Type.Trim(),
+                FilePath = filePath,
+                Notes = Notes.Trim(),
+                Author = Author.Trim(),
+                Tags = Tags.Trim(),
+                IsImportant = IsImportant,
+                Deadline = Deadline?.DateTime,
+                FileSize = GetFileSize(filePath),
+                Status = SelectedStatus
+            };
+
             bool success;
             if (IsEditing && _editingId.HasValue)
             {
@@ -285,7 +285,7 @@ public partial class AddEditModel : ModelBase
     private async Task CancelAsync()
     {
         if (IsDirty && !await _dialogService.ShowConfirmAsync(
-                _loc["Dialog_Confirm"], _loc["Note_ConfirmDiscard"], _loc["Note_Discard"]))
+                _loc["AddEdit_DiscardTitle"], _loc["Note_ConfirmDiscard"], _loc["Note_Discard"]))
             return;
 
         _navigationService.NavigateTo("dashboard");
@@ -309,7 +309,7 @@ public partial class AddEditModel : ModelBase
                 return new FileInfo(path).Length / (1024.0 * 1024.0);
             }
         }
-        catch { /* ignore */ }
+        catch { /* 無視する */ }
         return null;
     }
 }

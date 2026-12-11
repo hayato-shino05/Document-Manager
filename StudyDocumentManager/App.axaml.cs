@@ -56,9 +56,9 @@ public partial class App : Application
             CrashLogger.Log("folder-watch", ex);
         }
 
-        // Versioned backup housekeeping: keep a fresh restore point without blocking startup.
-        // Import inbox housekeeping: drop stale processed/held/failed rows so the table
-        // does not grow unbounded. Both run off the UI thread.
+        // バージョン付きバックアップの定期処理：起動をブロックせずに新しい復元ポイントを保つ。
+        // インポート受信箱の定期処理：処理済み／保留／失敗の古い行を削除し、テーブルが
+        // 無制限に増えないようにする。どちらも UI スレッドの外で実行する。
         _ = Task.Run(() =>
         {
             try
@@ -73,7 +73,7 @@ public partial class App : Application
             try
             {
                 var inbox = Services.GetRequiredService<IImportInboxRepository>();
-                inbox.PurgeOldRows(TimeSpan.FromDays(30));
+                inbox.PurgeOldRows(ImportInboxRepository.DefaultRetention);
             }
             catch (Exception ex)
             {
@@ -85,7 +85,7 @@ public partial class App : Application
         var settings = Services.GetRequiredService<ISettingsService>();
         InitializeLanguage(localization, settings, osCulture);
 
-        // Avalonia needs the concrete type (implements INotifyPropertyChanged) for indexer binding refresh
+        // インデクサ バインディングの更新には、INotifyPropertyChanged を実装した具象型が必要。
         Resources["Loc"] = localization;
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
@@ -177,11 +177,11 @@ public partial class App : Application
 
     private static void ConfigureServices(IServiceCollection services)
     {
-        // Infrastructure
+        // インフラストラクチャ
         services.AddSingleton<IStartupDiagnostics>(_ => new FileStartupDiagnostics(GetStartupDiagnosticsPath()));
         services.AddSingleton<DatabaseHelper>();
 
-        // Repositories
+        // リポジトリ
         services.AddSingleton<DocumentRepository>();
         services.AddSingleton<IDocumentRepository>(sp => sp.GetRequiredService<DocumentRepository>());
         services.AddSingleton<IRecycleBinRepository>(sp => sp.GetRequiredService<DocumentRepository>());
@@ -202,7 +202,7 @@ public partial class App : Application
         services.AddSingleton<PersonalDocumentArchiveRepository>();
         services.AddSingleton<IOfficeMetadataRepository, OfficeMetadataRepository>();
 
-        // Services
+        // サービス
         services.AddKeyedSingleton<HttpClient>("Analytics", (_, _) =>
         {
             var client = new HttpClient
@@ -245,7 +245,7 @@ services.AddSingleton<IVersionedBackupService, VersionedBackupService>();
         services.AddSingleton<IUndoApplier, UndoApplier>();
         services.AddSingleton<IDuplicateReviewService, DuplicateReviewService>();
 
-        // Watched Folder / file-system watcher
+        // 監視フォルダ／ファイルシステム ウォッチャ
         services.AddSingleton<ILog, CrashLog>();
         services.AddSingleton<IFileSystemWatcherAdapterFactory, FileSystemWatcherAdapterFactory>();
         services.AddSingleton<IWatchedFolderWatcherFactory, WatchedFolderWatcherFactory>();

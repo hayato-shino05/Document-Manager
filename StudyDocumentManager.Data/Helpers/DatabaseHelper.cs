@@ -1231,8 +1231,8 @@ public class DatabaseHelper
                 }
                 catch (Exception rollbackException)
                 {
-                    // The live file may now be a half swap. Do not hide it behind a plain
-                    // false: keep the pre-restore copy on disk and tell the caller where it is.
+                    // 稼働中ファイルは中途半端な入れ替え状態の可能性がある。単純な
+                    // false で隠さず、復元前のコピーをディスクに残して場所を呼び出し元へ伝える。
                     preserveRollbackCopy = true;
                     throw new DatabaseRestoreRollbackFailedException(
                         "Database restore failed and the rollback swap also failed; the live database is in an unknown state.",
@@ -1253,9 +1253,9 @@ public class DatabaseHelper
     }
 
     /// <summary>
-    /// Single decision point for whether a backup/restore commit (File.Replace/File.Move)
-    /// must be aborted. Checked immediately before the commit so the commit is never started
-    /// once cancellation is requested. Overridable for deterministic boundary testing.
+    /// バックアップ／復元のコミット（File.Replace/File.Move）を中止すべきかの唯一の判断点。
+    /// コミット直前に確認するため、キャンセルが要求された後にコミットを開始しない。
+    /// 境界テストを決定的にするためオーバーライド可能。
     /// </summary>
     protected virtual bool ShouldAbortOperation(CancellationToken cancellationToken)
         => cancellationToken.IsCancellationRequested;
@@ -2556,7 +2556,7 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
                         transaction.Save(BulkEditItemSavepoint);
                         try
                         {
-                            // whitelist check must precede the UPDATE so a rejected field-set never partially applies
+                            // ホワイトリスト検証は UPDATE より先に行い、拒否されたフィールド群が部分適用されないようにする
                             succeeded = ExecuteBulkEditMetadataUpdate(conn, transaction, id, changes);
                             if (succeeded && changes.AddToCollectionId is int collectionId)
                                 InsertBulkEditCollectionLink(conn, transaction, collectionId, id);
@@ -2799,8 +2799,8 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
         }
         catch (SqliteException exception) when (exception.SqliteExtendedErrorCode == 2067)
         {
-            // A concurrent writer claimed the path after the pre-check; report a
-            // conflict instead of leaking the raw unique-index exception.
+            // 事前チェックの後に別の書き込みが同じパスを確保した。生の unique-index
+            // 例外を漏らさず、衝突として報告する。
             return false;
         }
     }
@@ -2811,19 +2811,21 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
     public bool ClearDocumentPath(int id) => UpdateDocumentPath(id, string.Empty);
 
     /// <summary>
-    /// Returns how the given path collides with the partial unique index on
-    /// <c>documents.file_path</c>, which deliberately includes soft-deleted rows
-    /// (the path stays reserved for restore). Shared by AddEdit and Import.
+    /// 指定パスが <c>documents.file_path</c> の部分ユニークインデックスとどう衝突するかを返す。
+    /// このインデックスは論理削除済み行も意図的に含む（復元用にパスを予約したまま）。
+    /// AddEdit と Import の両方から使う。
     /// </summary>
     public DocumentPathConflict FindDocumentPathConflict(string? filePath, int? excludeDocumentId = null)
     {
         if (string.IsNullOrWhiteSpace(filePath))
             return DocumentPathConflict.Ok;
 
-        // COLLATE BINARY mirrors idx_documents_file_path_unique exactly; do not trim,
-        // because the index compares the stored string byte for byte.
+        // COLLATE BINARY は idx_documents_file_path_unique と完全に一致させる。trim は
+        // しない（インデックスは保存文字列をバイト単位で比較するため）。COALESCE は
+        // is_deleted が NULL の行をアクティブ扱いに保つ。ユニークインデックスは
+        // 状態に関わらずパスを予約するので、Ok を返すと insert 時に生の制約エラーになる。
         const string query = """
-            SELECT is_deleted FROM documents
+            SELECT COALESCE(is_deleted, 0) FROM documents
             WHERE file_path = @path COLLATE BINARY AND (@excludeId IS NULL OR id <> @excludeId)
             LIMIT 1
             """;
@@ -3379,11 +3381,13 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
     };
 
 
+    // メタデータのみ。状態変更は UpdateImportInboxState を経由し、すべての
+    // 書き込みを遷移表と現在状態に対して検証する。
     public bool UpdateImportInboxItem(ImportInboxItem item)
     {
         using var conn = OpenConnection();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "UPDATE import_inbox SET document_id=@document_id, source_path=@source_path, display_name=@display_name, failure_code=@failure_code, duplicate_candidate=@duplicate_candidate, subject=@subject, type=@type, state=@state, updated_at=datetime('now','localtime') WHERE id=@id";
+        cmd.CommandText = "UPDATE import_inbox SET document_id=@document_id, source_path=@source_path, display_name=@display_name, failure_code=@failure_code, duplicate_candidate=@duplicate_candidate, subject=@subject, type=@type, updated_at=datetime('now','localtime') WHERE id=@id";
         cmd.Parameters.AddWithValue("@id", item.Id);
         cmd.Parameters.AddWithValue("@document_id", (object?)item.DocumentId ?? DBNull.Value);
         cmd.Parameters.AddWithValue("@source_path", item.SourcePath.Trim());
@@ -3392,18 +3396,20 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
         cmd.Parameters.AddWithValue("@duplicate_candidate", (object?)item.DuplicateCandidate ?? DBNull.Value);
         cmd.Parameters.AddWithValue("@subject", (object?)item.Subject ?? DBNull.Value);
         cmd.Parameters.AddWithValue("@type", (object?)item.Type ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("@state", item.State.ToString());
         return cmd.ExecuteNonQuery() > 0;
     }
 
-    public bool UpdateImportInboxState(int id, ImportInboxState state, string? failureCode = null)
+    public bool UpdateImportInboxState(int id, ImportInboxState state, string? failureCode = null, ImportInboxState? expectedState = null)
     {
         using var conn = OpenConnection();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "UPDATE import_inbox SET state=@state, failure_code=@failure_code, updated_at=datetime('now','localtime') WHERE id=@id";
+        cmd.CommandText = "UPDATE import_inbox SET state=@state, failure_code=@failure_code, updated_at=datetime('now','localtime') WHERE id=@id"
+            + (expectedState is null ? string.Empty : " AND state=@expected_state");
         cmd.Parameters.AddWithValue("@id", id);
         cmd.Parameters.AddWithValue("@state", state.ToString());
         cmd.Parameters.AddWithValue("@failure_code", (object?)failureCode ?? DBNull.Value);
+        if (expectedState is not null)
+            cmd.Parameters.AddWithValue("@expected_state", expectedState.Value.ToString());
         return cmd.ExecuteNonQuery() > 0;
     }
 
@@ -3418,8 +3424,13 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
         Subject = reader.IsDBNull(6) ? null : reader.GetString(6),
         Type = reader.IsDBNull(7) ? null : reader.GetString(7),
         State = Enum.TryParse<ImportInboxState>(reader.GetString(8), true, out var state) ? state : ImportInboxState.Held,
-        CreatedAt = DateTime.Parse(reader.GetString(9)),
-        UpdatedAt = DateTime.Parse(reader.GetString(10))
+        CreatedAt = ParseSqliteDate(reader.GetString(9)),
+        UpdatedAt = ParseSqliteDate(reader.GetString(10))
     };
+
+    // SQLite はグレゴリオ暦の日付文字列を書き込む。アンビエントなカレンダー
+    // （th-TH/ar-SA）で解析すると失敗するか年がずれる。
+    private static DateTime ParseSqliteDate(string value)
+        => DateTime.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
 
 }

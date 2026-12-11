@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -122,8 +122,8 @@ public sealed class Issue60ViewRenderSmokeTests
             new FakeScanRepository(docs),
             s.GetRequiredService<IDialogService>(),
             s.GetRequiredService<ILocalizationService>(),
-            s.GetRequiredService<IProcessLauncherService>(),
-            duplicateReviewService: s.GetRequiredService<IDuplicateReviewService>());
+            s.GetRequiredService<IDuplicateReviewService>(),
+            s.GetRequiredService<IProcessLauncherService>());
         var view = new DuplicateDetection { DataContext = model };
         var window = new Window { Content = view };
         window.Show();

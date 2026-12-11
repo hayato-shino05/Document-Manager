@@ -49,7 +49,7 @@ public partial class MainWindowModel : ModelBase
         _ => false
     };
 
-    /// <summary>Set when the user confirmed discarding an unsaved form; reset on the next navigation.</summary>
+    /// <summary>未保存フォームの破棄をユーザーが確認したときに設定し、次のナビゲーションでリセットする。</summary>
     public bool DiscardConfirmed { get; private set; }
 
     public event EventHandler? HelpRequested;
@@ -221,9 +221,9 @@ public partial class MainWindowModel : ModelBase
     }
 
     /// <summary>
-    /// Returns true when navigation may proceed. On a dirty view the user must
-    /// confirm discarding the unsaved changes; a confirmed discard is remembered
-    /// so the window-close follow-up does not prompt twice.
+    /// ナビゲーションを続行できる場合に true を返す。ダーティなビューでは、ユーザーが
+    /// 未保存の変更の破棄を確認する必要がある。確認済みの破棄は記憶され、
+    /// ウィンドウ終了時の続きの確認で二重に尋ねない。
     /// </summary>
     public async Task<bool> ConfirmDiscardAsync()
     {
@@ -442,11 +442,21 @@ public partial class MainWindowModel : ModelBase
 
                 case DashboardModel dashboard:
                 {
+                    // ダッシュボード経由の取り込みも、Batch Import や監視スキャンと同じ
+                    // 可否判定（一時ファイル・未対応拡張子の除外）を通す。
+                    var supportedPaths = validPaths
+                        .Where(FileTypeDetector.IsSupportedDocument)
+                        .ToList();
+                    if (supportedPaths.Count == 0)
+                    {
+                        ShowInvalidDropStatus();
+                        return;
+                    }
                     var subjects = _droppedFileImportService.GetAvailableSubjects([]);
                     var types = _droppedFileImportService.GetAvailableTypes([]);
-                    int imported = validPaths.Count == 1
-                        ? await ImportSingleFileAsync(validPaths[0], subjects, types)
-                        : ImportMultipleFiles(validPaths);
+                    int imported = supportedPaths.Count == 1
+                        ? await ImportSingleFileAsync(supportedPaths[0], subjects, types)
+                        : ImportMultipleFiles(supportedPaths);
 
                     if (imported == 0)
                         return;
@@ -456,8 +466,8 @@ public partial class MainWindowModel : ModelBase
 
                     if (_toastService != null)
                     {
-                        string message = validPaths.Count == 1
-                            ? string.Format(_loc["Dashboard_DragDropToastSingle"], Path.GetFileName(validPaths[0]))
+                        string message = supportedPaths.Count == 1
+                            ? string.Format(_loc["Dashboard_DragDropToastSingle"], Path.GetFileName(supportedPaths[0]))
                             : string.Format(_loc["Dashboard_DragDropToastMultiple"], imported);
                         _toastService.Show(message, ToastType.Success);
                     }

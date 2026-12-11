@@ -18,7 +18,7 @@ public partial class Dashboard : UserControl
         var cboType = this.FindControl<ComboBox>("cboType");
         var cboStatus = this.FindControl<ComboBox>("cboStatus");
 
-        // Double-click to open file
+        // ダブルクリックでファイルを開く
         if (dgv != null)
         {
             dgv.DoubleTapped += (s, e) =>
@@ -27,7 +27,7 @@ public partial class Dashboard : UserControl
                     vm.OpenFileCommand.Execute(null);
             };
 
-            // Keyboard navigation: Enter to open, Delete to trash, Space to toggle important
+            // キーボード操作: Enter で開く、Delete でごみ箱へ、Space で重要フラグを切り替え
             dgv.KeyDown += (s, e) =>
             {
                 if (DataContext is not DashboardModel vm || vm.SelectedDocument == null) return;
@@ -87,8 +87,8 @@ public partial class Dashboard : UserControl
             };
         }
 
-        // Loaded fires after layout, so initializing here avoids the DataGrid layout loop that
-        // previously caused StackOverflowException. A guard keeps it to a single initialization.
+        // Loaded はレイアウト後に発火するため、ここで初期化すると以前 StackOverflowException を
+        // 引き起こした DataGrid のレイアウトループを回避できる。ガードにより初期化は 1 回だけになる。
         Loaded += (_, _) =>
         {
             if (_initialized) return;
@@ -101,13 +101,13 @@ public partial class Dashboard : UserControl
     {
         if (DataContext is not DashboardModel vm) return;
 
-        // Subscribe to ViewModel property changes
+        // ViewModel のプロパティ変更を購読する
         vm.PropertyChanged += (sender, args) => OnVmPropertyChanged(sender, args, dgv, cboSubject, cboType, cboStatus);
 
-        // Initialize data (populates vm.Documents, vm.Subjects, vm.Types)
+        // データを初期化する（vm.Documents、vm.Subjects、vm.Types を設定）
         vm.Initialize();
 
-        // Sync UI controls
+        // UI コントロールを同期する
         SyncAll(vm, dgv, cboSubject, cboType, cboStatus);
     }
 

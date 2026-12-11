@@ -42,8 +42,8 @@ public sealed class VisualAccessibilityPhase16Tests
     [Fact]
     public void ProductCode_ReadsStyleIncludedResourcesThroughTryFindResource()
     {
-        // Theme tokens live in ColorTokens.axaml, included via Application.Styles, so a plain
-        // Application.Resources lookup misses them. Only "Loc" is registered in Application.Resources.
+        // テーマトークンは Application.Styles 経由で読み込む ColorTokens.axaml にあるため、
+        // Application.Resources の単純な参照では見つからない。"Loc" だけが Application.Resources に登録されている。
         var lookup = new Regex(@"\.Resources\.TryGetResource\(\s*""([^""]+)""");
         var offenders = new List<string>();
         var productDirectory = Path.Combine(GetSolutionRoot(), "StudyDocumentManager");
@@ -175,16 +175,21 @@ public sealed class VisualAccessibilityPhase16Tests
     public void ScopeActionButtons_UseTheTouchTargetToken()
     {
         var offenders = new List<string>();
+        var missing = new List<string>(TouchTargetAutomationIds);
+        var viewTexts = ScopeViews.ToDictionary(
+            view => view,
+            view => File.ReadAllText(FindProductFile("Views", view)),
+            StringComparer.Ordinal);
 
-        foreach (var view in ScopeViews)
+        foreach (var (view, text) in viewTexts)
         {
-            var text = File.ReadAllText(FindProductFile("Views", view));
             foreach (var id in TouchTargetAutomationIds)
             {
                 var idIndex = text.IndexOf($"AutomationId=\"{id}\"", StringComparison.Ordinal);
                 if (idIndex < 0)
                     continue;
 
+                missing.Remove(id);
                 var elementStart = text.LastIndexOf('<', idIndex);
                 var elementEnd = text.IndexOf('>', idIndex);
                 var tag = text[elementStart..elementEnd];
@@ -193,6 +198,9 @@ public sealed class VisualAccessibilityPhase16Tests
             }
         }
 
+        Assert.True(missing.Count == 0,
+            "Touch-target automation IDs missing from every scoped view (renamed or deleted button):\n"
+            + string.Join("\n", missing));
         Assert.True(offenders.Count == 0, "Action buttons below the 44px touch target:\n" + string.Join("\n", offenders));
     }
 

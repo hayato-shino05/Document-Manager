@@ -18,9 +18,10 @@ public static class FileTypeDetector
     };
 
     /// <summary>
-    /// ドラッグ&amp;ドロップとフォルダ監視スキャンの両方が使う唯一の取り込み可否判定。
-    /// 一時ファイル（Office のロックファイル <c>~$...</c>、ダウンロード中の断片）と
-    /// 種別判定不能な拡張子は取り込まない。
+    /// 共通の取り込み可否判定。一時ファイル（Office のロックファイル <c>~$...</c>、
+    /// ダウンロード中の断片）と種別判定不能な拡張子は取り込まない。
+    /// ドラッグ&amp;ドロップ（Dashboard / AddEdit / Batch Import）、フォルダ監視スキャンの
+    /// すべての取り込み経路がこの判定を使う。
     /// </summary>
     public static bool IsSupportedDocument(string filePath)
     {
@@ -94,7 +95,7 @@ public static class FileTypeDetector
         ".psd" or ".ai" or ".xd" or
         ".fig" or ".sketch" or ".indd" => "Design",
 
-        _                              => "Other"
+        _                              => OtherType
     };
 
     /// <summary>

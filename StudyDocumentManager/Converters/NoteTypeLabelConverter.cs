@@ -9,7 +9,7 @@ using StudyDocumentManager.Core.Interfaces;
 namespace StudyDocumentManager.Converters;
 
 /// <summary>
-/// Note type filter value ("all", "general", ...) をローカライズ済み表示ラベルへ変換する。
+/// ノート種別のフィルター値 ("all", "general", ...) をローカライズ済み表示ラベルへ変換する。
 /// "all" は PersonalNote_FilterAll、それ以外は Note_Type_{Type} を解決する。
 /// </summary>
 public sealed class NoteTypeLabelConverter : IValueConverter

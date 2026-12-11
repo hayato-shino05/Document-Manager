@@ -12,10 +12,10 @@ using StudyDocumentManager.Services;
 namespace StudyDocumentManager.Tests;
 
 /// <summary>
-/// Regression coverage for the WatchedFolderWatcher timer lifecycle race:
-/// BufferPath touches _timer outside any lock while Stop can dispose/null it.
-/// The fix captures the timer under _sync, so concurrent event/stop must never
-/// throw NRE or ObjectDisposedException.
+/// WatchedFolderWatcher のタイマーライフサイクル競合に対する回帰カバレッジ。
+/// BufferPath はロック外で _timer に触れ、Stop はそれを dispose／null 化し得る。
+/// 修正では _sync の下でタイマーを捕捉するため、イベントと Stop が並行しても
+/// NRE や ObjectDisposedException を投げてはならない。
 /// </summary>
 public sealed class WatchedFolderWatcherTests
 {
@@ -111,7 +111,7 @@ public sealed class WatchedFolderWatcherTests
             return _items.Count;
         }
         public bool Update(ImportInboxItem item) => true;
-        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null) => true;
+        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null, ImportInboxState? expectedState = null) => true;
         public int BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes) => 0;
     }
 
@@ -202,7 +202,7 @@ public sealed class WatchedFolderWatcherTests
 
         watcher.Start();
         watcher.Stop();
-        // Timer is now null/disposed; a late event must not NRE.
+        // タイマーは現在 null／破棄済み。遅れて届いたイベントで NRE を起こしてはならない。
         var ex = Record.Exception(() => adapter.RaiseFileCreated(Path.Combine(dir, "late.pdf")));
         Assert.Null(ex);
     }
@@ -278,7 +278,7 @@ public sealed class WatchedFolderWatcherTests
         var inbox = new FakeInbox();
         var watcher = BuildWatcher(dir, adapter, inbox, TimeSpan.FromHours(1));
 
-        // Start runs the initial scan (no files yet); the file appears afterwards.
+        // Start が初回スキャンを実行する（この時点ではファイルなし）。ファイルはその後で現れる。
         watcher.Start();
         var file = Path.Combine(dir, "a.pdf");
         File.WriteAllText(file, "x");
@@ -327,7 +327,7 @@ public sealed class WatchedFolderWatcherTests
             inbox, new FakeFolderRepo(), new FakeAdapterFactory(adapter), new FakeLog(),
             TimeSpan.FromHours(1));
 
-        // Start triggers the initial nested scan.
+        // Start が入れ子フォルダの初回スキャンを起動する。
         watcher.Start();
 
         Assert.Equal(2, inbox.Added.Count);

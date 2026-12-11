@@ -9,9 +9,9 @@ using Xunit;
 namespace StudyDocumentManager.Tests;
 
 /// <summary>
-/// Phase 20 (G11): the desktop payload contract and the admin web contract must
-/// agree on the platform enum and the event allowlist, and every allowlisted
-/// event must have a real call site (LIM-02/LIM-03/SYS-11).
+/// Phase 20（G11）: デスクトップ側のペイロード契約と管理 Web 側の契約は、
+/// プラットフォーム enum とイベント許可リストで一致していなければならない。
+/// 許可リストの各イベントには実際の呼び出し箇所が必要（LIM-02/LIM-03/SYS-11）。
 /// </summary>
 public sealed class Phase20AnalyticsContractTests
 {
@@ -81,8 +81,8 @@ public sealed class Phase20AnalyticsContractTests
 }
 
 /// <summary>
-/// Phase 20: the shared path-conflict resolver must reach the UI as the two
-/// specific duplicate messages instead of the generic save error.
+/// Phase 20: 共有のパス競合解決は、汎用の保存エラーではなく、
+/// 2 種類の具体的な重複メッセージとして UI に届かなければならない。
 /// </summary>
 public sealed class Phase20PathConflictUiTests
 {

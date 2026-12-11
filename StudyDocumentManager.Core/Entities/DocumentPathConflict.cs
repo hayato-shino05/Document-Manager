@@ -1,10 +1,9 @@
 namespace StudyDocumentManager.Core.Entities;
 
 /// <summary>
-/// How a document file path collides with the partial unique index on
-/// <c>documents.file_path</c>. Soft-deleted rows keep their path reserved for
-/// restore, so <see cref="DuplicateInBin"/> needs a different message than
-/// <see cref="DuplicateActive"/>.
+/// 文書のファイルパスが <c>documents.file_path</c> の部分ユニークインデックスと
+/// どう衝突するかを表す。論理削除済みの行も復元用にパスを予約したままなので、
+/// <see cref="DuplicateInBin"/> は <see cref="DuplicateActive"/> と別のメッセージが必要になる。
 /// </summary>
 public enum DocumentPathConflict
 {

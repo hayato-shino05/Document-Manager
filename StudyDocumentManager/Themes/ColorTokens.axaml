@@ -167,7 +167,7 @@
         <SolidColorBrush x:Key="GradientCyan"    Color="{StaticResource IconCyan}"/>
 
 
-        <!-- Document distribution blocks: white label text stays >= 4.92:1 on each color -->
+        <!-- 文書分布ブロック: 白いラベル文字が各色の上で 4.92:1 以上を保つ -->
         <Color x:Key="TreeMapBlock1">#1D4ED8</Color>
         <Color x:Key="TreeMapBlock2">#B91C1C</Color>
         <Color x:Key="TreeMapBlock3">#15803D</Color>

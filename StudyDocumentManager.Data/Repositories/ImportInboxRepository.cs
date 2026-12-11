@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
@@ -47,10 +48,9 @@ public sealed class ImportInboxRepository(DatabaseHelper db) : IImportInboxRepos
         var existingId = db.FindImportInboxIdBySourcePath(item.SourcePath);
         if (existingId is int id)
         {
-            // Preserve the existing row (state, metadata, failure, duplicate
-            // candidate, DocumentId). A rescan must never reset a processed,
-            // held, or failed entry back to Pending. New Pending rows are only
-            // created for genuinely new sources, or via an explicit retry.
+            // 既存行（状態、メタデータ、失敗、重複候補、DocumentId）を保持する。
+            // 再スキャンで処理済み・保留・失敗のエントリを Pending に戻してはならない。
+            // 新しい Pending 行は真に新しいソースか、明示的な再試行でのみ作る。
             item.Id = id;
             return id;
         }
@@ -61,9 +61,9 @@ public sealed class ImportInboxRepository(DatabaseHelper db) : IImportInboxRepos
         }
         catch (SqliteException exception) when (exception.SqliteExtendedErrorCode == 2067)
         {
-            // A concurrent writer (watcher vs batch import) inserted the same source
-            // between the lookup and this insert. Return that row instead of letting
-            // the unique index turn the race into a DatabaseError for the file.
+            // 検索とこの insert の間に、別の書き込み（監視処理と一括インポート）が同じ
+            // ソースを挿入した。ユニークインデックスによる競合をそのファイルの
+            // DatabaseError に変えず、その行を返す。
             var racedId = db.FindImportInboxIdBySourcePath(item.SourcePath)
                 ?? throw new InvalidOperationException(
                     $"Import inbox row for '{item.SourcePath}' disappeared after a unique constraint conflict.",
@@ -77,13 +77,25 @@ public sealed class ImportInboxRepository(DatabaseHelper db) : IImportInboxRepos
     /// <summary>
     /// 状態遷移を検証してから書き込む。既存行が存在しない、または遷移が許可表に
     /// ない場合は false を返し、行を書き換えない（Processed を Held へ降格させない）。
+    /// 検証と書き込みは 1 文の条件付き UPDATE で行い、read と write の間の
+    /// 競合で古い状態が新しい結果を上書きしないようにする。
     /// </summary>
-    public bool UpdateState(int id, ImportInboxState state, string? failureCode = null)
+    public bool UpdateState(int id, ImportInboxState state, string? failureCode = null, ImportInboxState? expectedState = null)
     {
-        var current = db.GetImportInboxItem(id);
-        if (current is null || !ImportInboxStateMachine.CanTransition(current.State, state))
-            return false;
-        return db.UpdateImportInboxState(id, state, failureCode);
+        // 読み取りと条件付き書き込みの間に別の書き込みが行を動かした場合は再試行する。
+        // 読み直した状態で遷移を再検証する。
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            var current = db.GetImportInboxItem(id);
+            if (current is null || !ImportInboxStateMachine.CanTransition(current.State, state))
+                return false;
+            if (expectedState is not null && current.State != expectedState)
+                return false;
+            if (db.UpdateImportInboxState(id, state, failureCode, current.State))
+                return true;
+        }
+
+        return false;
     }
 
     public int BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes)
@@ -91,17 +103,21 @@ public sealed class ImportInboxRepository(DatabaseHelper db) : IImportInboxRepos
 
     /// <summary>
     /// 処理済み・保留・失敗の行のうち、<paramref name="retention"/> より古いものを削除する。
-    /// Pending（未処理）はユーザが解決すべき仕事なので対象外。定期実行は
-    /// アプリ起動のバックグラウンド処理（EnsureFreshBackup と同じ場所）から呼ぶ。
+    /// Pending（未処理）はユーザが解決すべき仕事なので対象外。Processed は行そのものが
+    /// tombstone で、削除すると次回のキャッチアップ スキャンが同じソースを再び Pending
+    /// として追加してしまうため残す。定期実行はアプリ起動のバックグラウンド処理
+    /// （EnsureFreshBackup と同じ場所）から呼ぶ。
     /// </summary>
     public int PurgeOldRows(TimeSpan retention)
     {
+        // updated_at は SQLite の固定グレゴリオ暦テキスト。アンビエントなカルチャーだと
+        // 仏暦やヒジュラ暦の年を書き出し、全削除または全件残存になってしまう。
         var cutoff = DateTime.Now - retention;
         using var conn = db.OpenConnection();
         using var cmd = conn.CreateCommand();
         cmd.CommandText =
-            "DELETE FROM import_inbox WHERE state IN ('Processed','Held','Failed') AND updated_at < @cutoff";
-        cmd.Parameters.AddWithValue("@cutoff", cutoff.ToString("yyyy-MM-dd HH:mm:ss"));
+            "DELETE FROM import_inbox WHERE state IN ('Held','Failed') AND updated_at < @cutoff";
+        cmd.Parameters.AddWithValue("@cutoff", cutoff.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
         return cmd.ExecuteNonQuery();
     }
 }

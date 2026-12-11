@@ -175,13 +175,21 @@ public partial class BatchImportModel : ModelBase, IDisposable
     public Task<int> AddDroppedFilesAsync(IReadOnlyList<string> filePaths)
     {
         var added = 0;
+        var rejected = 0;
         ImportErrorMessage = string.Empty;
 
         foreach (var filePath in filePaths.Distinct(StringComparer.OrdinalIgnoreCase))
         {
-            if (!File.Exists(filePath) ||
-                !FileTypeDetector.IsSupportedDocument(filePath) ||
-                Files.Any(file => string.Equals(file.FilePath, filePath, StringComparison.OrdinalIgnoreCase)))
+            if (!File.Exists(filePath))
+                continue;
+            // 未対応・一時ファイルのドロップは黙って捨てず、スキャン失敗と同じ
+            // インライン エラーでユーザーに知らせる。
+            if (!FileTypeDetector.IsSupportedDocument(filePath))
+            {
+                rejected++;
+                continue;
+            }
+            if (Files.Any(file => string.Equals(file.FilePath, filePath, StringComparison.OrdinalIgnoreCase)))
                 continue;
 
             try
@@ -203,6 +211,8 @@ public partial class BatchImportModel : ModelBase, IDisposable
             }
         }
 
+        if (rejected > 0 && string.IsNullOrEmpty(ImportErrorMessage))
+            ImportErrorMessage = _loc["BatchImport_ScanError"];
         OnPropertyChanged(nameof(HasFiles));
         OnPropertyChanged(nameof(CanImport));
         return Task.FromResult(added);
@@ -445,11 +455,22 @@ public partial class BatchImportModel : ModelBase, IDisposable
         if (_importInboxRepository is null || !inboxIds.TryGetValue(item.FilePath, out var id)) return;
         var pending = _importInboxRepository.GetById(id);
         if (pending is null) return;
-        pending.DocumentId = document?.Id;
-        pending.Subject = document?.Subject ?? pending.Subject;
-        pending.Type = document?.Type ?? pending.Type;
+        // SkippedDuplicate の結果は文書を持たないため、既存のリンクを消さずに保持する。
+        if (document is not null)
+        {
+            pending.DocumentId = document.Id;
+            pending.Subject = document.Subject;
+            pending.Type = document.Type;
+        }
         pending.DuplicateCandidate = duplicateCandidate ?? pending.DuplicateCandidate;
         pending.FailureCode = failureCode;
+        // 確定済みソースの再取り込みでは状態を降格させず、文書リンクも外さない。
+        // そのため遷移は、この行が現在データベースに持つ状態と照合して判定する。
+        // 拒否された結果は何も書き込まない。
+        if (!_importInboxRepository.UpdateState(pending.Id, state, failureCode, pending.State))
+            return;
+        // メタデータのみの書き込みで古いメモリ上の状態を保存してはならない。
+        // UpdateState が既にコミット済みである。
         pending.State = state;
         _importInboxRepository.Update(pending);
     }
@@ -471,9 +492,10 @@ public partial class BatchImportModel : ModelBase, IDisposable
     [RelayCommand]
     private void SelectAll()
     {
+        // 各 item の IsSelected 変更は TrackItem が CanImport を通知するため、
+        // ここでの明示的な通知は重複（大量選択時の二次コストになる）。
         foreach (var file in Files)
             file.IsSelected = true;
-        OnPropertyChanged(nameof(CanImport));
     }
 
     [RelayCommand]
@@ -481,7 +503,6 @@ public partial class BatchImportModel : ModelBase, IDisposable
     {
         foreach (var file in Files)
             file.IsSelected = false;
-        OnPropertyChanged(nameof(CanImport));
     }
 
     [RelayCommand]

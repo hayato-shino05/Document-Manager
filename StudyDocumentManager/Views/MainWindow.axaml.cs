@@ -29,7 +29,7 @@ public partial class MainWindow : Window
         Closed += OnClosed;
         Closing += OnClosing;
 
-        // Enable drag & drop with tunnel and bubble strategies across platforms (Windows & Linux)
+        // プラットフォーム（Windows と Linux）を問わず、トンネルとバブルの両戦略でドラッグ＆ドロップを有効にする
         AddHandler(DragDrop.DropEvent, OnDrop, RoutingStrategies.Bubble | RoutingStrategies.Tunnel);
         AddHandler(DragDrop.DragOverEvent, OnDragOver, RoutingStrategies.Bubble | RoutingStrategies.Tunnel);
         AddHandler(DragDrop.DragEnterEvent, OnDragOver, RoutingStrategies.Bubble | RoutingStrategies.Tunnel);
@@ -60,8 +60,8 @@ public partial class MainWindow : Window
         if (model.DiscardConfirmed)
             return;
 
-        // The close has to be cancelled first because the confirm dialog cannot be
-        // awaited inside Closing; re-close only after the user confirms.
+        // 確認ダイアログは Closing 内で await できないため、まず閉じる処理をキャンセルする。
+        // ユーザーが確認した後にだけ再度閉じる。
         e.Cancel = true;
         if (await model.ConfirmDiscardAsync())
             Close();
@@ -81,9 +81,9 @@ public partial class MainWindow : Window
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
-        // Ctrl+S saves the AddEdit form even while a text field has focus; it is a
-        // command shortcut, not a typing-level key like Delete or Ctrl+Z. Skip when
-        // the Save button's own HotKey already handled the gesture.
+        // Ctrl+S はテキストフィールドにフォーカスがあっても AddEdit フォームを保存する。
+        // Delete や Ctrl+Z のような入力系キーではなくコマンドショートカットである。
+        // Save ボタン自身の HotKey が既に処理した場合はスキップする。
         if (!e.Handled
             && DataContext is MainWindowModel { CurrentView: AddEditModel addEdit }
             && e.KeyModifiers == KeyModifiers.Control
@@ -94,8 +94,10 @@ public partial class MainWindow : Window
             return;
         }
 
-        // A focused text editor owns typing-level keys; global commands must not steal Delete or Ctrl+Z.
-        if (IsTextEditingElement(FocusManager?.GetFocusedElement()))
+        // フォーカス中のテキストエディターは入力系キーを所有する。グローバルな文書コマンドが
+        // Delete や Ctrl+Z を奪ってはならない。Dashboard のコマンドショートカット（Ctrl+F/E/O/U、F5）は引き続き動作する。
+        if (IsTextEditingElement(FocusManager?.GetFocusedElement())
+            && (e.Key == Key.Delete || (e.KeyModifiers == KeyModifiers.Control && e.Key == Key.Z)))
         {
             base.OnKeyDown(e);
             return;
@@ -237,7 +239,7 @@ public partial class MainWindow : Window
 
         var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        // 1. Storage items (IStorageItem / IStorageFile)
+        // 1. ストレージアイテム（IStorageItem / IStorageFile）
         try
         {
             var files = data.GetFiles();
@@ -271,7 +273,7 @@ public partial class MainWindow : Window
         }
         catch { }
 
-        // 2. FileNames / String paths (Standard Linux / Windows XDnD formats)
+        // 2. FileNames と文字列パス（標準的な Linux / Windows XDnD 形式）
         try
         {
 #pragma warning disable CS0618
@@ -298,7 +300,7 @@ public partial class MainWindow : Window
         }
         catch { }
 
-        // 3. text/uri-list MIME type (Standard Linux GNOME / KDE / XFCE file manager drag source)
+        // 3. text/uri-list MIME タイプ（標準的な Linux GNOME / KDE / XFCE ファイルマネージャーのドラッグ元）
         try
         {
             if (data.Contains("text/uri-list"))
@@ -337,7 +339,7 @@ public partial class MainWindow : Window
         }
         catch { }
 
-        // 4. Text / Plain URI fallback
+        // 4. テキスト / プレーンの URI フォールバック
         try
         {
             var text = data.GetText();

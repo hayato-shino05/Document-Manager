@@ -10,7 +10,7 @@
 
   <Border Classes="page-wrapper" Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
     <DockPanel>
-      <!-- Header -->
+      <!-- ヘッダー -->
       <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
         <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
           <Image Source="{DynamicResource IconCategory}" Width="20" Height="20" VerticalAlignment="Center"/>
@@ -26,7 +26,7 @@
                   AutomationProperties.Name="{loc:Localize WF_Start}"
                   Classes="primary"
                   Command="{Binding StartWatchingCommand}"
-                  IsEnabled="{Binding HasFolders}"
+                  IsEnabled="{Binding CanStartWatching}"
                   Padding="{DynamicResource PaddingBtnMd}">
             <StackPanel Orientation="Horizontal" Spacing="4">
               <Image Source="{DynamicResource IconScanWhite}" Width="15" Height="15" VerticalAlignment="Center"/>
@@ -47,7 +47,7 @@
         </StackPanel>
       </DockPanel>
 
-      <!-- Input Toolbar Card -->
+      <!-- 入力ツールバーカード -->
       <Border DockPanel.Dock="Top"
               Background="{DynamicResource CardBackground}"
               CornerRadius="{DynamicResource RadiusMd}"
@@ -114,7 +114,7 @@
         </StackPanel>
       </Border>
 
-      <!-- Watched Folders List Card -->
+      <!-- 監視フォルダーリストカード -->
       <Border Background="{DynamicResource CardBackground}"
               CornerRadius="{DynamicResource RadiusMd}"
               BorderBrush="{DynamicResource CardBorder}"
@@ -179,7 +179,7 @@
             </ListBox.ItemTemplate>
           </ListBox>
 
-          <!-- Empty state -->
+          <!-- 空状態 -->
           <StackPanel Classes="empty-state"
                       IsVisible="{Binding !HasFolders}"
                       HorizontalAlignment="Center"

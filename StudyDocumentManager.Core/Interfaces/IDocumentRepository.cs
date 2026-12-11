@@ -3,7 +3,7 @@ using StudyDocumentManager.Core.Entities;
 namespace StudyDocumentManager.Core.Interfaces;
 
 /// <summary>
-/// Repository interface for document CRUD and query operations.
+/// 文書の CRUD とクエリ操作を提供するリポジトリインターフェイス。
 /// </summary>
 public interface IDocumentRepository
 {
@@ -12,9 +12,9 @@ public interface IDocumentRepository
     StudyDocument? GetByFilePath(string filePath) => null;
 
     /// <summary>
-    /// Classifies a file path against the partial unique index on
-    /// <c>documents.file_path</c> (active and recycle-bin rows both reserve it).
-    /// Default member keeps existing test doubles valid; DatabaseHelper owns the query.
+    /// ファイルパスが <c>documents.file_path</c> の部分ユニークインデックスと
+    /// どう衝突するかを分類する（アクティブ行もゴミ箱行もパスを予約する）。
+    /// 既存のテストダブルを有効に保つため default メンバーにし、クエリは DatabaseHelper が持つ。
     /// </summary>
     DocumentPathConflict FindPathConflict(string? filePath, int? excludeDocumentId = null)
         => DocumentPathConflict.Ok;

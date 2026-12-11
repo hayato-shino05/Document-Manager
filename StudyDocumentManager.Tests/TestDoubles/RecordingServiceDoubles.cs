@@ -6,7 +6,7 @@ using StudyDocumentManager.Services;
 namespace StudyDocumentManager.Tests.TestDoubles;
 
 /// <summary>
-/// Scriptable IVersionedBackupService for Recovery Center model tests; no filesystem access.
+/// Recovery Center のモデルテスト向けにスクリプト可能な IVersionedBackupService。ファイルシステムには触れない。
 /// </summary>
 public sealed class StubVersionedBackupService : IVersionedBackupService
 {
@@ -50,8 +50,8 @@ public sealed class StubVersionedBackupService : IVersionedBackupService
 }
 
 /// <summary>
-/// Records every dialog interaction into a shared timeline so tests can assert
-/// message content and ordering against other services (e.g. lifecycle shutdown).
+/// ダイアログとのやり取りをすべて共有タイムラインに記録し、他のサービス（例: ライフサイクルの
+/// シャットダウン）とメッセージ内容・順序を比較して検証できるようにする。
 /// </summary>
 public sealed class RecordingDialogService(List<string>? timeline = null) : IDialogService
 {
@@ -90,7 +90,7 @@ public sealed class RecordingDialogService(List<string>? timeline = null) : IDia
 }
 
 /// <summary>
-/// Records shutdown calls into the shared timeline for ordering assertions.
+/// シャットダウン呼び出しを共有タイムラインに記録し、順序を検証できるようにする。
 /// </summary>
 public sealed class RecordingLifecycleService(List<string>? timeline = null) : IApplicationLifecycleService
 {
@@ -174,8 +174,8 @@ public sealed class StubPlatformInfo(bool isLinux = false) : IPlatformInfo
 }
 
 /// <summary>
-/// Returns format templates for keys under assertion and the raw key otherwise,
-/// so formatted messages stay deterministic without loading resx resources.
+/// 検証対象のキーには書式テンプレートを、それ以外には生のキーを返す。
+/// resx リソースを読み込まずに書式済みメッセージを決定的に保つため。
 /// </summary>
 public sealed class KeyLocalizationService : ILocalizationService
 {
@@ -195,7 +195,7 @@ public sealed class KeyLocalizationService : ILocalizationService
 
     public IReadOnlyList<SupportedLanguage> AvailableLanguages { get; } = Array.Empty<SupportedLanguage>();
 
-#pragma warning disable CS0067 // Test stub: subscribers are never notified by design.
+#pragma warning disable CS0067 // テスト用スタブ: 購読者への通知は仕様上行わない。
     public event EventHandler? LanguageChanged;
 #pragma warning restore CS0067
 }
@@ -218,8 +218,8 @@ public sealed class StubLocalizationService(SupportedLanguage initial = Supporte
 }
 
 /// <summary>
-/// In-memory duplicate detection stub mirroring DuplicateReviewService's
-/// 3-tier engine: exact path, then name+size, then name.
+/// DuplicateReviewService の 3 段階エンジン（完全一致パス、次に名前＋サイズ、最後に名前）を
+/// 写したインメモリの重複検出スタブ。
 /// </summary>
 public sealed class StubDuplicateReviewService : IDuplicateReviewService
 {
@@ -241,6 +241,18 @@ public sealed class StubDuplicateReviewService : IDuplicateReviewService
                 MatchDescription: $"path:{g.Count()}",
                 Candidates: g.ToList())));
         foreach (var doc in groups.SelectMany(g => g.Candidates))
+            handledIds.Add(doc.Id);
+
+        groups.AddRange(activeDocs
+            .Where(d => !handledIds.Contains(d.Id) && !string.IsNullOrWhiteSpace(d.Name) && d.FileSize is > 0)
+            .GroupBy(d => $"{d.Name.Trim()}|||{d.FileSize!.Value:F1}", StringComparer.OrdinalIgnoreCase)
+            .Where(g => g.Count() > 1)
+            .Select(g => new DuplicateReviewGroup(
+                GroupKey: $"namesize:{g.Key}",
+                Reason: DuplicateMatchReason.SameNameAndSize,
+                MatchDescription: $"namesize:{g.Count()}",
+                Candidates: g.ToList())));
+        foreach (var doc in groups.Where(g => g.Reason == DuplicateMatchReason.SameNameAndSize).SelectMany(g => g.Candidates))
             handledIds.Add(doc.Id);
 
         groups.AddRange(activeDocs

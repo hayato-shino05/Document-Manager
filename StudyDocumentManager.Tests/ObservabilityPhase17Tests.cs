@@ -12,8 +12,8 @@ using Xunit;
 namespace StudyDocumentManager.Tests;
 
 /// <summary>
-/// Phase 17 (G7): silent failures must leave a durable trail, and observability
-/// must never change the user-facing contract.
+/// Phase 17（G7）: サイレント障害は永続的な痕跡を残さなければならず、
+/// 可観測性がユーザー向け契約を変えてはならない。
 /// </summary>
 public sealed class CrashLoggerTests : IDisposable
 {
@@ -26,7 +26,7 @@ public sealed class CrashLoggerTests : IDisposable
     {
         CrashLogger.SetLogDirectory(null);
         try { Directory.Delete(_directory, recursive: true); }
-        catch { /* best effort cleanup */ }
+        catch { /* ベストエフォートの後片付け */ }
     }
 
     [Fact]
@@ -37,6 +37,16 @@ public sealed class CrashLoggerTests : IDisposable
         CrashLogger.Log("unit-test", new InvalidOperationException("boom"));
 
         var text = File.ReadAllText(CrashLogger.LogPath);
+        // 永続的な痕跡: 各エントリは不変に並べ替え可能な UTC オフセット非依存の
+        // タイムスタンプで始まるため、運用者はロケール書式を解析せずに障害を並べられる。
+        var firstLine = text.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)[0];
+        var timestamp = firstLine.Split(']')[0].TrimStart('[');
+        Assert.True(
+            DateTime.TryParseExact(timestamp, "yyyy-MM-dd'T'HH:mm:ss.fff",
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None, out var parsed),
+            $"Timestamp '{timestamp}' is not yyyy-MM-dd'T'HH:mm:ss.fff.");
+        Assert.InRange(parsed, DateTime.Now.AddMinutes(-5), DateTime.Now.AddMinutes(5));
         Assert.Contains("[unit-test]", text);
         Assert.Contains("InvalidOperationException", text);
         Assert.Contains("boom", text);
@@ -72,8 +82,8 @@ public sealed class CrashLoggerTests : IDisposable
         var directory = Path.Combine(Path.GetTempPath(), $"sdm_dispatcher_{Guid.NewGuid():N}");
         Directory.CreateDirectory(directory);
         CrashLogger.SetLogDirectory(directory);
-        // Suppress the framework rethrow so the test can assert the diagnostics written by
-        // the app-level handler without aborting the dispatcher job pump.
+        // ディスパッチャのジョブポンプを止めずに、アプリレベルのハンドラが書いた
+        // 診断情報を検証できるよう、フレームワークの再スローを抑止する。
         DispatcherUnhandledExceptionEventHandler suppress = (_, args) => args.Handled = true;
         Dispatcher.UIThread.UnhandledException += suppress;
         try
@@ -89,7 +99,7 @@ public sealed class CrashLoggerTests : IDisposable
             Dispatcher.UIThread.UnhandledException -= suppress;
             CrashLogger.SetLogDirectory(null);
             try { Directory.Delete(directory, recursive: true); }
-            catch { /* best effort cleanup */ }
+            catch { /* ベストエフォートの後片付け */ }
         }
     }
     [Fact]
@@ -197,7 +207,7 @@ public sealed class FolderWatchObservabilityTests
         finally
         {
             try { Directory.Delete(directory, recursive: true); }
-            catch { /* best effort cleanup */ }
+            catch { /* ベストエフォートの後片付け */ }
         }
     }
 }

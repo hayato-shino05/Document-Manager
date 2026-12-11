@@ -55,7 +55,10 @@ public sealed class DashboardPersonalizationFeatureTests
     [Fact]
     public async Task MainWindow_HandleDroppedFiles_ShowsToastOnDashboard()
     {
-        var tempFile = Path.GetTempFileName();
+        // .tmp は共有インポートポリシーが意図的に拒否するため、
+        // フィクスチャはサポート対象の文書拡張子を使う必要がある。
+        var tempFile = Path.Combine(Path.GetTempPath(), $"sdm_drop_{Guid.NewGuid():N}.pdf");
+        File.WriteAllText(tempFile, "x");
         try
         {
             var doc = new StudyDocument { Id = 1, Name = Path.GetFileName(tempFile), FilePath = tempFile };

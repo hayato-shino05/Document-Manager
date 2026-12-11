@@ -41,7 +41,7 @@ public class CategoryTreeItem
             var app = Application.Current;
             if (app == null) return null;
 
-            // Icons live in AppTheme.axaml included via Application.Styles; TryFindResource walks both.
+            // アイコンは Application.Styles 経由で読み込む AppTheme.axaml にあり、TryFindResource は両方を辿る。
             return app.TryFindResource(IconKey, out var resource) && resource is IImage image
                 ? image
                 : null;

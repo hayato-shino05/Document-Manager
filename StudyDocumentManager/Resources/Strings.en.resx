@@ -335,6 +335,7 @@ Please check your network connection.</value></data>
   <data name="ImportInbox_State_Held" xml:space="preserve"><value>Held</value></data>
   <data name="ImportInbox_State_Failed" xml:space="preserve"><value>Failed</value></data>
   <data name="ImportInbox_State_Processed" xml:space="preserve"><value>Processed</value></data>
+  <data name="ImportInbox_ResolveHeld" xml:space="preserve"><value>Mark as processed</value></data>
   <data name="ImportInbox_State_MissingMetadata" xml:space="preserve"><value>Missing Metadata</value></data>
   <data name="ImportInbox_State_Ambiguous" xml:space="preserve"><value>Ambiguous Name</value></data>
   <data name="ImportInbox_Failure" xml:space="preserve"><value>Failure</value></data>
@@ -713,7 +714,7 @@ Please check your network connection.</value></data>
   <data name="FileType_Design" xml:space="preserve"><value>Design</value></data>
   <data name="FileType_Other" xml:space="preserve"><value>Other</value></data>
 
-  <!-- SmartViews View -->
+  <!-- スマートビュー画面 -->
   <data name="Menu_SmartViews" xml:space="preserve"><value>Smart Views</value></data>
   <data name="SV_Title" xml:space="preserve"><value>Smart Views</value></data>
   <data name="SV_ListHeader" xml:space="preserve"><value>Saved Views</value></data>
@@ -750,7 +751,7 @@ Please check your network connection.</value></data>
   <data name="SV_Field_DeadlineDays" xml:space="preserve"><value>Deadline window (days)</value></data>
   <data name="SV_Status_Applied" xml:space="preserve"><value>Smart view "{0}" applied</value></data>
 
-  <!-- Document Status -->
+  <!-- 文書ステータス -->
   <data name="DS_FilterAll" xml:space="preserve"><value>All Statuses</value></data>
   <data name="DS_Label_Status" xml:space="preserve"><value>Status</value></data>
   <data name="DS_Kind_Unread" xml:space="preserve"><value>Unread</value></data>
@@ -762,7 +763,7 @@ Please check your network connection.</value></data>
   <data name="DS_Error_InvalidStatus" xml:space="preserve"><value>Please select a valid status</value></data>
   <data name="RS_StatusCounts_Title" xml:space="preserve"><value>Reports by Status</value></data>
 
-  <!-- Bulk Edit -->
+  <!-- 一括編集 -->
   <data name="BE_SectionTitle" xml:space="preserve"><value>Bulk Edit</value></data>
   <data name="BE_Field_Subject" xml:space="preserve"><value>Subject</value></data>
   <data name="BE_Field_Type" xml:space="preserve"><value>Type</value></data>
@@ -785,7 +786,7 @@ Please check your network connection.</value></data>
   <data name="BE_NoFieldsEnabledHint" xml:space="preserve"><value>Enable at least one field and enter a value</value></data>
   <data name="BE_CollectionNone" xml:space="preserve"><value>(No collection)</value></data>
 
-  <!-- Undo / Affected preview -->
+  <!-- Undo / 影響範囲プレビュー -->
   <data name="Menu_Undo" xml:space="preserve"><value>Undo</value></data>
   <data name="UN_Applied" xml:space="preserve"><value>Undone: {0}</value></data>
   <data name="UN_DeletedDocuments" xml:space="preserve"><value>Deleted {0} documents</value></data>
@@ -1008,7 +1009,7 @@ Please check your network connection.</value></data>
   <data name="Duplicate_Match_ExactPath" xml:space="preserve"><value>Matching file path ({0} documents)</value></data>
   <data name="Duplicate_Match_SameNameAndSize" xml:space="preserve"><value>Matching name and file size ({0} documents)</value></data>
   <data name="Duplicate_Match_ExactName" xml:space="preserve"><value>Matching name ({0} documents)</value></data>
-  <!-- Onboarding shortcuts cheatsheet: keycap labels (key names stay identical in all locales) -->
+  <!-- オンボーディング用ショートカット一覧: キーキャップのラベル（キー名は全ロケールで同一のまま） -->
   <data name="Onboarding_Key_F1" xml:space="preserve"><value>F1</value></data>
   <data name="Onboarding_Key_AltLeft" xml:space="preserve"><value>Alt + Left</value></data>
   <data name="Onboarding_Key_F5CtrlR" xml:space="preserve"><value>F5 / Ctrl + R</value></data>

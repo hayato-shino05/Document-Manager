@@ -39,7 +39,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     private CancellationTokenSource? _backupCancellation;
     private CancellationTokenSource? _restoreCancellation;
 
-    // ═══ Greeting & Personalization ═══
+    // ═══ 挨拶とパーソナライズ ═══
     [ObservableProperty] private string _greetingTitle = string.Empty;
     [ObservableProperty] private string _greetingSubtitle = string.Empty;
 
@@ -58,7 +58,7 @@ public partial class DashboardModel : ModelBase, IDisposable
             SelectedDocument = null;
     }
 
-    // ——— Stats ——— 
+    // ——— 統計 ———
     [ObservableProperty] private int _totalDocuments;
     [ObservableProperty] private int _importantDocuments;
     [ObservableProperty] private int _overdueDocuments;
@@ -91,7 +91,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     partial void OnBackupCancelledChanged(bool value) => OnPropertyChanged(nameof(IsBackupOperationVisible));
     partial void OnRestoreCancelledChanged(bool value) => OnPropertyChanged(nameof(IsBackupOperationVisible));
 
-    // ——— Search & Filter ———
+    // ——— 検索とフィルター ———
     [ObservableProperty] private string _searchKeyword = string.Empty;
     [ObservableProperty] private List<string> _subjects = new();
     [ObservableProperty] private List<string> _types = new();
@@ -100,7 +100,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     [ObservableProperty] private string _selectedStatus = FILTER_ALL_STATUS_KEY;
     [ObservableProperty] private List<StatusOption> _statusOptions = [];
 
-    // ——— Advanced Filter ——— 
+    // ——— 詳細フィルター ———
     [ObservableProperty] private bool _isAdvancedFilterVisible;
     [ObservableProperty] private bool _isDateFilterEnabled;
     [ObservableProperty] private DateTimeOffset? _filterFromDate;
@@ -125,7 +125,7 @@ public partial class DashboardModel : ModelBase, IDisposable
 
     public bool HasActiveFilters => ActiveFilterCount > 0;
 
-    // ——— Stat card aliases for view binding ——— 
+    // ——— ビュー バインディング用の統計カード別名 ———
     public int TotalCount => TotalDocuments;
     public int SubjectCount => TotalCategories;
     public int ImportantCount => ImportantDocuments;
@@ -133,7 +133,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     public int NoFileCount => NoFileDocuments;
     public int RecycleBinCount => DeletedCount;
 
-    // ——— Category Tree Items ——— 
+    // ——— カテゴリツリー項目 ———
     [ObservableProperty]
     private ObservableCollection<CategoryTreeItem> _categoryTreeItems = new();
 
@@ -205,9 +205,9 @@ public partial class DashboardModel : ModelBase, IDisposable
         _statusText = _loc[_statusKey];
         UpdateGreeting();
         _loc.LanguageChanged += OnLanguageChanged;
-        // DO NOT call LoadData() here — it causes StackOverflowException
-        // because DataGrid layout hasn't completed yet.
-        // Call Initialize() from View.Loaded event instead.
+        // ここで LoadData() を呼んではならない。DataGrid のレイアウトがまだ
+        // 完了しておらず、StackOverflowException を引き起こす。
+        // 代わりに View.Loaded イベントから Initialize() を呼ぶ。
     }
 
     private void OnLanguageChanged(object? sender, EventArgs e)
@@ -246,12 +246,12 @@ public partial class DashboardModel : ModelBase, IDisposable
     }
 
     /// <summary>
-    /// Called from View.Loaded event to populate data AFTER layout is complete.
-    /// This prevents StackOverflowException from DataGrid rendering during initial layout pass.
+    /// レイアウト完了後にデータを投入するため、View.Loaded イベントから呼ばれる。
+    /// 初期レイアウト中の DataGrid 描画による StackOverflowException を防ぐ。
     /// </summary>
     public void Initialize()
     {
-        if (Documents.Count > 0) return; // Already initialized
+        if (Documents.Count > 0) return; // 初期化済み
         LoadData();
     }
 
@@ -328,7 +328,7 @@ public partial class DashboardModel : ModelBase, IDisposable
             _ => "Dashboard_GreetingEvening"
         };
 
-        // Date-only window matches the SQL semantics used by GetUpcomingDeadlines.
+        // 日付のみの範囲は GetUpcomingDeadlines が使う SQL の意味論に合わせる。
         var today = DateTime.Today;
         var upcoming = _allDocuments.Count(d =>
             d.Deadline.HasValue
@@ -473,7 +473,7 @@ public partial class DashboardModel : ModelBase, IDisposable
                 items.Add(new CategoryTreeItem
                 {
                     Name = LocalizeFileType(t.Name), Count = t.Count,
-                    IconKey = t.Name,  // resolved to file icon in ResolvedIconSource
+                    IconKey = t.Name,  // ResolvedIconSource でファイルアイコンに解決される
                     FilterType = "type", FilterValue = t.Name,
                     IsIndented = true
                 });
@@ -515,13 +515,13 @@ public partial class DashboardModel : ModelBase, IDisposable
                 }
             }
         }
-        catch { /* Collections table may not exist yet */ }
+        catch { /* Collections テーブルがまだ存在しない場合がある */ }
 
         CategoryTreeItems.Clear();
         foreach (var it in items) CategoryTreeItems.Add(it);
     }
 
-    // ——— Search & Filter commands ——— 
+    // ——— 検索とフィルターのコマンド ———
     [RelayCommand]
     private void Search() => ApplyFilters();
 
@@ -547,7 +547,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     [RelayCommand]
     private void FilterByCategory(CategoryTreeItem? item)
     {
-        if (item == null || item.IsHeader) return; // section headers are not clickable
+        if (item == null || item.IsHeader) return; // セクションヘッダーはクリック不可
 
         switch (item.FilterType)
         {
@@ -589,15 +589,15 @@ public partial class DashboardModel : ModelBase, IDisposable
                 break;
             case "section-header":
             case "collection-header":
-                return; // non-clickable
+                return; // クリック不可
         }
 
         ApplyFilters();
     }
 
     /// <summary>
-    /// Change the category (MonHoc) of the selected document directly from the context menu.
-    /// Presents a picker dialogue with all existing subjects.
+    /// コンテキスト メニューから選択中文書のカテゴリ（MonHoc）を変更する。
+    /// 既存の subject をすべて含むピッカー ダイアログを表示する。
     /// </summary>
     [RelayCommand]
     private async Task ChangeCategoryAsync()
@@ -610,7 +610,7 @@ public partial class DashboardModel : ModelBase, IDisposable
             existing,
             SelectedDocument.Subject ?? "");
 
-        if (newCategory == null) return; // cancelled
+        if (newCategory == null) return; // キャンセル
         newCategory = newCategory.Trim();
         if (newCategory == (SelectedDocument.Subject ?? "")) return;
 
@@ -664,7 +664,7 @@ public partial class DashboardModel : ModelBase, IDisposable
         UpdateVisibleState(results);
     }
 
-    // ——— Document actions ——— 
+    // ——— 文書操作 ———
     [RelayCommand]
     private async Task OpenFileAsync()
     {
@@ -758,7 +758,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     }
 
     /// <summary>
-    /// Toggle important flag directly from DataGrid row click (receives doc as parameter).
+    /// DataGrid の行クリックから重要フラグを直接切り替える（引数で文書を受け取る）。
     /// </summary>
     [RelayCommand]
     private void ToggleImportantInline(StudyDocument? doc)
@@ -941,7 +941,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     [RelayCommand]
     private void Refresh()
     {
-        // Set guard BEFORE changing properties to block ApplyFilters re-entrance
+        // ApplyFilters の再入を防ぐため、プロパティ変更より先にガードを設定する
         _isLoadingData = true;
         SearchKeyword = string.Empty;
         SelectedSubject = FILTER_ALL_SUBJECTS_KEY;
@@ -956,11 +956,15 @@ public partial class DashboardModel : ModelBase, IDisposable
         FilterMaxSize = 100;
         IsImportantOnly = false;
         _isLoadingData = false;
-        // LoadData() will handle data reload with its own _isLoadingData guard
+        // 上のフィルター リセットは _isLoadingData ガードの下で実行されるため、ApplyFiltersCore
+        //（バッジを通知するもう一方の経路）は動作しない。計算済みバッジをここで通知する。
+        OnPropertyChanged(nameof(ActiveFilterCount));
+        OnPropertyChanged(nameof(HasActiveFilters));
+        // データ再読み込みは LoadData() が自身の _isLoadingData ガードで処理する
         LoadData();
     }
 
-    // ——— Navigation commands ———
+    // ——— ナビゲーション コマンド ———
     [RelayCommand]
     private void OpenReport() => _navigationService.NavigateTo("report");
 
@@ -1029,7 +1033,8 @@ public partial class DashboardModel : ModelBase, IDisposable
         }
         catch (Exception)
         {
-            // Clipboard access can fail on locked-down desktops; tell the user instead of failing silently.
+            // ロックダウンされたデスクトップではクリップボードにアクセスできないことがある。
+            // 黙って失敗せず、ユーザーに知らせる。
             SetLocalizedStatus("Msg_Error");
         }
     }
@@ -1045,7 +1050,7 @@ public partial class DashboardModel : ModelBase, IDisposable
             SelectedDocument.Tags ?? "",
             _loc["Dashboard_QuickEditTagsHint"]);
 
-        if (result == null) return; // cancelled
+        if (result == null) return; // キャンセル
 
         SelectedDocument.Tags = result.Trim();
         if (_repository.Update(SelectedDocument))
@@ -1091,7 +1096,7 @@ public partial class DashboardModel : ModelBase, IDisposable
             return;
         }
 
-        // Build picker items with doc counts
+        // 文書数付きのピッカー項目を構築する
         var items = rawCollections
             .Select(c => (c.Id, c.Name,
                 DocCount: _collectionRepo.GetDocuments(c.Id)?.Count ?? 0))
@@ -1100,7 +1105,7 @@ public partial class DashboardModel : ModelBase, IDisposable
         var selectedId = await _customDialogService.ShowSelectCollectionAsync(
             SelectedDocument.Name, items);
 
-        if (selectedId < 0) return; // cancelled
+        if (selectedId < 0) return; // キャンセル
 
         var collection = rawCollections.First(c => c.Id == selectedId);
 
@@ -1158,7 +1163,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     }
 
     // 期限クイックフィルター
-    // ——— Deadline quick filters ——— 
+    // ——— 期限クイックフィルター ———
     [RelayCommand]
     private void ShowUpcomingDeadlines()
     {
@@ -1248,7 +1253,7 @@ public partial class DashboardModel : ModelBase, IDisposable
         }
     }
 
-    // ——— About dialog ——— 
+    // ——— バージョン情報ダイアログ ———
     [RelayCommand]
     private async Task ShowAboutAsync()
     {

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -16,7 +16,6 @@ public partial class RecycleBinModel : ModelBase
     private readonly IRecycleBinRepository _docRepo;
     private readonly IDialogService _dialogService;
     private readonly ILocalizationService _loc;
-    private readonly IToastService? _toast;
 
     [ObservableProperty] private ObservableCollection<SelectableDocument> _deletedItems = new();
     [ObservableProperty] private ObservableCollection<StudyDocument> _deletedDocuments = new();
@@ -29,12 +28,11 @@ public partial class RecycleBinModel : ModelBase
     public bool HasDeletedDocuments => DeletedDocuments.Count > 0;
     public string SelectedCountText => string.Format(_loc["BulkDelete_SelectedCount"], SelectedCount);
 
-    public RecycleBinModel(IRecycleBinRepository docRepo, IDialogService dialogService, ILocalizationService loc, IToastService? toast = null)
+    public RecycleBinModel(IRecycleBinRepository docRepo, IDialogService dialogService, ILocalizationService loc)
     {
         _docRepo = docRepo;
         _dialogService = dialogService;
         _loc = loc;
-        _toast = toast;
         LoadData();
     }
 
@@ -145,7 +143,6 @@ public partial class RecycleBinModel : ModelBase
 
                 LoadData();
                 await _dialogService.ShowMessageAsync(_loc["Dialog_Success"], _loc["Recycle_RestoreSuccess"]);
-                _toast?.Show(_loc["Recycle_RestoreSuccess"], ToastType.Success);
             }
             else
             {
@@ -161,7 +158,6 @@ public partial class RecycleBinModel : ModelBase
                 if (successCount == targets.Count)
                 {
                     await _dialogService.ShowMessageAsync(_loc["Dialog_Success"], _loc["Recycle_RestoreSuccess"]);
-                    _toast?.Show(_loc["Recycle_RestoreSuccess"], ToastType.Success);
                 }
                 else
                 {
@@ -213,7 +209,6 @@ public partial class RecycleBinModel : ModelBase
 
                 LoadData();
                 await _dialogService.ShowMessageAsync(_loc["Dialog_Complete"], _loc["Recycle_PermanentDeleteSuccess"]);
-                _toast?.Show(_loc["Recycle_PermanentDeleteSuccess"], ToastType.Success);
             }
             else
             {
@@ -229,7 +224,6 @@ public partial class RecycleBinModel : ModelBase
                 if (successCount == targets.Count)
                 {
                     await _dialogService.ShowMessageAsync(_loc["Dialog_Complete"], _loc["Recycle_PermanentDeleteSuccess"]);
-                    _toast?.Show(_loc["Recycle_PermanentDeleteSuccess"], ToastType.Success);
                 }
                 else
                 {
@@ -277,7 +271,6 @@ public partial class RecycleBinModel : ModelBase
             LoadData();
             await _dialogService.ShowMessageAsync(_loc["Dialog_Complete"],
                 string.Format(_loc["Recycle_EmptyTrashDone"], count));
-            _toast?.Show(string.Format(_loc["Recycle_EmptyTrashDone"], count), ToastType.Success);
         }
         catch (OperationCanceledException)
         {

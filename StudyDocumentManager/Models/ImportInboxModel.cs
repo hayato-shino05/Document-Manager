@@ -54,12 +54,15 @@ public partial class ImportInboxModel : ModelBase, IDisposable
     public bool HasItems => Items.Count > 0;
     public bool IsEmpty => Items.Count == 0;
     public bool HasSelection => SelectedItem != null || SelectedItems.Count > 0;
+    public bool CanRetry => SelectedItem?.State is not ImportInboxState.Processed and not null;
     public bool CanResolveHeld => SelectedItem?.State == ImportInboxState.Held;
     public bool CanBulkEdit => SelectedItems.Any(item => item.DocumentId.HasValue) && (!string.IsNullOrWhiteSpace(BulkSubject) || !string.IsNullOrWhiteSpace(BulkType));
     partial void OnSelectedItemChanged(ImportInboxItem? value)
     {
         OnPropertyChanged(nameof(HasSelection));
+        OnPropertyChanged(nameof(CanRetry));
         OnPropertyChanged(nameof(CanResolveHeld));
+        RetrySelectedCommand.NotifyCanExecuteChanged();
         ResolveHeldCommand.NotifyCanExecuteChanged();
     }
     partial void OnBulkTypeChanged(string value) => NotifyBulkEditState();
@@ -130,8 +133,11 @@ public partial class ImportInboxModel : ModelBase, IDisposable
             {
                 if (!string.IsNullOrWhiteSpace(BulkSubject)) item.Subject = BulkSubject.Trim();
                 if (!string.IsNullOrWhiteSpace(BulkType)) item.Type = BulkType.Trim();
+                // まず状態を（現在の行と照合して）更新し、遷移が受理された後で
+                // メタデータを書く。古いスナップショットが書き込まれないようにする。
+                if (!_repository.UpdateState(item.Id, ImportInboxState.Processed))
+                    continue;
                 _repository.Update(item);
-                _repository.UpdateState(item.Id, ImportInboxState.Processed);
             }
         }
         Refresh();
@@ -140,7 +146,7 @@ public partial class ImportInboxModel : ModelBase, IDisposable
             : string.Format(_loc["BE_Result_Partial"], outcome.Succeeded, outcome.Requested);
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanRetry))]
     private void RetrySelected()
     {
         if (SelectedItem is null) return;
@@ -196,11 +202,14 @@ public partial class ImportInboxModel : ModelBase, IDisposable
             SelectedItem.DocumentId = document.Id;
             SelectedItem.Subject = document.Subject;
             SelectedItem.Type = document.Type;
-            _repository.Update(SelectedItem);
         }
-        // リポジトリ側の許可表が遷移を拒否した場合は書き込みが行われない。UI にも
-        // 成功したように見せない。Refresh が ErrorMessage を消すため、後に設定する。
-        var transitionRejected = !_repository.UpdateState(SelectedItem.Id, state, failureCode);
+        // 遷移はリポジトリ側の許可表に照らして現在の DB 状態を条件に書く。拒否された
+        // 場合は何も書かない。メタデータも遷移が通った後だけ書く（古い State を
+        // 書き戻さないため、Update は状態を扱わない）。Refresh が ErrorMessage を
+        // 消すため、後に設定する。
+        var transitionRejected = !_repository.UpdateState(SelectedItem.Id, state, failureCode, SelectedItem.State);
+        if (!transitionRejected && outcome == DocumentImportOutcome.Imported)
+            _repository.Update(SelectedItem);
         Refresh();
         if (transitionRejected)
             ErrorMessage = _loc["Msg_Error"];

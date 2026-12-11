@@ -1,15 +1,13 @@
 using System;
 using System.Globalization;
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Data.Converters;
-using Avalonia.Media;
 
 namespace StudyDocumentManager.Converters;
 
 /// <summary>
-/// Resolves a theme brush token key to its brush. Theme tokens live in ColorTokens.axaml
-/// included via Application.Styles, so the lookup must go through TryFindResource.
+/// テーマブラシのトークンキーを共有の <see cref="DeadlineBrushResources.GetBrush"/> 経由で
+/// ブラシへ解決し、両コンバータが同じ結果になるようにする。
 /// </summary>
 public sealed class ThemeBrushConverter : IValueConverter
 {
@@ -18,12 +16,9 @@ public sealed class ThemeBrushConverter : IValueConverter
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         if (value is not string key || string.IsNullOrEmpty(key))
-            return Avalonia.Data.BindingOperations.DoNothing;
+            return AvaloniaProperty.UnsetValue;
 
-        if (Application.Current?.TryFindResource(key, out var resource) == true && resource is IBrush brush)
-            return brush;
-
-        return Avalonia.Data.BindingOperations.DoNothing;
+        return DeadlineBrushResources.GetBrush(key) ?? AvaloniaProperty.UnsetValue;
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

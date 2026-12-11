@@ -108,8 +108,8 @@ public class TreeMapItem
     public double Percentage { get; set; }
     public string DisplayText { get; set; } = string.Empty;
 
-    // Block area encodes the group's share so the screen reads as a distribution map, not a uniform card list.
-    // shortcut: one-pass proportional blocks inside a WrapPanel, no squarified packing; fine for <= 30 groups.
+    // ブロックの面積でグループの占有率を表し、均一なカード一覧ではなく分布図として読めるようにする。
+    // shortcut: WrapPanel 内の一発比例配置で、二乗化パッキングはしない。30 グループ以下なら十分。
     public double BlockWidth => Math.Clamp(96 + (Percentage * 2.4), 96, 360);
     public double BlockHeight => Math.Clamp(64 + (Percentage * 1.4), 64, 200);
 }

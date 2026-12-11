@@ -23,9 +23,9 @@ using Xunit;
 namespace StudyDocumentManager.Tests;
 
 /// <summary>
-/// Phase 12 (G3 Dashboard data grid and state) regression proofs: deadline cell painting,
-/// sortable columns, author search parity, greeting semantics, dead-property removal,
-/// active-filter badge, and a shell-level render of the deadline column.
+/// Phase 12（G3 Dashboard のデータグリッドと状態）の回帰証明。期限セルの描画、
+/// 並べ替え可能な列、著者検索の整合、挨拶の意味、死んだプロパティの削除、
+/// 有効フィルタバッジ、シェルレベルでの期限列描画を対象とする。
 /// </summary>
 public sealed class DashboardPhase12Tests : DatabaseTestBase
 {
@@ -114,7 +114,7 @@ public sealed class DashboardPhase12Tests : DatabaseTestBase
                 .FirstOrDefault(t => t.Text == DateTime.Today.AddDays(-10).ToString("dd/MM/yyyy"));
             Assert.NotNull(deadlineText);
 
-            // Root cause proof: the converter must resolve a real brush instead of null.
+            // 根本原因の証明: converter は null ではなく実際のブラシを解決しなければならない。
             var expected = Application.Current!.TryFindResource("DeadlineOverdueTextBrush", out var brush);
             Assert.True(expected, "DeadlineOverdueTextBrush must be reachable via TryFindResource");
             Assert.Same(brush, deadlineText!.Foreground);
@@ -229,7 +229,7 @@ public sealed class DashboardPhase12Tests : DatabaseTestBase
         var model = CreateModel(new Phase12Localization());
         model.Initialize();
 
-        // 1 important document, 2 deadlines within 7 days; the overdue one must not be counted.
+        // 重要な文書 1 件、7 日以内の期限 2 件。期限超過のものは数えない。
         Assert.Equal("1|2", model.GreetingSubtitle);
     }
 
@@ -279,6 +279,27 @@ public sealed class DashboardPhase12Tests : DatabaseTestBase
         {
             window.Close();
         }
+    }
+
+    [Fact]
+    public void Refresh_AfterFilterReset_NotifiesActiveFilterBadge()
+    {
+        Seed("Filtered doc");
+        var model = CreateModel(new Phase12Localization());
+        model.Initialize();
+        model.SelectedStatus = DocumentStatus.Read;
+        Assert.True(model.HasActiveFilters);
+        Assert.Equal(1, model.ActiveFilterCount);
+
+        var changed = new List<string?>();
+        model.PropertyChanged += (_, args) => changed.Add(args.PropertyName);
+
+        model.RefreshCommand.Execute(null);
+
+        Assert.False(model.HasActiveFilters);
+        Assert.Equal(0, model.ActiveFilterCount);
+        Assert.Contains(nameof(DashboardModel.HasActiveFilters), changed);
+        Assert.Contains(nameof(DashboardModel.ActiveFilterCount), changed);
     }
 
     private sealed class Phase12Localization : ILocalizationService

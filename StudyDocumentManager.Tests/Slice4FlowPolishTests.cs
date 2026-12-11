@@ -537,6 +537,72 @@ public class Slice4FlowPolishTests
     }
 
     [Fact]
+    public async Task HandleDroppedFilesAsync_DashboardUnsupportedFile_RejectsWithoutImport()
+    {
+        // PR #88 [20]: Dashboard のドロップ経路は以前、一時・ロックファイルや
+        // サポート対象外の拡張子を含むすべての既存ファイルを保存していた。
+        var tmpPath = CreateTempFile("lock", ".tmp");
+        var exePath = CreateTempFile("tool", ".exe");
+        var importService = new RecordingDroppedFileImportService();
+        var mainWindow = BuildMainWindowModel(BuildDashboard(), importService);
+
+        try
+        {
+            await mainWindow.HandleDroppedFilesAsync([tmpPath, exePath]);
+
+            Assert.Equal("BatchImport_InvalidDrop", mainWindow.StatusText);
+            Assert.Empty(importService.SavedDocuments);
+            Assert.Empty(importService.BuiltPaths);
+        }
+        finally
+        {
+            File.Delete(tmpPath);
+            File.Delete(exePath);
+        }
+    }
+
+    [Fact]
+    public async Task HandleDroppedFilesAsync_DashboardSupportedFiles_AreStillImported()
+    {
+        var first = CreateTempFile("valid-a", ".pdf");
+        var second = CreateTempFile("valid-b", ".pdf");
+        var importService = new RecordingDroppedFileImportService();
+        var mainWindow = BuildMainWindowModel(BuildDashboard(), importService);
+
+        try
+        {
+            // 2 件は複数インポート経路（ダイアログを介さない）に入る。
+            await mainWindow.HandleDroppedFilesAsync([first, second]);
+
+            Assert.Equal(2, importService.SavedDocuments.Count);
+            Assert.Contains(importService.SavedDocuments, d => d.FilePath == first);
+            Assert.Contains(importService.SavedDocuments, d => d.FilePath == second);
+        }
+        finally
+        {
+            File.Delete(first);
+            File.Delete(second);
+        }
+    }
+
+    private static DashboardModel BuildDashboard()
+        => new(
+            new FakeDocumentRepository(),
+            new FakeRecycleBinRepository(),
+            new FakeCategoryRepository(),
+            new FakeCollectionRepository(),
+            new FakeRecentFileRepository(),
+            new RecordingDialogService(),
+            new FakeFileDialogService(),
+            new FakeCustomDialogService(),
+            new RecordingNavigationService(),
+            new FakeClipboardService(),
+            new FakeProcessLauncherService(),
+            new FakeExportService(),
+            new FakeBackupService(),
+            new TestLocalizationService());
+
+    [Fact]
     public async Task BatchImport_ImportException_AlwaysClearsIsImporting()
     {
         var model = CreateBatchImportModel(new ThrowingDroppedFileImportService());

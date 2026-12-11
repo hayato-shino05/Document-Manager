@@ -34,8 +34,8 @@ public class DesktopQualityBatch1Tests
         var mainWindow = File.ReadAllText(
             GetSourceFilePath("StudyDocumentManager", "Views", "MainWindow.axaml"));
 
-        // MenuItem.HotKey would register a window-level KeyBinding that swallows Delete/Ctrl+Z
-        // before focused text editors receive them, so gestures live only on the menu items.
+        // MenuItem.HotKey はウィンドウレベルの KeyBinding を登録し、フォーカス中の
+        // テキストエディタに届く前に Delete/Ctrl+Z を奪う。そのためジェスチャはメニュー項目だけに置く。
         Assert.Contains("InputGesture=\"Ctrl+N\"", mainWindow);
         Assert.Contains("InputGesture=\"Ctrl+O\"", mainWindow);
         Assert.Contains("InputGesture=\"Ctrl+U\"", mainWindow);
@@ -53,7 +53,7 @@ public class DesktopQualityBatch1Tests
         var onboarding = File.ReadAllText(
             GetSourceFilePath("StudyDocumentManager", "Views", "OnboardingDialog.axaml"));
 
-        // Assert that the SkipButton element specifically contains IsCancel="True"
+        // SkipButton 要素そのものに IsCancel="True" があることを確認する
         var skipButtonStart = onboarding.IndexOf("Name=\"SkipButton\"", StringComparison.Ordinal);
         Assert.True(skipButtonStart >= 0);
         var skipButtonEnd = onboarding.IndexOf("/>", skipButtonStart, StringComparison.Ordinal);

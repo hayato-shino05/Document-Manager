@@ -16,8 +16,8 @@ using Xunit;
 namespace StudyDocumentManager.Tests;
 
 /// <summary>
-/// G8 data atomicity &amp; contract proofs: DeleteCollection transaction, path-conflict resolver,
-/// inbox insert-vs-race, ClearDocumentPath NULL normalization, restore rollback surfacing.
+/// G8 のデータ原子性と契約の証明。DeleteCollection のトランザクション、パス競合の解決、
+/// 受信箱の insert 対 race、ClearDocumentPath の NULL 正規化、restore ロールバックの表面化。
 /// </summary>
 public sealed class Phase15DataContractTests : DatabaseTestBase
 {
@@ -127,18 +127,21 @@ public sealed class Phase15DataContractTests : DatabaseTestBase
         var failures = new List<Exception>();
         var returnedIds = new List<(int First, int Second)>();
 
-        for (var iteration = 0; iteration < 100; iteration++)
+        for (var iteration = 0; iteration < 25; iteration++)
         {
             var path = $"C:/phase15/race-{iteration}.pdf";
-            using var barrier = new Barrier(2);
-            var ids = new int[2];
-            var tasks = Enumerable.Range(0, 2).Select(index => Task.Run(() =>
+            using var barrier = new Barrier(4);
+            var ids = new int[4];
+            // 4 つの書き込みを同時に開始し、各 Add の検索と挿入が交錯できるようにする。
+            // Add に到達した側は、2067 の競合を表面化させずに勝者の行を返さなければならない。
+            // インデックス自体は、兄弟の raw-writer テストが決定的に固定する。
+            var tasks = Enumerable.Range(0, 4).Select(index => Task.Run(() =>
             {
                 try
                 {
                     var item = new ImportInboxItem
                     {
-                        SourcePath = index == 0 ? path : path.ToUpperInvariant(),
+                        SourcePath = index % 2 == 0 ? path : path.ToUpperInvariant(),
                         DisplayName = $"race-{index}",
                         State = ImportInboxState.Pending
                     };
@@ -154,15 +157,38 @@ public sealed class Phase15DataContractTests : DatabaseTestBase
 
             await Task.WhenAll(tasks);
             returnedIds.Add((ids[0], ids[1]));
+            Assert.Equal(ids[0], ids[2]);
+            Assert.Equal(ids[0], ids[3]);
         }
 
         Assert.Empty(failures);
-        Assert.Equal(100, repository.GetAll(includeProcessed: true).Count);
+        Assert.Equal(25, repository.GetAll(includeProcessed: true).Count);
         Assert.All(returnedIds, pair => Assert.Equal(pair.First, pair.Second));
+    }
+
+    [Fact]
+    public void ImportInboxSourcePath_UniqueIndexRejectsDuplicateThatBypassesLookup()
+    {
+        // Add の復旧分岐は、このインデックスが検索／挿入の競合を制約エラーに変えるためだけに
+        // 存在する。それが無ければ重複が静かに蓄積してしまう。
+        using var first = OpenRaw();
+        using var second = OpenRaw();
+        Execute(first, "C:/phase15/dup.pdf");
+        var duplicate = Assert.Throws<SqliteException>(() => Execute(second, "C:/PHASE15/DUP.PDF"));
+        Assert.Equal(2067, duplicate.SqliteExtendedErrorCode);
+
+        static void Execute(SqliteConnection connection, string path)
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText =
+                "INSERT INTO import_inbox(source_path, display_name, state) VALUES(@path, 'dup', 'Pending')";
+            command.Parameters.AddWithValue("@path", path);
+            command.ExecuteNonQuery();
+        }
     }
 }
 
-/// <summary>Shared path-conflict resolver for AddEdit and Import (wiring is out of Phase 15 file scope).</summary>
+/// <summary>AddEdit と Import が共有するパス競合の解決（配線は Phase 15 の対象ファイル範囲外）。</summary>
 public sealed class Phase15PathConflictTests : DatabaseTestBase
 {
     [Fact]
@@ -191,7 +217,7 @@ public sealed class Phase15PathConflictTests : DatabaseTestBase
     }
 }
 
-/// <summary>Restore failure surfacing: a failed rollback is a distinct outcome, not a silent false.</summary>
+/// <summary>Restore 失敗の表面化: 失敗したロールバックは黙って false を返すのではなく、別の結果として扱う。</summary>
 public sealed class Phase15RestoreOutcomeTests : IDisposable
 {
     private readonly string _candidatePath =
@@ -201,7 +227,7 @@ public sealed class Phase15RestoreOutcomeTests : IDisposable
 
     public void Dispose()
     {
-        try { File.Delete(_candidatePath); } catch { /* best effort */ }
+        try { File.Delete(_candidatePath); } catch { /* ベストエフォート */ }
     }
 
     [Fact]

@@ -6,7 +6,7 @@ using StudyDocumentManager.Data.Helpers;
 namespace StudyDocumentManager.Data.Repositories;
 
 /// <summary>
-/// Implements all document-related repository interfaces using DatabaseHelper.
+/// DatabaseHelper を使って文書関連のリポジトリインターフェイスをすべて実装する。
 /// </summary>
 public class DocumentRepository : IDocumentRepository, IRecycleBinRepository, IBulkOperationRepository, IFileIntegrityRepository, IUndoRepository
 {
@@ -102,7 +102,7 @@ public class DocumentRepository : IDocumentRepository, IRecycleBinRepository, IB
             _db.AddType(type);
     }
 
-    // ——— RecycleBin ———————————————————————————————————————————
+    // ——— ゴミ箱 ———————————————————————————————————————————
     public List<StudyDocument> GetDeletedDocuments() => _db.GetDeletedDocuments();
 
     public bool RestoreDocument(int id) => _db.RestoreDocument(id);
@@ -113,7 +113,7 @@ public class DocumentRepository : IDocumentRepository, IRecycleBinRepository, IB
 
     public int GetDeletedDocumentCount() => _db.GetDeletedDocumentCount();
 
-    // ——— Bulk operations ——————————————————————————————————————
+    // ——— 一括操作 ——————————————————————————————————————
     public int BulkSoftDelete(List<int> ids) => _db.BulkSoftDelete(ids);
 
     public int BulkUpdateSubject(List<int> ids, string subject) => _db.BulkUpdateSubject(ids, subject);
@@ -125,7 +125,7 @@ public class DocumentRepository : IDocumentRepository, IRecycleBinRepository, IB
     public BulkEditOutcome BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes)
         => _db.BulkEditMetadata(documentIds, changes);
 
-    // ——— File integrity ———————————————————————————————————————
+    // ——— ファイル整合性 ———————————————————————————————————————
     public bool UpdateDocumentPath(int id, string newPath) => _db.UpdateDocumentPath(id, newPath);
 
     public bool ClearDocumentPath(int id) => _db.ClearDocumentPath(id);

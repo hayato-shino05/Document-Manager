@@ -11,12 +11,12 @@ using StudyDocumentManager.Services;
 namespace StudyDocumentManager.Tests;
 
 // ═══════════════════════════════════════════════════════════════
-// DatabaseHelper — 3 coverage gaps remaining (L25-29, L65-68, L72-76)
+// DatabaseHelper — 残るカバレッジギャップ 3 件（L25-29、L65-68、L72-76）
 // ═══════════════════════════════════════════════════════════════
 
 /// <summary>
-/// Covers DatabasePath default fallback (L25-29) and Directory.CreateDirectory branch (L65-68).
-/// These cannot be hit via DatabaseTestBase because SetDatabasePath is always called first.
+/// DatabasePath の既定フォールバック（L25-29）と Directory.CreateDirectory 分岐（L65-68）を
+/// カバーする。DatabaseTestBase では SetDatabasePath が必ず先に呼ばれるため、これらには到達できない。
 /// </summary>
 public class DatabaseHelperDefaultPathTests
 {
@@ -76,12 +76,12 @@ public class DatabaseHelperDefaultPathTests
 }
 
 // ═══════════════════════════════════════════════════════════════
-// DashboardViewModel — business logic tests (no Avalonia required)
+// DashboardViewModel — ビジネスロジックのテスト（Avalonia 不要）
 // ═══════════════════════════════════════════════════════════════
 
 /// <summary>
-/// Tests DashboardViewModel.ApplyFilters logic flow by exercising DatabaseHelper directly.
-/// Since ViewModels use DatabaseHelper + IDocumentRepository, we test the data contract.
+/// DatabaseHelper を直接使って DashboardViewModel.ApplyFilters のロジックフローを検証する。
+/// ViewModel は DatabaseHelper と IDocumentRepository を使うため、データ契約をテストする。
 /// </summary>
 public class DashboardFlowTests : DatabaseTestBase
 {
@@ -110,7 +110,7 @@ public class DashboardFlowTests : DatabaseTestBase
         _repo.Add(new StudyDocument { Name = "A", Subject = "Math" });
         _repo.Add(new StudyDocument { Name = "B", Subject = "Physics" });
 
-        // "All" sentinel → empty string → GetAll
+        // "All" のセンチネル → 空文字列 → GetAll
         var results = _repo.GetAll();
         Assert.Equal(2, results.Count);
     }
@@ -133,7 +133,7 @@ public class DashboardFlowTests : DatabaseTestBase
         _repo.Add(new StudyDocument { Name = "B", Subject = "Science" });
 
         var all = _repo.GetAll();
-        // AllNode should show total count
+        // AllNode は合計件数を表示する
         Assert.Equal(2, all.Count);
     }
 
@@ -141,11 +141,11 @@ public class DashboardFlowTests : DatabaseTestBase
     public void CategoryTree_SubjectNodes_OnlyNonEmptySubjects()
     {
         _repo.Add(new StudyDocument { Name = "A", Subject = "Math" });
-        _repo.Add(new StudyDocument { Name = "B", Subject = "" }); // No subject
+        _repo.Add(new StudyDocument { Name = "B", Subject = "" }); // 科目なし
 
         var all = _repo.GetAll();
         var bySubject = all.GroupBy(d => d.Subject).Where(g => g.Count() > 0 && !string.IsNullOrEmpty(g.Key));
-        // Only "Math" has non-empty subject
+        // 空でない科目を持つのは "Math" だけ
         Assert.Single(bySubject);
     }
 
@@ -432,12 +432,12 @@ public class DashboardFlowTests : DatabaseTestBase
 }
 
 // ═══════════════════════════════════════════════════════════════
-// AddEditViewModel — business logic (DetectFileType, GetFileSize, EscapeCsv)
+// AddEditViewModel — ビジネスロジック（DetectFileType、GetFileSize、EscapeCsv）
 // ═══════════════════════════════════════════════════════════════
 
 /// <summary>
-/// Tests static helper methods extracted from AddEditViewModel logic.
-/// These are pure functions; we invoke them via reflection or duplicate here.
+/// AddEditViewModel のロジックから抽出した静的ヘルパーメソッドを検証する。
+/// 純粋関数のため、リフレクション経由かここでの複製を使って呼び出す。
 /// </summary>
 file sealed class DashboardDocumentRepository(List<StudyDocument> documents) : IDocumentRepository
     {
@@ -641,7 +641,7 @@ public class AddEditLogicTests : DatabaseTestBase
         _repo = new DocumentRepository(Db);
     }
 
-    // ─── DetectFileType equivalents ───
+    // ─── DetectFileType 相当 ───
 
     [Theory]
     [InlineData(".pdf", "PDF")]
@@ -674,7 +674,7 @@ public class AddEditLogicTests : DatabaseTestBase
         Assert.Equal(expected, result);
     }
 
-    // ─── EscapeCsv equivalents ───
+    // ─── EscapeCsv 相当 ───
 
     [Fact]
     public void EscapeCsv_NullOrEmpty_ReturnsEmpty()
@@ -712,12 +712,12 @@ public class AddEditLogicTests : DatabaseTestBase
         Assert.StartsWith("\"", result);
     }
 
-    // ─── AutoFill logic flow ───
+    // ─── AutoFill のロジックフロー ───
 
     [Fact]
     public void AutoFillName_EmptyTitle_ShouldTakeStemFromPath()
     {
-        // Simulate AddEditViewModel logic: if Ten is empty, use GetFileNameWithoutExtension
+        // AddEditViewModel のロジックを模す: Ten が空なら GetFileNameWithoutExtension を使う
         string path = @"C:\docs\lecture_notes.pdf";
         string autofilled = Path.GetFileNameWithoutExtension(path);
         Assert.Equal("lecture_notes", autofilled);
@@ -734,8 +734,8 @@ public class AddEditLogicTests : DatabaseTestBase
     [Fact]
     public void Save_EmptyTitle_ShouldNotPersist()
     {
-        // Validation: Ten must not be blank. We verify the repo doesn't receive empty title
-        string ten = "   "; // whitespace only
+        // 検証: Ten は空であってはならない。リポジトリに空タイトルが渡らないことを確認する
+        string ten = "   "; // 空白のみ
         bool shouldBlock = string.IsNullOrWhiteSpace(ten);
         Assert.True(shouldBlock, "Empty/whitespace title should fail validation before save");
     }
@@ -743,14 +743,14 @@ public class AddEditLogicTests : DatabaseTestBase
     [Fact]
     public void Save_NewDoc_SyncsCategoryToLookupTable()
     {
-        // Simulate AddEditViewModel.SaveAsync flow:
-        // 1. Add document
+        // AddEditViewModel.SaveAsync のフローを模す:
+        // 1. 文書を追加
         _repo.Add(new StudyDocument { Name = "New Doc", Subject = "TestSubject", Type = "TestType" });
-        // 2. AddSubject / AddType are called
+        // 2. AddSubject / AddType が呼ばれる
         Db.AddSubject("TestSubject");
         Db.AddType("TestType");
 
-        // Verify lookup tables contain the new values
+        // 参照テーブルに新しい値が入っていることを確認する
         var subjects = Db.GetAllSubjects();
         var types = Db.GetAllTypes();
         Assert.Contains("TestSubject", subjects);
@@ -776,7 +776,7 @@ public class AddEditLogicTests : DatabaseTestBase
 
         var doc = _repo.GetAll().First(d => d.Name == "EditMe");
 
-        // Verify all fields loaded (simulates LoadDocument)
+        // すべてのフィールドが読み込まれたことを確認する（LoadDocument を模す）
         Assert.Equal("EditMe", doc.Name);
         Assert.Equal("Math", doc.Subject);
         Assert.Equal("PDF", doc.Type);
@@ -787,7 +787,7 @@ public class AddEditLogicTests : DatabaseTestBase
         Assert.Equal(deadline.Date, doc.Deadline!.Value.Date);
     }
 
-    // ─── Helpers (inline pure function clones from AddEditViewModel) ───
+    // ─── ヘルパー（AddEditViewModel の純粋関数をインラインで複製） ───
 
     private static string DetectFileTypeHelper(string ext)
         => FileTypeDetector.Detect(ext);
@@ -802,7 +802,7 @@ public class AddEditLogicTests : DatabaseTestBase
 }
 
 // ═══════════════════════════════════════════════════════════════
-// BulkDeleteViewModel — business logic (filter + select/deselect)
+// BulkDeleteViewModel — ビジネスロジック（フィルタと選択／解除）
 // ═══════════════════════════════════════════════════════════════
 public class BulkDeleteRepositoryCharacterizationTests : DatabaseTestBase
 {
@@ -872,13 +872,13 @@ public class BulkDeleteRepositoryCharacterizationTests : DatabaseTestBase
     public void DeleteSelected_EmptySelection_ShouldNoop()
     {
         _repo.Add(new StudyDocument { Name = "Not Selected" });
-        var selected = new List<int>(); // none selected
+        var selected = new List<int>(); // 未選択
 
-        // If no items selected, BulkSoftDelete with empty list returns 0
+        // 項目が未選択なら、空リストの BulkSoftDelete は 0 を返す
         int deleted = Db.BulkSoftDelete(selected);
         Assert.Equal(0, deleted);
 
-        // Data intact
+        // データは無傷
         Assert.Single(_repo.GetAll());
     }
 
@@ -909,7 +909,7 @@ public class BulkDeleteRepositoryCharacterizationTests : DatabaseTestBase
     [Fact]
     public void ChangeSubject_EmptyNewSubject_ShouldBeBlocked()
     {
-        // Simulate validation: NewSubjectValue is whitespace → block before calling BulkUpdateSubject
+        // 検証を模す: NewSubjectValue が空白なら BulkUpdateSubject を呼ぶ前にブロックする
         string newSubject = "   ";
         bool blocked = string.IsNullOrWhiteSpace(newSubject);
         Assert.True(blocked);
@@ -931,7 +931,7 @@ public class BulkDeleteRepositoryCharacterizationTests : DatabaseTestBase
 
 
 // ═══════════════════════════════════════════════════════════════
-// CategoryManagementViewModel — business logic flow
+// CategoryManagementViewModel — ビジネスロジックのフロー
 // ═══════════════════════════════════════════════════════════════
 public class CategoryManagementFlowTests : DatabaseTestBase
 {
@@ -948,7 +948,7 @@ public class CategoryManagementFlowTests : DatabaseTestBase
     public void AddSubject_Duplicate_DeduplicatedByHelper()
     {
         Db.AddSubject("DupSubject");
-        Db.AddSubject("DupSubject"); // AddSubject is idempotent (INSERT OR IGNORE)
+        Db.AddSubject("DupSubject"); // AddSubject は冪等（INSERT OR IGNORE）
 
         Assert.Single(Db.GetAllSubjects(), s => s == "DupSubject");
     }
@@ -956,7 +956,7 @@ public class CategoryManagementFlowTests : DatabaseTestBase
     [Fact]
     public void AddSubject_AlreadyExistsCheck_InViewModel()
     {
-        // Simulate CategoryManagementViewModel.AddSubjectAsync validation
+        // CategoryManagementViewModel.AddSubjectAsync の検証を模す
         Db.AddSubject("ExistingCategory");
         var subjects = Db.GetAllSubjects();
 
@@ -985,7 +985,7 @@ public class CategoryManagementFlowTests : DatabaseTestBase
         var repo = new DocumentRepository(Db);
         repo.Add(new StudyDocument { Name = "Victim", Subject = "ToDelete" });
 
-        // Simulate delete via soft-delete (VM uses DeleteDocumentsBySubject → soft-deletes docs)
+        // ソフト削除経由の削除を模す（VM は DeleteDocumentsBySubject で文書をソフト削除する）
         Db.DeleteDocumentsBySubject("ToDelete");
         Db.DeleteSubject("ToDelete");
 
@@ -1044,7 +1044,7 @@ public class CategoryManagementFlowTests : DatabaseTestBase
 }
 
 // ═══════════════════════════════════════════════════════════════
-// RecycleBinViewModel — flow tests
+// RecycleBinViewModel — フローテスト
 // ═══════════════════════════════════════════════════════════════
 public class RecycleBinFlowTests : DatabaseTestBase
 {
@@ -1133,7 +1133,7 @@ public class RecycleBinFlowTests : DatabaseTestBase
 }
 
 // ═══════════════════════════════════════════════════════════════
-// DuplicateDetectionViewModel — scan logic
+// DuplicateDetectionViewModel — スキャンロジック
 // ═══════════════════════════════════════════════════════════════
 public class DuplicateDetectionFlowTests : DatabaseTestBase
 {
@@ -1216,20 +1216,20 @@ public class DuplicateDetectionFlowTests : DatabaseTestBase
         _repo.Add(new StudyDocument { Name = "Ghost" });
 
         var first = _repo.GetAll().First();
-        _repo.Delete(first.Id); // Soft-delete one
+        _repo.Delete(first.Id); // 1 件をソフト削除
 
-        var activeDocs = _repo.GetAll(); // Should only return 1
+        var activeDocs = _repo.GetAll(); // 1 件だけ返るはず
         var groups = activeDocs
             .GroupBy(d => d.Name.Trim().ToLowerInvariant())
             .Where(g => g.Count() > 1)
             .ToList();
 
-        Assert.Empty(groups); // No duplicates in active docs
+        Assert.Empty(groups); // 有効な文書に重複はない
     }
 }
 
 // ═══════════════════════════════════════════════════════════════
-// FileIntegrityCheckViewModel — flow tests
+// FileIntegrityCheckViewModel — フローテスト
 // ═══════════════════════════════════════════════════════════════
 public class FileIntegrityFlowTests : DatabaseTestBase
 {
@@ -1263,7 +1263,7 @@ public class FileIntegrityFlowTests : DatabaseTestBase
         _repo.Add(new StudyDocument { Name = "Meta Only", FilePath = "" });
 
         var docs = _repo.GetAll();
-        // Missing path is not "broken" — it just has no file reference
+        // パスの欠落は "壊れている" 扱いではない。ファイル参照が無いだけ。
         var broken = docs.Where(d =>
             !string.IsNullOrEmpty(d.FilePath) && !File.Exists(d.FilePath)).ToList();
 
@@ -1324,7 +1324,7 @@ public class FileIntegrityFlowTests : DatabaseTestBase
 }
 
 // ═══════════════════════════════════════════════════════════════
-// PersonalNoteViewModel flow tests
+// PersonalNoteViewModel のフローテスト
 // ═══════════════════════════════════════════════════════════════
 public class PersonalNoteFlowTests : DatabaseTestBase
 {
@@ -1388,10 +1388,10 @@ public class PersonalNoteFlowTests : DatabaseTestBase
         _repo.Add(new StudyDocument { Name = "CancelTest" });
         var doc = _repo.GetAll().First();
 
-        // Simulate: user opens note, types content, clicks Cancel (does NOT call SavePersonalNote)
-        // Verify original note is unchanged
+        // 模す: ユーザーがノートを開き、内容を入力し、キャンセルを押す（SavePersonalNote を呼ばない）
+        // 元のノートが変わっていないことを確認する
         var before = Db.GetPersonalNote(doc.Id);
-        // No save call happens
+        // 保存呼び出しは起きない
         var after = Db.GetPersonalNote(doc.Id);
 
         Assert.Equal(before, after);
@@ -1399,7 +1399,7 @@ public class PersonalNoteFlowTests : DatabaseTestBase
 }
 
 // ═══════════════════════════════════════════════════════════════
-// RelatedDocumentsViewModel — flow tests
+// RelatedDocumentsViewModel — フローテスト
 // ═══════════════════════════════════════════════════════════════
 public class RelatedDocumentsFlowTests : DatabaseTestBase
 {
@@ -1469,20 +1469,20 @@ public class RelatedDocumentsFlowTests : DatabaseTestBase
         var del = docs.First(d => d.Name == "Deleted");
 
         Db.AddDocumentRelation(live.Id, del.Id);
-        _repo.Delete(del.Id); // Soft-delete the related doc
+        _repo.Delete(del.Id); // 関連文書をソフト削除
 
         var related = Db.GetRelatedDocuments(live.Id);
-        // GetRelatedDocuments filters out is_deleted
+        // GetRelatedDocuments は is_deleted を除外する
         Assert.Empty(related);
     }
 }
 
 // ═══════════════════════════════════════════════════════════════
-// UX Flow Integration: DashboardViewModel.ActiveFilterCount
+// UX フロー統合: DashboardViewModel.ActiveFilterCount
 // ═══════════════════════════════════════════════════════════════
 public class ActiveFilterCountLogicTests
 {
-    // Pure unit tests — no DB needed
+    // 純粋な単体テスト。DB 不要
 
     [Fact]
     public void ActiveFilterCount_NoFilters_Zero()
@@ -1507,7 +1507,7 @@ public class ActiveFilterCountLogicTests
     [Fact]
     public void ActiveFilterCount_DateFilterWithoutDate_Zero()
     {
-        // Date filter enabled but no dates selected → doesn't count
+        // 日付フィルタは有効だが日付が未選択 → 数えない
         int count = ComputeActiveFilterCount(
             isDateFilterEnabled: true, hasFromDate: false, hasToDate: false,
             isSizeFilterEnabled: false,
@@ -1549,7 +1549,7 @@ public class ActiveFilterCountLogicTests
         bool isDateFilterEnabled, bool hasFromDate, bool hasToDate,
         bool isSizeFilterEnabled, bool isImportantOnly)
     {
-        // Clone of DashboardViewModel.ActiveFilterCount logic
+        // DashboardViewModel.ActiveFilterCount ロジックの複製
         int count = 0;
         if (isDateFilterEnabled && (hasFromDate || hasToDate)) count++;
         if (isSizeFilterEnabled) count++;
@@ -1559,7 +1559,7 @@ public class ActiveFilterCountLogicTests
 }
 
 // ═══════════════════════════════════════════════════════════════
-// CategoryTreeItem logic (display text, indent)
+// CategoryTreeItem のロジック（表示テキスト、インデント）
 // ═══════════════════════════════════════════════════════════════
 public class CategoryTreeItemLogicTests
 {
@@ -1574,12 +1574,12 @@ public class CategoryTreeItemLogicTests
     [Fact]
     public void FilterByCategory_All_ResetsFilters()
     {
-        // Simulate DashboardViewModel.FilterByCategory "all"
+        // DashboardViewModel.FilterByCategory の "all" を模す
         string selectedSubject = "Math";
         string selectedType = "PDF";
         bool isImportantOnly = true;
 
-        // FilterType="all"
+        // FilterType="all" の場合
         selectedSubject = "All";
         selectedType = "All";
         isImportantOnly = false;
@@ -1596,7 +1596,7 @@ public class CategoryTreeItemLogicTests
         string selectedType = "All";
         bool isImportantOnly = false;
 
-        // FilterType="subject"
+        // FilterType="subject" の場合
         selectedSubject = "Math";
         selectedType = "All";
         isImportantOnly = false;
@@ -1611,7 +1611,7 @@ public class CategoryTreeItemLogicTests
     {
         bool isImportantOnly = false;
 
-        // FilterType="important"
+        // FilterType="important" の場合
         isImportantOnly = true;
 
         Assert.True(isImportantOnly);
@@ -1620,12 +1620,12 @@ public class CategoryTreeItemLogicTests
     [Fact]
     public void FilterByCategory_CollectionHeader_DoesNothing()
     {
-        // "collection-header" = early return, no state change
+        // "collection-header" は早期リターンで、状態を変えない
         string selectedSubject = "Physics";
         string filterType = "collection-header";
 
         bool earlyReturn = filterType == "collection-header";
         Assert.True(earlyReturn);
-        Assert.Equal("Physics", selectedSubject); // Unchanged
+        Assert.Equal("Physics", selectedSubject); // 変化なし
     }
 }

@@ -1,4 +1,4 @@
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using StudyDocumentManager.Core;
 using StudyDocumentManager.Core.DTOs;
@@ -16,31 +16,33 @@ namespace StudyDocumentManager.Tests;
 
 public class UndoServicePinnedMergeEntryTests
 {
+    private static UndoEntry MergeEntry() => new()
+    {
+        DescriptionKey = "Duplicate_MergeSuccess",
+        DescriptionArgs = ["kept", 1],
+        Merge = new MergeUndoSnapshot(new StudyDocument { Id = 1 }, [2], [], [], []),
+        CreatedAt = DateTime.Now
+    };
+
+    private static UndoEntry MetadataEntry(int id) => new()
+    {
+        DescriptionKey = "BE_UndoDescription",
+        DescriptionArgs = [id],
+        Originals = [new StudyDocument { Id = 100 + id }],
+        CreatedAt = DateTime.Now
+    };
+
     [Fact]
-    public void MergeEntry_SurvivesMoreThanCapNonMergePushes()
+    public void MergeEntry_SurvivesWhileItStaysWithinCap()
     {
         var undo = new UndoService();
-        var mergeEntry = new UndoEntry
-        {
-            DescriptionKey = "Duplicate_MergeSuccess",
-            DescriptionArgs = ["kept", 1],
-            Merge = new MergeUndoSnapshot(new StudyDocument { Id = 1 }, [2], [], [], []),
-            CreatedAt = DateTime.Now
-        };
+        var mergeEntry = MergeEntry();
         undo.Push(mergeEntry);
 
-        for (var i = 1; i <= 15; i++)
-        {
-            undo.Push(new UndoEntry
-            {
-                DescriptionKey = "BE_UndoDescription",
-                DescriptionArgs = [i],
-                Originals = [new StudyDocument { Id = 100 + i }],
-                CreatedAt = DateTime.Now
-            });
-        }
+        for (var i = 1; i <= 9; i++)
+            undo.Push(MetadataEntry(i));
 
-        for (var expected = 15; expected >= 7; expected--)
+        for (var expected = 9; expected >= 1; expected--)
         {
             var popped = undo.Pop();
             Assert.NotNull(popped);
@@ -50,6 +52,46 @@ public class UndoServicePinnedMergeEntryTests
 
         Assert.Same(mergeEntry, undo.Peek());
         Assert.NotNull(undo.Pop()!.Merge);
+        Assert.False(undo.CanUndo);
+    }
+
+    [Fact]
+    public void Push_WhenAllOlderEntriesAreMerges_KeepsJustPushedEntry()
+    {
+        var undo = new UndoService();
+        for (var i = 0; i < 10; i++)
+            undo.Push(MergeEntry());
+
+        var newest = new UndoEntry
+        {
+            DescriptionKey = "UN_DeletedDocuments",
+            DescriptionArgs = [1],
+            DeletedIds = [99],
+            CreatedAt = DateTime.Now
+        };
+        undo.Push(newest);
+
+        Assert.Same(newest, undo.Peek());
+        Assert.Equal([99], undo.Peek()!.DeletedIds);
+    }
+
+    [Fact]
+    public void Push_WhenMergeFallsBehindCap_InvalidatesMergeAndKeepsLifoOrder()
+    {
+        var undo = new UndoService();
+        undo.Push(MergeEntry());
+
+        for (var i = 1; i <= 12; i++)
+            undo.Push(MetadataEntry(i));
+
+        for (var expected = 12; expected >= 3; expected--)
+        {
+            var popped = undo.Pop();
+            Assert.NotNull(popped);
+            Assert.Null(popped!.Merge);
+            Assert.Equal(100 + expected, popped.Originals[0].Id);
+        }
+
         Assert.False(undo.CanUndo);
     }
 }
@@ -327,7 +369,7 @@ public class MainWindowUndoRefreshTests : DatabaseTestBase
 
         var undo = new UndoService();
         var applier = new UndoApplier(undo, Repo, Repo, new CollectionRepository(Db));
-        var duplicates = new DuplicateDetectionModel(Repo, new StubDialogs(), new RealLocalization(), null, null, null, new StubDuplicateReviewService());
+        var duplicates = new DuplicateDetectionModel(Repo, new StubDialogs(), new RealLocalization(), new StubDuplicateReviewService(), null, null, null);
         Assert.Equal(0, duplicates.TotalGroups);
 
         var model = CreateMainWindow(applier, undo);

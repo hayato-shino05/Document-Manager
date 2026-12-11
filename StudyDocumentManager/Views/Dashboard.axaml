@@ -12,13 +12,13 @@
 
     <DockPanel>
 
-        <!-- ═══ SEARCH & FILTER BAR ═══ -->
+        <!-- ═══ 検索とフィルターバー ═══ -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource CardBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1"
                 Padding="{DynamicResource PaddingRow}">
             <Grid ColumnDefinitions="*,Auto">
 
-                <!-- Left: Search + Dropdown filters -->
+                <!-- 左側: 検索とドロップダウンフィルター -->
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}" VerticalAlignment="Center">
                     <Image Source="{DynamicResource IconSearch}" Width="16" Height="16"
@@ -82,7 +82,7 @@
                     </StackPanel>
                 </ScrollViewer>
 
-                <!-- Right: Toggle advanced filter button -->
+                <!-- 右側: 詳細フィルターボタンの切り替え -->
                 <Button Grid.Column="1" Classes="secondary"
                         AutomationProperties.AutomationId="Dashboard_ToggleAdvancedFilter"
                         AutomationProperties.Name="{loc:Localize Dashboard_BtnAdvancedFilter}"
@@ -115,7 +115,7 @@
             </Grid>
         </Border>
 
-        <!-- ═══ ADVANCED FILTER PANEL (Collapsible) ═══ -->
+        <!-- ═══ 詳細フィルターパネル（折りたたみ可） ═══ -->
         <Border DockPanel.Dock="Top"
                 IsVisible="{Binding IsAdvancedFilterVisible}"
                 Background="{DynamicResource SidebarBackground}"
@@ -123,11 +123,11 @@
                 Padding="{DynamicResource PaddingCard}">
             <StackPanel Spacing="12">
 
-                <!-- Filter Groups Row -->
+                <!-- フィルターグループ行 -->
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <Grid ColumnDefinitions="*,*,Auto">
 
-                    <!-- ── Group 1: Date Range ── -->
+                    <!-- ── グループ 1: 日付範囲 ── -->
                     <Border CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                             Padding="{DynamicResource PaddingStatCard}" Margin="0,0,8,0">
@@ -156,12 +156,12 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- ── Group 2: Size + Important ── -->
+                    <!-- ── グループ 2: サイズと重要 ── -->
                     <Border Grid.Column="1" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                             Padding="{DynamicResource PaddingStatCard}" Margin="0,0,8,0">
                         <StackPanel Spacing="8">
-                            <!-- Size Filter -->
+                            <!-- サイズフィルター -->
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <CheckBox IsChecked="{Binding IsSizeFilterEnabled}"
                                           VerticalAlignment="Center"/>
@@ -187,7 +187,7 @@
                                            Foreground="{DynamicResource TextSecondary}" FontWeight="SemiBold"/>
                             </StackPanel>
 
-                            <!-- Important toggle -->
+                            <!-- 重要フラグの切り替え -->
                             <Border BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0"
                                     Padding="0,6,0,0">
                                 <CheckBox IsChecked="{Binding IsImportantOnly}"
@@ -203,7 +203,7 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- ── Group 3: Action Buttons ── -->
+                    <!-- ── グループ 3: アクションボタン ── -->
                     <StackPanel Grid.Column="2" Spacing="6" VerticalAlignment="Center"
                                 MinWidth="110">
                         <Button Classes="primary" Command="{Binding ApplyAdvancedFilterCommand}"
@@ -288,10 +288,10 @@
             </StackPanel>
         </Border>
 
-        <!-- ═══ MAIN: TreeView (left) + DataGrid (right) ═══ -->
+        <!-- ═══ メイン: TreeView（左）と DataGrid（右） ═══ -->
         <Grid ColumnDefinitions="200,Auto,*">
 
-            <!-- ── LEFT: Category Tree ── -->
+            <!-- ── 左: カテゴリツリー ── -->
             <Border Grid.Column="0" Background="{DynamicResource CardBackground}"
                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,1,0">
                 <DockPanel>
@@ -310,7 +310,7 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="items:CategoryTreeItem">
                                     <Panel>
-                                        <!-- Section headers: muted uppercase label, NOT clickable -->
+                                        <!-- セクションヘッダー: 淡色の大文字ラベルでクリック不可 -->
                                         <Border IsVisible="{Binding IsHeader}"
                                                 Padding="10,10,10,3" Margin="0,6,0,0">
                                             <TextBlock Text="{Binding Name}"
@@ -318,7 +318,7 @@
                                                        Foreground="{DynamicResource TextMuted}"
                                                        Opacity="0.8"/>
                                         </Border>
-                                        <!-- Normal nav items: clickable buttons with Soft Selection Pill Wash -->
+                                        <!-- 通常のナビ項目: Soft Selection Pill Wash を伴うクリック可能なボタン -->
                                         <Button IsVisible="{Binding !IsHeader}"
                                                 Classes="nav-item"
                                                 Padding="8,6"
@@ -347,13 +347,13 @@
             <GridSplitter Grid.Column="1" Width="3" Background="Transparent"
                           ResizeBehavior="PreviousAndNext"/>
 
-            <!-- ── RIGHT: DataGrid + Preview ── -->
+            <!-- ── 右: DataGrid とプレビュー ── -->
             <Border Grid.Column="2" ClipToBounds="True">
                 <Grid RowDefinitions="Auto,*,Auto,Auto">
 
-                    <!-- ═══ GREETING & STATS HEADER ═══ -->
+                    <!-- ═══ 挨拶と統計ヘッダー ═══ -->
                     <StackPanel Grid.Row="0">
-                        <!-- Greeting Banner & Quick Access -->
+                        <!-- 挨拶バナーとクイックアクセス -->
                         <Border Background="{DynamicResource CardBackground}"
                                 Padding="16,10,16,10"
                                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
@@ -370,7 +370,7 @@
                                                VerticalAlignment="Center"/>
                                 </StackPanel>
 
-                                <!-- Quick Access Button to Recent Documents -->
+                                <!-- 最近の文書へのクイックアクセスボタン -->
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                                     <Button Classes="secondary"
                                             Command="{Binding OpenRecentFilesCommand}"
@@ -388,14 +388,14 @@
                             </Grid>
                         </Border>
 
-                        <!-- ═══ STAT CARDS ═══ -->
+                        <!-- ═══ 統計カード ═══ -->
                         <Border Background="{DynamicResource SidebarBackground}"
                                 Padding="{DynamicResource PaddingStatCard}"
                                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
                             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                                 <Grid ColumnDefinitions="*,*,*,*,*,*">
 
-                            <!-- Card 1: Total -->
+                            <!-- カード 1: 合計 -->
                             <Border CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatBlueBg}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="0,0,6,0">
@@ -410,7 +410,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Card 2: Subjects -->
+                            <!-- カード 2: 科目 -->
                             <Border Grid.Column="1" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatGreenBg}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="0,0,6,0">
@@ -425,7 +425,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Card 3: Important -->
+                            <!-- カード 3: 重要 -->
                             <Border Grid.Column="2" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatAmberBg}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="0,0,6,0">
@@ -440,7 +440,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Card 4: Overdue -->
+                            <!-- カード 4: 期限切れ -->
                             <Border Grid.Column="3" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatRedBg}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="0,0,6,0">
@@ -455,7 +455,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Card 5: No File -->
+                            <!-- カード 5: ファイルなし -->
                             <Border Grid.Column="4" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="0,0,6,0">
@@ -470,7 +470,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Card 6: Recycle Bin -->
+                            <!-- カード 6: ごみ箱 -->
                             <Border Grid.Column="5" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}">
@@ -489,7 +489,7 @@
                     </Border>
                     </StackPanel>
 
-                    <!-- ═══ DATA GRID ═══ -->
+                    <!-- ═══ データグリッド ═══ -->
                     <Border Grid.Row="1" ClipToBounds="True">
                         <Panel>
                         <DataGrid Name="dgvDocuments"
@@ -502,10 +502,10 @@
                                   BorderThickness="0"
                                   SelectionMode="Single"
                                   IsReadOnly="True">
-                            <!-- Context Menu -->
+                            <!-- コンテキストメニュー -->
                             <DataGrid.ContextMenu>
                                 <ContextMenu>
-                                    <!-- Primary actions -->
+                                    <!-- 主要操作 -->
                                     <MenuItem AutomationProperties.AutomationId="Context_OpenFile"
                                               Header="{loc:Localize Dashboard_CtxOpenFile}"
                                               Command="{Binding $parent[UserControl].DataContext.OpenFileCommand}">
@@ -527,7 +527,7 @@
                                         <MenuItem.Icon><Image Source="{DynamicResource IconDelete}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
-                                    <!-- Copy & Open -->
+                                    <!-- コピーと開く -->
                                     <MenuItem AutomationProperties.AutomationId="Context_CopyName"
                                               Header="{loc:Localize Dashboard_CtxCopyName}"
                                               Command="{Binding $parent[UserControl].DataContext.CopyNameCommand}">
@@ -544,7 +544,7 @@
                                         <MenuItem.Icon><Image Source="{DynamicResource IconOpenFile}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
-                                    <!-- Quick-edit hidden fields -->
+                                    <!-- 非表示フィールドのクイック編集 -->
                                     <MenuItem AutomationProperties.AutomationId="Context_EditTags"
                                               Header="{loc:Localize Dashboard_CtxEditTags}"
                                               Command="{Binding $parent[UserControl].DataContext.QuickEditTagsCommand}"
@@ -552,7 +552,7 @@
                                         <MenuItem.Icon><Image Source="{DynamicResource IconTag}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
-                                    <!-- Mark & manage -->
+                                    <!-- マークと管理 -->
                                     <MenuItem AutomationProperties.AutomationId="Context_MarkImportant"
                                               Header="{loc:Localize Dashboard_CtxMarkImportant}"
                                               Command="{Binding $parent[UserControl].DataContext.ToggleImportantCommand}">
@@ -672,7 +672,7 @@
                         </Panel>
                     </Border>
 
-                    <!-- ═══ DOCUMENT PREVIEW PANEL (Collapsible metadata card) ═══ -->
+                    <!-- ═══ 文書プレビューパネル（折りたたみ可能なメタデータカード） ═══ -->
                     <ContentControl Grid.Row="2"
                                     Content="{Binding SelectedDocument}"
                                     IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -683,20 +683,20 @@
                                         Padding="{DynamicResource PaddingCardLg}" MaxHeight="140">
                                     <Grid ColumnDefinitions="Auto,*">
 
-                                        <!-- Image preview (show for image files) -->
+                                        <!-- 画像プレビュー（画像ファイル時のみ表示） -->
                                         <Border CornerRadius="{DynamicResource RadiusMd}" ClipToBounds="True"
                                                 Width="100" Height="100" Margin="0,0,16,0"
                                                 Background="{DynamicResource CardBackground}"
                                                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
                                             <Panel>
-                                                <!-- Document type icon -->
+                                                <!-- 文書タイプのアイコン -->
                                                 <Image Source="{DynamicResource IconDocPage}" Width="40" Height="40"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Opacity="0.6"/>
                                             </Panel>
                                         </Border>
 
-                                        <!-- Metadata -->
+                                        <!-- メタデータ -->
                                         <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Name}" FontSize="{DynamicResource FontSizeLg}" FontWeight="Bold"
                                                        Foreground="{DynamicResource TextPrimary}"
@@ -756,7 +756,7 @@
                         </ContentControl.ContentTemplate>
                     </ContentControl>
 
-                    <!-- Status Bar -->
+                    <!-- ステータスバー -->
                     <Border Grid.Row="3" Background="{DynamicResource CardBackground}"
                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0"
                             Padding="{DynamicResource PaddingMd}">
@@ -765,7 +765,7 @@
                                        Foreground="{DynamicResource TextSecondary}"
                                        VerticalAlignment="Center"/>
 
-                            <!-- Quick action buttons -->
+                            <!-- クイックアクションボタン -->
                             <Button Grid.Column="1" Classes="secondary" Padding="{DynamicResource PaddingBtnSm}"
                                     AutomationProperties.AutomationId="Dashboard_QuickRefresh"
                                     AutomationProperties.Name="{loc:Localize Dashboard_BtnRefresh}"

@@ -49,7 +49,7 @@ public sealed class ToastService : IToastService
             ColumnDefinitions = new ColumnDefinitions("4,Auto,*")
         };
 
-        // Left accent strip
+        // 左側のアクセント帯
         var accentStrip = new Border
         {
             Background = accentBrush,
@@ -60,7 +60,7 @@ public sealed class ToastService : IToastService
         Grid.SetColumn(accentStrip, 0);
         grid.Children.Add(accentStrip);
 
-        // Icon badge
+        // アイコン バッジ
         var iconElement = new Image
         {
             Width = 14,
@@ -83,7 +83,7 @@ public sealed class ToastService : IToastService
         Grid.SetColumn(iconBadge, 1);
         grid.Children.Add(iconBadge);
 
-        // Text details (Title + Message)
+        // テキスト詳細（タイトルとメッセージ）
         var titleBlock = new TextBlock
         {
             Text = titleText,
@@ -195,8 +195,8 @@ public sealed class ToastService : IToastService
         var window = desktop.MainWindow;
         if (window == null) return;
 
-        // The shell exposes a dedicated overlay host so the toast is not squeezed to
-        // zero width by the DockPanel that owns the main content.
+        // シェルは専用のオーバーレイ ホストを公開しているため、メイン コンテンツを所有する
+        // DockPanel によってトーストが幅 0 に潰されることはない。
         if (window.FindControl<StackPanel>("ToastHost") is { } host)
         {
             _container = host;
@@ -251,7 +251,7 @@ public sealed class ToastService : IToastService
         }
         catch
         {
-            // fallback if not available
+            // 利用できない場合のフォールバック
         }
         return fallback;
     }

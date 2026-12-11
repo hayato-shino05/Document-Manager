@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using StudyDocumentManager.Core.Entities;
@@ -26,10 +26,10 @@ public partial class DuplicateDetectionModel : ModelBase
         IDocumentRepository repository,
         IDialogService dialogService,
         ILocalizationService loc,
+        IDuplicateReviewService duplicateReviewService,
         IProcessLauncherService? processLauncher = null,
         IUndoRepository? undoRepository = null,
-        IUndoService? undo = null,
-        IDuplicateReviewService? duplicateReviewService = null)
+        IUndoService? undo = null)
     {
         _repository = repository;
         _dialogService = dialogService;
@@ -37,12 +37,17 @@ public partial class DuplicateDetectionModel : ModelBase
         _processLauncher = processLauncher;
         _undoRepository = undoRepository;
         _undo = undo;
-        // DI always registers IDuplicateReviewService (App.axaml.cs); the optional
-        // parameter stays for older test constructors. A null service here would
-        // mean a silent scan, so fail fast instead of keeping a second engine.
-        _duplicateReviewService = duplicateReviewService
-            ?? throw new InvalidOperationException("IDuplicateReviewService is required for duplicate scanning.");
-        _loc.LanguageChanged += (_, _) => OnPropertyChanged(nameof(CleanSummaryText));
+        ArgumentNullException.ThrowIfNull(duplicateReviewService);
+        _duplicateReviewService = duplicateReviewService;
+        _loc.LanguageChanged += OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e)
+    {
+        OnPropertyChanged(nameof(CleanSummaryText));
+        // スキャン時のスナップショットを保持せず、保存済みの理由を新しい言語で再描画する。
+        foreach (var group in DuplicateGroups)
+            group.MatchInfo = string.Format(_loc[DuplicateMatchKeys.For(group.Reason)], group.Count);
     }
 
     public bool HasResults => DuplicateGroups.Count > 0;
@@ -76,6 +81,7 @@ public partial class DuplicateDetectionModel : ModelBase
                     GroupName = displayName,
                     Documents = new ObservableCollection<StudyDocument>(group.Candidates),
                     Count = group.Candidates.Count,
+                    Reason = group.Reason,
                     MatchInfo = group.MatchDescription
                 });
             }
@@ -215,11 +221,12 @@ public partial class DuplicateDetectionModel : ModelBase
     }
 }
 
-public class DuplicateGroup
+public partial class DuplicateGroup : ObservableObject
 {
     public string GroupName { get; set; } = string.Empty;
     public ObservableCollection<StudyDocument> Documents { get; set; } = new();
     public int Count { get; set; }
     public string GroupTitle => GroupName;
-    public string MatchInfo { get; set; } = string.Empty;
+    internal DuplicateMatchReason Reason { get; set; }
+    [ObservableProperty] private string _matchInfo = string.Empty;
 }

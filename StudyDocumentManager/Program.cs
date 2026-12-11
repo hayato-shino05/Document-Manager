@@ -8,8 +8,8 @@ namespace StudyDocumentManager;
 
 sealed class Program
 {
-    // Initialization code. Don't use any Avalonia, third-party APIs or any
-    // SynchronizationContext-reliant code before AppMain is called.
+    // 初期化コード。AppMain が呼ばれる前に Avalonia、サードパーティ API、
+    // SynchronizationContext に依存するコードを使ってはならない。
     [STAThread]
     public static void Main(string[] args)
     {
@@ -33,7 +33,7 @@ sealed class Program
         }
     }
 
-    // Avalonia configuration, don't remove; also used by visual designer.
+    // Avalonia の構成。削除しないこと。ビジュアル デザイナーからも参照される。
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()

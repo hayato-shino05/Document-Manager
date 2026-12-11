@@ -85,6 +85,77 @@ public sealed class ShortcutOwnershipTests
     }
 
     [AvaloniaFact]
+    public void Delete_OnDashboard_WithFocusedTextBox_DoesNotDeleteSelectedDocument()
+    {
+        var repository = new RecordingDocumentRepository(
+            new StudyDocument { Id = 7, Name = "Notes" });
+        var shell = CreateShell(repository: repository, confirm: true);
+
+        try
+        {
+            shell.Model.CurrentView = shell.Dashboard;
+            shell.Dashboard.SelectedDocument = repository.Documents[0];
+
+            shell.Box.Text = "abc";
+            shell.Box.CaretIndex = 1;
+            Assert.True(shell.Box.Focus());
+            Dispatcher.UIThread.RunJobs();
+
+            var args = new KeyEventArgs
+            {
+                RoutedEvent = InputElement.KeyDownEvent,
+                Key = Key.Delete,
+                KeyModifiers = KeyModifiers.None,
+                Source = shell.Window,
+            };
+            shell.Window.RaiseEvent(args);
+            Dispatcher.UIThread.RunJobs();
+
+            // ガードはフォーカス中のテキストエディタに譲る。ウィンドウはキーを消費せず
+            // （TextBox が所有する）、選択中の文書も維持されなければならない。
+            Assert.False(args.Handled);
+            Assert.Empty(repository.DeletedIds);
+        }
+        finally
+        {
+            shell.Window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Delete_OnDashboard_OutsideTextInput_DeletesSelectedDocument()
+    {
+        var repository = new RecordingDocumentRepository(
+            new StudyDocument { Id = 7, Name = "Notes" });
+        var shell = CreateShell(show: false, repository: repository, confirm: true);
+
+        try
+        {
+            shell.Model.CurrentView = shell.Dashboard;
+            shell.Dashboard.SelectedDocument = repository.Documents[0];
+            shell.Button.Focus();
+            Dispatcher.UIThread.RunJobs();
+
+            var args = new KeyEventArgs
+            {
+                RoutedEvent = InputElement.KeyDownEvent,
+                Key = Key.Delete,
+                KeyModifiers = KeyModifiers.None,
+                Source = shell.Window,
+            };
+            shell.Window.RaiseEvent(args);
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.True(args.Handled);
+            Assert.Equal([7], repository.DeletedIds);
+        }
+        finally
+        {
+            shell.Window.Close();
+        }
+    }
+
+    [AvaloniaFact]
     public void CtrlZ_InFocusedTextBox_DoesNotRunDocumentUndo()
     {
         var shell = CreateShell();
@@ -168,6 +239,63 @@ public sealed class ShortcutOwnershipTests
 
         Assert.True(args.Handled);
         Assert.Equal("addedit", Assert.Single(shell.Nav.Routes));
+    }
+
+    [AvaloniaFact]
+    public void CtrlM_OpensCategoriesRoute()
+    {
+        var shell = CreateShell();
+
+        try
+        {
+            shell.Window.KeyPress(Key.M, RawInputModifiers.Control, PhysicalKey.None, null);
+
+            Assert.Equal("categories", Assert.Single(shell.Nav.Routes));
+        }
+        finally
+        {
+            shell.Window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void DashboardCommandShortcuts_StillReachDashboard_WhenTextBoxHasFocus()
+    {
+        var shell = CreateShell();
+        shell.Model.CurrentView = shell.Dashboard;
+        shell.Box.Text = "abc";
+        Assert.True(shell.Box.Focus());
+        Dispatcher.UIThread.RunJobs();
+
+        var filterArgs = new KeyEventArgs
+        {
+            RoutedEvent = InputElement.KeyDownEvent,
+            Key = Key.F,
+            KeyModifiers = KeyModifiers.Control,
+            Source = shell.Window,
+        };
+
+        try
+        {
+            shell.Window.RaiseEvent(filterArgs);
+
+            Assert.True(filterArgs.Handled);
+            Assert.True(shell.Dashboard.IsAdvancedFilterVisible);
+
+            var refreshArgs = new KeyEventArgs
+            {
+                RoutedEvent = InputElement.KeyDownEvent,
+                Key = Key.F5,
+                KeyModifiers = KeyModifiers.None,
+                Source = shell.Window,
+            };
+            shell.Window.RaiseEvent(refreshArgs);
+            Assert.True(refreshArgs.Handled);
+        }
+        finally
+        {
+            shell.Window.Close();
+        }
     }
 
     [AvaloniaFact]
@@ -255,13 +383,13 @@ public sealed class ShortcutOwnershipTests
     {
     }
 
-    private static Shell CreateShell(bool show = true)
+    private static Shell CreateShell(bool show = true, IDocumentRepository? repository = null, bool confirm = false)
     {
         var localization = new LocalizationStub();
         var nav = new RecordingNavigationService();
         var dashboard = new DashboardModel(
-            null!, null!, null!, null!, null!,
-            new NoopDialogService(), null!, null!, nav, null!, null!, null!, null!, localization);
+            repository ?? null!, new EmptyRecycleBinRepository(), new EmptyCategoryRepository(), null!, null!,
+            new NoopDialogService { ConfirmResult = confirm }, null!, null!, nav, null!, null!, null!, null!, localization);
         var undoService = new RecordingUndoService();
         var applier = new RecordingUndoApplier();
         var model = new MainWindowModel(
@@ -315,11 +443,63 @@ public sealed class ShortcutOwnershipTests
 
     private sealed class NoopDialogService : IDialogService
     {
+        public bool ConfirmResult { get; init; }
         public Task ShowMessageAsync(string title, string message) => Task.CompletedTask;
         public Task ShowErrorAsync(string title, string message) => Task.CompletedTask;
-        public Task<bool> ShowConfirmAsync(string title, string message) => Task.FromResult(false);
-        public Task<bool> ShowConfirmAsync(string title, string message, string confirmText, bool isDanger = false) => Task.FromResult(false);
+        public Task<bool> ShowConfirmAsync(string title, string message) => Task.FromResult(ConfirmResult);
+        public Task<bool> ShowConfirmAsync(string title, string message, string confirmText, bool isDanger = false) => Task.FromResult(ConfirmResult);
         public Task<string?> ShowInputAsync(string title, string label, string defaultValue = "", string watermark = "") => Task.FromResult<string?>(null);
+    }
+
+    private sealed class RecordingDocumentRepository(params StudyDocument[] documents) : IDocumentRepository
+    {
+        public List<StudyDocument> Documents { get; } = [.. documents];
+        public List<int> DeletedIds { get; } = [];
+        public List<StudyDocument> GetAll() => Documents;
+        public StudyDocument? GetById(int id) => Documents.FirstOrDefault(document => document.Id == id);
+        public List<StudyDocument> Search(string keyword) => Documents;
+        public List<StudyDocument> Filter(string subject, string type) => Documents;
+        public List<StudyDocument> SearchAdvanced(string keyword, string subject, string type, DateTime? fromDate, DateTime? toDate, double? minSize, double? maxSize, bool? isImportant) => Documents;
+        public bool Add(StudyDocument document) => false;
+        public bool AddWithCatalogs(StudyDocument document) => false;
+        public bool Update(StudyDocument document) => true;
+        public bool Delete(int id)
+        {
+            DeletedIds.Add(id);
+            Documents.RemoveAll(document => document.Id == id);
+            return true;
+        }
+        public List<string> GetDistinctSubjects() => [];
+        public List<string> GetDistinctTypes() => [];
+        public List<string> GetDistinctTags() => [];
+        public List<StudyDocument> GetUpcomingDeadlines(int days) => [];
+        public List<StudyDocument> GetOverdueDocuments() => [];
+        public void EnsureSubjectExists(string subject) { }
+        public void EnsureTypeExists(string type) { }
+    }
+
+    private sealed class EmptyRecycleBinRepository : IRecycleBinRepository
+    {
+        public List<StudyDocument> GetDeletedDocuments() => [];
+        public bool RestoreDocument(int id) => false;
+        public bool PermanentDeleteDocument(int id) => false;
+        public int EmptyRecycleBin() => 0;
+        public int GetDeletedDocumentCount() => 0;
+    }
+
+    private sealed class EmptyCategoryRepository : ICategoryRepository
+    {
+        public List<string> GetAllSubjects() => [];
+        public List<string> GetAllTypes() => [];
+        public List<(string Name, int Count)> GetSubjectsWithCount() => [];
+        public List<(string Name, int Count)> GetTypesWithCount() => [];
+        public bool AddSubject(string name) => false;
+        public bool AddType(string name) => false;
+        public bool UpdateSubjectName(string oldName, string newName) => false;
+        public bool UpdateTypeName(string oldName, string newName) => false;
+        public bool DeleteDocumentsBySubject(string subjectName) => false;
+        public bool DeleteDocumentsByType(string typeName) => false;
+        public int GetTotalDocumentCount() => 0;
     }
 
     private sealed class SettingsStub : ISettingsService

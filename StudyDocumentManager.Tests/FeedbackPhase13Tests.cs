@@ -18,7 +18,7 @@ using Xunit;
 
 namespace StudyDocumentManager.Tests;
 
-/// <summary>Phase 13 / G4: feedback, action labels, affordance and dirty guard.</summary>
+/// <summary>Phase 13 / G4: フィードバック、操作ラベル、アフォーダンス、未保存変更ガード。</summary>
 public sealed class FeedbackPhase13Tests
 {
     [Fact]
@@ -351,7 +351,7 @@ public sealed class FeedbackPhase13Tests
         public ImportInboxItem? GetById(int id) => null;
         public int Add(ImportInboxItem item) => 0;
         public bool Update(ImportInboxItem item) => true;
-        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null) => true;
+        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null, ImportInboxState? expectedState = null) => true;
         public int BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes) => 0;
     }
 

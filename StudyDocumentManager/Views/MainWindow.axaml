@@ -27,6 +27,7 @@
         <KeyBinding Gesture="Ctrl+D" Command="{Binding NavigateCommand}" CommandParameter="duplicates"/>
         <KeyBinding Gesture="Ctrl+H" Command="{Binding NavigateCommand}" CommandParameter="integrity"/>
         <KeyBinding Gesture="Ctrl+Shift+C" Command="{Binding NavigateCommand}" CommandParameter="categories"/>
+        <KeyBinding Gesture="Ctrl+M" Command="{Binding NavigateCommand}" CommandParameter="categories"/>
         <KeyBinding Gesture="Ctrl+Shift+L" Command="{Binding NavigateCommand}" CommandParameter="collections"/>
         <KeyBinding Gesture="Alt+Left" Command="{Binding GoBackCommand}"/>
         <KeyBinding Gesture="F1" Command="{Binding ShowHelpCommand}"/>
@@ -37,12 +38,12 @@
     <Grid>
     <DockPanel>
 
-        <!-- ═══ MENU BAR ═══ -->
+        <!-- ═══ メニューバー ═══ -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource CardBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1"
                 Padding="2,0" Height="32">
             <DockPanel>
-                <!-- Language selector (right side) — Button+Flyout -->
+                <!-- 言語セレクター（右側）: Button+Flyout -->
                 <Button DockPanel.Dock="Right"
                         Classes="secondary"
                         Margin="4,0,8,0"
@@ -138,13 +139,13 @@
             </DockPanel>
         </Border>
 
-        <!-- ═══ TOOLBAR (Fluent 2 Action Bar with solid accent primary button) ═══ -->
+        <!-- ═══ TOOLBAR: ツールバー（Fluent 2 アクションバー、アクセントカラーの塗りつぶし主ボタン） ═══ -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource SidebarBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1"
                 Padding="8,4">
             <DockPanel>
                 <StackPanel Orientation="Horizontal" Spacing="4">
-                    <!-- Primary Accent Action: Add Document -->
+                    <!-- 主要アクセント操作: 文書を追加 -->
                     <Button Classes="primary toolbar-btn" Command="{Binding NavigateCommand}" CommandParameter="add"
                             AutomationProperties.AutomationId="Toolbar_Add"
                             AutomationProperties.Name="{loc:Localize Toolbar_Add}"
@@ -248,7 +249,7 @@
 
                 </StackPanel>
 
-                <!-- Right side (Buttons pinned from right to left) -->
+                <!-- 右側（ボタンを右から左へ並べる） -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6"
                             HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Button Classes="toolbar-btn"
@@ -292,19 +293,19 @@
             </DockPanel>
         </Border>
 
-        <!-- ═══ STATUS BAR (bottom) ═══ -->
+        <!-- ═══ STATUS BAR: ステータスバー（下部） ═══ -->
         <Border DockPanel.Dock="Bottom" Background="{DynamicResource CardBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0"
                 Padding="12,4" Height="28">
             <DockPanel>
-                <!-- Version label (right) -->
+                <!-- バージョンラベル（右） -->
                 <TextBlock DockPanel.Dock="Right"
                            Text="{Binding AppVersion, StringFormat='v{0}'}"
                            FontSize="{DynamicResource FontSizeXs}"
                            Foreground="{DynamicResource TextMuted}"
                            VerticalAlignment="Center" Margin="0,0,4,0"/>
 
-                <!-- Status text (fills left) -->
+                <!-- ステータステキスト（左側を埋める） -->
                 <TextBlock FontSize="{DynamicResource FontSizeSm}"
                            Foreground="{DynamicResource TextSecondary}"
                            VerticalAlignment="Center"
@@ -312,7 +313,7 @@
             </DockPanel>
         </Border>
 
-        <!-- ═══ MAIN CONTENT ═══ -->
+        <!-- ═══ メインコンテンツ ═══ -->
         <ContentControl Content="{Binding CurrentView}"
                         AutomationProperties.AutomationId="MainShellRoot">
             <ContentControl.DataTemplates>
@@ -380,7 +381,7 @@
         </ContentControl>
     </DockPanel>
 
-        <!-- Toast overlay: outside the DockPanel so it receives the full window width -->
+        <!-- トーストオーバーレイ: ウィンドウ幅全体を受け取れるよう DockPanel の外側に置く -->
         <StackPanel x:Name="ToastHost"
                     IsHitTestVisible="False"
                     HorizontalAlignment="Right"

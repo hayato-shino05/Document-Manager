@@ -1,4 +1,4 @@
-using StudyDocumentManager.Core.DTOs;
+﻿using StudyDocumentManager.Core.DTOs;
 using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
 using StudyDocumentManager.Data.Repositories;
@@ -16,7 +16,7 @@ public sealed class DuplicateReviewServiceTests : DatabaseTestBase
 
     public DuplicateReviewServiceTests()
     {
-        _service = new DuplicateReviewService(Db);
+        _service = new DuplicateReviewService(Db, new LocalizationService());
         _repo = new DocumentRepository(Db);
     }
 
@@ -115,8 +115,7 @@ public sealed class DuplicateReviewServiceTests : DatabaseTestBase
         var undoRepo = new DocumentRepository(Db);
         var undo = new UndoService();
 
-        var model = new DuplicateDetectionModel(
-            _repo, fakeDialog, loc, null, undoRepo, undo, _service);
+        var model = new DuplicateDetectionModel(_repo, fakeDialog, loc, _service, null, undoRepo, undo);
 
         var group = new DuplicateGroup
         {
@@ -171,8 +170,7 @@ public sealed class DuplicateReviewServiceTests : DatabaseTestBase
         var fakeDialog = new FakeReviewDialogService(selectedSurvivorId: null); // キャンセル
         var loc = new LocalizationService();
 
-        var model = new DuplicateDetectionModel(
-            _repo, fakeDialog, loc, null, null, null, _service);
+        var model = new DuplicateDetectionModel(_repo, fakeDialog, loc, _service, null, null, null);
 
         var group = new DuplicateGroup
         {

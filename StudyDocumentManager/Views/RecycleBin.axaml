@@ -10,7 +10,7 @@
 
     <Border Classes="page-wrapper" Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
         <DockPanel>
-            <!-- Header: Title + Actions -->
+            <!-- ヘッダー: タイトルとアクション -->
             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                     <Image Source="{DynamicResource IconRecycle}" Width="20" Height="20" VerticalAlignment="Center"/>

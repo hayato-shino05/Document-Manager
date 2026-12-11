@@ -10,7 +10,7 @@ using StudyDocumentManager.Views;
 namespace StudyDocumentManager.Services;
 
 /// <summary>
-/// Dialog service implementation using Avalonia Window dialogs and StorageProvider.
+/// Avalonia の Window ダイアログと StorageProvider を使うダイアログ サービスの実装。
 /// </summary>
 public class DialogService : IDialogService, IFileDialogService, ICustomDialogService
 {

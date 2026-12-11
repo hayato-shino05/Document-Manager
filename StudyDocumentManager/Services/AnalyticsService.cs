@@ -36,15 +36,19 @@ public sealed class AnalyticsService : IAnalyticsService
     }
 
     /// <summary>
-    /// Number of captures that did not complete successfully. Telemetry failures stay
-    /// invisible to the user by design, so this counter is the only local evidence
-    /// that the pipeline is broken (SYS-11).
+    /// 正常に完了しなかったキャプチャの数。テレメトリの失敗は設計上ユーザーには見えないため、
+    /// このカウンタがパイプラインの破損を伝える唯一のローカル証拠となる（SYS-11）。
     /// </summary>
     public int FailedCaptureCount => Volatile.Read(ref _failedCaptureCount);
 
     public async Task CaptureAsync(string eventName, CancellationToken cancellationToken = default)
     {
         if (!AllowedEventNames.Contains(eventName))
+            return;
+
+        // エンドポイント未設定（STUDY_DOCUMENT_ANALYTICS_URL が未定義）は意図した状態であり
+        // 失敗ではない。失敗として扱うと起動のたびに crash.log へ警告が書き込まれていた。
+        if (_httpClient.BaseAddress is null)
             return;
 
         try

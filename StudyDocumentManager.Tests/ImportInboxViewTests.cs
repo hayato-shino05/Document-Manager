@@ -71,7 +71,7 @@ public sealed class ImportInboxViewTests
         public ImportInboxItem? GetById(int id) => Items.FirstOrDefault(i => i.Id == id);
         public int Add(ImportInboxItem item) { item.Id = Items.Count + 1; Items.Add(item); return item.Id; }
         public bool Update(ImportInboxItem item) => true;
-        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null) { var it = GetById(id); if (it is not null) { it.State = state; it.FailureCode = failureCode; } return true; }
+        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null, ImportInboxState? expectedState = null) { var it = GetById(id); if (it is not null) { it.State = state; it.FailureCode = failureCode; } return true; }
         public int BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes) => documentIds.Count;
     }
 

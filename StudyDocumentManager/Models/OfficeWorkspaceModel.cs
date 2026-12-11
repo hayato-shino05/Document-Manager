@@ -55,14 +55,14 @@ public partial class OfficeWorkspaceModel : ModelBase, IDisposable
     [ObservableProperty] private FilterOption? _selectedExpiryFilter;
     [ObservableProperty] private FilterOption? _selectedConfidentialityFilter;
     
-    // Overview metrics
+    // 概要指標
     [ObservableProperty] private int _overdueCount;
     [ObservableProperty] private int _dueSoonCount;
     [ObservableProperty] private int _activeCount;
     [ObservableProperty] private int _noExpiryCount;
     [ObservableProperty] private int _totalCount;
 
-    // Editor fields
+    // エディタ フィールド
     [ObservableProperty] private string _editingDocumentNumber = string.Empty;
     [ObservableProperty] private string _editingContactName = string.Empty;
     [ObservableProperty] private string _editingOrganizationOrProject = string.Empty;
@@ -163,8 +163,8 @@ public partial class OfficeWorkspaceModel : ModelBase, IDisposable
             new FilterOption(OfficeConfidentialityLevel.Restricted, GetConfidentialityLabel(OfficeConfidentialityLevel.Restricted))
         ];
 
-        // The editor ComboBox binds the stored level value, so it needs labeled options,
-        // not the raw enum constants ("internal").
+        // エディタの ComboBox は保存済みの level 値をバインドするため、生の列挙値 ("internal")
+        // ではなくラベル付きの選択肢が必要になる。
         ConfidentialityLevelOptions =
         [
             new FilterOption(OfficeConfidentialityLevel.Public, GetConfidentialityLabel(OfficeConfidentialityLevel.Public)),

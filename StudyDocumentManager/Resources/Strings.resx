@@ -32,7 +32,7 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter</value></resheader>
 
-  <!-- Navigation -->
+  <!-- ナビゲーション -->
   <data name="Nav_Dashboard" xml:space="preserve"><value>ダッシュボード</value></data>
   <data name="Nav_AddDocument" xml:space="preserve"><value>文書追加</value></data>
   <data name="Nav_Categories" xml:space="preserve"><value>カテゴリ管理</value></data>
@@ -41,7 +41,7 @@
   <data name="Nav_Reports" xml:space="preserve"><value>レポート</value></data>
   <data name="Nav_Settings" xml:space="preserve"><value>設定</value></data>
 
-  <!-- Common Actions -->
+  <!-- 共通アクション -->
   <data name="Action_Add" xml:space="preserve"><value>追加</value></data>
   <data name="Action_Edit" xml:space="preserve"><value>編集</value></data>
   <data name="Action_Delete" xml:space="preserve"><value>削除</value></data>
@@ -58,7 +58,7 @@
   <data name="Action_SelectAll" xml:space="preserve"><value>すべて選択</value></data>
   <data name="Action_DeselectAll" xml:space="preserve"><value>すべて解除</value></data>
 
-  <!-- Document Fields -->
+  <!-- 文書フィールド -->
   <data name="Field_Name" xml:space="preserve"><value>名前</value></data>
   <data name="Field_Subject" xml:space="preserve"><value>科目</value></data>
   <data name="Field_Type" xml:space="preserve"><value>種類</value></data>
@@ -70,13 +70,13 @@
   <data name="Field_Important" xml:space="preserve"><value>重要</value></data>
   <data name="Field_Description" xml:space="preserve"><value>説明</value></data>
 
-  <!-- Filter -->
+  <!-- フィルター -->
   <data name="Filter_All" xml:space="preserve"><value>すべて</value></data>
   <data name="Filter_AllSubjects" xml:space="preserve"><value>すべての科目</value></data>
   <data name="Filter_AllTypes" xml:space="preserve"><value>すべての種類</value></data>
   <data name="Filter_SearchPlaceholder" xml:space="preserve"><value>文書を検索...</value></data>
 
-  <!-- Messages -->
+  <!-- メッセージ -->
   <data name="Msg_ConfirmDelete" xml:space="preserve"><value>本当に削除しますか？</value></data>
   <data name="Msg_DeleteSuccess" xml:space="preserve"><value>削除しました</value></data>
   <data name="Msg_SaveSuccess" xml:space="preserve"><value>保存しました</value></data>
@@ -86,19 +86,19 @@
   <data name="Msg_RestoreSuccess" xml:space="preserve"><value>復元しました</value></data>
   <data name="Msg_ImportSuccess" xml:space="preserve"><value>インポートしました</value></data>
 
-  <!-- Dashboard -->
+  <!-- ダッシュボード -->
   <data name="Dashboard_TotalDocuments" xml:space="preserve"><value>文書数</value></data>
   <data name="Dashboard_TotalSubjects" xml:space="preserve"><value>科目数</value></data>
   <data name="Dashboard_RecentFiles" xml:space="preserve"><value>最近のファイル</value></data>
   <data name="Dashboard_ImportantDocs" xml:space="preserve"><value>重要な文書</value></data>
 
-  <!-- Reports -->
+  <!-- レポート -->
   <data name="Report_BySubject" xml:space="preserve"><value>科目別レポート</value></data>
   <data name="Report_ByType" xml:space="preserve"><value>種類別レポート</value></data>
   <data name="Report_Timeline" xml:space="preserve"><value>タイムライン</value></data>
   <data name="Report_Unknown" xml:space="preserve"><value>不明</value></data>
 
-  <!-- Common Dialog Titles -->
+  <!-- 共通ダイアログタイトル -->
   <data name="Dialog_Success" xml:space="preserve"><value>成功</value></data>
   <data name="Dialog_Error" xml:space="preserve"><value>エラー</value></data>
   <data name="Dialog_Confirm" xml:space="preserve"><value>確認</value></data>
@@ -108,16 +108,16 @@
   <data name="Dialog_Result" xml:space="preserve"><value>結果</value></data>
   <data name="Dialog_About" xml:space="preserve"><value>アプリについて</value></data>
 
-  <!-- Common Button Labels -->
+  <!-- 共通ボタンラベル -->
   <data name="Btn_Delete" xml:space="preserve"><value>削除</value></data>
   <data name="Btn_DeleteAll" xml:space="preserve"><value>すべて削除</value></data>
   <data name="Btn_PermanentDelete" xml:space="preserve"><value>完全削除</value></data>
   <data name="Btn_OverwriteRestore" xml:space="preserve"><value>上書き復元</value></data>
 
-  <!-- Filter -->
+  <!-- フィルター -->
   <data name="Filter_AllItems" xml:space="preserve"><value>すべて</value></data>
 
-  <!-- Status -->
+  <!-- ステータス -->
   <data name="Status_Ready" xml:space="preserve"><value>準備完了</value></data>
   <data name="Status_Loading" xml:space="preserve"><value>読み込み中...</value></data>
   <data name="Status_TotalSummary" xml:space="preserve"><value>合計: {0}件 | 重要: {1}件 | 期限切れ: {2}件</value></data>
@@ -134,7 +134,7 @@
   <data name="Status_UpcomingDeadlines" xml:space="preserve"><value>期限間近 (7日): {0}件</value></data>
   <data name="Status_Overdue" xml:space="preserve"><value>期限切れ: {0}件</value></data>
 
-  <!-- RecycleBin -->
+  <!-- ゴミ箱 -->
   <data name="Recycle_ConfirmRestore" xml:space="preserve"><value>'{0}'を復元しますか？</value></data>
   <data name="Recycle_RestoreSuccess" xml:space="preserve"><value>文書を復元しました</value></data>
   <data name="Recycle_ConfirmPermanentDelete" xml:space="preserve"><value>'{0}'を完全に削除しますか？この操作は元に戻せません！</value></data>
@@ -145,7 +145,7 @@
   <data name="Recycle_PermanentDeleteError" xml:space="preserve"><value>文書を完全に削除できませんでした</value></data>
   <data name="Recycle_PermanentDeleteSuccess" xml:space="preserve"><value>文書を完全に削除しました</value></data>
 
-  <!-- PersonalNote -->
+  <!-- 個人メモ -->
   <data name="Note_SaveSuccess" xml:space="preserve"><value>メモを保存しました</value></data>
   <data name="Note_SaveError" xml:space="preserve"><value>メモを保存できません</value></data>
   <data name="Note_ConfirmDelete" xml:space="preserve"><value>このメモを削除しますか？</value></data>
@@ -159,17 +159,17 @@
   <data name="Note_Type_lecture" xml:space="preserve"><value>講義</value></data>
   <data name="Note_Type_meeting" xml:space="preserve"><value>会議</value></data>
 
-  <!-- RecentFiles -->
+  <!-- 最近のファイル -->
   <data name="Recent_ConfirmClear" xml:space="preserve"><value>閲覧履歴をすべて削除しますか？</value></data>
   <data name="Recent_FileExists" xml:space="preserve"><value>✓</value></data>
   <data name="Recent_FileMissing" xml:space="preserve"><value>✗ ファイルなし</value></data>
 
-  <!-- BatchImport -->
+  <!-- 一括インポート -->
   <data name="Import_SelectFolder" xml:space="preserve"><value>文書フォルダを選択</value></data>
   <data name="Import_NoFileSelected" xml:space="preserve"><value>インポートするファイルが選択されていません</value></data>
   <data name="Import_Done" xml:space="preserve"><value>{0}/{1}件のインポートが完了しました</value></data>
 
-  <!-- BulkDelete -->
+  <!-- 一括削除 -->
   <data name="Bulk_NoDocSelected" xml:space="preserve"><value>文書が選択されていません</value></data>
   <data name="Bulk_ConfirmDelete" xml:space="preserve"><value>{0}件の文書を削除しますか？（ゴミ箱から復元可能）</value></data>
   <data name="Bulk_DeleteDone" xml:space="preserve"><value>{0}件をゴミ箱に移動しました</value></data>
@@ -179,7 +179,7 @@
   <data name="Bulk_ChangeSubjectTitle" xml:space="preserve"><value>カテゴリ変更</value></data>
   <data name="Bulk_ChangeSubjectDone" xml:space="preserve"><value>{0}件のカテゴリを更新しました</value></data>
 
-  <!-- FileIntegrity -->
+  <!-- ファイル整合性 -->
   <data name="Integrity_FileNotExist" xml:space="preserve"><value>❌ ファイルが存在しません</value></data>
   <data name="Integrity_AllFilesOk" xml:space="preserve"><value>{0}件の文書を確認しました。すべてのファイルが存在します ✅</value></data>
   <data name="Integrity_SelectNewFile" xml:space="preserve"><value>新しいファイルを選択</value></data>
@@ -190,7 +190,7 @@
   <data name="Integrity_ConfirmRemoveAll" xml:space="preserve"><value>欠損ファイルの{0}件の文書をデータベースから削除しますか？&#xA;（ゴミ箱から復元可能）</value></data>
   <data name="Integrity_MovedToTrash" xml:space="preserve"><value>{0}件をゴミ箱に移動しました</value></data>
 
-  <!-- CategoryManagement -->
+  <!-- カテゴリ管理 -->
   <data name="Category_RenameSubjectTitle" xml:space="preserve"><value>カテゴリ名変更</value></data>
   <data name="Category_RenameTypeTitle" xml:space="preserve"><value>種類名変更</value></data>
   <data name="Category_NewNameLabel" xml:space="preserve"><value>新しい名前:</value></data>
@@ -213,7 +213,7 @@
   <data name="Category_AddedSubject" xml:space="preserve"><value>カテゴリ '{0}' を追加しました</value></data>
   <data name="Category_AddedType" xml:space="preserve"><value>種類 '{0}' を追加しました</value></data>
 
-  <!-- CollectionManagement -->
+  <!-- コレクション管理 -->
   <data name="Collection_CreateTitle" xml:space="preserve"><value>コレクション作成</value></data>
   <data name="Collection_CreateLabel" xml:space="preserve"><value>コレクション名:</value></data>
   <data name="Collection_Created" xml:space="preserve"><value>コレクション '{0}' を作成しました</value></data>
@@ -227,7 +227,7 @@
   <data name="Collection_ConfirmRemoveDoc" xml:space="preserve"><value>'{0}' をコレクションから除外しますか？</value></data>
   <data name="Collection_ConfirmRemoveDocs" xml:space="preserve"><value>{0}件の文書をコレクションから除外しますか？</value></data>
 
-  <!-- Dashboard -->
+  <!-- ダッシュボード -->
   <data name="Dashboard_ConfirmDelete" xml:space="preserve"><value>'{0}' をゴミ箱に移動しますか？</value></data>
   <data name="Dashboard_CannotUpdateCategory" xml:space="preserve"><value>カテゴリを更新できません</value></data>
   <data name="Dashboard_BackupTitle" xml:space="preserve"><value>バックアップ</value></data>
@@ -259,17 +259,17 @@
   <data name="Dashboard_FileMissingMessage" xml:space="preserve"><value>ファイルが見つかりません。ファイル整合性を開いてパスを再リンクまたはクリアしますか？</value></data>
   <data name="Dashboard_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/study-document-manager</value></data>
 
-  <!-- MainWindow -->
+  <!-- メインウィンドウ -->
   <data name="Main_UpdateTitle" xml:space="preserve"><value>アップデート</value></data>
   <data name="Main_CannotConnect" xml:space="preserve"><value>サーバーに接続できません。&#xA;ネットワーク接続を確認してください。</value></data>
   <data name="Main_AlreadyLatest" xml:space="preserve"><value>最新バージョン (v{0}) をご利用中です。</value></data>
   <data name="Main_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/study-document-manager</value></data>
 
-  <!-- SelectCollectionDialog -->
+  <!-- コレクション選択ダイアログ -->
   <data name="SelectCollection_None" xml:space="preserve"><value>コレクションが未選択です</value></data>
   <data name="SelectCollection_Selected" xml:space="preserve"><value>選択中: {0}</value></data>
 
-  <!-- AddEdit -->
+  <!-- 文書追加・編集 -->
   <data name="AddEdit_PageTitleAdd" xml:space="preserve"><value>文書追加</value></data>
   <data name="AddEdit_PageTitleEdit" xml:space="preserve"><value>文書編集</value></data>
   <data name="AddEdit_NameRequired" xml:space="preserve"><value>文書名は必須です</value></data>
@@ -279,7 +279,7 @@
   <data name="AddEdit_BrowseFile" xml:space="preserve"><value>文書を選択</value></data>
   <data name="AddEdit_FileFilter" xml:space="preserve"><value>All Files|*.*|PDF|*.pdf|Word|*.doc;*.docx|Excel|*.xls;*.xlsx|Image|*.png;*.jpg;*.jpeg;*.gif;*.bmp</value></data>
 
-  <!-- DuplicateDetection -->
+  <!-- 重複検出 -->
   <data name="Duplicate_NoDuplicates" xml:space="preserve"><value>重複した文書は見つかりませんでした ✅</value></data>
   <data name="Duplicate_ConfirmDelete" xml:space="preserve"><value>文書 '{0}' (ID: {1}) を削除しますか？</value></data>
   <data name="Duplicate_Merge" xml:space="preserve"><value>統合</value></data>
@@ -287,7 +287,7 @@
   <data name="Duplicate_MergeSuccess" xml:space="preserve"><value>重複文書 {1} 件を「{0}」に統合しました。</value></data>
   <data name="Duplicate_MatchInfo" xml:space="preserve"><value>{0}件の文書</value></data>
 
-  <!-- RelatedDocuments -->
+  <!-- 関連文書 -->
   <data name="Related_ConfirmRemove" xml:space="preserve"><value>'{0}' とのリンクを解除しますか？</value></data>
   <data name="Related_TypeRelated" xml:space="preserve"><value>関連</value></data>
   <data name="Related_TypeReference" xml:space="preserve"><value>参考</value></data>
@@ -295,7 +295,7 @@
   <data name="Related_TypePrerequisite" xml:space="preserve"><value>前提</value></data>
   <data name="Related_TypeSequel" xml:space="preserve"><value>続き</value></data>
 
-  <!-- Dashboard - QuickEdit -->
+  <!-- ダッシュボード - クイック編集 -->
   <data name="Dashboard_QuickEditTagsTitle" xml:space="preserve"><value>タグ編集</value></data>
   <data name="Dashboard_QuickEditTagsLabel" xml:space="preserve"><value>"{0}" のタグ:</value></data>
   <data name="Dashboard_QuickEditTagsHint" xml:space="preserve"><value>例: プログラミング, 数学, 物理</value></data>
@@ -303,28 +303,28 @@
   <data name="Dashboard_QuickEditNotesLabel" xml:space="preserve"><value>"{0}" のメモ:</value></data>
   <data name="Dashboard_QuickEditNotesHint" xml:space="preserve"><value>メモを入力...</value></data>
 
-  <!-- CategoryTree -->
+  <!-- カテゴリツリー -->
   <data name="CategoryTree_AllDocs" xml:space="preserve"><value>すべての文書</value></data>
   <data name="CategoryTree_Category" xml:space="preserve"><value>カテゴリ</value></data>
   <data name="CategoryTree_FileType" xml:space="preserve"><value>ファイル種類</value></data>
   <data name="CategoryTree_Important" xml:space="preserve"><value>重要</value></data>
   <data name="CategoryTree_Collection" xml:space="preserve"><value>コレクション</value></data>
 
-  <!-- Dashboard - FileDialog titles -->
+  <!-- ダッシュボード - ファイルダイアログのタイトル -->
   <data name="Dashboard_BackupFileFilter" xml:space="preserve"><value>Database|*.db|All Files|*.*</value></data>
   <data name="Dashboard_CsvFileFilter" xml:space="preserve"><value>CSV|*.csv|All Files|*.*</value></data>
   <data name="Dashboard_BackupOpenFilter" xml:space="preserve"><value>Database|*.db|All Files|*.*</value></data>
 
-  <!-- Language Names -->
+  <!-- 言語名 -->
   <data name="Lang_Japanese" xml:space="preserve"><value>日本語</value></data>
   <data name="Lang_English" xml:space="preserve"><value>English</value></data>
   <data name="Lang_Vietnamese" xml:space="preserve"><value>Tiếng Việt</value></data>
   <data name="Lang_Chinese" xml:space="preserve"><value>中文</value></data>
 
-  <!-- Language Switcher -->
+  <!-- 言語切り替え -->
   <data name="Main_ChangeLanguage" xml:space="preserve"><value>言語を変更</value></data>
 
-  <!-- MainWindow - Menu -->
+  <!-- メインウィンドウ - メニュー -->
   <data name="Menu_File" xml:space="preserve"><value>ファイル</value></data>
   <data name="Menu_Organize" xml:space="preserve"><value>整理</value></data>
   <data name="Menu_Import" xml:space="preserve"><value>インポート</value></data>
@@ -368,6 +368,7 @@
   <data name="ImportInbox_State_Held" xml:space="preserve"><value>保留</value></data>
   <data name="ImportInbox_State_Failed" xml:space="preserve"><value>失敗</value></data>
   <data name="ImportInbox_State_Processed" xml:space="preserve"><value>処理済み</value></data>
+  <data name="ImportInbox_ResolveHeld" xml:space="preserve"><value>処理済みにする</value></data>
   <data name="ImportInbox_State_MissingMetadata" xml:space="preserve"><value>メタデータ不足</value></data>
   <data name="ImportInbox_State_Ambiguous" xml:space="preserve"><value>名前が重複</value></data>
   <data name="ImportInbox_Failure" xml:space="preserve"><value>失敗理由</value></data>
@@ -381,7 +382,7 @@
   <data name="Menu_CheckUpdate" xml:space="preserve"><value>アップデート確認</value></data>
   <data name="Menu_About" xml:space="preserve"><value>アプリについて</value></data>
 
-  <!-- MainWindow - Toolbar -->
+  <!-- メインウィンドウ - ツールバー -->
   <data name="Toolbar_Add" xml:space="preserve"><value>追加</value></data>
   <data name="Toolbar_Edit" xml:space="preserve"><value>編集</value></data>
   <data name="Toolbar_Delete" xml:space="preserve"><value>削除</value></data>
@@ -395,7 +396,7 @@
   <data name="Toolbar_Statistics" xml:space="preserve"><value>統計</value></data>
   <data name="Toolbar_GoBack" xml:space="preserve"><value>戻る</value></data>
 
-  <!-- Dashboard View -->
+  <!-- ダッシュボードビュー -->
   <data name="Dashboard_SearchWatermark" xml:space="preserve"><value>文書を検索...</value></data>
   <data name="Dashboard_ColName" xml:space="preserve"><value>名前</value></data>
   <data name="Dashboard_ColSubject" xml:space="preserve"><value>科目</value></data>
@@ -414,7 +415,7 @@
   <data name="Dashboard_ContextEditTags" xml:space="preserve"><value>タグ編集</value></data>
   <data name="Dashboard_ContextEditNotes" xml:space="preserve"><value>メモ編集</value></data>
 
-  <!-- Dashboard - Search & Filter -->
+  <!-- ダッシュボード - 検索とフィルター -->
   <data name="Dashboard_SearchPlaceholder" xml:space="preserve"><value>名前、メモ、作者、タグで検索...</value></data>
   <data name="Dashboard_BtnSearch" xml:space="preserve"><value>検索</value></data>
   <data name="Dashboard_LblCategory" xml:space="preserve"><value>カテゴリ:</value></data>
@@ -430,7 +431,7 @@
   <data name="Dashboard_BtnClearFilter" xml:space="preserve"><value>フィルタ解除</value></data>
   <data name="Dashboard_LblClassification" xml:space="preserve"><value>分類</value></data>
 
-  <!-- Dashboard - Stat Cards -->
+  <!-- ダッシュボード - 統計カード -->
   <data name="Dashboard_StatTotal" xml:space="preserve"><value>合計</value></data>
   <data name="Dashboard_StatCategories" xml:space="preserve"><value>カテゴリ</value></data>
   <data name="Dashboard_StatImportant" xml:space="preserve"><value>重要</value></data>
@@ -438,7 +439,7 @@
   <data name="Dashboard_StatNoFile" xml:space="preserve"><value>ファイル欠落</value></data>
   <data name="Dashboard_StatRecycleBin" xml:space="preserve"><value>ゴミ箱</value></data>
 
-  <!-- Dashboard - Context Menu -->
+  <!-- ダッシュボード - コンテキストメニュー -->
   <data name="Dashboard_CtxOpenFile" xml:space="preserve"><value>ファイルを開く</value></data>
   <data name="Dashboard_CtxEditDoc" xml:space="preserve"><value>文書を編集</value></data>
   <data name="Dashboard_CtxChangeCategory" xml:space="preserve"><value>カテゴリ変更...</value></data>
@@ -453,20 +454,20 @@
   <data name="Dashboard_CtxAddToCollection" xml:space="preserve"><value>コレクションに追加</value></data>
   <data name="Dashboard_CtxRelatedDocs" xml:space="preserve"><value>関連文書</value></data>
 
-  <!-- Dashboard - DataGrid Columns -->
+  <!-- ダッシュボード - DataGrid 列 -->
   <data name="Dashboard_ColDocName" xml:space="preserve"><value>文書名</value></data>
   <data name="Dashboard_ColDeadline" xml:space="preserve"><value>期限</value></data>
 
-  <!-- Dashboard - Status Bar -->
+  <!-- ダッシュボード - ステータスバー -->
   <data name="Dashboard_BtnRefresh" xml:space="preserve"><value>更新</value></data>
   <data name="Dashboard_BtnUpcoming" xml:space="preserve"><value>期限間近</value></data>
   <data name="Dashboard_BtnOverdue" xml:space="preserve"><value>期限切れ</value></data>
   <data name="Dashboard_BtnOpenFolder" xml:space="preserve"><value>フォルダ</value></data>
 
-  <!-- Dashboard - Preview Panel -->
+  <!-- ダッシュボード - プレビューパネル -->
   <data name="Dashboard_PreviewImportant" xml:space="preserve"><value>重要</value></data>
 
-  <!-- AddDocumentDialog -->
+  <!-- 文書追加ダイアログ -->
   <data name="AddDocDialog_Title" xml:space="preserve"><value>文書を追加</value></data>
   <data name="AddDocDialog_FileName" xml:space="preserve"><value>ファイル名:</value></data>
   <data name="AddDocDialog_Subject" xml:space="preserve"><value>科目:</value></data>
@@ -474,7 +475,7 @@
   <data name="AddDocDialog_BtnAdd" xml:space="preserve"><value>追加</value></data>
   <data name="AddDocDialog_BtnCancel" xml:space="preserve"><value>キャンセル</value></data>
 
-  <!-- AddToCollectionDialog -->
+  <!-- コレクション追加ダイアログ -->
   <data name="AddToCollection_Title" xml:space="preserve"><value>コレクションに追加</value></data>
   <data name="AddToCollection_DocInfo" xml:space="preserve"><value>文書情報</value></data>
   <data name="AddToCollection_SelectCollection" xml:space="preserve"><value>コレクションを選択:</value></data>
@@ -485,25 +486,25 @@
   <data name="Bulk_Selected" xml:space="preserve"><value>選択</value></data>
   <data name="Bulk_Documents" xml:space="preserve"><value>文書</value></data>
 
-  <!-- ChangeCategoryDialog -->
+  <!-- カテゴリ変更ダイアログ -->
   <data name="ChangeCategory_Title" xml:space="preserve"><value>カテゴリ変更</value></data>
   <data name="ChangeCategory_NewCategory" xml:space="preserve"><value>新しいカテゴリ:</value></data>
   <data name="ChangeCategory_BtnChange" xml:space="preserve"><value>変更</value></data>
   <data name="ChangeCategory_BtnCancel" xml:space="preserve"><value>キャンセル</value></data>
 
-  <!-- SelectCollectionDialog View -->
+  <!-- コレクション選択ダイアログビュー -->
   <data name="SelectCollDialog_Title" xml:space="preserve"><value>コレクション選択</value></data>
   <data name="SelectCollDialog_SelectPrompt" xml:space="preserve"><value>コレクションを選択してください:</value></data>
   <data name="SelectCollDialog_BtnOk" xml:space="preserve"><value>OK</value></data>
   <data name="SelectCollDialog_BtnCancel" xml:space="preserve"><value>キャンセル</value></data>
 
-  <!-- Report View -->
+  <!-- レポートビュー -->
   <data name="Report_Title" xml:space="preserve"><value>統計レポート</value></data>
   <data name="Report_TabSubject" xml:space="preserve"><value>科目別</value></data>
   <data name="Report_TabType" xml:space="preserve"><value>種類別</value></data>
   <data name="Report_TabTimeline" xml:space="preserve"><value>タイムライン</value></data>
 
-  <!-- RecycleBin View -->
+  <!-- ゴミ箱ビュー -->
   <data name="RecycleBin_Title" xml:space="preserve"><value>ゴミ箱</value></data>
   <data name="RecycleBin_BtnRestore" xml:space="preserve"><value>復元</value></data>
   <data name="RecycleBin_BtnPermanentDelete" xml:space="preserve"><value>完全削除</value></data>
@@ -511,7 +512,7 @@
   <data name="RecycleBin_ColName" xml:space="preserve"><value>名前</value></data>
   <data name="RecycleBin_ColDeletedAt" xml:space="preserve"><value>削除日</value></data>
 
-  <!-- RecentFiles View -->
+  <!-- 最近のファイルビュー -->
   <data name="RecentFiles_Title" xml:space="preserve"><value>閲覧履歴</value></data>
   <data name="RecentFiles_BtnRefresh" xml:space="preserve"><value>更新</value></data>
   <data name="RecentFiles_BtnClear" xml:space="preserve"><value>履歴をクリア</value></data>
@@ -528,19 +529,19 @@
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>再試行</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>最近開いたファイルはありません</value></data>
 
-  <!-- RecycleBin View (additional) -->
+  <!-- ゴミ箱ビュー（追加） -->
   <data name="RecycleBin_EmptyState" xml:space="preserve"><value>ゴミ箱は空です</value></data>
   <data name="RecycleBin_ColSubject" xml:space="preserve"><value>カテゴリ</value></data>
   <data name="RecycleBin_ColType" xml:space="preserve"><value>種類</value></data>
   <data name="RecycleBin_ColDate" xml:space="preserve"><value>追加日</value></data>
 
-  <!-- SelectCollectionDialog View (additional) -->
+  <!-- コレクション選択ダイアログビュー（追加） -->
   <data name="SelectCollDialog_SelectChips" xml:space="preserve"><value>コレクションをクリックして選択:</value></data>
   <data name="SelectCollDialog_EmptyState" xml:space="preserve"><value>コレクションがありません — コレクションメニューから作成してください</value></data>
   <data name="SelectCollDialog_NoneSelected" xml:space="preserve"><value>コレクションが未選択です</value></data>
   <data name="SelectCollDialog_BtnAdd" xml:space="preserve"><value>追加</value></data>
 
-  <!-- Dashboard Tooltips -->
+  <!-- ダッシュボードのツールチップ -->
   <data name="Dashboard_TipSearch" xml:space="preserve"><value>検索開始</value></data>
   <data name="Dashboard_TipAdvancedFilter" xml:space="preserve"><value>詳細フィルタの開閉</value></data>
   <data name="Dashboard_TipApplyFilter" xml:space="preserve"><value>フィルタ条件を適用</value></data>
@@ -554,14 +555,14 @@
   <data name="Dashboard_TipOverdue" xml:space="preserve"><value>期限切れの文書を表示</value></data>
   <data name="Dashboard_DeadlineFormat" xml:space="preserve"><value>期限: {0:dd/MM/yyyy}</value></data>
 
-  <!-- Report View (additional) -->
+  <!-- レポートビュー（追加） -->
   <data name="Report_BtnRefresh" xml:space="preserve"><value>更新</value></data>
   <data name="Report_NoData" xml:space="preserve"><value>データがありません</value></data>
   <data name="Report_ByTypeChart" xml:space="preserve"><value>種類別</value></data>
   <data name="Report_Last7Days" xml:space="preserve"><value>直近7日間</value></data>
   <data name="Report_Last12Months" xml:space="preserve"><value>直近12ヶ月</value></data>
 
-  <!-- BatchImport View -->
+  <!-- 一括インポートビュー -->
   <data name="BatchImport_Title" xml:space="preserve"><value>一括インポート</value></data>
   <data name="BatchImport_BtnSelectFolder" xml:space="preserve"><value>フォルダ選択</value></data>
   <data name="BatchImport_BtnImport" xml:space="preserve"><value>インポート</value></data>
@@ -575,7 +576,7 @@
   <data name="BatchImport_ResultSummary" xml:space="preserve"><value>インポート: {0}件、重複スキップ: {1}件、失敗: {2}件</value></data>
   <data name="BatchImport_FailuresRemain" xml:space="preserve"><value>失敗した{0}件は選択されたままです。問題を修正して再試行してください。</value></data>
 
-  <!-- BulkDelete View -->
+  <!-- 一括削除ビュー -->
   <data name="BulkDelete_Title" xml:space="preserve"><value>一括削除</value></data>
   <data name="BulkDelete_BtnDelete" xml:space="preserve"><value>削除</value></data>
   <data name="BulkDelete_BtnMarkImportant" xml:space="preserve"><value>重要マーク</value></data>
@@ -587,7 +588,7 @@
   <data name="BulkDelete_ColImportant" xml:space="preserve"><value>★</value></data>
   <data name="BulkDelete_LblFilter" xml:space="preserve"><value>フィルタ:</value></data>
 
-  <!-- CategoryManagement View -->
+  <!-- カテゴリ管理ビュー -->
   <data name="CategoryMgmt_Title" xml:space="preserve"><value>カテゴリ管理</value></data>
   <data name="CategoryMgmt_TabSubjects" xml:space="preserve"><value>カテゴリ</value></data>
   <data name="CategoryMgmt_TabTypes" xml:space="preserve"><value>種類</value></data>
@@ -597,7 +598,7 @@
   <data name="CategoryMgmt_ColName" xml:space="preserve"><value>名前</value></data>
   <data name="CategoryMgmt_ColCount" xml:space="preserve"><value>文書数</value></data>
 
-  <!-- CollectionManagement View -->
+  <!-- コレクション管理ビュー -->
   <data name="CollectionMgmt_Title" xml:space="preserve"><value>コレクション管理</value></data>
   <data name="CollectionMgmt_BtnCreate" xml:space="preserve"><value>新規作成</value></data>
   <data name="CollectionMgmt_BtnRename" xml:space="preserve"><value>名前変更</value></data>
@@ -610,7 +611,7 @@
   <data name="CollectionMgmt_ColSubject" xml:space="preserve"><value>カテゴリ</value></data>
   <data name="CollectionMgmt_ColType" xml:space="preserve"><value>種類</value></data>
 
-  <!-- DuplicateDetection View -->
+  <!-- 重複検出ビュー -->
   <data name="DuplicateDetection_Title" xml:space="preserve"><value>重複検出</value></data>
   <data name="DuplicateDetection_BtnScan" xml:space="preserve"><value>スキャン</value></data>
   <data name="DuplicateDetection_BtnDelete" xml:space="preserve"><value>削除</value></data>
@@ -620,7 +621,7 @@
   <data name="DuplicateDetection_ColPath" xml:space="preserve"><value>ファイルパス</value></data>
   <data name="DuplicateDetection_EmptyState" xml:space="preserve"><value>スキャンを実行して重複を検出</value></data>
 
-  <!-- FileIntegrityCheck View -->
+  <!-- ファイル整合性チェックビュー -->
   <data name="FileIntegrity_Title" xml:space="preserve"><value>ファイル整合性チェック</value></data>
   <data name="FileIntegrity_BtnScan" xml:space="preserve"><value>スキャン</value></data>
   <data name="FileIntegrity_BtnRelink" xml:space="preserve"><value>再リンク</value></data>
@@ -631,7 +632,7 @@
   <data name="FileIntegrity_ColStatus" xml:space="preserve"><value>状態</value></data>
   <data name="Context_CopyPath" xml:space="preserve"><value>パスをコピー</value></data>
 
-  <!-- PersonalNote View -->
+  <!-- 個人メモビュー -->
   <data name="PersonalNote_Title" xml:space="preserve"><value>個人メモ</value></data>
   <data name="PersonalNote_BtnSave" xml:space="preserve"><value>保存</value></data>
   <data name="PersonalNote_BtnDelete" xml:space="preserve"><value>削除</value></data>
@@ -650,7 +651,7 @@
   <data name="PersonalNote_Unsaved" xml:space="preserve"><value>未保存の変更</value></data>
   <data name="PersonalNote_Saved" xml:space="preserve"><value>保存済み</value></data>
 
-  <!-- RelatedDocuments View -->
+  <!-- 関連文書ビュー -->
   <data name="RelatedDocs_Title" xml:space="preserve"><value>関連文書</value></data>
   <data name="RelatedDocs_BtnAdd" xml:space="preserve"><value>追加</value></data>
   <data name="RelatedDocs_BtnRemove" xml:space="preserve"><value>解除</value></data>
@@ -658,10 +659,10 @@
   <data name="RelatedDocs_ColRelationType" xml:space="preserve"><value>関係</value></data>
   <data name="RelatedDocs_EmptyState" xml:space="preserve"><value>関連文書がありません</value></data>
 
-  <!-- TreeMap View -->
+  <!-- TreeMap ビュー -->
   <data name="TreeMap_Title" xml:space="preserve"><value>文書構成マップ</value></data>
 
-  <!-- AddEdit View -->
+  <!-- 文書追加・編集ビュー -->
   <data name="AddEdit_LblName" xml:space="preserve"><value>文書名:</value></data>
   <data name="AddEdit_LblSubject" xml:space="preserve"><value>科目:</value></data>
   <data name="AddEdit_LblType" xml:space="preserve"><value>種類:</value></data>
@@ -678,34 +679,34 @@
   <data name="AddEdit_BtnSave" xml:space="preserve"><value>保存</value></data>
   <data name="AddEdit_BtnCancel" xml:space="preserve"><value>キャンセル</value></data>
 
-  <!-- Update Service -->
+  <!-- 更新サービス -->
   <data name="Update_NewVersionTitle" xml:space="preserve"><value>アップデートあり</value></data>
   <data name="Update_NewVersionMsg" xml:space="preserve"><value>新バージョン {0} が利用可能です！</value></data>
   <data name="Update_OpenBrowserPrompt" xml:space="preserve"><value>ダウンロードページを開きますか？</value></data>
   <data name="Update_CannotOpenBrowser" xml:space="preserve"><value>ブラウザを開けません。\nアクセス先: {0}</value></data>
   <data name="Update_StatusNewVersion" xml:space="preserve"><value>新バージョン {0} が利用可能！ ヘルプ → アップデート確認</value></data>
 
-  <!-- AddToCollectionDialogState -->
+  <!-- コレクション追加ダイアログの状態 -->
   <data name="AddToCollState_DocCount" xml:space="preserve"><value>{0}件の文書</value></data>
   <data name="AddToCollState_DocCountFiltered" xml:space="preserve"><value>{0} / {1}件の文書</value></data>
   <data name="AddToCollState_SelectAll" xml:space="preserve"><value>すべて選択</value></data>
   <data name="AddToCollState_DeselectAll" xml:space="preserve"><value>すべて解除</value></data>
 
 
-  <!-- CategoryManagement View (additional) -->
+  <!-- カテゴリ管理ビュー（追加） -->
   <data name="CategoryMgmt_InfoHint" xml:space="preserve"><value>カテゴリと種類を管理します。文書の分類に使用されます。</value></data>
 
-  <!-- CollectionManagement View (additional) -->
+  <!-- コレクション管理ビュー（追加） -->
   <data name="CollectionMgmt_ListHeader" xml:space="preserve"><value>コレクション一覧</value></data>
   <data name="CollectionMgmt_DetailHeader" xml:space="preserve"><value>コレクション詳細</value></data>
 
-  <!-- DuplicateDetection View (additional) -->
+  <!-- 重複検出ビュー（追加） -->
   <data name="DuplicateDetection_InfoHint" xml:space="preserve"><value>同一ファイルパスまたは同一名称の文書を検出します。</value></data>
   <data name="DuplicateDetection_Scanning" xml:space="preserve"><value>スキャン中...</value></data>
   <data name="DuplicateDetection_ResultHeader" xml:space="preserve"><value>検出結果</value></data>
   <data name="DuplicateDetection_BtnView" xml:space="preserve"><value>表示</value></data>
 
-  <!-- FileIntegrityCheck View (additional) -->
+  <!-- ファイル整合性チェックビュー（追加） -->
   <data name="FileIntegrity_InfoHint" xml:space="preserve"><value>登録済み文書のファイルが実際に存在するか確認します。</value></data>
   <data name="FileIntegrity_Checking" xml:space="preserve"><value>チェック中...</value></data>
   <data name="FileIntegrity_ResultHeader" xml:space="preserve"><value>チェック結果</value></data>
@@ -717,7 +718,7 @@
   <data name="FileIntegrity_BtnRetryMissing" xml:space="preserve"><value>欠損を再確認</value></data>
   <data name="FileIntegrity_Cancelled" xml:space="preserve"><value>{1}件中{0}件を処理した時点でスキャンをキャンセルしました。</value></data>
 
-  <!-- AddEdit View (additional) -->
+  <!-- 文書追加・編集ビュー（追加） -->
   <data name="AddEdit_LblDocName" xml:space="preserve"><value>文書名 *</value></data>
   <data name="AddEdit_PlaceholderDocName" xml:space="preserve"><value>文書名を入力...</value></data>
   <data name="AddEdit_LblCategory" xml:space="preserve"><value>カテゴリ（科目）</value></data>
@@ -731,7 +732,7 @@
   <data name="AddEdit_TipSave" xml:space="preserve"><value>文書を保存 (Ctrl+S)</value></data>
   <data name="AddEdit_TipCancel" xml:space="preserve"><value>キャンセルして戻る (Escape)</value></data>
 
-  <!-- RelatedDocuments View (additional) -->
+  <!-- 関連文書ビュー（追加） -->
   <data name="RelatedDocs_BtnBack" xml:space="preserve"><value>戻る</value></data>
   <data name="RelatedDocs_LblMainDoc" xml:space="preserve"><value>メイン文書:</value></data>
   <data name="RelatedDocs_HeaderLinked" xml:space="preserve"><value>リンク済み</value></data>
@@ -739,14 +740,14 @@
   <data name="RelatedDocs_LblRelationType" xml:space="preserve"><value>種類:</value></data>
   <data name="RelatedDocs_BtnAddLink" xml:space="preserve"><value>リンク追加</value></data>
 
-  <!-- TreeMap View (additional) -->
+  <!-- TreeMap ビュー（追加） -->
   <data name="TreeMap_LblGroupBy" xml:space="preserve"><value>グループ:</value></data>
   <data name="TreeMap_BtnByCategory" xml:space="preserve"><value>カテゴリ別</value></data>
   <data name="TreeMap_BtnByType" xml:space="preserve"><value>種類別</value></data>
   <data name="TreeMap_StatTotal" xml:space="preserve"><value>合計: {0}件</value></data>
   <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0}件</value></data>
 
-  <!-- Dashboard Tooltips (additional) -->
+  <!-- ダッシュボードのツールチップ（追加） -->
   <data name="Dashboard_TipCategoryItem" xml:space="preserve"><value>この項目でフィルタ</value></data>
   <data name="Dashboard_TipCopyPath" xml:space="preserve"><value>選択した文書のパスをコピー</value></data>
   <data name="Dashboard_TipOpenFolder" xml:space="preserve"><value>選択した文書のフォルダを開く</value></data>
@@ -754,7 +755,7 @@
   <data name="Dashboard_A11yToggleImportant" xml:space="preserve"><value>重要フラグを切り替え</value></data>
   <data name="Dashboard_PreviewDeadline" xml:space="preserve"><value>期限: {0:dd/MM/yyyy}</value></data>
 
-  <!-- UpdateService (additional) -->
+  <!-- 更新サービス（追加） -->
   <data name="Update_NewVersionReady" xml:space="preserve"><value>新バージョン {0} が利用可能です！</value></data>
   <data name="Update_OpenDownloadPage" xml:space="preserve"><value>ダウンロードページを開きますか？</value></data>
   <data name="Update_DialogTitle" xml:space="preserve"><value>アップデートあり</value></data>
@@ -762,7 +763,7 @@
   <data name="Update_BrowserError" xml:space="preserve"><value>ブラウザを開けません。\nアクセス先: {0}</value></data>
   <data name="Update_ToastNewVersion" xml:space="preserve"><value>新バージョン {0} が利用可能！ ヘルプ → アップデート確認</value></data>
 
-  <!-- AddToCollectionDialog (additional) -->
+  <!-- コレクション追加ダイアログ（追加） -->
   <data name="Collection_DocCount" xml:space="preserve"><value>{0}件の文書</value></data>
   <data name="Collection_DocCountFiltered" xml:space="preserve"><value>{0} / {1}件の文書</value></data>
   <data name="Collection_SelectAll" xml:space="preserve"><value>すべて選択</value></data>
@@ -821,7 +822,7 @@
   <data name="FileType_Design" xml:space="preserve"><value>デザイン</value></data>
   <data name="FileType_Other" xml:space="preserve"><value>その他</value></data>
 
-  <!-- SmartViews View -->
+  <!-- スマートビュー画面 -->
   <data name="Menu_SmartViews" xml:space="preserve"><value>スマートビュー</value></data>
   <data name="SV_Title" xml:space="preserve"><value>スマートビュー</value></data>
   <data name="SV_ListHeader" xml:space="preserve"><value>スマートビュー一覧</value></data>
@@ -858,7 +859,7 @@
   <data name="SV_Field_DeadlineDays" xml:space="preserve"><value>期限対象日数（日）</value></data>
   <data name="SV_Status_Applied" xml:space="preserve"><value>スマートビュー「{0}」を実行しました</value></data>
 
-  <!-- Document Status -->
+  <!-- 文書ステータス -->
   <data name="DS_FilterAll" xml:space="preserve"><value>すべてのステータス</value></data>
   <data name="DS_Label_Status" xml:space="preserve"><value>ステータス</value></data>
   <data name="DS_Kind_Unread" xml:space="preserve"><value>未読</value></data>
@@ -870,7 +871,7 @@
   <data name="DS_Error_InvalidStatus" xml:space="preserve"><value>有効なステータスを選択してください</value></data>
   <data name="RS_StatusCounts_Title" xml:space="preserve"><value>ステータス別レポート</value></data>
 
-  <!-- Bulk Edit -->
+  <!-- 一括編集 -->
   <data name="BE_SectionTitle" xml:space="preserve"><value>一括編集</value></data>
   <data name="BE_Field_Subject" xml:space="preserve"><value>科目</value></data>
   <data name="BE_Field_Type" xml:space="preserve"><value>種類</value></data>
@@ -893,7 +894,7 @@
   <data name="BE_NoFieldsEnabledHint" xml:space="preserve"><value>編集するフィールドを有効にして値を入力してください</value></data>
   <data name="BE_CollectionNone" xml:space="preserve"><value>（コレクションなし）</value></data>
 
-  <!-- Undo / Affected preview -->
+  <!-- Undo / 影響範囲プレビュー -->
   <data name="Menu_Undo" xml:space="preserve"><value>元に戻す</value></data>
   <data name="UN_Applied" xml:space="preserve"><value>元に戻しました：{0}</value></data>
   <data name="UN_DeletedDocuments" xml:space="preserve"><value>{0}件の文書を削除</value></data>
@@ -1116,7 +1117,7 @@
   <data name="Duplicate_Match_ExactPath" xml:space="preserve"><value>ファイルパス完全一致 ({0} 件)</value></data>
   <data name="Duplicate_Match_SameNameAndSize" xml:space="preserve"><value>文書名およびファイルサイズ一致 ({0} 件)</value></data>
   <data name="Duplicate_Match_ExactName" xml:space="preserve"><value>文書名完全一致 ({0} 件)</value></data>
-  <!-- Onboarding shortcuts cheatsheet: keycap labels (key names stay identical in all locales) -->
+  <!-- オンボーディング用ショートカット一覧: キーキャップのラベル（キー名は全ロケールで同一のまま） -->
   <data name="Onboarding_Key_F1" xml:space="preserve"><value>F1</value></data>
   <data name="Onboarding_Key_AltLeft" xml:space="preserve"><value>Alt + Left</value></data>
   <data name="Onboarding_Key_F5CtrlR" xml:space="preserve"><value>F5 / Ctrl + R</value></data>

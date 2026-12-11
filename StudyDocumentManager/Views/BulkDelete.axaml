@@ -262,7 +262,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Header="{loc:Localize AddEdit_LblSubject}" Width="140" MinWidth="120" SortMemberPath="Document.Subject">
+                            <DataGridTemplateColumn Header="{loc:Localize BulkDelete_ColSubject}" Width="140" MinWidth="120" SortMemberPath="Document.Subject">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate x:DataType="vm:SelectableDocument">
                                         <TextBlock Text="{Binding Document.Subject}" VerticalAlignment="Center" Margin="8,0"

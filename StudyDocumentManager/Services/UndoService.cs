@@ -21,13 +21,27 @@ public sealed class UndoService : IUndoService
             _entries.Add(entry);
             while (_entries.Count > MaxEntries)
             {
-                // Merge entries are the only path that restores notes, memberships and relations moved by a merge,
-                // so evict the oldest non-merge entry first.
-                var evictIndex = _entries.FindIndex(candidate => candidate.Merge is null);
-                _entries.RemoveAt(evictIndex >= 0 ? evictIndex : 0);
+                _entries.RemoveAt(FindEvictIndex());
             }
         }
         StackChanged?.Invoke();
+    }
+
+    // マージ スナップショットはマージ前の状態を保持するため、その Undo は
+    // 以降に適用された変更もすべて取り消す。保持中のマージより新しいエントリを
+    // 削除すると、それらの変更を黙って失うことになる。したがって削除してよいのは
+    // 最新のマージより古いエントリだけである。該当エントリが存在しない場合
+    // （マージが最下段にある場合）は、最も古いエントリへフォールバックする。
+    private int FindEvictIndex()
+    {
+        var newestMergeIndex = _entries.FindLastIndex(candidate => candidate.Merge is not null);
+        for (var index = 0; index < newestMergeIndex; index++)
+        {
+            if (_entries[index].Merge is null)
+                return index;
+        }
+
+        return 0;
     }
 
     public UndoEntry? Peek()

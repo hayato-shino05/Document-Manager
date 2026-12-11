@@ -101,7 +101,7 @@ public sealed class DuplicateReviewItemViewModel : INotifyPropertyChanged
 
 public partial class DuplicateMergeReviewDialog : Window
 {
-    // New key describing the real merge undo contract; falls back to DuplicateReview_Reversibility until it ships in all resx files.
+    // 実際のマージ undo 契約を表す新しいキー。全 resx ファイルに反映されるまでは DuplicateReview_Reversibility にフォールバックする。
     internal const string ReversibilityKey = "DuplicateReview_ReversibilityMergeOnly";
 
     public int? SelectedSurvivorId { get; private set; }
@@ -153,7 +153,7 @@ public partial class DuplicateMergeReviewDialog : Window
         if (reversibilityBlock != null)
         {
             var note = _loc[ReversibilityKey];
-            // Fallback keeps the previous text until the new key ships in all four resource files.
+            // 新しいキーが 4 つのリソースファイルすべてに反映されるまでは以前の文言を維持するフォールバック。
             reversibilityBlock.Text = note == $"[{ReversibilityKey}]" ? _loc["DuplicateReview_Reversibility"] : note;
         }
 

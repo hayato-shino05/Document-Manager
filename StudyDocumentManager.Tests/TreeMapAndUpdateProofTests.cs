@@ -106,9 +106,40 @@ public sealed class TreeMapModelTests
 
         model.ShowByTypeCommand.Execute(null);
 
-        // Palette contrast itself is asserted against ColorTokens.axaml in VisualAccessibilityPhase16Tests.
-        Assert.All(model.Items, item => Assert.StartsWith("TreeMapBlock", item.ColorKey));
-        Assert.Equal(15, model.Items.Select(item => item.ColorKey).Distinct().Count());
+        // ビューはこれらのキーを ThemeBrushConverter で解決するため、打ち間違いがあると
+        // ブロックが黙って透明になる。プレフィックスではなく正確なパレットを検証する。
+        var expected = Enumerable.Range(1, 15).Select(i => $"TreeMapBlock{i}Brush").ToArray();
+        Assert.Equal(expected, model.Items.Select(item => item.ColorKey));
+
+        // パレット自体のコントラストは VisualAccessibilityPhase16Tests で ColorTokens.axaml に対して検証する。
+        Assert.Equal(expected.Length, model.Items.Select(item => item.ColorKey).Distinct().Count());
+    }
+
+    [Fact]
+    public void BlockColorKeys_AllFifteenExistAsBrushResourcesInColorTokens()
+    {
+        var model = new TreeMapModel(new NavigationStub(), new DocumentRepositoryStub(), new ReportStub
+        {
+            Types = Enumerable.Range(0, 15).Select(i => ($"Type{i}", 1)).ToList()
+        });
+        model.ShowByTypeCommand.Execute(null);
+
+        var tokens = File.ReadAllText(Path.Combine(
+            GetSolutionRoot(), "StudyDocumentManager", "Themes", "ColorTokens.axaml"));
+
+        foreach (var key in model.Items.Select(item => item.ColorKey).Distinct())
+            Assert.Contains($"x:Key=\"{key}\"", tokens);
+    }
+
+    private static string GetSolutionRoot()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "StudyDocumentManager.sln")))
+                return directory.FullName;
+        }
+
+        throw new DirectoryNotFoundException("Could not locate the solution root.");
     }
 
     private sealed class ReportStub : IReportRepository
