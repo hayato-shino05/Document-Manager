@@ -19,8 +19,13 @@ public sealed class UndoService : IUndoService
         lock (_gate)
         {
             _entries.Add(entry);
-            if (_entries.Count > MaxEntries)
-                _entries.RemoveAt(0);
+            while (_entries.Count > MaxEntries)
+            {
+                // Merge entries are the only path that restores notes, memberships and relations moved by a merge,
+                // so evict the oldest non-merge entry first.
+                var evictIndex = _entries.FindIndex(candidate => candidate.Merge is null);
+                _entries.RemoveAt(evictIndex >= 0 ? evictIndex : 0);
+            }
         }
         StackChanged?.Invoke();
     }

@@ -13,7 +13,7 @@
 
         <Color x:Key="TextDark">#1C1C1C</Color>
         <Color x:Key="TextMedium">#606060</Color>
-        <Color x:Key="TextLight">#6B7280</Color>
+        <Color x:Key="TextLight">#656D78</Color>
 
         <Color x:Key="BorderSubtle">#E5E5E5</Color>
         <Color x:Key="BorderMedium">#D2D2D2</Color>
@@ -167,6 +167,40 @@
         <SolidColorBrush x:Key="GradientCyan"    Color="{StaticResource IconCyan}"/>
 
 
+        <!-- Document distribution blocks: white label text stays >= 4.92:1 on each color -->
+        <Color x:Key="TreeMapBlock1">#1D4ED8</Color>
+        <Color x:Key="TreeMapBlock2">#B91C1C</Color>
+        <Color x:Key="TreeMapBlock3">#15803D</Color>
+        <Color x:Key="TreeMapBlock4">#B45309</Color>
+        <Color x:Key="TreeMapBlock5">#0E7490</Color>
+        <Color x:Key="TreeMapBlock6">#0F766E</Color>
+        <Color x:Key="TreeMapBlock7">#C2410C</Color>
+        <Color x:Key="TreeMapBlock8">#4D7C0F</Color>
+        <Color x:Key="TreeMapBlock9">#0369A1</Color>
+        <Color x:Key="TreeMapBlock10">#A16207</Color>
+        <Color x:Key="TreeMapBlock11">#9A3412</Color>
+        <Color x:Key="TreeMapBlock12">#166534</Color>
+        <Color x:Key="TreeMapBlock13">#075985</Color>
+        <Color x:Key="TreeMapBlock14">#92400E</Color>
+        <Color x:Key="TreeMapBlock15">#7F1D1D</Color>
+
+        <SolidColorBrush x:Key="TreeMapBlock1Brush"  Color="{StaticResource TreeMapBlock1}"/>
+        <SolidColorBrush x:Key="TreeMapBlock2Brush"  Color="{StaticResource TreeMapBlock2}"/>
+        <SolidColorBrush x:Key="TreeMapBlock3Brush"  Color="{StaticResource TreeMapBlock3}"/>
+        <SolidColorBrush x:Key="TreeMapBlock4Brush"  Color="{StaticResource TreeMapBlock4}"/>
+        <SolidColorBrush x:Key="TreeMapBlock5Brush"  Color="{StaticResource TreeMapBlock5}"/>
+        <SolidColorBrush x:Key="TreeMapBlock6Brush"  Color="{StaticResource TreeMapBlock6}"/>
+        <SolidColorBrush x:Key="TreeMapBlock7Brush"  Color="{StaticResource TreeMapBlock7}"/>
+        <SolidColorBrush x:Key="TreeMapBlock8Brush"  Color="{StaticResource TreeMapBlock8}"/>
+        <SolidColorBrush x:Key="TreeMapBlock9Brush"  Color="{StaticResource TreeMapBlock9}"/>
+        <SolidColorBrush x:Key="TreeMapBlock10Brush" Color="{StaticResource TreeMapBlock10}"/>
+        <SolidColorBrush x:Key="TreeMapBlock11Brush" Color="{StaticResource TreeMapBlock11}"/>
+        <SolidColorBrush x:Key="TreeMapBlock12Brush" Color="{StaticResource TreeMapBlock12}"/>
+        <SolidColorBrush x:Key="TreeMapBlock13Brush" Color="{StaticResource TreeMapBlock13}"/>
+        <SolidColorBrush x:Key="TreeMapBlock14Brush" Color="{StaticResource TreeMapBlock14}"/>
+        <SolidColorBrush x:Key="TreeMapBlock15Brush" Color="{StaticResource TreeMapBlock15}"/>
+
+
         <LinearGradientBrush x:Key="GradientStatBlue"  StartPoint="0%,0%" EndPoint="100%,100%">
             <GradientStop Color="#DBEAFE" Offset="0"/>
             <GradientStop Color="#EFF6FF" Offset="1"/>
@@ -235,6 +269,7 @@
         <x:Double x:Key="HeightControl">28</x:Double>
         <x:Double x:Key="HeightButton">30</x:Double>
         <x:Double x:Key="HeightButtonLg">34</x:Double>
+        <x:Double x:Key="TouchTargetMinHeight">44</x:Double>
 
 
         <x:Double x:Key="FontSizeXs">12</x:Double>

@@ -51,7 +51,7 @@ public class DialogService : IDialogService, IFileDialogService, ICustomDialogSe
     }
 
     public async Task<bool> ShowConfirmAsync(string title, string message)
-        => await ShowConfirmAsync(title, message, _loc["Action_Save"]);
+        => await ShowConfirmAsync(title, message, _loc["Dialog_Confirm"]);
 
     public async Task<bool> ShowConfirmAsync(string title, string message,
         string confirmText, bool isDanger = false)
@@ -91,7 +91,7 @@ public class DialogService : IDialogService, IFileDialogService, ICustomDialogSe
 
         var okButton = new Button
         {
-            Content = _loc["Action_Save"],
+            Content = _loc["Dialog_Confirm"],
             MinWidth = 80,
             IsDefault = true,
             HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center,
@@ -349,7 +349,7 @@ public class DialogService : IDialogService, IFileDialogService, ICustomDialogSe
     private (Window Dialog, Button ConfirmButton, Button? CancelButton) CreateDialog(string title, string message, bool showCancel,
         string? okText = null, bool okIsDanger = false)
     {
-        var resolvedOkText = okText ?? _loc["Action_Save"];
+        var resolvedOkText = okText ?? _loc["Action_Close"];
         var (buttonPanel, confirmButton, cancelButton) = CreateButtonPanel(showCancel, resolvedOkText, okIsDanger);
         var panel = new StackPanel
         {
@@ -383,7 +383,7 @@ public class DialogService : IDialogService, IFileDialogService, ICustomDialogSe
     private (StackPanel Panel, Button ConfirmButton, Button? CancelButton) CreateButtonPanel(bool showCancel = true,
         string? okText = null, bool okIsDanger = false)
     {
-        var resolvedOkText = okText ?? _loc["Action_Save"];
+        var resolvedOkText = okText ?? _loc["Action_Close"];
         var panel = new StackPanel
         {
             Orientation = Avalonia.Layout.Orientation.Horizontal,

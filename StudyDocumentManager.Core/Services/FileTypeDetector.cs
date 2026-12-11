@@ -7,6 +7,43 @@ namespace StudyDocumentManager.Core.Services;
 public static class FileTypeDetector
 {
     /// <summary>
+    /// 判定不能な拡張子の種別名。この値は「未対応」の意味なので、取り込み対象の
+    /// 判定（<see cref="IsSupportedDocument"/>）でも同じ定数を参照する。
+    /// </summary>
+    public const string OtherType = "Other";
+
+    private static readonly HashSet<string> TemporaryExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".tmp", ".temp", ".part", ".partial", ".crdownload"
+    };
+
+    /// <summary>
+    /// ドラッグ&amp;ドロップとフォルダ監視スキャンの両方が使う唯一の取り込み可否判定。
+    /// 一時ファイル（Office のロックファイル <c>~$...</c>、ダウンロード中の断片）と
+    /// 種別判定不能な拡張子は取り込まない。
+    /// </summary>
+    public static bool IsSupportedDocument(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath))
+            return false;
+        if (IsTemporaryFile(filePath))
+            return false;
+        return DetectFromPath(filePath) != OtherType;
+    }
+
+    /// <summary>
+    /// 一時ファイル／進行中の書き込みを検出する。OS の作成イベントは書き込み途中の
+    /// ファイルでも発火するため、取り込み側はこの判定で除外する。
+    /// </summary>
+    public static bool IsTemporaryFile(string filePath)
+    {
+        var name = Path.GetFileName(filePath);
+        if (name.StartsWith("~$", StringComparison.Ordinal))
+            return true;
+        return TemporaryExtensions.Contains(Path.GetExtension(name));
+    }
+
+    /// <summary>
     /// 拡張子 → ドキュメント種別ラベル（例: ".pdf" → "PDF"）
     /// </summary>
     public static string Detect(string extension) => extension.ToLowerInvariant() switch

@@ -220,13 +220,30 @@ public class DatabaseHelper
         string? keyword, string? subject, string? type,
         DateTime? fromDate, DateTime? toDate,
         double? minSize, double? maxSize, bool? isImportant, string? status)
+        => SearchDocumentsAdvancedCore(keyword, subject, type, fromDate, toDate, minSize, maxSize, isImportant, status, includeNoteContent: false);
+
+    public List<StudyDocument> SearchDocumentsAdvancedWithNotes(
+        string? keyword, string? subject, string? type,
+        DateTime? fromDate, DateTime? toDate,
+        double? minSize, double? maxSize, bool? isImportant)
+        => SearchDocumentsAdvancedCore(keyword, subject, type, fromDate, toDate, minSize, maxSize, isImportant, null, includeNoteContent: true);
+
+    private List<StudyDocument> SearchDocumentsAdvancedCore(
+        string? keyword, string? subject, string? type,
+        DateTime? fromDate, DateTime? toDate,
+        double? minSize, double? maxSize, bool? isImportant, string? status,
+        bool includeNoteContent)
     {
         var query = "SELECT * FROM documents WHERE (is_deleted IS NULL OR is_deleted = 0)";
         var parameters = new List<SqliteParameter>();
 
         if (!string.IsNullOrWhiteSpace(keyword))
         {
-            query += " AND (name LIKE @keyword OR subject LIKE @keyword OR notes LIKE @keyword OR tags LIKE @keyword)";
+            var keywordClause = "name LIKE @keyword OR subject LIKE @keyword OR notes LIKE @keyword OR author LIKE @keyword OR tags LIKE @keyword";
+            if (includeNoteContent)
+                keywordClause += " OR EXISTS (SELECT 1 FROM personal_notes WHERE personal_notes.document_id = documents.id AND personal_notes.is_deleted = 0 AND personal_notes.content LIKE @keyword)";
+
+            query += $" AND ({keywordClause})";
             parameters.Add(new SqliteParameter("@keyword", $"%{keyword}%"));
         }
 
@@ -276,63 +293,6 @@ public class DatabaseHelper
             query += " AND (status = @status)";
             parameters.Add(new SqliteParameter("@status", status));
         }
-
-        query += " ORDER BY created_at DESC, id ASC";
-        return ExecuteReader(query, parameters.ToArray());
-    }
-
-    public List<StudyDocument> SearchDocumentsAdvancedWithNotes(
-        string? keyword, string? subject, string? type,
-        DateTime? fromDate, DateTime? toDate,
-        double? minSize, double? maxSize, bool? isImportant)
-    {
-        var query = "SELECT * FROM documents WHERE (is_deleted IS NULL OR is_deleted = 0)";
-        var parameters = new List<SqliteParameter>();
-
-        if (!string.IsNullOrWhiteSpace(keyword))
-        {
-            query += " AND (name LIKE @keyword OR subject LIKE @keyword OR notes LIKE @keyword OR tags LIKE @keyword OR EXISTS (SELECT 1 FROM personal_notes WHERE personal_notes.document_id = documents.id AND personal_notes.is_deleted = 0 AND personal_notes.content LIKE @keyword))";
-            parameters.Add(new SqliteParameter("@keyword", $"%{keyword}%"));
-        }
-
-        if (!string.IsNullOrEmpty(subject) && subject != "All")
-        {
-            query += " AND subject = @subject";
-            parameters.Add(new SqliteParameter("@subject", subject));
-        }
-
-        if (!string.IsNullOrEmpty(type) && type != "All")
-        {
-            query += " AND type = @type";
-            parameters.Add(new SqliteParameter("@type", type));
-        }
-
-        if (fromDate.HasValue)
-        {
-            query += " AND date(created_at) >= date(@fromDate)";
-            parameters.Add(new SqliteParameter("@fromDate", fromDate.Value.ToString("yyyy-MM-dd")));
-        }
-
-        if (toDate.HasValue)
-        {
-            query += " AND date(created_at) <= date(@toDate)";
-            parameters.Add(new SqliteParameter("@toDate", toDate.Value.ToString("yyyy-MM-dd")));
-        }
-
-        if (minSize.HasValue)
-        {
-            query += " AND file_size >= @minSize";
-            parameters.Add(new SqliteParameter("@minSize", minSize.Value));
-        }
-
-        if (maxSize.HasValue)
-        {
-            query += " AND file_size <= @maxSize";
-            parameters.Add(new SqliteParameter("@maxSize", maxSize.Value));
-        }
-
-        if (isImportant is true)
-            query += " AND is_important = 1";
 
         query += " ORDER BY created_at DESC, id ASC";
         return ExecuteReader(query, parameters.ToArray());
@@ -1217,6 +1177,7 @@ public class DatabaseHelper
         string? stagingPath = null;
         string? rollbackPath = null;
         var swapped = false;
+        var preserveRollbackCopy = false;
 
         try
         {
@@ -1268,8 +1229,15 @@ public class DatabaseHelper
                     DeleteFileIfExists($"{DatabasePath}-wal");
                     DeleteFileIfExists($"{DatabasePath}-shm");
                 }
-                catch
+                catch (Exception rollbackException)
                 {
+                    // The live file may now be a half swap. Do not hide it behind a plain
+                    // false: keep the pre-restore copy on disk and tell the caller where it is.
+                    preserveRollbackCopy = true;
+                    throw new DatabaseRestoreRollbackFailedException(
+                        "Database restore failed and the rollback swap also failed; the live database is in an unknown state.",
+                        rollbackException,
+                        rollbackPath);
                 }
             }
 
@@ -1279,7 +1247,7 @@ public class DatabaseHelper
         {
             if (stagingPath is not null)
                 DeleteFileIfExists(stagingPath);
-            if (rollbackPath is not null)
+            if (rollbackPath is not null && !preserveRollbackCopy)
                 DeleteFileIfExists(rollbackPath);
         }
     }
@@ -1896,14 +1864,14 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
         return
         [
             new SqliteParameter("@name", doc.Name),
-            new SqliteParameter("@subject", string.IsNullOrEmpty(doc.Subject) ? DBNull.Value : doc.Subject),
-            new SqliteParameter("@type", string.IsNullOrEmpty(doc.Type) ? DBNull.Value : doc.Type),
-            new SqliteParameter("@file_path", string.IsNullOrEmpty(doc.FilePath) ? DBNull.Value : doc.FilePath),
-            new SqliteParameter("@notes", string.IsNullOrEmpty(doc.Notes) ? DBNull.Value : doc.Notes),
+            new SqliteParameter("@subject", NormalizeOptionalText(doc.Subject)),
+            new SqliteParameter("@type", NormalizeOptionalText(doc.Type)),
+            new SqliteParameter("@file_path", NormalizeOptionalText(doc.FilePath)),
+            new SqliteParameter("@notes", NormalizeOptionalText(doc.Notes)),
             new SqliteParameter("@file_size", doc.FileSize.HasValue ? doc.FileSize.Value : DBNull.Value),
-            new SqliteParameter("@author", string.IsNullOrEmpty(doc.Author) ? DBNull.Value : doc.Author),
+            new SqliteParameter("@author", NormalizeOptionalText(doc.Author)),
             new SqliteParameter("@is_important", doc.IsImportant ? 1 : 0),
-            new SqliteParameter("@tags", string.IsNullOrEmpty(doc.Tags) ? DBNull.Value : doc.Tags),
+            new SqliteParameter("@tags", NormalizeOptionalText(doc.Tags)),
             new SqliteParameter("@deadline", doc.Deadline.HasValue ? doc.Deadline.Value.ToString("yyyy-MM-dd HH:mm:ss") : DBNull.Value),
             new SqliteParameter("@status", DocumentStatus.IsValid(doc.Status) ? doc.Status : DocumentStatus.Unread)
         ];
@@ -2230,18 +2198,28 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
     public bool DeleteCollection(int collectionId)
     {
         using var conn = OpenConnection();
+        using var transaction = conn.BeginTransaction();
 
         using (var delItems = conn.CreateCommand())
         {
+            delItems.Transaction = transaction;
             delItems.CommandText = "DELETE FROM collection_items WHERE collection_id = @id";
             delItems.Parameters.AddWithValue("@id", collectionId);
             delItems.ExecuteNonQuery();
         }
 
         using var cmd = conn.CreateCommand();
+        cmd.Transaction = transaction;
         cmd.CommandText = "DELETE FROM collections WHERE id = @id";
         cmd.Parameters.AddWithValue("@id", collectionId);
-        return cmd.ExecuteNonQuery() > 0;
+        if (cmd.ExecuteNonQuery() == 0)
+        {
+            transaction.Rollback();
+            return false;
+        }
+
+        transaction.Commit();
+        return true;
     }
 
     public List<StudyDocument> GetDocumentsInCollection(int collectionId)
@@ -2802,24 +2780,64 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
 
 
     /// <summary>
-    /// ファイルパスの差し替え
+    /// ファイルパスの差し替え。空値は NULL に正規化する。パスが既存の文書と衝突する場合は
+    /// 何もせず false を返す（unique index の例外を呼び出し側の汎用エラーに変換しないため）。
     /// </summary>
     public bool UpdateDocumentPath(int id, string newPath)
     {
+        if (FindDocumentPathConflict(newPath, excludeDocumentId: id) != DocumentPathConflict.Ok)
+            return false;
+
         using var conn = OpenConnection();
         using var cmd = conn.CreateCommand();
         cmd.CommandText = "UPDATE documents SET file_path = @path WHERE id = @id";
-        cmd.Parameters.AddWithValue("@path", newPath);
+        cmd.Parameters.AddWithValue("@path", NormalizeOptionalText(newPath));
         cmd.Parameters.AddWithValue("@id", id);
-        return cmd.ExecuteNonQuery() > 0;
+        try
+        {
+            return cmd.ExecuteNonQuery() > 0;
+        }
+        catch (SqliteException exception) when (exception.SqliteExtendedErrorCode == 2067)
+        {
+            // A concurrent writer claimed the path after the pre-check; report a
+            // conflict instead of leaking the raw unique-index exception.
+            return false;
+        }
     }
 
     /// <summary>
     /// 壊れたパスをクリアしてメタデータのみ残す
     /// </summary>
-    public bool ClearDocumentPath(int id)
+    public bool ClearDocumentPath(int id) => UpdateDocumentPath(id, string.Empty);
+
+    /// <summary>
+    /// Returns how the given path collides with the partial unique index on
+    /// <c>documents.file_path</c>, which deliberately includes soft-deleted rows
+    /// (the path stays reserved for restore). Shared by AddEdit and Import.
+    /// </summary>
+    public DocumentPathConflict FindDocumentPathConflict(string? filePath, int? excludeDocumentId = null)
     {
-        return UpdateDocumentPath(id, "");
+        if (string.IsNullOrWhiteSpace(filePath))
+            return DocumentPathConflict.Ok;
+
+        // COLLATE BINARY mirrors idx_documents_file_path_unique exactly; do not trim,
+        // because the index compares the stored string byte for byte.
+        const string query = """
+            SELECT is_deleted FROM documents
+            WHERE file_path = @path COLLATE BINARY AND (@excludeId IS NULL OR id <> @excludeId)
+            LIMIT 1
+            """;
+        using var conn = OpenConnection();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = query;
+        cmd.Parameters.AddWithValue("@path", filePath);
+        cmd.Parameters.AddWithValue("@excludeId", (object?)excludeDocumentId ?? DBNull.Value);
+        var result = cmd.ExecuteScalar();
+        if (result is null || result == DBNull.Value)
+            return DocumentPathConflict.Ok;
+        return Convert.ToInt32(result) == 1
+            ? DocumentPathConflict.DuplicateInBin
+            : DocumentPathConflict.DuplicateActive;
     }
 
 
@@ -3243,14 +3261,17 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
         cmd.Parameters.AddWithValue("@document_id", (object?)item.DocumentId ?? DBNull.Value);
         cmd.Parameters.AddWithValue("@source_path", item.SourcePath.Trim());
         cmd.Parameters.AddWithValue("@display_name", item.DisplayName.Trim());
-        cmd.Parameters.AddWithValue("@failure_code", (object?)item.FailureCode ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("@duplicate_candidate", (object?)item.DuplicateCandidate ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("@subject", (object?)item.Subject ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("@type", (object?)item.Type ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@failure_code", NormalizeOptionalText(item.FailureCode));
+        cmd.Parameters.AddWithValue("@duplicate_candidate", NormalizeOptionalText(item.DuplicateCandidate));
+        cmd.Parameters.AddWithValue("@subject", NormalizeOptionalText(item.Subject));
+        cmd.Parameters.AddWithValue("@type", NormalizeOptionalText(item.Type));
         cmd.Parameters.AddWithValue("@state", item.State.ToString());
         item.Id = Convert.ToInt32(cmd.ExecuteScalar());
         return item.Id;
     }
+
+    private static object NormalizeOptionalText(string? value)
+        => string.IsNullOrWhiteSpace(value) ? DBNull.Value : value;
 
     public int? FindImportInboxIdBySourcePath(string sourcePath)
     {

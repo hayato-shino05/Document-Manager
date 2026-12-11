@@ -69,7 +69,8 @@ public sealed class FolderWatchService : IFolderWatchService
     {
         if (_disposed)
             return;
-        _isStopped = false;
+        // _isStopped はここでクリアしない。画面を行き来するたびに Load() が呼ばれても、
+        // ユーザが明示的に停止した監視を勝手に再開しない（再開は StartWatching/操作時のみ）。
         lock (_sync)
         {
             Folders.Clear();
@@ -77,6 +78,8 @@ public sealed class FolderWatchService : IFolderWatchService
             {
                 if (!folder.Enabled)
                     folder.WatcherStatus = WatcherStatus.Disabled;
+                else if (_isStopped)
+                    folder.WatcherStatus = WatcherStatus.Stopped;
                 Folders.Add(folder);
             }
         }
@@ -236,7 +239,10 @@ public sealed class FolderWatchService : IFolderWatchService
     {
         if (_disposed)
             return;
-        _isStopped = false;
+        // ユーザが停止した監視は、明示的な再開（StartWatching）まで起動しない。
+        // 画面遷移（Load→ReloadConfig）で勝手に再開しないようここで防御する。
+        if (_isStopped)
+            return;
         lock (_sync)
         {
             var desired = Folders.Where(f => f.Enabled).ToList();
@@ -305,7 +311,18 @@ public sealed class FolderWatchService : IFolderWatchService
                 watcher = _watcherFactory.Create(item);
                 var captured = watcher;
                 watcher.AdapterError += (_, _) => OnWatcherAdapterError(item.Id, captured);
-                watcher.Start();
+                if (watcher is IBackgroundScanWatcher backgroundScanner)
+                {
+                    // スキャン完了時刻は DB だけでなく、バインド済みエンティティにも反映する。
+                    // スキャンはバックグラウンド スレッドで走るため UI スレッドへマーシャルする。
+                    backgroundScanner.ScanCompleted += (_, scannedAt) =>
+                        RunMarshaled(() => item.LastScanAt = scannedAt);
+                    backgroundScanner.StartScanInBackground();
+                }
+                else
+                {
+                    watcher.Start();
+                }
             }
             catch (Exception ex)
             {
@@ -338,6 +355,7 @@ public sealed class FolderWatchService : IFolderWatchService
             {
                 item.WatcherStatus = WatcherStatus.Error;
                 SetItemError(item, "WF_Error_StartFailed");
+                _log.Error($"Watcher did not report running after start for '{item.FolderPath}'; status set to Error.");
                 TryDispose(watcher);
             }
         }
@@ -384,6 +402,7 @@ public sealed class FolderWatchService : IFolderWatchService
 
                 current.WatcherStatus = WatcherStatus.Error;
                 SetItemError(current, "WF_Error_WatcherFault");
+                _log.Error($"Watched folder adapter error for folder id {folderId} ('{current.FolderPath}'); status set to Error.");
             }
         });
     }

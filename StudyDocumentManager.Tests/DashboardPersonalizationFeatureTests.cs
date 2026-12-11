@@ -13,7 +13,7 @@ namespace StudyDocumentManager.Tests;
 public sealed class DashboardPersonalizationFeatureTests
 {
     [Fact]
-    public void Dashboard_Initialize_SetsGreetingAndRecentQuickAccess()
+    public void Dashboard_Initialize_SetsGreeting()
     {
         var doc1 = new StudyDocument { Id = 1, Name = "Doc 1", Subject = "Math", IsImportant = true };
         var doc2 = new StudyDocument { Id = 2, Name = "Doc 2", Subject = "Science", Deadline = DateTime.Now.AddDays(1) };
@@ -26,8 +26,6 @@ public sealed class DashboardPersonalizationFeatureTests
 
         Assert.False(string.IsNullOrEmpty(dashboard.GreetingTitle));
         Assert.False(string.IsNullOrEmpty(dashboard.GreetingSubtitle));
-        Assert.Single(dashboard.RecentQuickAccessDocuments);
-        Assert.Equal(1, dashboard.RecentQuickAccessDocuments[0].Id);
     }
 
     [Fact]

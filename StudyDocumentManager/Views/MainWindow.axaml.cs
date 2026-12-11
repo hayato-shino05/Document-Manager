@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
 using StudyDocumentManager.Models;
 
 namespace StudyDocumentManager.Views;
@@ -25,6 +27,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         Opened += OnOpened;
         Closed += OnClosed;
+        Closing += OnClosing;
 
         // Enable drag & drop with tunnel and bubble strategies across platforms (Windows & Linux)
         AddHandler(DragDrop.DropEvent, OnDrop, RoutingStrategies.Bubble | RoutingStrategies.Tunnel);
@@ -50,6 +53,20 @@ public partial class MainWindow : Window
             model.HelpRequested -= OnHelpRequested;
     }
 
+    private async void OnClosing(object? sender, WindowClosingEventArgs e)
+    {
+        if (DataContext is not MainWindowModel model || !model.HasUnsavedChanges)
+            return;
+        if (model.DiscardConfirmed)
+            return;
+
+        // The close has to be cancelled first because the confirm dialog cannot be
+        // awaited inside Closing; re-close only after the user confirms.
+        e.Cancel = true;
+        if (await model.ConfirmDiscardAsync())
+            Close();
+    }
+
     private async void OnHelpRequested(object? sender, EventArgs e)
     {
         if (_onboardingModelFactory is not null)
@@ -64,13 +81,34 @@ public partial class MainWindow : Window
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
-        if (DataContext is MainWindowModel { CurrentView: AddEditModel addEdit }
+        // Ctrl+S saves the AddEdit form even while a text field has focus; it is a
+        // command shortcut, not a typing-level key like Delete or Ctrl+Z. Skip when
+        // the Save button's own HotKey already handled the gesture.
+        if (!e.Handled
+            && DataContext is MainWindowModel { CurrentView: AddEditModel addEdit }
             && e.KeyModifiers == KeyModifiers.Control
             && e.Key == Key.S)
         {
             addEdit.SaveCommand.Execute(null);
             e.Handled = true;
             return;
+        }
+
+        // A focused text editor owns typing-level keys; global commands must not steal Delete or Ctrl+Z.
+        if (IsTextEditingElement(FocusManager?.GetFocusedElement()))
+        {
+            base.OnKeyDown(e);
+            return;
+        }
+
+        if (e.KeyModifiers == KeyModifiers.Control && e.Key == Key.Z)
+        {
+            if (DataContext is MainWindowModel undoModel && undoModel.UndoLastCommand.CanExecute(null))
+            {
+                undoModel.UndoLastCommand.Execute(null);
+                e.Handled = true;
+                return;
+            }
         }
 
         var vm = DataContext as MainWindowModel;
@@ -96,6 +134,10 @@ public partial class MainWindow : Window
                         dashboard.OpenFileCommand.Execute(null);
                         e.Handled = true;
                         return;
+                    case Key.U:
+                        dashboard.EditDocumentCommand.Execute(null);
+                        e.Handled = true;
+                        return;
                 }
             }
             else if (e.KeyModifiers == KeyModifiers.None)
@@ -115,6 +157,19 @@ public partial class MainWindow : Window
         }
 
         base.OnKeyDown(e);
+    }
+
+    private static bool IsTextEditingElement(IInputElement? focused)
+    {
+        var current = focused as Visual;
+        while (current is not null)
+        {
+            if (current is TextBox)
+                return true;
+            current = current.GetVisualParent();
+        }
+
+        return false;
     }
 
     private void OnDragOver(object? sender, DragEventArgs e)

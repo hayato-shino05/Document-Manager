@@ -5,6 +5,7 @@ using Avalonia.Threading;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 using StudyDocumentManager.Core;
+using StudyDocumentManager.Core.Services;
 using StudyDocumentManager.Models;
 using StudyDocumentManager.Views;
 using StudyDocumentManager.Core.Interfaces;
@@ -27,6 +28,8 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        Dispatcher.UIThread.UnhandledException += OnDispatcherUnhandledException;
+
         RemoveDataAnnotationsValidationPlugin();
         var osCulture = CultureInfo.CurrentUICulture;
         var services = new ServiceCollection();
@@ -48,21 +51,33 @@ public partial class App : Application
         {
             folderWatch.Start();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            Console.Error.WriteLine("Folder watch start skipped.");
+            CrashLogger.Log("folder-watch", ex);
         }
 
         // Versioned backup housekeeping: keep a fresh restore point without blocking startup.
+        // Import inbox housekeeping: drop stale processed/held/failed rows so the table
+        // does not grow unbounded. Both run off the UI thread.
         _ = Task.Run(() =>
         {
             try
             {
                 Services.GetRequiredService<IVersionedBackupService>().EnsureFreshBackup(TimeSpan.FromHours(24));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                Console.Error.WriteLine("Versioned backup skipped.");
+                CrashLogger.Log("versioned-backup", ex);
+            }
+
+            try
+            {
+                var inbox = Services.GetRequiredService<IImportInboxRepository>();
+                inbox.PurgeOldRows(TimeSpan.FromDays(30));
+            }
+            catch (Exception ex)
+            {
+                CrashLogger.Log("import-inbox-purge", ex);
             }
         });
 
@@ -99,6 +114,11 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
+
+    // 未処理の UI スレッド例外も crash.log に残す。Handled は false のままにして
+    // アプリの異常終了を隠さない（診断のみが目的）。
+    private static void OnDispatcherUnhandledException(object? sender, DispatcherUnhandledExceptionEventArgs e)
+        => CrashLogger.Log("Dispatcher", e.Exception);
 
     private static void InitializeLanguage(LocalizationService localization, ISettingsService settings, CultureInfo osCulture)
     {
@@ -199,7 +219,8 @@ public partial class App : Application
         services.AddSingleton<IAnalyticsService>(sp => new AnalyticsService(
             sp.GetRequiredKeyedService<HttpClient>("Analytics"),
             sp.GetRequiredService<IInstallationIdentityService>(),
-            sp.GetRequiredService<IPlatformInfo>()));
+            sp.GetRequiredService<IPlatformInfo>(),
+            sp.GetRequiredService<ILog>()));
         services.AddSingleton<NavigationService>();
         services.AddSingleton<INavigationService>(sp => sp.GetRequiredService<NavigationService>());
         services.AddSingleton<DialogService>();
@@ -225,7 +246,7 @@ services.AddSingleton<IVersionedBackupService, VersionedBackupService>();
         services.AddSingleton<IDuplicateReviewService, DuplicateReviewService>();
 
         // Watched Folder / file-system watcher
-        services.AddSingleton<ILog, TraceLog>();
+        services.AddSingleton<ILog, CrashLog>();
         services.AddSingleton<IFileSystemWatcherAdapterFactory, FileSystemWatcherAdapterFactory>();
         services.AddSingleton<IWatchedFolderWatcherFactory, WatchedFolderWatcherFactory>();
         services.AddSingleton<IFolderWatchService, FolderWatchService>();

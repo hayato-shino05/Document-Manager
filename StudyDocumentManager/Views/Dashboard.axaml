@@ -10,11 +10,6 @@
              AutomationProperties.AutomationId="Screen_Dashboard"
              AutomationProperties.AccessibilityView="Control">
 
-    <UserControl.Resources>
-        <conv:DeadlineBrushConverter x:Key="DeadlineBrushConverter"/>
-        <conv:DeadlineTextConverter x:Key="DeadlineTextConverter"/>
-    </UserControl.Resources>
-
     <DockPanel>
 
         <!-- ═══ SEARCH & FILTER BAR ═══ -->
@@ -105,6 +100,16 @@
                         <Image Width="9" Height="9" VerticalAlignment="Center"
                                IsVisible="{Binding !IsAdvancedFilterVisible}"
                                Source="{DynamicResource IconChevronDown}"/>
+                        <Border IsVisible="{Binding HasActiveFilters}"
+                                Background="{DynamicResource AccentBrush}"
+                                CornerRadius="{DynamicResource RadiusSm}"
+                                Padding="5,0" VerticalAlignment="Center">
+                            <TextBlock AutomationProperties.AutomationId="Dashboard_ActiveFilterCount"
+                                       Text="{Binding ActiveFilterCount}"
+                                       FontSize="{DynamicResource FontSizeXs}"
+                                       Foreground="{DynamicResource OnColorPrimaryBrush}"
+                                       VerticalAlignment="Center"/>
+                        </Border>
                     </StackPanel>
                 </Button>
             </Grid>
@@ -597,11 +602,11 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="{loc:Localize Dashboard_ColType}" Binding="{Binding Type, Mode=OneWay}" Width="80"/>
+                                <DataGridTextColumn Header="{loc:Localize Dashboard_ColType}" Binding="{Binding Type, Mode=OneWay}" Width="80" SortMemberPath="Type"/>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColDate}"
-                                    Binding="{Binding CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="100"/>
+                                    Binding="{Binding CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="100" SortMemberPath="CreatedAt"/>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColSize}"
-                                    Binding="{Binding FileSize, Mode=OneWay, StringFormat=\{0:F2\}}" Width="80"/>
+                                    Binding="{Binding FileSize, Mode=OneWay, StringFormat=\{0:F2\}}" Width="80" SortMemberPath="FileSize"/>
                                 <DataGridTemplateColumn Width="40">
                                     <DataGridTemplateColumn.Header>
                                         <Image Source="{DynamicResource IconStar}" Width="13" Height="13" HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -628,14 +633,14 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColDeadline}" Width="100">
+                                <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColDeadline}" Width="100" SortMemberPath="Deadline">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type core:StudyDocument}">
-                                            <Border Background="{Binding Deadline, Converter={StaticResource DeadlineBrushConverter}}"
+                                            <Border Background="{Binding Deadline, Converter={x:Static conv:DeadlineBrushConverter.Instance}}"
                                                     ToolTip.Tip="{Binding Deadline, Converter={x:Static conv:DeadlineStatusConverter.Instance}}"
                                                     CornerRadius="{DynamicResource RadiusXs}" Padding="{DynamicResource PaddingXs}" Margin="1">
                                                 <TextBlock Text="{Binding Deadline, StringFormat=\{0:dd/MM/yyyy\}}"
-                                                           Foreground="{Binding Deadline, Converter={StaticResource DeadlineTextConverter}}"
+                                                           Foreground="{Binding Deadline, Converter={x:Static conv:DeadlineTextConverter.Instance}}"
                                                            VerticalAlignment="Center" HorizontalAlignment="Center"
                                                            FontSize="{DynamicResource FontSizeSm}"/>
                                             </Border>

@@ -20,6 +20,9 @@ public class DocumentRepository : IDocumentRepository, IRecycleBinRepository, IB
 
     public StudyDocument? GetByFilePath(string filePath) => _db.GetDocumentByFilePath(filePath);
 
+    public DocumentPathConflict FindPathConflict(string? filePath, int? excludeDocumentId = null)
+        => _db.FindDocumentPathConflict(filePath, excludeDocumentId);
+
     public IReadOnlyList<StudyDocument> FindActiveByName(string name) => _db.FindActiveDocumentsByName(name);
 
     public List<StudyDocument> Search(string keyword) => _db.SearchDocuments(keyword);

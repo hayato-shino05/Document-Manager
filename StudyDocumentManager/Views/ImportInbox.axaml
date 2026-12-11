@@ -95,16 +95,30 @@
                     AutomationProperties.Name="{loc:Localize ImportInbox_Retry}"
                     Classes="secondary"
                     Command="{Binding RetrySelectedCommand}"
+                    IsEnabled="{Binding HasSelection}"
                     Padding="{DynamicResource PaddingBtnMd}">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Image Source="{DynamicResource IconRefresh}" Width="14" Height="14" VerticalAlignment="Center"/>
                 <TextBlock Text="{loc:Localize ImportInbox_Retry}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
               </StackPanel>
             </Button>
+            <Button AutomationProperties.AutomationId="ImportInbox_ResolveHeld"
+                    AutomationProperties.Name="{loc:Localize ImportInbox_State_Processed}"
+                    Classes="secondary"
+                    Command="{Binding ResolveHeldCommand}"
+                    IsEnabled="{Binding CanResolveHeld}"
+                    MinHeight="{DynamicResource TouchTargetMinHeight}"
+                    Padding="{DynamicResource PaddingBtnMd}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Image Source="{DynamicResource IconCheck}" Width="14" Height="14" VerticalAlignment="Center"/>
+                <TextBlock Text="{loc:Localize ImportInbox_State_Processed}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
             <Button AutomationProperties.AutomationId="ImportInbox_Reveal"
                     AutomationProperties.Name="{loc:Localize ImportInbox_Reveal}"
                     Classes="secondary"
                     Command="{Binding RevealSelectedCommand}"
+                    IsEnabled="{Binding HasSelection}"
                     Padding="{DynamicResource PaddingBtnMd}">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Image Source="{DynamicResource IconOpenFile}" Width="14" Height="14" VerticalAlignment="Center"/>

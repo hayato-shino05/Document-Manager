@@ -10,6 +10,14 @@ public interface IDocumentRepository
     List<StudyDocument> GetAll();
     StudyDocument? GetById(int id);
     StudyDocument? GetByFilePath(string filePath) => null;
+
+    /// <summary>
+    /// Classifies a file path against the partial unique index on
+    /// <c>documents.file_path</c> (active and recycle-bin rows both reserve it).
+    /// Default member keeps existing test doubles valid; DatabaseHelper owns the query.
+    /// </summary>
+    DocumentPathConflict FindPathConflict(string? filePath, int? excludeDocumentId = null)
+        => DocumentPathConflict.Ok;
     IReadOnlyList<StudyDocument> FindActiveByName(string name) => [];
     List<StudyDocument> Search(string keyword);
     List<StudyDocument> Filter(string subject, string type);

@@ -53,11 +53,19 @@ public partial class ImportInboxModel : ModelBase, IDisposable
     partial void OnSelectedStateOptionChanged(StateFilterOption? value) { StateFilter = value?.State; }
     public bool HasItems => Items.Count > 0;
     public bool IsEmpty => Items.Count == 0;
+    public bool HasSelection => SelectedItem != null || SelectedItems.Count > 0;
+    public bool CanResolveHeld => SelectedItem?.State == ImportInboxState.Held;
     public bool CanBulkEdit => SelectedItems.Any(item => item.DocumentId.HasValue) && (!string.IsNullOrWhiteSpace(BulkSubject) || !string.IsNullOrWhiteSpace(BulkType));
+    partial void OnSelectedItemChanged(ImportInboxItem? value)
+    {
+        OnPropertyChanged(nameof(HasSelection));
+        OnPropertyChanged(nameof(CanResolveHeld));
+        ResolveHeldCommand.NotifyCanExecuteChanged();
+    }
     partial void OnBulkTypeChanged(string value) => NotifyBulkEditState();
     partial void OnBulkSubjectChanged(string value) => NotifyBulkEditState();
-    public void AddSelected(ImportInboxItem item) { if (!SelectedItems.Contains(item)) SelectedItems.Add(item); NotifyBulkEditState(); }
-    public void RemoveSelected(ImportInboxItem item) { SelectedItems.Remove(item); NotifyBulkEditState(); }
+    public void AddSelected(ImportInboxItem item) { if (!SelectedItems.Contains(item)) SelectedItems.Add(item); NotifyBulkEditState(); OnPropertyChanged(nameof(HasSelection)); }
+    public void RemoveSelected(ImportInboxItem item) { SelectedItems.Remove(item); NotifyBulkEditState(); OnPropertyChanged(nameof(HasSelection)); }
     private void NotifyBulkEditState() { OnPropertyChanged(nameof(CanBulkEdit)); ApplyBulkMetadataCommand.NotifyCanExecuteChanged(); }
     partial void OnIncludeProcessedChanged(bool value) => Refresh();
     partial void OnStateFilterChanged(ImportInboxState? value) => Refresh();
@@ -106,6 +114,7 @@ public partial class ImportInboxModel : ModelBase, IDisposable
         ErrorMessage = string.Empty;
         OnPropertyChanged(nameof(HasItems));
         OnPropertyChanged(nameof(IsEmpty));
+        OnPropertyChanged(nameof(HasSelection));
     }
 
     [RelayCommand]
@@ -126,12 +135,22 @@ public partial class ImportInboxModel : ModelBase, IDisposable
             }
         }
         Refresh();
+        StatusText = outcome.FailedIds.Count == 0
+            ? string.Format(_loc["BE_Result_AllSuccess"], outcome.Succeeded, outcome.Requested)
+            : string.Format(_loc["BE_Result_Partial"], outcome.Succeeded, outcome.Requested);
     }
 
     [RelayCommand]
     private void RetrySelected()
     {
         if (SelectedItem is null) return;
+        // 処理済みの行は再取り込みしない。成功済みの文書が既に保存されている状態で
+        // 再保存すると重複になるだけなので、Processed を Held へ降格させない。
+        if (SelectedItem.State == ImportInboxState.Processed)
+        {
+            ErrorMessage = _loc["Msg_Error"];
+            return;
+        }
         if (!File.Exists(SelectedItem.SourcePath))
         {
             ErrorMessage = _loc["ImportInbox_SourceMissing"];
@@ -179,8 +198,26 @@ public partial class ImportInboxModel : ModelBase, IDisposable
             SelectedItem.Type = document.Type;
             _repository.Update(SelectedItem);
         }
-        _repository.UpdateState(SelectedItem.Id, state, failureCode);
+        // リポジトリ側の許可表が遷移を拒否した場合は書き込みが行われない。UI にも
+        // 成功したように見せない。Refresh が ErrorMessage を消すため、後に設定する。
+        var transitionRejected = !_repository.UpdateState(SelectedItem.Id, state, failureCode);
         Refresh();
+        if (transitionRejected)
+            ErrorMessage = _loc["Msg_Error"];
+    }
+
+    /// <summary>
+    /// Held（重複）の行を「解決済み」にする。重複先の文書が既に存在するため
+    /// 取り込みは不要、というユーザ判断を記録する唯一の出口。
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanResolveHeld))]
+    private void ResolveHeld()
+    {
+        if (SelectedItem is null) return;
+        var transitionRejected = !_repository.UpdateState(SelectedItem.Id, ImportInboxState.Processed);
+        Refresh();
+        if (transitionRejected)
+            ErrorMessage = _loc["Msg_Error"];
     }
 
     [RelayCommand]

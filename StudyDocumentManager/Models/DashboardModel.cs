@@ -33,6 +33,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     private readonly IPersonalDocumentArchiveService _archiveService;
     private readonly ILocalizationService _loc;
     private readonly IToastService? _toastService;
+    private readonly IUndoService? _undoService;
     private bool _isLoadingData;
     private bool _isApplyingFilters;
     private CancellationTokenSource? _backupCancellation;
@@ -41,7 +42,6 @@ public partial class DashboardModel : ModelBase, IDisposable
     // ═══ Greeting & Personalization ═══
     [ObservableProperty] private string _greetingTitle = string.Empty;
     [ObservableProperty] private string _greetingSubtitle = string.Empty;
-    [ObservableProperty] private ObservableCollection<StudyDocument> _recentQuickAccessDocuments = new();
 
     // ═══ 文書一覧 ═══
     [ObservableProperty]
@@ -49,24 +49,6 @@ public partial class DashboardModel : ModelBase, IDisposable
 
     [ObservableProperty]
     private StudyDocument? _selectedDocument;
-
-    // ——— Preview ——— 
-    public string PreviewIcon => SelectedDocument switch
-    {
-        null => "📄",
-        var d when d.Type is "Image" => "🖼️",
-        var d when d.Type is "Video" => "🎬",
-        var d when d.Type is "Audio" => "🎵",
-        var d when d.Type is "Archive" => "📦",
-        var d when d.Type is "Document" => "📁",
-        _ => "📄"
-    };
-
-    partial void OnSelectedDocumentChanged(StudyDocument? value)
-    {
-        if (_isLoadingData || _isApplyingFilters) return;
-        OnPropertyChanged(nameof(PreviewIcon));
-    }
 
     partial void OnDocumentsChanged(List<StudyDocument> value)
     {
@@ -89,10 +71,6 @@ public partial class DashboardModel : ModelBase, IDisposable
     public bool IsDatabaseEmpty => _allDocuments.Count == 0;
     [ObservableProperty] private bool _hasLoadError;
     [ObservableProperty] private string _stateMessage = string.Empty;
-    [ObservableProperty] private string _lastBackupDisplay = string.Empty;
-    [ObservableProperty] private bool _isBackupStale;
-    [ObservableProperty] private string _lastBackupWarning = string.Empty;
-    [ObservableProperty] private string _backupDirectoryInfo = string.Empty;
     [ObservableProperty] private bool _isBackingUp;
     [ObservableProperty] private bool _isRestoring;
     [ObservableProperty] private int _backupProgress;
@@ -144,6 +122,8 @@ public partial class DashboardModel : ModelBase, IDisposable
             return count;
         }
     }
+
+    public bool HasActiveFilters => ActiveFilterCount > 0;
 
     // ——— Stat card aliases for view binding ——— 
     public int TotalCount => TotalDocuments;
@@ -201,7 +181,8 @@ public partial class DashboardModel : ModelBase, IDisposable
         IBackupService backupService,
         IPersonalDocumentArchiveService archiveService,
         ILocalizationService localizationService,
-        IToastService? toastService = null)
+        IToastService? toastService = null,
+        IUndoService? undoService = null)
     {
         _repository = repository;
         _recycleBinRepo = recycleBinRepo;
@@ -219,6 +200,7 @@ public partial class DashboardModel : ModelBase, IDisposable
         _archiveService = archiveService;
         _loc = localizationService;
         _toastService = toastService;
+        _undoService = undoService;
         BuildStatusOptions();
         _statusText = _loc[_statusKey];
         UpdateGreeting();
@@ -310,7 +292,6 @@ public partial class DashboardModel : ModelBase, IDisposable
             IsEmptyState = docs.Count == 0;
             StateMessage = IsEmptyState ? _loc["Dashboard_EmptyState"] : string.Empty;
             UpdateGreeting();
-            UpdateRecentQuickAccess(docs);
             SetLocalizedStatus("Status_TotalSummary", TotalDocuments, ImportantDocuments, OverdueDocuments);
             NotifyStatPropertiesChanged();
         }
@@ -347,29 +328,15 @@ public partial class DashboardModel : ModelBase, IDisposable
             _ => "Dashboard_GreetingEvening"
         };
 
-        GreetingTitle = _loc[greetingKey];
-        GreetingSubtitle = string.Format(_loc["Dashboard_GreetingSummary"], ImportantDocuments, OverdueDocuments);
-    }
+        // Date-only window matches the SQL semantics used by GetUpcomingDeadlines.
+        var today = DateTime.Today;
+        var upcoming = _allDocuments.Count(d =>
+            d.Deadline.HasValue
+            && d.Deadline.Value.Date >= today
+            && d.Deadline.Value.Date <= today.AddDays(7));
 
-    private void UpdateRecentQuickAccess(List<StudyDocument> allDocs)
-    {
-        RecentQuickAccessDocuments.Clear();
-        try
-        {
-            var recentItems = _recentFileRepo.GetAll().Take(5).ToList();
-            foreach (var item in recentItems)
-            {
-                var doc = allDocs.FirstOrDefault(d => d.Id == item.Id) ?? _repository.GetById(item.Id);
-                if (doc != null && !RecentQuickAccessDocuments.Any(d => d.Id == doc.Id))
-                {
-                    RecentQuickAccessDocuments.Add(doc);
-                }
-            }
-        }
-        catch
-        {
-            // Ignore if recent repository query fails
-        }
+        GreetingTitle = _loc[greetingKey];
+        GreetingSubtitle = string.Format(_loc["Dashboard_GreetingSummary"], ImportantDocuments, upcoming);
     }
 
     private void SetLocalizedStatus(string key, params object[] arguments)
@@ -693,6 +660,7 @@ public partial class DashboardModel : ModelBase, IDisposable
                 : _repository.SearchAdvancedWithNotes(keyword, subject, type, fromDate, toDate, minSize, maxSize, isImportant);
 
         OnPropertyChanged(nameof(ActiveFilterCount));
+        OnPropertyChanged(nameof(HasActiveFilters));
         UpdateVisibleState(results);
     }
 
@@ -740,11 +708,20 @@ public partial class DashboardModel : ModelBase, IDisposable
                 _loc["Action_Delete"], isDanger: true);
             if (!confirmed) return;
 
-            if (!_repository.Delete(SelectedDocument.Id))
+            var documentId = SelectedDocument.Id;
+            if (!_repository.Delete(documentId))
             {
                 await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
                 return;
             }
+
+            _undoService?.Push(new UndoEntry
+            {
+                DescriptionKey = "UN_DeletedDocuments",
+                DescriptionArgs = [1],
+                DeletedIds = [documentId],
+                CreatedAt = DateTime.Now
+            });
 
             LoadData();
         }
@@ -1050,7 +1027,11 @@ public partial class DashboardModel : ModelBase, IDisposable
         {
             await _clipboardService.SetTextAsync(SelectedDocument.Name);
         }
-        catch { }
+        catch (Exception)
+        {
+            // Clipboard access can fail on locked-down desktops; tell the user instead of failing silently.
+            SetLocalizedStatus("Msg_Error");
+        }
     }
 
     [RelayCommand]
@@ -1067,24 +1048,6 @@ public partial class DashboardModel : ModelBase, IDisposable
         if (result == null) return; // cancelled
 
         SelectedDocument.Tags = result.Trim();
-        if (_repository.Update(SelectedDocument))
-            LoadData();
-    }
-
-    [RelayCommand]
-    private async Task QuickEditGhiChuAsync()
-    {
-        if (SelectedDocument == null) return;
-
-        var result = await _dialogService.ShowInputAsync(
-            _loc["Dashboard_QuickEditNotesTitle"],
-            string.Format(_loc["Dashboard_QuickEditNotesLabel"], SelectedDocument.Name),
-            SelectedDocument.Notes ?? "",
-            _loc["Dashboard_QuickEditNotesHint"]);
-
-        if (result == null) return; // cancelled
-
-        SelectedDocument.Notes = result.Trim();
         if (_repository.Update(SelectedDocument))
             LoadData();
     }

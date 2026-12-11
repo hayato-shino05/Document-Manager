@@ -193,7 +193,17 @@ public sealed class ToastService : IToastService
             return;
 
         var window = desktop.MainWindow;
-        if (window?.Content is not Panel rootPanel) return;
+        if (window == null) return;
+
+        // The shell exposes a dedicated overlay host so the toast is not squeezed to
+        // zero width by the DockPanel that owns the main content.
+        if (window.FindControl<StackPanel>("ToastHost") is { } host)
+        {
+            _container = host;
+            return;
+        }
+
+        if (window.Content is not Panel rootPanel) return;
 
         _container = new StackPanel
         {

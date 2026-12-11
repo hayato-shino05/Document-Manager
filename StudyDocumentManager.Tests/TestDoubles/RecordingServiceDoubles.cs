@@ -1,4 +1,5 @@
 using StudyDocumentManager.Core;
+using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
 using StudyDocumentManager.Services;
 
@@ -214,4 +215,56 @@ public sealed class StubLocalizationService(SupportedLanguage initial = Supporte
     public IReadOnlyList<SupportedLanguage> AvailableLanguages { get; } = Enum.GetValues<SupportedLanguage>();
 
     public event EventHandler? LanguageChanged;
+}
+
+/// <summary>
+/// In-memory duplicate detection stub mirroring DuplicateReviewService's
+/// 3-tier engine: exact path, then name+size, then name.
+/// </summary>
+public sealed class StubDuplicateReviewService : IDuplicateReviewService
+{
+    public DuplicateMergePreview? LastPreview { get; private set; }
+
+    public IReadOnlyList<DuplicateReviewGroup> DetectDuplicates(IReadOnlyList<StudyDocument> documents)
+    {
+        var activeDocs = documents.Where(d => !d.IsDeleted).ToList();
+        var groups = new List<DuplicateReviewGroup>();
+        var handledIds = new HashSet<int>();
+
+        groups.AddRange(activeDocs
+            .Where(d => !string.IsNullOrWhiteSpace(d.FilePath))
+            .GroupBy(d => d.FilePath.Trim(), StringComparer.OrdinalIgnoreCase)
+            .Where(g => g.Count() > 1)
+            .Select(g => new DuplicateReviewGroup(
+                GroupKey: $"path:{g.Key}",
+                Reason: DuplicateMatchReason.ExactPath,
+                MatchDescription: $"path:{g.Count()}",
+                Candidates: g.ToList())));
+        foreach (var doc in groups.SelectMany(g => g.Candidates))
+            handledIds.Add(doc.Id);
+
+        groups.AddRange(activeDocs
+            .Where(d => !handledIds.Contains(d.Id) && !string.IsNullOrWhiteSpace(d.Name))
+            .GroupBy(d => d.Name.Trim(), StringComparer.OrdinalIgnoreCase)
+            .Where(g => g.Count() > 1)
+            .Select(g => new DuplicateReviewGroup(
+                GroupKey: $"name:{g.Key}",
+                Reason: DuplicateMatchReason.ExactName,
+                MatchDescription: $"name:{g.Count()}",
+                Candidates: g.ToList())));
+
+        return groups;
+    }
+
+    public DuplicateMergePreview BuildMergePreview(int survivorId, IReadOnlyList<int> duplicateIds)
+    {
+        LastPreview = new DuplicateMergePreview(
+            Survivor: new StudyDocument { Id = survivorId },
+            DocumentsToMerge: [],
+            TransferredNotesCount: 0,
+            MergedTags: [],
+            TransferredCollectionsCount: 0,
+            TransferredRelationsCount: 0);
+        return LastPreview;
+    }
 }

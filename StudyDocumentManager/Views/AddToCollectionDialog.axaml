@@ -174,7 +174,7 @@
                                    AutomationProperties.LiveSetting="Polite"
                                    Text="0"
                                    FontSize="{StaticResource FontSizeSm}" FontWeight="SemiBold"
-                                   Foreground="White"
+                                   Foreground="{StaticResource OnColorPrimaryBrush}"
                                    HorizontalAlignment="Center"/>
                     </Border>
                     <TextBlock Text="{loc:Localize Bulk_Documents}" FontSize="{StaticResource FontSizeMd}"
@@ -185,13 +185,13 @@
   
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8"
                             HorizontalAlignment="Right">
-                    <Button x:Name="ConfirmButton"
+                    <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="ConfirmButton"
                             AutomationProperties.AutomationId="AddToCollection_Confirm"
                             AutomationProperties.Name="{loc:Localize AddToCollection_BtnAdd}"
                             Content="{loc:Localize AddToCollection_BtnAdd}"
                             Classes="primary" Padding="{StaticResource PaddingBtnLg}" FontSize="{StaticResource FontSizeMd}"
                             IsDefault="True" IsEnabled="False"/>
-                    <Button x:Name="CancelButton"
+                    <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="CancelButton"
                             AutomationProperties.AutomationId="AddToCollection_Cancel"
                             AutomationProperties.Name="{loc:Localize AddEdit_BtnCancel}"
                             Content="{loc:Localize AddEdit_BtnCancel}"

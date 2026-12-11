@@ -163,7 +163,7 @@
                             <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,12,0,0">
                                 <StackPanel Spacing="8">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <Button Command="{Binding SaveMetadataCommand}"
+                                        <Button MinHeight="{DynamicResource TouchTargetMinHeight}" Command="{Binding SaveMetadataCommand}"
                                                 Classes="primary" IsEnabled="{Binding HasSelection}"
                                                 automation:AutomationProperties.AutomationId="OfficeWorkspace_Save"
                                                 automation:AutomationProperties.Name="{loc:Localize Action_Save}">
@@ -172,7 +172,7 @@
                                                 <TextBlock Text="{loc:Localize Action_Save}" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Command="{Binding OpenFileCommand}"
+                                        <Button MinHeight="{DynamicResource TouchTargetMinHeight}" Command="{Binding OpenFileCommand}"
                                                 Classes="secondary" IsEnabled="{Binding HasSelection}"
                                                 automation:AutomationProperties.AutomationId="OfficeWorkspace_OpenFile"
                                                 automation:AutomationProperties.Name="{loc:Localize Toolbar_OpenFile}">
@@ -241,11 +241,18 @@
                                     <!-- Confidentiality Level -->
                                     <StackPanel Spacing="4">
                                         <TextBlock Text="{loc:Localize OW_Confidentiality}" FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}"/>
-                                        <ComboBox ItemsSource="{Binding ConfidentialityLevels}"
-                                                  SelectedItem="{Binding EditingConfidentialityLevel, Mode=TwoWay}"
+                                        <ComboBox ItemsSource="{Binding ConfidentialityLevelOptions}"
+                                                  SelectedValueBinding="{Binding Key}"
+                                                  SelectedValue="{Binding EditingConfidentialityLevel, Mode=TwoWay}"
                                                   HorizontalAlignment="Stretch"
                                                   automation:AutomationProperties.AutomationId="OfficeWorkspace_Confidentiality"
-                                                  automation:AutomationProperties.Name="{loc:Localize OW_Confidentiality}"/>
+                                                  automation:AutomationProperties.Name="{loc:Localize OW_Confidentiality}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:FilterOption">
+                                                    <TextBlock Text="{Binding Label}"/>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
                                     </StackPanel>
 
                                     <!-- Reminder Configuration -->

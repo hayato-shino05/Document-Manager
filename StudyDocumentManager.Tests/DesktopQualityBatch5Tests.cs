@@ -20,7 +20,7 @@ public sealed class DesktopQualityBatch5Tests
         var xaml = File.ReadAllText(Path.Combine("..", "..", "..", "..", "StudyDocumentManager", "Views", "MainWindow.axaml"));
 
         Assert.Contains("Gesture=\"Ctrl+N\"", xaml);
-        Assert.Contains("Gesture=\"Ctrl+Z\"", xaml);
+        Assert.DoesNotContain("Gesture=\"Ctrl+Z\"", xaml); // Ctrl+Z is handled in MainWindow.OnKeyDown with a text-input guard
         Assert.Contains("Gesture=\"Ctrl+Shift+I\"", xaml);
         Assert.Contains("Gesture=\"Ctrl+Shift+R\"", xaml);
         Assert.Contains("Gesture=\"Ctrl+D\"", xaml);

@@ -10,31 +10,37 @@ public sealed class AnalyticsService : IAnalyticsService
     private const string CapturePath = "/api/events";
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
 
-    private static readonly HashSet<string> AllowedEventNames = new(StringComparer.Ordinal)
+    internal static readonly HashSet<string> AllowedEventNames = new(StringComparer.Ordinal)
     {
         "app_opened",
         "session_started",
-        "app_closed",
-        "document_added",
-        "document_opened",
-        "batch_import_completed",
-        "export_completed",
-        "app_updated"
+        "batch_import_completed"
     };
 
     private readonly HttpClient _httpClient;
     private readonly IInstallationIdentityService _installationIdentityService;
     private readonly IPlatformInfo _platformInfo;
+    private readonly ILog? _log;
+    private int _failedCaptureCount;
 
     public AnalyticsService(
         HttpClient httpClient,
         IInstallationIdentityService installationIdentityService,
-        IPlatformInfo platformInfo)
+        IPlatformInfo platformInfo,
+        ILog? log = null)
     {
         _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
         _installationIdentityService = installationIdentityService ?? throw new ArgumentNullException(nameof(installationIdentityService));
         _platformInfo = platformInfo ?? throw new ArgumentNullException(nameof(platformInfo));
+        _log = log;
     }
+
+    /// <summary>
+    /// Number of captures that did not complete successfully. Telemetry failures stay
+    /// invisible to the user by design, so this counter is the only local evidence
+    /// that the pipeline is broken (SYS-11).
+    /// </summary>
+    public int FailedCaptureCount => Volatile.Read(ref _failedCaptureCount);
 
     public async Task CaptureAsync(string eventName, CancellationToken cancellationToken = default)
     {
@@ -59,26 +65,35 @@ public sealed class AnalyticsService : IAnalyticsService
                 CapturePath,
                 analyticsEvent,
                 requestCancellationTokenSource.Token).ConfigureAwait(false);
+
+            if (!response.IsSuccessStatusCode)
+                RecordFailure(eventName, $"endpoint returned {(int)response.StatusCode} {response.StatusCode}");
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            return;
+            RecordFailure(eventName, "request timed out");
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
-            return;
+            RecordFailure(eventName, $"transport failure: {ex.GetType().Name}");
         }
-        catch (InvalidOperationException)
+        catch (InvalidOperationException ex)
         {
-            return;
+            RecordFailure(eventName, $"invalid operation: {ex.GetType().Name}");
         }
-        catch (IOException)
+        catch (IOException ex)
         {
-            return;
+            RecordFailure(eventName, $"I/O failure: {ex.GetType().Name}");
         }
         catch (Exception) when (!cancellationToken.IsCancellationRequested)
         {
-            return;
+            RecordFailure(eventName, "unexpected failure");
         }
+    }
+
+    private void RecordFailure(string eventName, string reason)
+    {
+        Interlocked.Increment(ref _failedCaptureCount);
+        _log?.Warning($"Analytics capture failed. Event={eventName}; Reason={reason}");
     }
 }

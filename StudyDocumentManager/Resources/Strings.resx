@@ -152,6 +152,12 @@
   <data name="Note_ConfirmDiscard" xml:space="preserve"><value>保存していない変更を破棄しますか？</value></data>
   <data name="Note_Discard" xml:space="preserve"><value>破棄する</value></data>
   <data name="Note_DeleteSuccess" xml:space="preserve"><value>メモを削除しました</value></data>
+  <data name="Note_Type_general" xml:space="preserve"><value>一般</value></data>
+  <data name="Note_Type_summary" xml:space="preserve"><value>要約</value></data>
+  <data name="Note_Type_action" xml:space="preserve"><value>アクション</value></data>
+  <data name="Note_Type_quote" xml:space="preserve"><value>引用</value></data>
+  <data name="Note_Type_lecture" xml:space="preserve"><value>講義</value></data>
+  <data name="Note_Type_meeting" xml:space="preserve"><value>会議</value></data>
 
   <!-- RecentFiles -->
   <data name="Recent_ConfirmClear" xml:space="preserve"><value>閲覧履歴をすべて削除しますか？</value></data>
@@ -653,7 +659,7 @@
   <data name="RelatedDocs_EmptyState" xml:space="preserve"><value>関連文書がありません</value></data>
 
   <!-- TreeMap View -->
-  <data name="TreeMap_Title" xml:space="preserve"><value>ツリーマップ</value></data>
+  <data name="TreeMap_Title" xml:space="preserve"><value>文書構成マップ</value></data>
 
   <!-- AddEdit View -->
   <data name="AddEdit_LblName" xml:space="preserve"><value>文書名:</value></data>
@@ -1093,6 +1099,49 @@
   <data name="AffectedPreview_Items" xml:space="preserve"><value>対象項目一覧</value></data>
   <data name="OW_FilterExpiry" xml:space="preserve"><value>期限フィルター</value></data>
   <data name="OW_FilterConfidentiality" xml:space="preserve"><value>機密区分フィルター</value></data>
+  <data name="Common_NoData" xml:space="preserve"><value>データがありません</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>エラー</value></data>
+  <data name="Error_SaveFailed" xml:space="preserve"><value>保存に失敗しました。</value></data>
+  <data name="DuplicateDetection_Merge" xml:space="preserve"><value>統合</value></data>
+  <data name="BulkDelete_SelectedCount" xml:space="preserve"><value>{0}件選択中</value></data>
+  <data name="Message_SavedSuccessfully" xml:space="preserve"><value>保存しました。</value></data>
+  <data name="DuplicateReview_MatchReason" xml:space="preserve"><value>判定理由: {0}</value></data>
+  <data name="DuplicateReview_Instruction" xml:space="preserve"><value>残す文書（代表レコード）を1つ選択してください。統合対象のタグ・コレクション・個人メモ・関連文書は代表レコードへ引き継がれ、元文書は安全にゴミ箱へ移動します。</value></data>
+  <data name="DuplicateReview_Reversibility" xml:space="preserve"><value>※ 統合された文書は自動削除されず、ゴミ箱（Recycle Bin）または Undo から復元可能です。</value></data>
+  <data name="DuplicateReview_NotSet" xml:space="preserve"><value>(未設定)</value></data>
+  <data name="DuplicateReview_NoTags" xml:space="preserve"><value>(なし)</value></data>
+  <data name="DuplicateReview_ModifiedOn" xml:space="preserve"><value>更新日: {0}</value></data>
+  <data name="DuplicateReview_CreatedOn" xml:space="preserve"><value>登録日: {0}</value></data>
+  <data name="DuplicateReview_SizeAndDate" xml:space="preserve"><value>サイズ: {0} | {1}</value></data>
+  <data name="Duplicate_Match_ExactPath" xml:space="preserve"><value>ファイルパス完全一致 ({0} 件)</value></data>
+  <data name="Duplicate_Match_SameNameAndSize" xml:space="preserve"><value>文書名およびファイルサイズ一致 ({0} 件)</value></data>
+  <data name="Duplicate_Match_ExactName" xml:space="preserve"><value>文書名完全一致 ({0} 件)</value></data>
+  <!-- Onboarding shortcuts cheatsheet: keycap labels (key names stay identical in all locales) -->
+  <data name="Onboarding_Key_F1" xml:space="preserve"><value>F1</value></data>
+  <data name="Onboarding_Key_AltLeft" xml:space="preserve"><value>Alt + Left</value></data>
+  <data name="Onboarding_Key_F5CtrlR" xml:space="preserve"><value>F5 / Ctrl + R</value></data>
+  <data name="Onboarding_Key_CtrlZ" xml:space="preserve"><value>Ctrl + Z</value></data>
+  <data name="Onboarding_Key_Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="Onboarding_Key_Space" xml:space="preserve"><value>Space</value></data>
+  <data name="Onboarding_Key_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Onboarding_Key_CtrlN" xml:space="preserve"><value>Ctrl + N</value></data>
+  <data name="Onboarding_Key_CtrlShiftI" xml:space="preserve"><value>Ctrl + Shift + I</value></data>
+  <data name="Onboarding_Key_CtrlS" xml:space="preserve"><value>Ctrl + S</value></data>
+  <data name="Onboarding_Key_CtrlF" xml:space="preserve"><value>Ctrl + F</value></data>
+  <data name="Onboarding_Key_CtrlShiftC" xml:space="preserve"><value>Ctrl + Shift + C</value></data>
+  <data name="Onboarding_Key_CtrlShiftL" xml:space="preserve"><value>Ctrl + Shift + L</value></data>
+  <data name="Onboarding_Key_CtrlShiftR" xml:space="preserve"><value>Ctrl + Shift + R</value></data>
+  <data name="Onboarding_Key_CtrlD" xml:space="preserve"><value>Ctrl + D</value></data>
+  <data name="Onboarding_Key_CtrlH" xml:space="preserve"><value>Ctrl + H</value></data>
+  <data name="DuplicateReview_RadioLabel" xml:space="preserve"><value>ID: {0} - {1}</value></data>
+  <data name="DuplicateReview_FileSize" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>保存（文書編集画面のみ）</value></data>
+  <data name="AddEdit_DiscardTitle" xml:space="preserve"><value>未保存の変更</value></data>
+  <data name="Toast_ActionRestored" xml:space="preserve"><value>復元しました</value></data>
+  <data name="RC_ErrorRestoreRollbackFailed" xml:space="preserve"><value>復元に失敗し、元のデータベースへの切り戻しにも失敗しました。バックアップから手動で復元してください。</value></data>
+  <data name="AddEdit_PathDuplicateActive" xml:space="preserve"><value>同じファイルパスを持つ文書が既に存在します。</value></data>
+  <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>同じファイルパスの文書がごみ箱にあります。</value></data>
+  <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>※ マージした文書はゴミ箱から復元できます。コレクション・メモ・関連文書の引き継ぎは「元に戻す」でのみ復元されます。</value></data>
 </root>
 
 

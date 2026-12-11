@@ -6,6 +6,7 @@ using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
 using StudyDocumentManager.Models;
 using StudyDocumentManager.Services;
+using StudyDocumentManager.Tests.TestDoubles;
 using Xunit;
 
 namespace StudyDocumentManager.Tests;
@@ -40,7 +41,7 @@ public class DesktopQualityBatch2Tests
         var repo = new EmptyTestDocumentRepository();
         var loc = new CountingLocalizationService();
         var dialog = new TestDialogService();
-        var model = new DuplicateDetectionModel(repo, dialog, loc);
+        var model = new DuplicateDetectionModel(repo, dialog, loc, null, null, null, new StubDuplicateReviewService());
 
         Assert.True(model.IsInitialState);
         Assert.False(model.IsCleanState);
@@ -60,7 +61,7 @@ public class DesktopQualityBatch2Tests
         var repo = new ThrowingTestDocumentRepository();
         var loc = new CountingLocalizationService();
         var dialog = new TestDialogService();
-        var model = new DuplicateDetectionModel(repo, dialog, loc);
+        var model = new DuplicateDetectionModel(repo, dialog, loc, null, null, null, new StubDuplicateReviewService());
 
         await model.ScanDuplicatesCommand.ExecuteAsync(null);
 

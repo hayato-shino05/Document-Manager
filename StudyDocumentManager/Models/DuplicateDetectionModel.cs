@@ -15,7 +15,7 @@ public partial class DuplicateDetectionModel : ModelBase
     private readonly IProcessLauncherService? _processLauncher;
     private readonly IUndoRepository? _undoRepository;
     private readonly IUndoService? _undo;
-    private readonly IDuplicateReviewService? _duplicateReviewService;
+    private readonly IDuplicateReviewService _duplicateReviewService;
 
     [ObservableProperty] private ObservableCollection<DuplicateGroup> _duplicateGroups = new();
     [ObservableProperty] private bool _isScanning;
@@ -37,7 +37,11 @@ public partial class DuplicateDetectionModel : ModelBase
         _processLauncher = processLauncher;
         _undoRepository = undoRepository;
         _undo = undo;
-        _duplicateReviewService = duplicateReviewService;
+        // DI always registers IDuplicateReviewService (App.axaml.cs); the optional
+        // parameter stays for older test constructors. A null service here would
+        // mean a silent scan, so fail fast instead of keeping a second engine.
+        _duplicateReviewService = duplicateReviewService
+            ?? throw new InvalidOperationException("IDuplicateReviewService is required for duplicate scanning.");
         _loc.LanguageChanged += (_, _) => OnPropertyChanged(nameof(CleanSummaryText));
     }
 
@@ -60,41 +64,20 @@ public partial class DuplicateDetectionModel : ModelBase
         try
         {
             var docs = _repository.GetAll();
-            if (_duplicateReviewService != null)
+            var reviewGroups = _duplicateReviewService.DetectDuplicates(docs);
+            foreach (var group in reviewGroups)
             {
-                var reviewGroups = _duplicateReviewService.DetectDuplicates(docs);
-                foreach (var group in reviewGroups)
-                {
-                    var displayName = !string.IsNullOrWhiteSpace(group.Candidates[0].Name)
-                        ? group.Candidates[0].Name
-                        : System.IO.Path.GetFileName(group.Candidates[0].FilePath);
+                var displayName = !string.IsNullOrWhiteSpace(group.Candidates[0].Name)
+                    ? group.Candidates[0].Name
+                    : System.IO.Path.GetFileName(group.Candidates[0].FilePath);
 
-                    DuplicateGroups.Add(new DuplicateGroup
-                    {
-                        GroupName = displayName,
-                        Documents = new ObservableCollection<StudyDocument>(group.Candidates),
-                        Count = group.Candidates.Count,
-                        MatchInfo = group.MatchDescription
-                    });
-                }
-            }
-            else
-            {
-                var groups = docs
-                    .GroupBy(d => d.Name.Trim(), StringComparer.OrdinalIgnoreCase)
-                    .Where(g => g.Count() > 1)
-                    .ToList();
-
-                foreach (var group in groups)
+                DuplicateGroups.Add(new DuplicateGroup
                 {
-                    DuplicateGroups.Add(new DuplicateGroup
-                    {
-                        GroupName = group.First().Name,
-                        Documents = new ObservableCollection<StudyDocument>(group.ToList()),
-                        Count = group.Count(),
-                        MatchInfo = string.Format(_loc["Duplicate_MatchInfo"], group.Count())
-                    });
-                }
+                    GroupName = displayName,
+                    Documents = new ObservableCollection<StudyDocument>(group.Candidates),
+                    Count = group.Candidates.Count,
+                    MatchInfo = group.MatchDescription
+                });
             }
 
             TotalGroups = DuplicateGroups.Count;

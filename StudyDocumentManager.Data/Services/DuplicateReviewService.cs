@@ -12,10 +12,12 @@ namespace StudyDocumentManager.Data.Services;
 public class DuplicateReviewService : IDuplicateReviewService
 {
     private readonly DatabaseHelper _db;
+    private readonly ILocalizationService? _loc;
 
-    public DuplicateReviewService(DatabaseHelper db)
+    public DuplicateReviewService(DatabaseHelper db, ILocalizationService? loc = null)
     {
         _db = db;
+        _loc = loc;
     }
 
     /// <summary>
@@ -40,7 +42,7 @@ public class DuplicateReviewService : IDuplicateReviewService
             groups.Add(new DuplicateReviewGroup(
                 GroupKey: $"path:{g.Key}",
                 Reason: DuplicateMatchReason.ExactPath,
-                MatchDescription: $"ファイルパス完全一致 ({candidates.Count} 件)",
+                MatchDescription: Describe("Duplicate_Match_ExactPath", candidates.Count),
                 Candidates: candidates));
             foreach (var doc in candidates)
                 handledIds.Add(doc.Id);
@@ -59,7 +61,7 @@ public class DuplicateReviewService : IDuplicateReviewService
             groups.Add(new DuplicateReviewGroup(
                 GroupKey: $"namesize:{g.Key}",
                 Reason: DuplicateMatchReason.SameNameAndSize,
-                MatchDescription: $"文書名およびファイルサイズ一致 ({candidates.Count} 件)",
+                MatchDescription: Describe("Duplicate_Match_SameNameAndSize", candidates.Count),
                 Candidates: candidates));
             foreach (var doc in candidates)
                 handledIds.Add(doc.Id);
@@ -78,7 +80,7 @@ public class DuplicateReviewService : IDuplicateReviewService
             groups.Add(new DuplicateReviewGroup(
                 GroupKey: $"name:{g.Key}",
                 Reason: DuplicateMatchReason.ExactName,
-                MatchDescription: $"文書名完全一致 ({candidates.Count} 件)",
+                MatchDescription: Describe("Duplicate_Match_ExactName", candidates.Count),
                 Candidates: candidates));
             foreach (var doc in candidates)
                 handledIds.Add(doc.Id);
@@ -86,6 +88,9 @@ public class DuplicateReviewService : IDuplicateReviewService
 
         return groups;
     }
+
+    private string Describe(string key, int count)
+        => _loc == null ? string.Empty : string.Format(_loc[key], count);
 
     /// <summary>
     /// 代表文書と統合対象文書から影響範囲プレビューを生成する。

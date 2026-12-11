@@ -44,7 +44,7 @@
                             <TextBlock Text="{loc:Localize Bulk_BtnDeselectAll}" FontSize="{DynamicResource FontSizeSm}"/>
                         </StackPanel>
                     </Button>
-                    <Button Classes="primary" AutomationProperties.AutomationId="RecycleBin_Restore"
+                    <Button MinHeight="{DynamicResource TouchTargetMinHeight}" Classes="primary" AutomationProperties.AutomationId="RecycleBin_Restore"
                             AutomationProperties.Name="{loc:Localize RecycleBin_BtnRestore}"
                             Command="{Binding RestoreCommand}" IsEnabled="{Binding HasSelection}"
                             Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
@@ -53,7 +53,7 @@
                             <TextBlock Text="{loc:Localize RecycleBin_BtnRestore}" FontSize="{DynamicResource FontSizeMd}"/>
                         </StackPanel>
                     </Button>
-                    <Button Classes="danger" AutomationProperties.AutomationId="RecycleBin_PermanentDelete"
+                    <Button MinHeight="{DynamicResource TouchTargetMinHeight}" Classes="danger" AutomationProperties.AutomationId="RecycleBin_PermanentDelete"
                             AutomationProperties.Name="{loc:Localize RecycleBin_BtnPermanentDelete}"
                             Command="{Binding PermanentDeleteCommand}" IsEnabled="{Binding HasSelection}"
                             Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
@@ -62,7 +62,7 @@
                             <TextBlock Text="{loc:Localize RecycleBin_BtnPermanentDelete}" FontSize="{DynamicResource FontSizeMd}"/>
                         </StackPanel>
                     </Button>
-                    <Button Classes="danger" AutomationProperties.AutomationId="RecycleBin_EmptyTrash"
+                    <Button MinHeight="{DynamicResource TouchTargetMinHeight}" Classes="danger" AutomationProperties.AutomationId="RecycleBin_EmptyTrash"
                             AutomationProperties.Name="{loc:Localize RecycleBin_BtnEmptyTrash}"
                             Command="{Binding EmptyTrashCommand}" IsEnabled="{Binding HasDeletedDocuments}"
                             Padding="{DynamicResource PaddingBtnMd}">
@@ -102,7 +102,7 @@
                             </DataGridTemplateColumn>
                             <DataGridTextColumn Header="{loc:Localize RecycleBin_ColSubject}" Binding="{Binding Document.Subject, Mode=OneWay}" Width="110" MinWidth="90" SortMemberPath="Document.Subject"/>
                             <DataGridTextColumn Header="{loc:Localize RecycleBin_ColType}" Binding="{Binding Document.Type, Mode=OneWay}" Width="80" MinWidth="70" SortMemberPath="Document.Type"/>
-                            <DataGridTextColumn Header="{loc:Localize RecycleBin_ColDate}" Binding="{Binding Document.CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="95" MinWidth="85"/>
+                            <DataGridTextColumn Header="{loc:Localize RecycleBin_ColDate}" Binding="{Binding Document.CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="115" MinWidth="105"/>
                         </DataGrid.Columns>
                     </DataGrid>
 

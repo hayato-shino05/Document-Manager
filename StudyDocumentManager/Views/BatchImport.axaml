@@ -97,7 +97,8 @@
                        HorizontalAlignment="Right" Margin="0,12,0,0">
                 <Button Classes="secondary" AutomationProperties.AutomationId="BatchImport_SelectAll"
                         AutomationProperties.Name="{loc:Localize Bulk_BtnSelectAll}"
-                        Command="{Binding SelectAllCommand}" Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
+                        Command="{Binding SelectAllCommand}" IsEnabled="{Binding HasFiles}"
+                        Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
                     <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                         <Image Source="{DynamicResource IconCheckNeutral}" Width="14" Height="14" VerticalAlignment="Center"/>
                         <TextBlock Text="{loc:Localize Bulk_BtnSelectAll}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
@@ -105,7 +106,8 @@
                 </Button>
                 <Button Classes="secondary" AutomationProperties.AutomationId="BatchImport_DeselectAll"
                         AutomationProperties.Name="{loc:Localize Bulk_BtnDeselectAll}"
-                        Command="{Binding DeselectAllCommand}" Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
+                        Command="{Binding DeselectAllCommand}" IsEnabled="{Binding HasFiles}"
+                        Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <Image Source="{DynamicResource IconClose}" Width="14" Height="14"/>
                         <TextBlock Text="{loc:Localize Bulk_BtnDeselectAll}" FontSize="{DynamicResource FontSizeSm}"/>
@@ -118,19 +120,19 @@
                         IsEnabled="{Binding !IsImporting}" Margin="0,0,8,0">
                     <TextBlock Text="{loc:Localize BatchImport_BtnRetryFailed}" FontSize="{DynamicResource FontSizeSm}"/>
                 </Button>
-                <Button Classes="primary" AutomationProperties.AutomationId="BatchImport_Import"
+                <Button MinHeight="{DynamicResource TouchTargetMinHeight}" Classes="primary" AutomationProperties.AutomationId="BatchImport_Import"
                         AutomationProperties.Name="{loc:Localize BatchImport_BtnImport}"
                         Command="{Binding ImportCommand}" Padding="{DynamicResource PaddingBtnLg}"
-                        IsEnabled="{Binding !IsImporting}" Margin="0,0,8,0">
+                        IsEnabled="{Binding CanImport}" Margin="0,0,8,0">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                         <Image Source="{DynamicResource IconImportWhite}" Width="16" Height="16"/>
                         <TextBlock Text="{loc:Localize BatchImport_BtnImport}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"/>
                     </StackPanel>
                 </Button>
-                <Button Classes="secondary" AutomationProperties.AutomationId="BatchImport_Cancel"
-                        AutomationProperties.Name="{loc:Localize AddEdit_BtnCancel}"
+                <Button MinHeight="{DynamicResource TouchTargetMinHeight}" Classes="secondary" AutomationProperties.AutomationId="BatchImport_Cancel"
+                        AutomationProperties.Name="{Binding CancelButtonText}"
                         Command="{Binding CancelCommand}" Padding="{DynamicResource PaddingMd}">
-                        <TextBlock Text="{loc:Localize AddEdit_BtnCancel}" FontSize="{DynamicResource FontSizeMd}"/>
+                        <TextBlock Text="{Binding CancelButtonText}" FontSize="{DynamicResource FontSizeMd}"/>
                 </Button>
             </WrapPanel>
 

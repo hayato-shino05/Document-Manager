@@ -29,19 +29,22 @@ public class DesktopQualityBatch1Tests
     }
 
     [Fact]
-    public void MainWindow_MenuFile_HasHotKeysMatchingInputGestures()
+    public void MainWindow_MenuFile_HasInputGesturesWithoutWindowHotKeys()
     {
         var mainWindow = File.ReadAllText(
             GetSourceFilePath("StudyDocumentManager", "Views", "MainWindow.axaml"));
 
-        Assert.Contains("InputGesture=\"Ctrl+N\" HotKey=\"Ctrl+N\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+O\" HotKey=\"Ctrl+O\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+U\" HotKey=\"Ctrl+U\"", mainWindow);
-        Assert.Contains("InputGesture=\"Delete\" HotKey=\"Delete\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+E\" HotKey=\"Ctrl+E\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+Shift+I\" HotKey=\"Ctrl+Shift+I\"", mainWindow);
-        Assert.Contains("InputGesture=\"F5\" HotKey=\"F5\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+M\" HotKey=\"Ctrl+M\"", mainWindow);
+        // MenuItem.HotKey would register a window-level KeyBinding that swallows Delete/Ctrl+Z
+        // before focused text editors receive them, so gestures live only on the menu items.
+        Assert.Contains("InputGesture=\"Ctrl+N\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+O\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+U\"", mainWindow);
+        Assert.Contains("InputGesture=\"Delete\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+E\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+Shift+I\"", mainWindow);
+        Assert.Contains("InputGesture=\"F5\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+M\"", mainWindow);
+        Assert.DoesNotContain("HotKey=", mainWindow);
     }
 
     [Fact]

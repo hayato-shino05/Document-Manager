@@ -15,8 +15,21 @@ public sealed class WatchedFolder : INotifyPropertyChanged
     public string FolderPath { get; set; } = string.Empty;
     public bool Enabled { get; set; } = true;
     public bool IncludeSubdirectories { get; set; }
-    public DateTime? LastScanAt { get; set; }
     public DateTime CreatedAt { get; set; }
+
+    // スキャン完了時刻はバインド済みの一覧に表示されるため、DB 書き込みだけでなく
+    // エンティティの変更通知も必要（画面を開いたまま値が更新される）。
+    private DateTime? _lastScanAt;
+    public DateTime? LastScanAt
+    {
+        get => _lastScanAt;
+        set
+        {
+            if (_lastScanAt == value) return;
+            _lastScanAt = value;
+            OnPropertyChanged();
+        }
+    }
 
     // Transient runtime state (not persisted). Observable so the UI updates
     // when the model changes status/error after the item is already bound.

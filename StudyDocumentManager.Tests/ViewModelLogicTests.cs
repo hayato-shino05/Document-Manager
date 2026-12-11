@@ -415,8 +415,6 @@ public class DashboardFlowTests : DatabaseTestBase
             model.SelectedDocument = document;
             await model.QuickEditTagsCommand.ExecuteAsync(null);
             model.SelectedDocument = document;
-            await model.QuickEditGhiChuCommand.ExecuteAsync(null);
-            model.SelectedDocument = document;
             await model.ToggleImportantCommand.ExecuteAsync(null);
         }
         finally
@@ -429,7 +427,6 @@ public class DashboardFlowTests : DatabaseTestBase
         Assert.Equal(["addedit", "personal-note", "related-docs"], navigation.Routes);
         Assert.Equal("Physics", document.Subject);
         Assert.Equal("updated value", document.Tags);
-        Assert.Equal("updated value", document.Notes);
         Assert.True(document.IsImportant);
     }
 }
@@ -1559,39 +1556,6 @@ public class ActiveFilterCountLogicTests
         if (isImportantOnly) count++;
         return count;
     }
-}
-
-// ═══════════════════════════════════════════════════════════════
-// UX Flow: PreviewIcon logic (CategoryTreeItem, PreviewIcon)
-// ═══════════════════════════════════════════════════════════════
-public class PreviewIconLogicTests
-{
-    [Theory]
-    [InlineData(null, "📄")]
-    [InlineData("Image", "🖼️")]
-    [InlineData("Video", "🎬")]
-    [InlineData("Audio", "🎵")]
-    [InlineData("Archive", "📦")]
-    [InlineData("Document", "📝")]
-    [InlineData("PDF", "📄")]
-    [InlineData("Word", "📄")]
-    public void PreviewIcon_VariousTypes_CorrectIcon(string? type, string expectedIcon)
-    {
-        StudyDocument? doc = type == null ? null : new StudyDocument { Type = type };
-        var icon = GetPreviewIcon(doc);
-        Assert.Equal(expectedIcon, icon);
-    }
-
-    private static string GetPreviewIcon(StudyDocument? doc) => doc switch
-    {
-        null => "📄",
-        var d when d.Type is "Image" => "🖼️",
-        var d when d.Type is "Video" => "🎬",
-        var d when d.Type is "Audio" => "🎵",
-        var d when d.Type is "Archive" => "📦",
-        var d when d.Type is "Document" => "📝",
-        _ => "📄"
-    };
 }
 
 // ═══════════════════════════════════════════════════════════════

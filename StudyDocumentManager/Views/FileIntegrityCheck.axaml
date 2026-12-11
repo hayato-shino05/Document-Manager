@@ -34,6 +34,14 @@
                         <TextBlock Text="{loc:Localize FileIntegrity_BtnRetryMissing}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                     </Button>
                     <Button Classes="secondary"
+                            AutomationProperties.AutomationId="FileIntegrity_RemoveMissing"
+                            AutomationProperties.Name="{loc:Localize FileIntegrity_BtnRemoveAll}"
+                            Command="{Binding RemoveMissingCommand}"
+                            IsVisible="{Binding Results.Count}"
+                            IsEnabled="{Binding !IsChecking}">
+                        <TextBlock Text="{loc:Localize FileIntegrity_BtnRemoveAll}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
+                    </Button>
+                    <Button Classes="secondary"
                             AutomationProperties.AutomationId="FileIntegrity_Cancel"
                             AutomationProperties.Name="{loc:Localize FileIntegrity_BtnCancel}"
                             Command="{Binding CancelCheckCommand}"

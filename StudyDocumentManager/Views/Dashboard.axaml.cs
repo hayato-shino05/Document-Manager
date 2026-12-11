@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using Avalonia.Controls;
-using Avalonia.Threading;
 using StudyDocumentManager.Models;
 
 namespace StudyDocumentManager.Views;
@@ -88,24 +87,13 @@ public partial class Dashboard : UserControl
             };
         }
 
-        // Use AttachedToVisualTree — fires AFTER the control is added to visual tree
-        // but BEFORE layout. We then post with Loaded priority to run after layout.
-        AttachedToVisualTree += (s, e) =>
+        // Loaded fires after layout, so initializing here avoids the DataGrid layout loop that
+        // previously caused StackOverflowException. A guard keeps it to a single initialization.
+        Loaded += (_, _) =>
         {
             if (_initialized) return;
             _initialized = true;
-
-            // Use a timer to absolutely guarantee we run AFTER initial layout
-            var timer = new System.Timers.Timer(100);
-            timer.AutoReset = false;
-            timer.Elapsed += (_, _) =>
-            {
-                Dispatcher.UIThread.InvokeAsync(() =>
-                {
-                    InitializeData(dgv, cboSubject, cboType, cboStatus);
-                });
-            };
-            timer.Start();
+            InitializeData(dgv, cboSubject, cboType, cboStatus);
         };
     }
 

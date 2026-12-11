@@ -9,8 +9,6 @@ public enum DuplicateMatchReason
     ExactName,
     /// <summary>ファイルパスが完全一致</summary>
     ExactPath,
-    /// <summary>文書名および文書タイプが一致</summary>
-    SameNameAndType,
     /// <summary>文書名およびファイルサイズが一致</summary>
     SameNameAndSize
 }

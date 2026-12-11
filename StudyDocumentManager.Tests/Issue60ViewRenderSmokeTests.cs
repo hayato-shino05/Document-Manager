@@ -122,7 +122,8 @@ public sealed class Issue60ViewRenderSmokeTests
             new FakeScanRepository(docs),
             s.GetRequiredService<IDialogService>(),
             s.GetRequiredService<ILocalizationService>(),
-            s.GetRequiredService<IProcessLauncherService>());
+            s.GetRequiredService<IProcessLauncherService>(),
+            duplicateReviewService: s.GetRequiredService<IDuplicateReviewService>());
         var view = new DuplicateDetection { DataContext = model };
         var window = new Window { Content = view };
         window.Show();

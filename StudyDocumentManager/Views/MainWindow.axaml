@@ -22,19 +22,19 @@
 
     <Window.KeyBindings>
         <KeyBinding Gesture="Ctrl+N" Command="{Binding NavigateCommand}" CommandParameter="add"/>
-        <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoLastCommand}"/>
-        <KeyBinding Gesture="Ctrl+Shift+I" Command="{Binding NavigateCommand}" CommandParameter="batch_import"/>
-        <KeyBinding Gesture="Ctrl+Shift+R" Command="{Binding NavigateCommand}" CommandParameter="recycle_bin"/>
-        <KeyBinding Gesture="Ctrl+D" Command="{Binding NavigateCommand}" CommandParameter="duplicate_detection"/>
-        <KeyBinding Gesture="Ctrl+H" Command="{Binding NavigateCommand}" CommandParameter="file_integrity"/>
-        <KeyBinding Gesture="Ctrl+Shift+C" Command="{Binding NavigateCommand}" CommandParameter="category_management"/>
-        <KeyBinding Gesture="Ctrl+Shift+L" Command="{Binding NavigateCommand}" CommandParameter="collection_management"/>
+        <KeyBinding Gesture="Ctrl+Shift+I" Command="{Binding ImportArchiveCommand}"/>
+        <KeyBinding Gesture="Ctrl+Shift+R" Command="{Binding NavigateCommand}" CommandParameter="recycle"/>
+        <KeyBinding Gesture="Ctrl+D" Command="{Binding NavigateCommand}" CommandParameter="duplicates"/>
+        <KeyBinding Gesture="Ctrl+H" Command="{Binding NavigateCommand}" CommandParameter="integrity"/>
+        <KeyBinding Gesture="Ctrl+Shift+C" Command="{Binding NavigateCommand}" CommandParameter="categories"/>
+        <KeyBinding Gesture="Ctrl+Shift+L" Command="{Binding NavigateCommand}" CommandParameter="collections"/>
         <KeyBinding Gesture="Alt+Left" Command="{Binding GoBackCommand}"/>
         <KeyBinding Gesture="F1" Command="{Binding ShowHelpCommand}"/>
         <KeyBinding Gesture="F5" Command="{Binding RefreshCommand}"/>
         <KeyBinding Gesture="Ctrl+R" Command="{Binding RefreshCommand}"/>
     </Window.KeyBindings>
 
+    <Grid>
     <DockPanel>
 
         <!-- ═══ MENU BAR ═══ -->
@@ -85,15 +85,15 @@
                 <Menu Background="Transparent" Padding="4,0" VerticalAlignment="Center">
                     <MenuItem Header="{loc:Localize Menu_File}"
                               AutomationProperties.AutomationId="Menu_File">
-                        <MenuItem Header="{loc:Localize Menu_AddNewDocument}" Command="{Binding NavigateCommand}" CommandParameter="add" InputGesture="Ctrl+N" HotKey="Ctrl+N"/>
-                        <MenuItem Header="{loc:Localize Menu_OpenDocument}" Command="{Binding OpenFileCommand}" InputGesture="Ctrl+O" HotKey="Ctrl+O"/>
-                        <MenuItem Header="{loc:Localize Menu_EditDocument}" Command="{Binding EditDocumentCommand}" InputGesture="Ctrl+U" HotKey="Ctrl+U"/>
-                        <MenuItem Header="{loc:Localize Menu_DeleteDocument}" Command="{Binding DeleteDocumentCommand}" InputGesture="Delete" HotKey="Delete"/>
+                        <MenuItem Header="{loc:Localize Menu_AddNewDocument}" Command="{Binding NavigateCommand}" CommandParameter="add" InputGesture="Ctrl+N"/>
+                        <MenuItem Header="{loc:Localize Menu_OpenDocument}" Command="{Binding OpenFileCommand}" InputGesture="Ctrl+O"/>
+                        <MenuItem Header="{loc:Localize Menu_EditDocument}" Command="{Binding EditDocumentCommand}" InputGesture="Ctrl+U"/>
+                        <MenuItem Header="{loc:Localize Menu_DeleteDocument}" Command="{Binding DeleteDocumentCommand}" InputGesture="Delete"/>
                         <Separator/>
-                        <MenuItem Header="{loc:Localize Menu_ExportCsv}" Command="{Binding ExportCsvCommand}" InputGesture="Ctrl+E" HotKey="Ctrl+E"/>
+                        <MenuItem Header="{loc:Localize Menu_ExportCsv}" Command="{Binding ExportCsvCommand}" InputGesture="Ctrl+E"/>
                         <MenuItem Header="{loc:Localize Menu_ExportArchive}" Command="{Binding ExportArchiveCommand}" AutomationProperties.AutomationId="Menu_ExportArchive"/>
-                        <MenuItem Header="{loc:Localize Menu_ImportArchive}" Command="{Binding ImportArchiveCommand}" AutomationProperties.AutomationId="Menu_ImportArchive" InputGesture="Ctrl+Shift+I" HotKey="Ctrl+Shift+I"/>
-                        <MenuItem Header="{loc:Localize Menu_RefreshList}" Command="{Binding RefreshCommand}" InputGesture="F5" HotKey="F5"/>
+                        <MenuItem Header="{loc:Localize Menu_ImportArchive}" Command="{Binding ImportArchiveCommand}" AutomationProperties.AutomationId="Menu_ImportArchive" InputGesture="Ctrl+Shift+I"/>
+                        <MenuItem Header="{loc:Localize Menu_RefreshList}" Command="{Binding RefreshCommand}" IsEnabled="{Binding CanRefresh}" InputGesture="F5"/>
                         <MenuItem Header="{loc:Localize RecentFiles_Title}" Command="{Binding NavigateCommand}" CommandParameter="recentfiles"/>
                         <MenuItem Header="{loc:Localize Menu_BackupDb}" Command="{Binding BackupDatabaseCommand}"/>
                         <MenuItem Header="{loc:Localize Menu_RestoreDb}" Command="{Binding RestoreDatabaseCommand}"/>
@@ -102,7 +102,7 @@
                     </MenuItem>
                     <MenuItem Header="{loc:Localize Menu_Organize}"
                               AutomationProperties.AutomationId="Menu_Organize">
-                        <MenuItem Header="{loc:Localize Menu_ManageCategories}" Command="{Binding NavigateCommand}" CommandParameter="categories" InputGesture="Ctrl+M" HotKey="Ctrl+M"/>
+                        <MenuItem Header="{loc:Localize Menu_ManageCategories}" Command="{Binding NavigateCommand}" CommandParameter="categories" InputGesture="Ctrl+M"/>
                         <MenuItem Header="{loc:Localize Menu_Collections}" Command="{Binding NavigateCommand}" CommandParameter="collections"/>
                         <MenuItem Header="{loc:Localize Menu_SmartViews}" Command="{Binding NavigateCommand}" CommandParameter="smartviews"/>
                         <MenuItem Header="{loc:Localize SW_Title}" Command="{Binding NavigateCommand}" CommandParameter="student-workspace"/>
@@ -177,6 +177,7 @@
                         </StackPanel>
                     </Button>
                     <Button Classes="secondary toolbar-btn" Command="{Binding RefreshCommand}"
+                            IsEnabled="{Binding CanRefresh}"
                             AutomationProperties.AutomationId="Toolbar_Refresh"
                             AutomationProperties.Name="{loc:Localize Action_Refresh}"
                             AutomationProperties.HelpText="{loc:Localize Menu_RefreshList}">
@@ -273,7 +274,7 @@
                             AutomationProperties.HelpText="{loc:Localize Menu_Undo}"
                             IsVisible="{Binding CanUndo}">
                         <StackPanel Classes="toolbar-btn-stack">
-                            <Image Source="{DynamicResource IconBack}" Classes="toolbar-btn-icon"/>
+                            <Image Source="{DynamicResource IconRestore}" Classes="toolbar-btn-icon"/>
                             <TextBlock Text="{loc:Localize Menu_Undo}" Classes="toolbar-btn-label"/>
                         </StackPanel>
                     </Button>
@@ -378,5 +379,13 @@
             </ContentControl.DataTemplates>
         </ContentControl>
     </DockPanel>
+
+        <!-- Toast overlay: outside the DockPanel so it receives the full window width -->
+        <StackPanel x:Name="ToastHost"
+                    IsHitTestVisible="False"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,48,16,0"/>
+    </Grid>
 
 </Window>

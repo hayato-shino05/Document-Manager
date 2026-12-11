@@ -45,7 +45,24 @@ public partial class BatchImportModel : ModelBase, IDisposable
     [ObservableProperty] private string _importErrorMessage = string.Empty;
 
     public bool HasFiles => Files.Count > 0;
+    public bool CanImport => !IsImporting && Files.Any(file => file.IsSelected);
+    public string CancelButtonText => IsImporting ? _loc["Action_Cancel"] : _loc["Action_Close"];
     public bool HasFailedItems => Files.Any(file => file.IsFailed);
+    partial void OnIsImportingChanged(bool value)
+    {
+        OnPropertyChanged(nameof(CanImport));
+        OnPropertyChanged(nameof(CancelButtonText));
+    }
+
+    private FileImportItem TrackItem(FileImportItem item)
+    {
+        item.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(FileImportItem.IsSelected))
+                OnPropertyChanged(nameof(CanImport));
+        };
+        return item;
+    }
     public IReadOnlyList<string> FailedItems => Files
         .Where(file => file.IsFailed)
         .Select(file => file.FilePath)
@@ -76,6 +93,7 @@ public partial class BatchImportModel : ModelBase, IDisposable
     {
         foreach (var item in Files.Where(file => file.FailureCode != BatchImportFailureCode.None))
             item.FailureReason = GetFailureReason(item.FailureCode);
+        OnPropertyChanged(nameof(CancelButtonText));
     }
 
     private string GetFailureReason(BatchImportFailureCode code)
@@ -125,23 +143,23 @@ public partial class BatchImportModel : ModelBase, IDisposable
 
         try
         {
-            var supportedExts = new[] { ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".txt", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".mp4", ".mp3", ".zip", ".rar" };
-
+            // ドラッグ&ドロップと同じ判定（FileTypeDetector）を使う。旧実装は拡張子を
+            // 17 個ハードコードしており、同一ファイルが drop では受け付けて scan では
+            // 拒否される不整合があった。
             foreach (var file in Directory.EnumerateFiles(FolderPath, "*.*", SearchOption.AllDirectories))
             {
-                var ext = Path.GetExtension(file).ToLowerInvariant();
-                if (!supportedExts.Contains(ext))
+                if (!FileTypeDetector.IsSupportedDocument(file))
                     continue;
 
                 var info = new FileInfo(file);
-                Files.Add(new FileImportItem
+                Files.Add(TrackItem(new FileImportItem
                 {
                     FileName = Path.GetFileNameWithoutExtension(file),
                     FilePath = file,
-                    FileType = FileTypeDetector.Detect(ext),
+                    FileType = FileTypeDetector.DetectFromPath(file),
                     FileSizeMB = info.Length / (1024.0 * 1024.0),
                     IsSelected = true
-                });
+                }));
             }
         }
         catch (Exception)
@@ -151,6 +169,7 @@ public partial class BatchImportModel : ModelBase, IDisposable
         }
 
         OnPropertyChanged(nameof(HasFiles));
+        OnPropertyChanged(nameof(CanImport));
     }
 
     public Task<int> AddDroppedFilesAsync(IReadOnlyList<string> filePaths)
@@ -160,20 +179,22 @@ public partial class BatchImportModel : ModelBase, IDisposable
 
         foreach (var filePath in filePaths.Distinct(StringComparer.OrdinalIgnoreCase))
         {
-            if (!File.Exists(filePath) || Files.Any(file => string.Equals(file.FilePath, filePath, StringComparison.OrdinalIgnoreCase)))
+            if (!File.Exists(filePath) ||
+                !FileTypeDetector.IsSupportedDocument(filePath) ||
+                Files.Any(file => string.Equals(file.FilePath, filePath, StringComparison.OrdinalIgnoreCase)))
                 continue;
 
             try
             {
                 var document = _droppedFileImportService.BuildDocumentFromPath(filePath);
-                Files.Add(new FileImportItem
+                Files.Add(TrackItem(new FileImportItem
                 {
                     FileName = document.Name,
                     FilePath = document.FilePath,
                     FileType = document.Type,
                     FileSizeMB = document.FileSize ?? 0,
                     IsSelected = true
-                });
+                }));
                 added++;
             }
             catch (Exception)
@@ -183,6 +204,7 @@ public partial class BatchImportModel : ModelBase, IDisposable
         }
 
         OnPropertyChanged(nameof(HasFiles));
+        OnPropertyChanged(nameof(CanImport));
         return Task.FromResult(added);
     }
 
@@ -443,6 +465,7 @@ public partial class BatchImportModel : ModelBase, IDisposable
         NotifyFailureStateChanged();
         OnPropertyChanged(nameof(SucceededCount));
         OnPropertyChanged(nameof(SkippedCount));
+        OnPropertyChanged(nameof(CanImport));
     }
 
     [RelayCommand]
@@ -450,6 +473,7 @@ public partial class BatchImportModel : ModelBase, IDisposable
     {
         foreach (var file in Files)
             file.IsSelected = true;
+        OnPropertyChanged(nameof(CanImport));
     }
 
     [RelayCommand]
@@ -457,6 +481,7 @@ public partial class BatchImportModel : ModelBase, IDisposable
     {
         foreach (var file in Files)
             file.IsSelected = false;
+        OnPropertyChanged(nameof(CanImport));
     }
 
     [RelayCommand]

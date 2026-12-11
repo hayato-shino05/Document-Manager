@@ -12,7 +12,9 @@ internal static class DeadlineBrushResources
 {
     public static IBrush? GetBrush(string key)
     {
-        if (Application.Current?.Resources.TryGetResource(key, null, out var value) == true)
+        // Theme tokens live in ColorTokens.axaml included via Application.Styles, so a plain
+        // Resources lookup misses them; TryFindResource walks both resources and styles.
+        if (Application.Current?.TryFindResource(key, out var value) == true)
             return value as IBrush;
 
         return null;
@@ -72,18 +74,18 @@ public class DeadlineTextConverter : IValueConverter
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         if (value is not DateTime deadline)
-            return null; // use default
+            return Avalonia.Data.BindingOperations.DoNothing; // no deadline: leave the default
 
         var daysLeft = (deadline.Date - DateTime.Today).TotalDays;
 
         if (daysLeft < 0)
-            return DeadlineBrushResources.GetBrush(DeadlineOverdueTextBrushKey);
+            return DeadlineBrushResources.GetBrush(DeadlineOverdueTextBrushKey) ?? Avalonia.Data.BindingOperations.DoNothing;
         if (daysLeft < 3)
-            return DeadlineBrushResources.GetBrush(DeadlineUrgentTextBrushKey);
+            return DeadlineBrushResources.GetBrush(DeadlineUrgentTextBrushKey) ?? Avalonia.Data.BindingOperations.DoNothing;
         if (daysLeft < 7)
-            return DeadlineBrushResources.GetBrush(DeadlineUpcomingTextBrushKey);
+            return DeadlineBrushResources.GetBrush(DeadlineUpcomingTextBrushKey) ?? Avalonia.Data.BindingOperations.DoNothing;
 
-        return null;
+        return Avalonia.Data.BindingOperations.DoNothing; // scheduled: leave the default
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

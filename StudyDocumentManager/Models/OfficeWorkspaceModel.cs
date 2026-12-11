@@ -75,7 +75,7 @@ public partial class OfficeWorkspaceModel : ModelBase, IDisposable
 
     public IReadOnlyList<FilterOption> ExpiryFilterOptions { get; private set; } = [];
     public IReadOnlyList<FilterOption> ConfidentialityFilterOptions { get; private set; } = [];
-    public IReadOnlyList<string> ConfidentialityLevels { get; } = OfficeConfidentialityLevel.All;
+    public IReadOnlyList<FilterOption> ConfidentialityLevelOptions { get; private set; } = [];
 
     public bool HasSelection => SelectedRow != null;
 
@@ -114,30 +114,30 @@ public partial class OfficeWorkspaceModel : ModelBase, IDisposable
 
     public string GetConfidentialityLabel(string? level) => level switch
     {
-        OfficeConfidentialityLevel.Public => _loc["OW_Conf_Public"] ?? "公開",
-        OfficeConfidentialityLevel.Internal => _loc["OW_Conf_Internal"] ?? "社内限り",
-        OfficeConfidentialityLevel.Confidential => _loc["OW_Conf_Confidential"] ?? "機密",
-        OfficeConfidentialityLevel.Restricted => _loc["OW_Conf_Restricted"] ?? "極秘",
+        OfficeConfidentialityLevel.Public => _loc["OW_Conf_Public"],
+        OfficeConfidentialityLevel.Internal => _loc["OW_Conf_Internal"],
+        OfficeConfidentialityLevel.Confidential => _loc["OW_Conf_Confidential"],
+        OfficeConfidentialityLevel.Restricted => _loc["OW_Conf_Restricted"],
         _ => level ?? string.Empty
     };
 
     public string GetStatusLabel(string? status) => status switch
     {
-        DocumentStatus.Unread => _loc["DS_Kind_Unread"] ?? "未読",
-        DocumentStatus.InProgress => _loc["DS_Kind_InProgress"] ?? "対応中",
-        DocumentStatus.Read => _loc["DS_Kind_Read"] ?? "読了",
-        DocumentStatus.NeedsAction => _loc["DS_Kind_NeedsAction"] ?? "要対応",
-        DocumentStatus.Completed => _loc["DS_Kind_Completed"] ?? "完了",
-        DocumentStatus.Archived => _loc["DS_Kind_Archived"] ?? "保管済み",
+        DocumentStatus.Unread => _loc["DS_Kind_Unread"],
+        DocumentStatus.InProgress => _loc["DS_Kind_InProgress"],
+        DocumentStatus.Read => _loc["DS_Kind_Read"],
+        DocumentStatus.NeedsAction => _loc["DS_Kind_NeedsAction"],
+        DocumentStatus.Completed => _loc["DS_Kind_Completed"],
+        DocumentStatus.Archived => _loc["DS_Kind_Archived"],
         _ => status ?? string.Empty
     };
 
     public string GetExpiryStateLabel(OfficeExpiryState state) => state switch
     {
-        OfficeExpiryState.Overdue => _loc["OW_ExpiryState_Overdue"] ?? "期限超過",
-        OfficeExpiryState.DueSoon => _loc["OW_ExpiryState_DueSoon"] ?? "期限切迫",
-        OfficeExpiryState.Active => _loc["OW_ExpiryState_Active"] ?? "有効",
-        _ => _loc["OW_ExpiryState_None"] ?? "期限なし"
+        OfficeExpiryState.Overdue => _loc["OW_ExpiryState_Overdue"],
+        OfficeExpiryState.DueSoon => _loc["OW_ExpiryState_DueSoon"],
+        OfficeExpiryState.Active => _loc["OW_ExpiryState_Active"],
+        _ => _loc["OW_ExpiryState_None"]
     };
 
     private void RefreshFilterOptions()
@@ -147,16 +147,26 @@ public partial class OfficeWorkspaceModel : ModelBase, IDisposable
 
         ExpiryFilterOptions =
         [
-            new FilterOption("all", _loc["Common_All"] ?? "すべて"),
-            new FilterOption("due-soon", _loc["OW_ExpiryState_DueSoon"] ?? "期限切迫"),
-            new FilterOption("overdue", _loc["OW_ExpiryState_Overdue"] ?? "期限超過"),
-            new FilterOption("active", _loc["OW_ExpiryState_Active"] ?? "有効"),
-            new FilterOption("no-expiry", _loc["OW_ExpiryState_None"] ?? "期限なし")
+            new FilterOption("all", _loc["Common_All"]),
+            new FilterOption("due-soon", _loc["OW_ExpiryState_DueSoon"]),
+            new FilterOption("overdue", _loc["OW_ExpiryState_Overdue"]),
+            new FilterOption("active", _loc["OW_ExpiryState_Active"]),
+            new FilterOption("no-expiry", _loc["OW_ExpiryState_None"])
         ];
 
         ConfidentialityFilterOptions =
         [
-            new FilterOption("all", _loc["Common_All"] ?? "すべて"),
+            new FilterOption("all", _loc["Common_All"]),
+            new FilterOption(OfficeConfidentialityLevel.Public, GetConfidentialityLabel(OfficeConfidentialityLevel.Public)),
+            new FilterOption(OfficeConfidentialityLevel.Internal, GetConfidentialityLabel(OfficeConfidentialityLevel.Internal)),
+            new FilterOption(OfficeConfidentialityLevel.Confidential, GetConfidentialityLabel(OfficeConfidentialityLevel.Confidential)),
+            new FilterOption(OfficeConfidentialityLevel.Restricted, GetConfidentialityLabel(OfficeConfidentialityLevel.Restricted))
+        ];
+
+        // The editor ComboBox binds the stored level value, so it needs labeled options,
+        // not the raw enum constants ("internal").
+        ConfidentialityLevelOptions =
+        [
             new FilterOption(OfficeConfidentialityLevel.Public, GetConfidentialityLabel(OfficeConfidentialityLevel.Public)),
             new FilterOption(OfficeConfidentialityLevel.Internal, GetConfidentialityLabel(OfficeConfidentialityLevel.Internal)),
             new FilterOption(OfficeConfidentialityLevel.Confidential, GetConfidentialityLabel(OfficeConfidentialityLevel.Confidential)),
@@ -172,6 +182,7 @@ public partial class OfficeWorkspaceModel : ModelBase, IDisposable
         RefreshFilterOptions();
         OnPropertyChanged(nameof(ExpiryFilterOptions));
         OnPropertyChanged(nameof(ConfidentialityFilterOptions));
+        OnPropertyChanged(nameof(ConfidentialityLevelOptions));
         RelocalizeRows();
     }
 
@@ -358,7 +369,7 @@ public partial class OfficeWorkspaceModel : ModelBase, IDisposable
         bool saved = _officeRepository.Save(meta);
         if (saved)
         {
-            StatusText = _loc["Message_SavedSuccessfully"] ?? "保存しました。";
+            StatusText = _loc["Message_SavedSuccessfully"];
             int selectedId = SelectedRow.DocumentId;
             Refresh();
             SelectedRow = FilteredRows.FirstOrDefault(r => r.DocumentId == selectedId);
@@ -366,8 +377,8 @@ public partial class OfficeWorkspaceModel : ModelBase, IDisposable
         else
         {
             await _dialogService.ShowMessageAsync(
-                _loc["Common_Error"] ?? "エラー",
-                _loc["Error_SaveFailed"] ?? "保存に失敗しました。");
+                _loc["Common_Error"],
+                _loc["Error_SaveFailed"]);
         }
     }
 
@@ -379,8 +390,8 @@ public partial class OfficeWorkspaceModel : ModelBase, IDisposable
 
         if (!File.Exists(SelectedRow.FilePath))
         {
-            var msg = string.Format(_loc["OW_Error_FileNotFound"] ?? "ファイルが見つかりません: {0}", SelectedRow.FilePath);
-            await _dialogService.ShowErrorAsync(_loc["Common_Error"] ?? "エラー", msg);
+            var msg = string.Format(_loc["OW_Error_FileNotFound"], SelectedRow.FilePath);
+            await _dialogService.ShowErrorAsync(_loc["Common_Error"], msg);
             return;
         }
 

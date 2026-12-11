@@ -1,6 +1,6 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Media;
-using Avalonia.Styling;
 
 namespace StudyDocumentManager.Models.Items;
 
@@ -41,22 +41,10 @@ public class CategoryTreeItem
             var app = Application.Current;
             if (app == null) return null;
 
-            if (app.Resources.TryGetResource(IconKey, ThemeVariant.Default, out var resource) &&
-                resource is IImage img)
-            {
-                return img;
-            }
-
-            foreach (var style in app.Styles)
-            {
-                if (style is Styles styleGroup &&
-                    styleGroup.Resources.TryGetResource(IconKey, ThemeVariant.Default, out var res) &&
-                    res is IImage img2)
-                {
-                    return img2;
-                }
-            }
-            return null;
+            // Icons live in AppTheme.axaml included via Application.Styles; TryFindResource walks both.
+            return app.TryFindResource(IconKey, out var resource) && resource is IImage image
+                ? image
+                : null;
         }
     }
 

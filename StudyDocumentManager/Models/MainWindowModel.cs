@@ -40,6 +40,17 @@ public partial class MainWindowModel : ModelBase
 
     public bool CanGoBack => _navigationService.CanGoBack;
     public bool CanAcceptDroppedFiles => CurrentView is DashboardModel or AddEditModel or BatchImportModel;
+    public bool CanRefresh => CurrentView is DashboardModel;
+
+    public bool HasUnsavedChanges => CurrentView switch
+    {
+        AddEditModel addEdit => addEdit.IsDirty,
+        PersonalNoteModel note => note.HasUnsavedChanges,
+        _ => false
+    };
+
+    /// <summary>Set when the user confirmed discarding an unsaved form; reset on the next navigation.</summary>
+    public bool DiscardConfirmed { get; private set; }
 
     public event EventHandler? HelpRequested;
 
@@ -187,20 +198,43 @@ public partial class MainWindowModel : ModelBase
     }
 
     [RelayCommand]
-    private void Navigate(string target)
+    private async Task NavigateAsync(string target)
     {
+        if (!await ConfirmDiscardAsync())
+            return;
+
         _navigationService.NavigateTo(target);
         OnPropertyChanged(nameof(CanGoBack));
     }
 
     [RelayCommand]
-    private void GoBack()
+    private async Task GoBackAsync()
     {
-        if (_navigationService.CanGoBack)
-        {
-            _navigationService.GoBack();
-            OnPropertyChanged(nameof(CanGoBack));
-        }
+        if (!_navigationService.CanGoBack)
+            return;
+
+        if (!await ConfirmDiscardAsync())
+            return;
+
+        _navigationService.GoBack();
+        OnPropertyChanged(nameof(CanGoBack));
+    }
+
+    /// <summary>
+    /// Returns true when navigation may proceed. On a dirty view the user must
+    /// confirm discarding the unsaved changes; a confirmed discard is remembered
+    /// so the window-close follow-up does not prompt twice.
+    /// </summary>
+    public async Task<bool> ConfirmDiscardAsync()
+    {
+        if (!HasUnsavedChanges)
+            return true;
+
+        var confirmed = await _dialogService.ShowConfirmAsync(
+            _loc["Dialog_Confirm"], _loc["Note_ConfirmDiscard"], _loc["Note_Discard"]);
+        if (confirmed)
+            DiscardConfirmed = true;
+        return confirmed;
     }
 
     [RelayCommand]
@@ -247,10 +281,16 @@ public partial class MainWindowModel : ModelBase
             case CollectionManagementModel collectionManagement:
                 collectionManagement.RefreshCommand.Execute(null);
                 break;
+            case BulkDeleteModel bulkDelete:
+                bulkDelete.SearchCommand.Execute(null);
+                break;
+            case DuplicateDetectionModel duplicateDetection:
+                duplicateDetection.ScanDuplicatesCommand.Execute(null);
+                break;
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanRefresh))]
     private void Refresh()
     {
         if (CurrentView is DashboardModel dashboard)
@@ -317,8 +357,11 @@ public partial class MainWindowModel : ModelBase
     }
 
     [RelayCommand]
-    private void ExitApp()
+    private async Task ExitAppAsync()
     {
+        if (!await ConfirmDiscardAsync())
+            return;
+
         _lifecycleService.Shutdown();
     }
 
@@ -359,6 +402,10 @@ public partial class MainWindowModel : ModelBase
                 break;
         }
         OnPropertyChanged(nameof(CanGoBack));
+        OnPropertyChanged(nameof(CanRefresh));
+        OnPropertyChanged(nameof(HasUnsavedChanges));
+        DiscardConfirmed = false;
+        RefreshCommand.NotifyCanExecuteChanged();
     }
 
     public async Task HandleDroppedFilesAsync(IReadOnlyList<string> filePaths)

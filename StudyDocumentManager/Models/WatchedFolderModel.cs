@@ -77,6 +77,7 @@ public partial class WatchedFolderModel : ModelBase, IDisposable
     {
         OnPropertyChanged(nameof(IsWatching));
         OnPropertyChanged(nameof(HasFolders));
+        OnPropertyChanged(nameof(IsStopped));
         RefreshStatus();
     }
 
@@ -151,7 +152,13 @@ public partial class WatchedFolderModel : ModelBase, IDisposable
     }
 
     [RelayCommand]
-    public void RemoveFolder(int id) => _service.RemoveFolder(id);
+    public void RemoveFolder(int id)
+    {
+        _service.RemoveFolder(id);
+        OnPropertyChanged(nameof(HasFolders));
+        OnPropertyChanged(nameof(IsWatching));
+        RefreshStatus();
+    }
 
     [RelayCommand]
     public void ToggleEnabled(WatchedFolder item)

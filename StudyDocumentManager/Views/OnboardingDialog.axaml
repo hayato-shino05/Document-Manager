@@ -388,7 +388,7 @@
                                     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="F1" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_F1}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize Onboarding_MenuItem}"
@@ -398,7 +398,7 @@
                                     <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Alt + Left" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_AltLeft}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{loc:Localize Nav_Dashboard}"
@@ -408,20 +408,20 @@
                                     <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="F5 / Ctrl + R" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_F5CtrlR}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{loc:Localize Menu_RefreshList}"
                                                Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
 
-                                    <!-- Ctrl+1..4 -->
+                                    <!-- Ctrl+Z -->
                                     <Border Grid.Row="3" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + 1..4" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlZ}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
-                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{loc:Localize Menu_ChangeLanguage}"
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{loc:Localize Menu_Undo}"
                                                Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
                                 </Grid>
                             </StackPanel>
@@ -438,7 +438,7 @@
                                     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Enter" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_Enter}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize Dashboard_CtxOpenFile}"
@@ -448,7 +448,7 @@
                                     <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Space" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_Space}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{loc:Localize Dashboard_CtxMarkImportant}"
@@ -458,7 +458,7 @@
                                     <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Delete" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_Delete}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{loc:Localize Menu_DeleteDocument}"
@@ -468,7 +468,7 @@
                                     <Border Grid.Row="3" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + N" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlN}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{loc:Localize Menu_AddNewDocument}"
@@ -478,20 +478,20 @@
                                     <Border Grid.Row="4" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + Shift + I" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlShiftI}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
-                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{loc:Localize Menu_BatchImport}"
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{loc:Localize Menu_ImportArchive}"
                                                Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
 
                                     <!-- Ctrl+S -->
                                     <Border Grid.Row="5" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + S" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlS}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
-                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{loc:Localize ChangeCategory_BtnSave}"
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{loc:Localize Onboarding_Key_CtrlS_Scope}"
                                                Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
                                 </Grid>
                             </StackPanel>
@@ -508,17 +508,17 @@
                                     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + F" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlF}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
-                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize Search_BtnSearch}"
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize Dashboard_BtnAdvancedFilter}"
                                                Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
 
                                     <!-- Ctrl+Shift+C -->
                                     <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + Shift + C" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlShiftC}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{loc:Localize Menu_ManageCategories}"
@@ -528,7 +528,7 @@
                                     <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + Shift + L" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlShiftL}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{loc:Localize Menu_Collections}"
@@ -538,7 +538,7 @@
                                     <Border Grid.Row="3" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + Shift + R" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlShiftR}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{loc:Localize Menu_RecycleBin}"
@@ -548,7 +548,7 @@
                                     <Border Grid.Row="4" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + D" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlD}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="4" Grid.Column="1" Text="{loc:Localize Menu_FindDuplicates}"
@@ -558,7 +558,7 @@
                                     <Border Grid.Row="5" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                             CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="Ctrl + H" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
+                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlH}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
                                     </Border>
                                     <TextBlock Grid.Row="5" Grid.Column="1" Text="{loc:Localize Menu_FileCheck}"

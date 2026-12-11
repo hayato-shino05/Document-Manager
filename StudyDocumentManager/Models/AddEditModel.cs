@@ -35,6 +35,7 @@ public partial class AddEditModel : ModelBase
     [ObservableProperty] private string _selectedStatus = DocumentStatus.Unread;
     [ObservableProperty] private bool _hasStatusValidationError;
     [ObservableProperty] private string _statusValidationMessage = string.Empty;
+    [ObservableProperty] private bool _isDirty;
 
     [ObservableProperty] private ObservableCollection<string> _subjects = new();
     [ObservableProperty] private ObservableCollection<string> _types = new();
@@ -119,10 +120,12 @@ public partial class AddEditModel : ModelBase
         IsImportant = doc.IsImportant;
         Deadline = doc.Deadline.HasValue ? new DateTimeOffset(doc.Deadline.Value) : null;
         SelectedStatus = DocumentStatus.IsValid(doc.Status) ? doc.Status : DocumentStatus.Unread;
+        IsDirty = false;
     }
 
     partial void OnNameChanged(string value)
     {
+        IsDirty = true;
         if (!string.IsNullOrWhiteSpace(value) && HasNameValidationError)
         {
             HasNameValidationError = false;
@@ -130,8 +133,18 @@ public partial class AddEditModel : ModelBase
         }
     }
 
+    partial void OnSubjectChanged(string value) => IsDirty = true;
+    partial void OnTypeChanged(string value) => IsDirty = true;
+    partial void OnFilePathChanged(string value) => IsDirty = true;
+    partial void OnNotesChanged(string value) => IsDirty = true;
+    partial void OnAuthorChanged(string value) => IsDirty = true;
+    partial void OnTagsChanged(string value) => IsDirty = true;
+    partial void OnIsImportantChanged(bool value) => IsDirty = true;
+    partial void OnDeadlineChanged(DateTimeOffset? value) => IsDirty = true;
+
     partial void OnSelectedStatusChanged(string value)
     {
+        IsDirty = true;
         if (DocumentStatus.IsValid(value) && HasStatusValidationError)
         {
             HasStatusValidationError = false;
@@ -213,6 +226,16 @@ public partial class AddEditModel : ModelBase
         }
 
         var filePath = FilePath.Trim();
+        var pathConflict = _repository.FindPathConflict(filePath, IsEditing ? _editingId : null);
+        if (pathConflict != DocumentPathConflict.Ok)
+        {
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc[
+                pathConflict == DocumentPathConflict.DuplicateInBin
+                    ? "AddEdit_PathDuplicateInBin"
+                    : "AddEdit_PathDuplicateActive"]);
+            return;
+        }
+
         var doc = new StudyDocument
         {
             Name = Name.Trim(),
@@ -259,8 +282,12 @@ public partial class AddEditModel : ModelBase
     }
 
     [RelayCommand]
-    private void Cancel()
+    private async Task CancelAsync()
     {
+        if (IsDirty && !await _dialogService.ShowConfirmAsync(
+                _loc["Dialog_Confirm"], _loc["Note_ConfirmDiscard"], _loc["Note_Discard"]))
+            return;
+
         _navigationService.NavigateTo("dashboard");
     }
 
