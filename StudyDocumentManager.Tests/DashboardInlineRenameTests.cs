@@ -147,11 +147,11 @@ public sealed class DashboardInlineRenameTests
     // ── P2: タッチターゲット 44px ──
 
     [Fact]
-    public void Dashboard_MainControls_UseHeightControlXlToken()
+    public void Dashboard_MainControls_UseStandardHeightToken()
     {
         var xaml = File.ReadAllText(GetSourceFilePath("StudyDocumentManager", "Views", "Dashboard.axaml"));
 
-        // 主要コントロールは HeightControlXl (44px) を使う
+        // ツールバーとステータスバーの主要コントロールは他画面と同じ HeightControl を使う
         foreach (var id in new[]
         {
             "Dashboard_SearchInput", "Dashboard_Search", "Dashboard_ToggleAdvancedFilter",
@@ -165,8 +165,8 @@ public sealed class DashboardInlineRenameTests
             var start = xaml.LastIndexOf('<', idx);
             var end = xaml.IndexOf('>', idx);
             var tag = xaml[start..end];
-            // Button/TextBox のタグ内に HeightControlXl が含まれること
-            Assert.Contains("HeightControlXl", tag, StringComparison.Ordinal);
+            // Button/TextBox のタグ内に標準の HeightControl が含まれること
+            Assert.Contains("HeightControl", tag, StringComparison.Ordinal);
         }
 
         // ComboBox は Name 属性で特定
@@ -177,7 +177,7 @@ public sealed class DashboardInlineRenameTests
             var start = xaml.LastIndexOf('<', idx);
             var end = xaml.IndexOf('>', idx);
             var tag = xaml[start..end];
-            Assert.Contains("HeightControlXl", tag, StringComparison.Ordinal);
+            Assert.Contains("HeightControl", tag, StringComparison.Ordinal);
         }
     }
 
@@ -377,8 +377,8 @@ public sealed class DashboardInlineRenameTests
     {
         public Task<string?> ShowChangeCategoryAsync(string documentName, IList<string> existingCategories, string currentCategory)
             => Task.FromResult<string?>(null);
-        public Task<int> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections)
-            => Task.FromResult(-1);
+        public Task<(int SelectedId, string? NewCollectionName)> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections)
+            => Task.FromResult((-1, (string?)null));
         public Task<List<StudyDocument>?> ShowDocumentPickerAsync(
             string collectionName,
             IEnumerable<StudyDocument> allDocuments,

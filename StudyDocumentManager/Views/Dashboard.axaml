@@ -23,7 +23,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}" VerticalAlignment="Center">
                     <Image Source="{DynamicResource IconSearch}" Width="16" Height="16"
                            VerticalAlignment="Center"/>
-                    <TextBox Width="{DynamicResource WidthSearchBox}" Height="{DynamicResource HeightControlXl}" FontSize="{DynamicResource FontSizeMd}"
+                    <TextBox Width="{DynamicResource WidthSearchBox}" Height="{DynamicResource HeightControl}" FontSize="{DynamicResource FontSizeSm}"
                              AutomationProperties.AutomationId="Dashboard_SearchInput"
                              Watermark="{loc:Localize Dashboard_SearchPlaceholder}"
                              AutomationProperties.Name="{loc:Localize Dashboard_SearchPlaceholder}"
@@ -33,21 +33,21 @@
                             AutomationProperties.AutomationId="Dashboard_Search"
                             AutomationProperties.Name="{loc:Localize Dashboard_BtnSearch}"
                             AutomationProperties.HelpText="{loc:Localize Dashboard_TipSearch}"
-                            Padding="{DynamicResource PaddingBtn}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                            Padding="{DynamicResource PaddingBtn}" Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                             ToolTip.Tip="{loc:Localize Dashboard_TipSearch}">
                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpaceIcon}" VerticalAlignment="Center">
                             <Image Source="{DynamicResource IconSearchWhite}" Width="15" Height="15" VerticalAlignment="Center"/>
-                            <TextBlock Text="{loc:Localize Dashboard_BtnSearch}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"
+                            <TextBlock Text="{loc:Localize Dashboard_BtnSearch}" FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
                                        Foreground="{DynamicResource OnColorPrimaryBrush}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
                     <Border Width="{DynamicResource WidthDivider}" Height="{DynamicResource HeightDivider}" Background="{DynamicResource CardBorder}" Margin="{DynamicResource MarginH4}"/>
 
-                    <TextBlock Text="{loc:Localize Dashboard_LblCategory}" FontSize="{DynamicResource FontSizeMd}" VerticalAlignment="Center"
+                    <TextBlock Text="{loc:Localize Dashboard_LblCategory}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextSecondary}"/>
-                    <ComboBox Name="cboSubject" Width="{DynamicResource WidthComboSubject}" FontSize="{DynamicResource FontSizeMd}"
-                              Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                    <ComboBox Name="cboSubject" Width="{DynamicResource WidthComboSubject}" FontSize="{DynamicResource FontSizeSm}"
+                              Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                               AutomationProperties.Name="{loc:Localize Dashboard_LblCategory}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
@@ -56,10 +56,10 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
 
-                    <TextBlock Text="{loc:Localize Dashboard_LblType}" FontSize="{DynamicResource FontSizeMd}" VerticalAlignment="Center"
+                    <TextBlock Text="{loc:Localize Dashboard_LblType}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextSecondary}"/>
-                    <ComboBox Name="cboType" Width="{DynamicResource WidthComboType}" FontSize="{DynamicResource FontSizeMd}"
-                              Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                    <ComboBox Name="cboType" Width="{DynamicResource WidthComboType}" FontSize="{DynamicResource FontSizeSm}"
+                              Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                               AutomationProperties.Name="{loc:Localize Dashboard_LblType}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
@@ -68,10 +68,10 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
 
-                    <TextBlock Text="{loc:Localize DS_Label_Status}" FontSize="{DynamicResource FontSizeMd}" VerticalAlignment="Center"
+                    <TextBlock Text="{loc:Localize DS_Label_Status}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextSecondary}"/>
-                    <ComboBox Name="cboStatus" Width="{DynamicResource WidthComboStatus}" FontSize="{DynamicResource FontSizeMd}"
-                              Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                    <ComboBox Name="cboStatus" Width="{DynamicResource WidthComboStatus}" FontSize="{DynamicResource FontSizeSm}"
+                              Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                               AutomationProperties.Name="{loc:Localize DS_Label_Status}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
@@ -87,7 +87,7 @@
                         AutomationProperties.AutomationId="Dashboard_ToggleAdvancedFilter"
                         AutomationProperties.Name="{loc:Localize Dashboard_BtnAdvancedFilter}"
                         AutomationProperties.HelpText="{loc:Localize Dashboard_TipAdvancedFilter}"
-                        Padding="{DynamicResource PaddingBtnSm}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                        Padding="{DynamicResource PaddingBtnSm}" Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                         Command="{Binding ToggleAdvancedFilterCommand}"
                         ToolTip.Tip="{loc:Localize Dashboard_TipAdvancedFilter}">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
@@ -376,7 +376,7 @@
                                     <Button Classes="secondary"
                                             Command="{Binding OpenRecentFilesCommand}"
                                             Padding="{DynamicResource PaddingBtnSm}"
-                                            Height="{DynamicResource HeightControlXl}"
+                                            Height="{DynamicResource HeightControl}"
                                             AutomationProperties.AutomationId="Dashboard_BtnRecentQuickAccess"
                                             AutomationProperties.Name="{loc:Localize Dashboard_RecentQuickAccess}"
                                             ToolTip.Tip="{loc:Localize Dashboard_RecentQuickAccess}">
@@ -509,39 +509,49 @@
                                     <!-- 主要操作 -->
                                     <MenuItem AutomationProperties.AutomationId="Context_OpenFile"
                                               Header="{loc:Localize Dashboard_CtxOpenFile}"
-                                              Command="{Binding $parent[UserControl].DataContext.OpenFileCommand}">
+                                              Command="{Binding $parent[UserControl].DataContext.OpenFileCommand}"
+                                              InputGesture="Enter"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipOpenFile}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconDocPage}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_EditDocument"
                                               Header="{loc:Localize Dashboard_CtxEditDoc}"
-                                              Command="{Binding $parent[UserControl].DataContext.EditDocumentCommand}">
+                                              Command="{Binding $parent[UserControl].DataContext.EditDocumentCommand}"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipEditDoc}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconEdit}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_ChangeCategory"
                                               Header="{loc:Localize Dashboard_CtxChangeCategory}"
-                                              Command="{Binding $parent[UserControl].DataContext.ChangeCategoryCommand}">
+                                              Command="{Binding $parent[UserControl].DataContext.ChangeCategoryCommand}"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipChangeCategory}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconCategory}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_DeleteToTrash"
+                                              Classes="danger"
                                               Header="{loc:Localize Dashboard_CtxDeleteToTrash}"
-                                              Command="{Binding $parent[UserControl].DataContext.DeleteDocumentCommand}">
+                                              Command="{Binding $parent[UserControl].DataContext.DeleteDocumentCommand}"
+                                              InputGesture="Delete"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipDeleteToTrash}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconDelete}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
                                     <!-- コピーと開く -->
                                     <MenuItem AutomationProperties.AutomationId="Context_CopyName"
                                               Header="{loc:Localize Dashboard_CtxCopyName}"
-                                              Command="{Binding $parent[UserControl].DataContext.CopyNameCommand}">
+                                              Command="{Binding $parent[UserControl].DataContext.CopyNameCommand}"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipCopyName}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconClipboard}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_CopyPath"
                                               Header="{loc:Localize Dashboard_CtxCopyPath}"
-                                              Command="{Binding $parent[UserControl].DataContext.CopyPathCommand}">
+                                              Command="{Binding $parent[UserControl].DataContext.CopyPathCommand}"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipCopyPath}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconExport}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_OpenFolder"
                                               Header="{loc:Localize Dashboard_CtxOpenFolder}"
-                                              Command="{Binding $parent[UserControl].DataContext.OpenFolderCommand}">
+                                              Command="{Binding $parent[UserControl].DataContext.OpenFolderCommand}"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipOpenFolder}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconOpenFile}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
@@ -555,8 +565,9 @@
                                     <Separator/>
                                     <!-- マークと管理 -->
                                     <MenuItem AutomationProperties.AutomationId="Context_MarkImportant"
-                                              Header="{loc:Localize Dashboard_CtxMarkImportant}"
-                                              Command="{Binding $parent[UserControl].DataContext.ToggleImportantCommand}">
+                                              Header="{Binding $parent[UserControl].DataContext.ImportantToggleHeaderText}"
+                                              Command="{Binding $parent[UserControl].DataContext.ToggleImportantCommand}"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipMarkImportant}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconStar}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_PersonalNote"
@@ -567,13 +578,15 @@
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_AddToCollection"
                                               Header="{loc:Localize Dashboard_CtxAddToCollection}"
-                                              Command="{Binding $parent[UserControl].DataContext.AddToCollectionCommand}">
+                                              Command="{Binding $parent[UserControl].DataContext.AddToCollectionCommand}"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipAddToCollection}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconAdd}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
                                     <MenuItem AutomationProperties.AutomationId="Context_RelatedDocuments"
                                               Header="{loc:Localize Dashboard_CtxRelatedDocs}"
-                                              Command="{Binding $parent[UserControl].DataContext.OpenRelatedDocumentsCommand}">
+                                              Command="{Binding $parent[UserControl].DataContext.OpenRelatedDocumentsCommand}"
+                                              ToolTip.Tip="{loc:Localize Dashboard_TipRelatedDocs}">
                                         <MenuItem.Icon><Image Source="{DynamicResource IconRelatedDocs}" Width="14" Height="14"/></MenuItem.Icon>
                                     </MenuItem>
                                 </ContextMenu>
