@@ -399,14 +399,14 @@
                             <!-- カード 1: 合計 -->
                             <Border CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatBlueBg}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                    Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
+                                    Padding="{DynamicResource PaddingStatCard}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconAllDocs}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatTotal}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding TotalCount}" FontSize="{DynamicResource FontSizeXl}"
+                                    <TextBlock Text="{Binding TotalCount}" FontSize="{DynamicResource FontSizeLg}"
                                                FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
                                 </StackPanel>
                             </Border>
@@ -414,14 +414,14 @@
                             <!-- カード 2: 科目 -->
                             <Border Grid.Column="1" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatGreenBg}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                    Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
+                                    Padding="{DynamicResource PaddingStatCard}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconCategory}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatCategories}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding SubjectCount}" FontSize="{DynamicResource FontSizeXl}"
+                                    <TextBlock Text="{Binding SubjectCount}" FontSize="{DynamicResource FontSizeLg}"
                                                FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}"/>
                                 </StackPanel>
                             </Border>
@@ -429,14 +429,14 @@
                             <!-- カード 3: 重要 -->
                             <Border Grid.Column="2" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatAmberBg}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                    Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
+                                    Padding="{DynamicResource PaddingStatCard}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconStar}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatImportant}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding ImportantCount}" FontSize="{DynamicResource FontSizeXl}"
+                                    <TextBlock Text="{Binding ImportantCount}" FontSize="{DynamicResource FontSizeLg}"
                                                FontWeight="Bold" Foreground="{DynamicResource WarningBrush}"/>
                                 </StackPanel>
                             </Border>
@@ -444,14 +444,14 @@
                             <!-- カード 4: 期限切れ -->
                             <Border Grid.Column="3" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatRedBg}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                    Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
+                                    Padding="{DynamicResource PaddingStatCard}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconClock}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatOverdue}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding OverdueCount}" FontSize="{DynamicResource FontSizeXl}"
+                                    <TextBlock Text="{Binding OverdueCount}" FontSize="{DynamicResource FontSizeLg}"
                                                FontWeight="Bold" Foreground="{DynamicResource DangerBrush}"/>
                                 </StackPanel>
                             </Border>
@@ -459,14 +459,14 @@
                             <!-- カード 5: ファイルなし -->
                             <Border Grid.Column="4" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                    Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
+                                    Padding="{DynamicResource PaddingStatCard}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconWarning}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatNoFile}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding NoFileCount}" FontSize="{DynamicResource FontSizeXl}"
+                                    <TextBlock Text="{Binding NoFileCount}" FontSize="{DynamicResource FontSizeLg}"
                                                FontWeight="Bold" Foreground="{DynamicResource TextMuted}"/>
                                 </StackPanel>
                             </Border>
@@ -474,14 +474,14 @@
                             <!-- カード 6: ごみ箱 -->
                             <Border Grid.Column="5" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                    Padding="{DynamicResource PaddingNavItem}">
+                                    Padding="{DynamicResource PaddingStatCard}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconRecycle}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatRecycleBin}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding RecycleBinCount}" FontSize="{DynamicResource FontSizeXl}"
+                                    <TextBlock Text="{Binding RecycleBinCount}" FontSize="{DynamicResource FontSizeLg}"
                                                FontWeight="Bold" Foreground="{DynamicResource TextMuted}"/>
                                 </StackPanel>
                             </Border>
