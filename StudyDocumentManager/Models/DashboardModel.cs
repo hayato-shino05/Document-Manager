@@ -826,6 +826,9 @@ public partial class DashboardModel : ModelBase, IDisposable
         SelectedDocument.IsImportant = !SelectedDocument.IsImportant;
         _repository.Update(SelectedDocument);
         ReplaceInAllDocuments(SelectedDocument);
+        // StudyDocument は INotifyPropertyChanged を実装しないため、一覧を再代入して
+        // 星列のバインディングへ変更を通知する。
+        Documents = Documents.ToList();
         UpdateStatsForCurrentView();
     }
 
@@ -839,6 +842,7 @@ public partial class DashboardModel : ModelBase, IDisposable
         doc.IsImportant = !doc.IsImportant;
         _repository.Update(doc);
         ReplaceInAllDocuments(doc);
+        Documents = Documents.ToList();
         UpdateStatsForCurrentView();
     }
 

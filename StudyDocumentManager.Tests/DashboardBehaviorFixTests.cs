@@ -401,4 +401,16 @@ public sealed class DashboardBehaviorFixTests : DatabaseTestBase
         public Task<(bool Success, string? Path, string? Error)> BackupAsync() => Task.FromResult((true, (string?)null, (string?)null));
         public Task<(bool Success, string? Error)> RestoreAsync() => Task.FromResult((true, (string?)null));
     }
+
+    [Fact]
+    public void ToggleImportantInline_ReassignsDocuments_ToRefreshStarBinding()
+    {
+        Seed("a.pdf");
+        var model = CreateModel();
+        model.Initialize();
+        var before = model.Documents;
+        model.ToggleImportantInlineCommand.Execute(model.Documents[0]);
+        Assert.True(model.Documents[0].IsImportant);
+        Assert.NotSame(before, model.Documents); // 再代入されてバインディングが更新されること
+    }
 }
