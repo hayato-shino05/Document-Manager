@@ -655,14 +655,18 @@
                         </StackPanel>
                         <StackPanel Classes="empty-state" IsVisible="{Binding HasLoadError}" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <Image Classes="empty-state-icon" Source="{DynamicResource IconWarning}"/>
-                            <TextBlock Classes="empty-state-text" Text="{Binding StateMessage}"/>
+                            <TextBlock Classes="empty-state-text" Text="{Binding StateMessage}"
+                                       AutomationProperties.AutomationId="Dashboard_LoadErrorState"
+                                       AutomationProperties.LiveSetting="Assertive"/>
                             <Button Classes="secondary" Command="{Binding RefreshCommand}"
                                     Padding="{DynamicResource PaddingBtnSm}"
                                     Content="{loc:Localize Dashboard_BtnRetry}"/>
                         </StackPanel>
                         <StackPanel Classes="empty-state" IsVisible="{Binding IsEmptyState}" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <Image Classes="empty-state-icon" Source="{DynamicResource IconDocPage}"/>
-                            <TextBlock Classes="empty-state-text" Text="{Binding StateMessage}"/>
+                            <TextBlock Classes="empty-state-text" Text="{Binding StateMessage}"
+                                       AutomationProperties.AutomationId="Dashboard_EmptyStateMessage"
+                                       AutomationProperties.LiveSetting="Polite"/>
                             <Button Classes="primary" Command="{Binding AddDocumentCommand}"
                                     IsVisible="{Binding IsDatabaseEmpty}"
                                     Padding="{DynamicResource PaddingBtnSm}" Margin="0,8,0,0"
@@ -763,7 +767,9 @@
                         <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
                             <TextBlock Text="{Binding StatusText}" FontSize="{DynamicResource FontSizeSm}"
                                        Foreground="{DynamicResource TextSecondary}"
-                                       VerticalAlignment="Center"/>
+                                       VerticalAlignment="Center"
+                                       AutomationProperties.AutomationId="Dashboard_StatusText"
+                                       AutomationProperties.LiveSetting="Polite"/>
 
                             <!-- クイックアクションボタン -->
                             <Button Grid.Column="1" Classes="secondary" Padding="{DynamicResource PaddingBtnSm}"

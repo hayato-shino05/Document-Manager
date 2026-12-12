@@ -1,12 +1,14 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="using:Avalonia.Automation"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:conv="using:StudyDocumentManager.Converters"
              xmlns:core="using:StudyDocumentManager.Core.Entities"
              xmlns:loc="using:StudyDocumentManager.Markup"
              x:Class="StudyDocumentManager.Views.RecycleBin"
              x:DataType="vm:RecycleBinModel"
-             AutomationProperties.AutomationId="Screen_RecycleBin">
+             AutomationProperties.AutomationId="Screen_RecycleBin"
+             automation:AutomationProperties.AccessibilityView="Control">
 
     <Border Classes="page-wrapper" Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
         <DockPanel>

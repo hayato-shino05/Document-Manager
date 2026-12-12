@@ -1,9 +1,11 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="using:Avalonia.Automation"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:loc="using:StudyDocumentManager.Markup"
              x:Class="StudyDocumentManager.Views.ImportInbox"
              AutomationProperties.AutomationId="Screen_ImportInbox"
+             automation:AutomationProperties.AccessibilityView="Control"
              x:DataType="vm:ImportInboxModel">
 
   <Border Classes="page-wrapper" Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
@@ -195,7 +197,9 @@
                        FontSize="{DynamicResource FontSizeLg}"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource TextMuted}"
-                       HorizontalAlignment="Center"/>
+                       HorizontalAlignment="Center"
+                       AutomationProperties.AutomationId="ImportInbox_EmptyState"
+                       AutomationProperties.LiveSetting="Polite"/>
           </StackPanel>
         </Panel>
       </Border>

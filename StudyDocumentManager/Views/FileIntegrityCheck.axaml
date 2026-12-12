@@ -1,10 +1,12 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="using:Avalonia.Automation"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:loc="using:StudyDocumentManager.Markup"
              x:Class="StudyDocumentManager.Views.FileIntegrityCheck"
              x:DataType="vm:FileIntegrityCheckModel"
-             AutomationProperties.AutomationId="Screen_FileIntegrityCheck">
+             AutomationProperties.AutomationId="Screen_FileIntegrityCheck"
+             automation:AutomationProperties.AccessibilityView="Control">
 
     <Border Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
         <DockPanel>

@@ -5,7 +5,8 @@
              xmlns:automation="using:Avalonia.Automation"
              x:Class="StudyDocumentManager.Views.OfficeWorkspace"
              x:DataType="vm:OfficeWorkspaceModel"
-             automation:AutomationProperties.AutomationId="Screen_OfficeWorkspace">
+             automation:AutomationProperties.AutomationId="Screen_OfficeWorkspace"
+             automation:AutomationProperties.AccessibilityView="Control">
     <Border Background="{StaticResource ContentBackground}" Padding="{StaticResource PaddingPage}">
         <DockPanel>
             <!-- ═══ ヘッダーと概要カード ═══ -->

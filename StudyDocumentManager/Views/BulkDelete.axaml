@@ -1,11 +1,13 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="using:Avalonia.Automation"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:conv="using:StudyDocumentManager.Converters"
              xmlns:loc="using:StudyDocumentManager.Markup"
              x:Class="StudyDocumentManager.Views.BulkDelete"
              x:DataType="vm:BulkDeleteModel"
-             AutomationProperties.AutomationId="Screen_BulkDelete">
+             AutomationProperties.AutomationId="Screen_BulkDelete"
+             automation:AutomationProperties.AccessibilityView="Control">
 
     <Border Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
         <DockPanel>

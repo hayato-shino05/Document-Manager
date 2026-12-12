@@ -9,6 +9,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
+using StudyDocumentManager.Core.Services;
 using StudyDocumentManager.Models;
 
 namespace StudyDocumentManager.Views;
@@ -38,6 +39,8 @@ public partial class MainWindow : Window
 
     private async void OnOpened(object? sender, EventArgs e)
     {
+        ApplyTestScreenPlacement();
+
         if (DataContext is not MainWindowModel model || _onboardingModelFactory is null)
             return;
 
@@ -51,6 +54,31 @@ public partial class MainWindow : Window
     {
         if (DataContext is MainWindowModel model)
             model.HelpRequested -= OnHelpRequested;
+    }
+
+    // スモークテスト実行時のみウィンドウを指定画面へ移動する。
+    // 通常起動の動作は一切変えない。
+    private void ApplyTestScreenPlacement()
+    {
+        var screenName = Environment.GetEnvironmentVariable("SDM_TEST_SCREEN");
+        if (string.IsNullOrEmpty(screenName))
+            return;
+
+        try
+        {
+            var screenNames = Screens.All.Select(screen => (string?)screen.DisplayName).ToArray();
+            var index = TestScreenPolicy.PickScreenIndex(screenNames, screenName);
+            if (index < 0)
+                return;
+
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            var bounds = Screens.All[index].Bounds;
+            Position = new PixelPoint(bounds.X + 40, bounds.Y + 40);
+        }
+        catch (Exception ex)
+        {
+            Core.Services.CrashLogger.Log("test-screen", ex);
+        }
     }
 
     private async void OnClosing(object? sender, WindowClosingEventArgs e)

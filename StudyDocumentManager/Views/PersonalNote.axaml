@@ -1,12 +1,14 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="using:Avalonia.Automation"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:loc="using:StudyDocumentManager.Markup"
              xmlns:conv="using:StudyDocumentManager.Converters"
              x:Class="StudyDocumentManager.Views.PersonalNote"
              x:DataType="vm:PersonalNoteModel"
              x:Name="root"
-             AutomationProperties.AutomationId="Screen_PersonalNote">
+             AutomationProperties.AutomationId="Screen_PersonalNote"
+             automation:AutomationProperties.AccessibilityView="Control">
 
     <Border Background="{DynamicResource ContentBackground}"
             Padding="{DynamicResource PaddingPage}">

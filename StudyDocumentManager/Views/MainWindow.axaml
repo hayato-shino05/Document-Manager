@@ -309,6 +309,8 @@
                 <TextBlock FontSize="{DynamicResource FontSizeSm}"
                            Foreground="{DynamicResource TextSecondary}"
                            VerticalAlignment="Center"
+                           AutomationProperties.AutomationId="Shell_StatusText"
+                           AutomationProperties.LiveSetting="Polite"
                            Text="{Binding StatusText}"/>
             </DockPanel>
         </Border>
