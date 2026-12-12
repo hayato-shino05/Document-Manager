@@ -9,7 +9,7 @@
 [![SQLite](https://img.shields.io/badge/SQLite-Local_DB-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Desktop](https://img.shields.io/badge/Platform-Desktop-0F172A?style=for-the-badge)](https://github.com/hayato-shino05/study-document-manager)
 
-[![Version](https://img.shields.io/badge/Version-4.0.0-14B8A6?style=for-the-badge)](https://github.com/hayato-shino05/Document-Manager/releases)
+[![Version](https://img.shields.io/badge/Version-4.2.0-14B8A6?style=for-the-badge)](https://github.com/hayato-shino05/Document-Manager/releases)
 <!--
   【ダウンロード実績の注記】
   旧バージョン（v2.x / v3.x）のリリースアセット整理に伴い GitHub API の累計カウンターがリセットされたため、

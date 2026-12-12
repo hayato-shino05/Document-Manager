@@ -15,9 +15,9 @@ public class AppVersionSemverTests
 {
     [Theory]
     [InlineData("5.0.0", true)]    // major bump
-    [InlineData("4.1.0", true)]    // minor bump (current 4.0.0)
-    [InlineData("4.0.1", true)]    // patch bump
-    [InlineData("4.0.0", false)]   // equal
+    [InlineData("4.3.0", true)]    // minor bump (current 4.2.0)
+    [InlineData("4.2.1", true)]    // patch bump
+    [InlineData("4.2.0", false)]   // equal
     [InlineData("3.99.99", false)] // older major
     [InlineData("0.0.1", false)]   // very old
     public void IsNewer_VariousVersions_ReturnsExpected(string candidateVersion, bool expected)
