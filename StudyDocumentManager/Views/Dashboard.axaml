@@ -90,7 +90,7 @@
                         Padding="{DynamicResource PaddingBtnSm}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
                         Command="{Binding ToggleAdvancedFilterCommand}"
                         ToolTip.Tip="{loc:Localize Dashboard_TipAdvancedFilter}">
-                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                         <Image Source="{DynamicResource IconFilter}" Width="14" Height="14"
                                VerticalAlignment="Center"/>
                         <TextBlock Text="{loc:Localize Dashboard_BtnAdvancedFilter}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
@@ -132,7 +132,7 @@
                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                             Padding="{DynamicResource PaddingStatCard}" Margin="{DynamicResource MarginFilterGroup}">
                         <StackPanel Spacing="{DynamicResource Space3}">
-                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space2}">
                                 <CheckBox IsChecked="{Binding IsDateFilterEnabled}"
                                           VerticalAlignment="Center"/>
                                 <Image Source="{DynamicResource IconCalendar}" Width="14" Height="14"
@@ -162,7 +162,7 @@
                             Padding="{DynamicResource PaddingStatCard}" Margin="{DynamicResource MarginFilterGroup}">
                         <StackPanel Spacing="{DynamicResource Space3}">
                             <!-- サイズフィルター -->
-                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space2}">
                                 <CheckBox IsChecked="{Binding IsSizeFilterEnabled}"
                                           VerticalAlignment="Center"/>
                                 <Image Source="{DynamicResource IconSize}" Width="14" Height="14"
@@ -171,7 +171,7 @@
                                            Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                             </StackPanel>
 
-                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}"
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space2}"
                                         IsEnabled="{Binding IsSizeFilterEnabled}">
                                 <TextBlock Text="{loc:Localize Dashboard_LblSizeFrom}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                            Foreground="{DynamicResource TextSecondary}"/>
@@ -192,7 +192,7 @@
                                     Padding="{DynamicResource PaddingTopSm}">
                                 <CheckBox IsChecked="{Binding IsImportantOnly}"
                                           VerticalAlignment="Center">
-                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconStar}" Width="13" Height="13"
                                                VerticalAlignment="Center"/>
                                         <TextBlock Text="{loc:Localize Dashboard_LblImportantOnly}" FontSize="{DynamicResource FontSizeSm}"
@@ -212,7 +212,7 @@
                                 AutomationProperties.HelpText="{loc:Localize Dashboard_TipApplyFilter}"
                                 Padding="{DynamicResource PaddingBtnFilter}" Height="{DynamicResource HeightControlXl}" HorizontalAlignment="Stretch"
                                 ToolTip.Tip="{loc:Localize Dashboard_TipApplyFilter}">
-                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpaceIcon}" HorizontalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource SpaceIcon}" HorizontalAlignment="Center">
                                 <Image Source="{DynamicResource IconCheck}" Width="12" Height="12"/>
                                 <TextBlock Text="{loc:Localize Dashboard_BtnApplyFilter}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource OnColorPrimaryBrush}"/>
@@ -224,7 +224,7 @@
                                 AutomationProperties.HelpText="{loc:Localize Dashboard_TipClearFilter}"
                                 Padding="{DynamicResource PaddingBtnFilter}" Height="{DynamicResource HeightControlXl}" HorizontalAlignment="Stretch"
                                 ToolTip.Tip="{loc:Localize Dashboard_TipClearFilter}">
-                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpaceIcon}" HorizontalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource SpaceIcon}" HorizontalAlignment="Center">
                                 <Image Source="{DynamicResource IconClose}" Width="10" Height="10"/>
                                 <TextBlock Text="{loc:Localize Dashboard_BtnClearFilter}" FontSize="{DynamicResource FontSizeSm}"/>
                             </StackPanel>
@@ -328,7 +328,7 @@
                                                 Command="{Binding $parent[ItemsControl].DataContext.FilterByCategoryCommand}"
                                                 CommandParameter="{Binding}"
                                                 ToolTip.Tip="{loc:Localize Dashboard_TipCategoryItem}">
-                                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space3}">
                                                 <Image Source="{Binding ResolvedIconSource}" Width="15" Height="15"
                                                        VerticalAlignment="Center"/>
                                                 <TextBlock Text="{Binding DisplayText}" FontSize="{DynamicResource FontSizeMd}"
@@ -401,7 +401,7 @@
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
-                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconAllDocs}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatTotal}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
@@ -416,7 +416,7 @@
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
-                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconCategory}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatCategories}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
@@ -431,7 +431,7 @@
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
-                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconStar}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatImportant}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
@@ -446,7 +446,7 @@
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
-                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconClock}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatOverdue}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
@@ -461,7 +461,7 @@
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
-                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconWarning}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatNoFile}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
@@ -476,7 +476,7 @@
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
-                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                         <Image Source="{DynamicResource IconRecycle}" Width="12" Height="12"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatRecycleBin}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
@@ -582,7 +582,7 @@
                                 <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColDocName}" Width="*" MinWidth="200" SortMemberPath="Name">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type core:StudyDocument}">
-                                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" Margin="{DynamicResource MarginCellH}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space3}" Margin="{DynamicResource MarginCellH}">
                                                 <Image Source="{Binding Type, Converter={x:Static conv:DocumentTypeIconConverter.Instance}}"
                                                        Width="16" Height="16" VerticalAlignment="Center" />
                                                 <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
@@ -720,7 +720,7 @@
                                                        Foreground="{DynamicResource TextPrimary}"
                                                        TextTrimming="CharacterEllipsis"
                                                        ToolTip.Tip="{Binding Name}"/>
-                                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space4}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space4}">
                                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
                                                     <Image Source="{DynamicResource IconCategory}" Width="12" Height="12"/>
                                                     <TextBlock Text="{Binding Subject}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
@@ -735,13 +735,13 @@
                                                     <TextBlock Text="{loc:Localize Dashboard_PreviewImportant}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource WarningBrush}"/>
                                                 </StackPanel>
                                             </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
                                                 <Image Source="{DynamicResource IconOpenFile}" Width="11" Height="11"/>
                                                 <TextBlock Text="{Binding FilePath}" FontSize="{DynamicResource FontSizeXs}"
                                                            Foreground="{DynamicResource TextMuted}" TextTrimming="CharacterEllipsis"
                                                            ToolTip.Tip="{Binding FilePath}"/>
                                             </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space4}">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space4}">
                                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
                                                     <Image Source="{DynamicResource IconCalendar}" Width="11" Height="11"/>
                                                     <TextBlock Text="{Binding CreatedAt, StringFormat=\{0:dd/MM/yyyy HH:mm\}}"
@@ -760,7 +760,7 @@
                                                                FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource DangerBrush}"/>
                                                 </StackPanel>
                                             </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}"
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}"
                                                         IsVisible="{Binding Tags, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                                                 <Image Source="{DynamicResource IconTag}" Width="11" Height="11"/>
                                                 <TextBlock Text="{Binding Tags}" FontSize="{DynamicResource FontSizeXs}"
