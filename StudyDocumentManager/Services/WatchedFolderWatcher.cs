@@ -5,8 +5,24 @@ using System.Threading;
 using System.Timers;
 using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
+using StudyDocumentManager.Core.Services;
 
 namespace StudyDocumentManager.Services;
+
+/// <summary>
+/// バインド済みの <see cref="WatchedFolder"/> を UI スレッド上で更新するための
+/// 任意インターフェース。フォルダ監視サービスはこのインターフェース経由で
+/// スキャン完了時刻を受け取り、エンティティの変更通知を発火させる。
+/// テスト用の偽ウォッチャはこのインターフェースを実装しなくてよい。
+/// </summary>
+public interface IBackgroundScanWatcher
+{
+    /// <summary>スキャン完了時刻（DB 書き込みに成功した場合のみ発火）。</summary>
+    event EventHandler<DateTime>? ScanCompleted;
+
+    /// <summary>アダプタを開始し、キャッチアップ スキャンをバックグラウンドで実行する。</summary>
+    void StartScanInBackground();
+}
 
 /// <summary>
 /// 設定された 1 フォルダを監視し、新しく見つかったファイルを Import Inbox へ
@@ -14,7 +30,7 @@ namespace StudyDocumentManager.Services;
 /// 統合され、デバウンス窓内の連続変更イベントはパスごとに 1 回の投入にまとまり、
 /// inbox リポジトリがソースパスで重複排除するため再スキャンも安全である。
 /// </summary>
-public sealed class WatchedFolderWatcher : IWatchedFolderWatcher
+public sealed class WatchedFolderWatcher : IWatchedFolderWatcher, IBackgroundScanWatcher
 {
     private readonly WatchedFolder _config;
     private readonly IImportInboxRepository _inbox;
@@ -23,12 +39,20 @@ public sealed class WatchedFolderWatcher : IWatchedFolderWatcher
     private readonly ILog _log;
     private readonly TimeSpan _debounce;
 
+    // 1 バッチあたりの投入上限。巨大なフォルダ（数千ファイル）で inbox が一度に
+    // 埋まらないようフラッシュを分割する。ScanNow は残りを自動で続けて処理する。
+    public const int ScanBatchLimit = 500;
+
     private IFileSystemWatcherAdapter? _adapter;
     private System.Timers.Timer? _timer;
     private readonly HashSet<string> _buffer = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<string> _failedPaths = new();
     private readonly object _sync = new();
     private readonly object _failSync = new();
+    // キャッチアップ スキャンは 1 フォルダにつき 1 本だけ走らせる。開始時に走らせた
+    // スキャンが終わる前に次のスキャンが入ると、同じファイルを二重に列挙して
+    // 無駄な DB 読み取りが発生するため。
+    private int _scanInFlight;
     // Start/Stop 遷移全体を直列化する。これにより 2 回目の Start が重複したアダプタを
     // 生成する（最初のものをリークする）ことや、並行する Stop が IsRunning==false を
     // 見た直後に Start が実行中のウォッチャを公開するのを防ぐ。タイマの Elapsed コールバックも
@@ -51,6 +75,13 @@ public sealed class WatchedFolderWatcher : IWatchedFolderWatcher
 
     public event EventHandler? AdapterError;
 
+    /// <summary>
+    /// スキャン完了後に発火する。<see cref="ScanCompleted"/> はスキャン時刻を渡し、
+    /// バインド済みのエンティティを UI 側で更新できるようにする（DB の last_scan_at
+    /// を書くだけでは画面の「最終スキャン」列が更新されない）。
+    /// </summary>
+    public event EventHandler<DateTime>? ScanCompleted;
+
     public WatchedFolderWatcher(
         WatchedFolder config,
         IImportInboxRepository inbox,
@@ -67,7 +98,17 @@ public sealed class WatchedFolderWatcher : IWatchedFolderWatcher
         _debounce = debounce ?? TimeSpan.FromMilliseconds(800);
     }
 
-    public void Start()
+    public void Start() => StartCore(deferCatchUpScan: false);
+
+    /// <summary>
+    /// アダプタの開始だけを同期で行い、初回キャッチアップ スキャンをバックグラウンドで
+    /// 実行する。UI スレッドからフォルダを追加した直後に数千ファイルを列挙・DB 投入して
+    /// フリーズするのを防ぐ。ユニット テストは <see cref="Start"/> の同期挙動を前提に
+    /// しているため、本メソッドは本番の起動経路（FolderWatchService）だけが使う。
+    /// </summary>
+    public void StartScanInBackground() => StartCore(deferCatchUpScan: true);
+
+    private void StartCore(bool deferCatchUpScan)
     {
         if (!_config.Enabled)
         {
@@ -133,10 +174,49 @@ public sealed class WatchedFolderWatcher : IWatchedFolderWatcher
                 IsRunning = true;
             }
 
-            // 単一ユーザフォルダの上限付きスキャン。_lifecycle 内で実行するため並行する Stop が
-            // 割り込むことはない。ScanNow は内部で細粒度の _sync のみを取得し _lifecycle は取得
-            // しないためデッドロックしない。
-            ScanNow();
+            // 単一ユーザフォルダの上限付きスキャン。同期 Start はテスト用にこの場で実行する。
+            // 本番経路（StartScanInBackground）は初回スキャンをスレッドプールへ逃がし、
+            // 呼び出し元（UI スレッド）をブロックしない。
+            if (!deferCatchUpScan)
+                RunScan(gen);
+            else
+                _ = Task.Run(() => RunCatchUpScan(gen));
+        }
+    }
+
+    private void RunScan(int generation)
+    {
+        // 1 フォルダ 1 スキャンに制限する。実行中のスキャンがあれば新規はスキップする
+        // （次回の起動時／再スキャンで回収される）。
+        if (Interlocked.CompareExchange(ref _scanInFlight, 1, 0) != 0)
+            return;
+        try
+        {
+            ScanCore(generation);
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _scanInFlight, 0);
+        }
+    }
+
+    /// <summary>
+    /// バックグラウンド キャッチアップ スキャン。開始後に Stop/Dispose された場合は
+    /// 世代不一致でスキップし、停止済みウォッチャが inbox を埋め続けないようにする。
+    /// </summary>
+    private void RunCatchUpScan(int generation)
+    {
+        if (Interlocked.CompareExchange(ref _scanInFlight, 1, 0) != 0)
+            return;
+        try
+        {
+            if (_disposed || Volatile.Read(ref _generation) != generation)
+                return;
+            ScanCore(generation);
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _scanInFlight, 0);
         }
     }
 
@@ -204,6 +284,11 @@ public sealed class WatchedFolderWatcher : IWatchedFolderWatcher
         // 設定ルート外のパスは投入しない（ソースの移動・削除は行わず安全性を維持する）。
         if (!IsWithinRoot(path))
             return;
+        // 書き込み中の一時ファイル（~$ ロック、.tmp、ダウンロード断片）と、取り込み
+        // 対象外の拡張子はスキャンと同じ判定で除外する（ドラッグ&ドロップと同一ポリシー）。
+        // 作成イベントは書き込み完了前にも発火するため、ここでも防ぐ。
+        if (!FileTypeDetector.IsSupportedDocument(path))
+            return;
         // ロック内でタイマを取得する。これにより並行する Stop() が _timer を破棄・null 化しても、
         // null やすでに破棄されたタイマを参照する（以前は NRE / ObjectDisposedException を投げていた）
         // ことがない。
@@ -234,18 +319,35 @@ public sealed class WatchedFolderWatcher : IWatchedFolderWatcher
     public void ProcessBufferedChanges()
     {
         // 破棄後のみブロックする。手動 ScanNow は停止中でも投入する契約を維持する。
-        // 本番のタイマコールバックは世代＋_lifecycle でゲートされ、Stop 後に自動投入されることはない。
-        if (_disposed)
+        if (!FlushBufferedPaths(generation: null))
             return;
+        RecordScanAndNotify();
+    }
+
+    // スキャンの世代が古い（Stop/再 Start 済み）か、破棄済みなら true。
+    // 手動スキャン（generation == null）は停止中でも実行する契約のため _disposed のみ見る。
+    private bool IsScanStale(int? generation)
+        => _disposed || (generation is int expected && Volatile.Read(ref _generation) != expected);
+
+    // バッファをインボックスへ流す。入力パス 1 件ごとに世代を再確認するため、
+    // Stop() 後に残りのバッチが enqueue され続けることはない。
+    private bool FlushBufferedPaths(int? generation)
+    {
+        if (IsScanStale(generation))
+            return false;
         List<string> paths;
         lock (_sync)
         {
+            if (IsScanStale(generation))
+                return false;
             paths = new List<string>(_buffer);
             _buffer.Clear();
         }
 
         foreach (var path in paths)
         {
+            if (IsScanStale(generation))
+                return false;
             // 防御層：バッファ内にもルート外パスが混ざらないよう再確認。
             if (!IsWithinRoot(path))
                 continue;
@@ -276,40 +378,81 @@ public sealed class WatchedFolderWatcher : IWatchedFolderWatcher
                 RecordFailed(path);
             }
         }
+        return true;
+    }
 
+    // DB への記録に成功したときだけ完了を通知する。記録できていないのに UI の
+    // 「最終スキャン」列だけ進むと、リロード時に巻き戻って見えるため。
+    private void RecordScanAndNotify()
+    {
+        var scannedAt = DateTime.Now;
+        var persisted = false;
         try
         {
-            _folders.RecordScan(_config.Id, DateTime.Now);
+            persisted = _folders.RecordScan(_config.Id, scannedAt);
         }
         catch (Exception ex)
         {
             _log.Warning("Failed to record watched folder scan time.", ex);
         }
+        if (!persisted)
+            return;
+        // スキャンはバックグラウンド スレッドで走るため、エンティティの更新は
+        // 購読側（FolderWatchService）が UI スレッドへマーシャルして行う。
+        ScanCompleted?.Invoke(this, scannedAt);
     }
 
     /// <summary>
-    /// 設定フォルダの一回限りのスキャン。見つかったファイルをバッファに入れて引き渡す。
-    /// 初回のキャッチアップおよび再起動後に使用する。
+    /// 設定フォルダの一回限りの手動スキャン。見つかったファイルをすべて引き渡す。
+    /// 停止中でも投入する契約のため世代ゲートは使わない（_disposed のみ）。
     /// </summary>
-    public void ScanNow()
+    public void ScanNow() => ScanCore(generation: null);
+
+    /// <summary>
+    /// 設定フォルダを走査して見つかったファイルをバッチ単位で引き渡す。
+    /// <see cref="ScanBatchLimit"/> 件ごとにフラッシュし、残りがあれば継続する
+    /// （以前は 500 件で打ち切られ、以降のファイルが永久に回収されなかった）。
+    /// 世代指定時は Stop/再 Start 後の継続バッチを投入しない。
+    /// </summary>
+    private void ScanCore(int? generation)
     {
         if (!Directory.Exists(_config.FolderPath))
             return;
-        string[] files;
+
+        var option = _config.IncludeSubdirectories ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly;
+        var scanned = 0;
         try
         {
-            var option = _config.IncludeSubdirectories ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly;
-            files = Directory.GetFiles(_config.FolderPath, "*", option);
+            // EnumerateFiles は遅延評価なので、毎回先頭から数え直さずバッチ境界で
+            // フラッシュしながら列挙を継続できる。
+            foreach (var file in Directory.EnumerateFiles(_config.FolderPath, "*", option))
+            {
+                if (IsScanStale(generation))
+                    return;
+                if (!FileTypeDetector.IsSupportedDocument(file))
+                    continue;
+                BufferPath(file);
+                if (++scanned < ScanBatchLimit)
+                    continue;
+
+                scanned = 0;
+                if (!FlushBufferedPaths(generation))
+                    return;
+            }
         }
         catch (Exception ex)
         {
             _log.Warning($"Watched folder scan failed for '{_config.FolderPath}'.", ex);
-            return;
+            // 列挙が途中で失敗しても、それまでにバッファへ入った分は投入する
+            // （ユーザのファイルを黙って捨てない）。
         }
 
-        foreach (var file in files)
-            BufferPath(file);
-        ProcessBufferedChanges();
+        if (!FlushBufferedPaths(generation))
+            return;
+        if (IsScanStale(generation))
+            return;
+        // 手動スキャンは常に、自動スキャンは世代が有効なときだけ完了を記録する。
+        RecordScanAndNotify();
     }
 
     private void OnAdapterError(object? sender, FileSystemWatcherErrorEventArgs e)
@@ -391,14 +534,18 @@ public sealed class WatchedFolderWatcher : IWatchedFolderWatcher
             _config.WatcherErrorKey = null;
         }
 
+        var scannedAt = DateTime.Now;
+        var persisted = false;
         try
         {
-            _folders.RecordScan(_config.Id, DateTime.Now);
+            persisted = _folders.RecordScan(_config.Id, scannedAt);
         }
         catch (Exception ex)
         {
             _log.Warning("Failed to record watched folder scan time.", ex);
         }
+        if (persisted)
+            ScanCompleted?.Invoke(this, scannedAt);
     }
 
     public void Stop()

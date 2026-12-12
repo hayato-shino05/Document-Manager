@@ -8,11 +8,11 @@
         WindowStartupLocation="CenterOwner"
         CanResize="True"
         ShowInTaskbar="False"
-        Background="{StaticResource ContentBackground}">
+        Background="{DynamicResource ContentBackground}">
     <Window.Styles>
 
         <Style Selector="AutoCompleteBox">
-            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
             <Setter Property="CornerRadius" Value="6"/>
         </Style>
     </Window.Styles>
@@ -22,21 +22,21 @@
 
 
         <TextBlock x:Name="DocNameLabel"
-                   FontSize="{StaticResource FontSizeLg}" FontWeight="SemiBold"
-                   Foreground="{StaticResource TextPrimary}"
+                   FontSize="{DynamicResource FontSizeLg}" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimary}"
                    TextWrapping="Wrap"/>
 
 
         <StackPanel>
             <TextBlock Text="{loc:Localize ChangeCategory_ChipHint}"
-                       FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                       FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,6"/>
 
 
             <TextBlock x:Name="EmptyStateText"
                        AutomationProperties.AutomationId="ChangeCategory_EmptyState"
                        AutomationProperties.LiveSetting="Polite"
                        Text="{loc:Localize ChangeCategory_EmptyState}"
-                       FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextMuted}"
+                       FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextMuted}"
                        IsVisible="False"/>
 
 
@@ -61,7 +61,7 @@
 
         <StackPanel Spacing="4">
             <TextBlock Text="{loc:Localize ChangeCategory_InputHint}"
-                       FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}"/>
+                       FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"/>
             <AutoCompleteBox x:Name="CategoryInput"
                              AutomationProperties.AutomationId="ChangeCategory_Input"
                              AutomationProperties.Name="{loc:Localize ChangeCategory_InputHint}"
@@ -75,7 +75,7 @@
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Spacing="8" Margin="0,8,0,0">
-            <Button x:Name="OkButton"
+            <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="OkButton"
                     AutomationProperties.AutomationId="ChangeCategory_Save"
                     AutomationProperties.Name="{loc:Localize ChangeCategory_BtnSave}"
                     Content="{loc:Localize ChangeCategory_BtnSave}"
@@ -83,7 +83,7 @@
                     IsDefault="True"
                     MinWidth="110"
                     HorizontalContentAlignment="Center"/>
-            <Button x:Name="CancelButton"
+            <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="CancelButton"
                     AutomationProperties.AutomationId="ChangeCategory_Cancel"
                     AutomationProperties.Name="{loc:Localize AddEdit_BtnCancel}"
                     Content="{loc:Localize AddEdit_BtnCancel}"

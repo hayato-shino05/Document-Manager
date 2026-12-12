@@ -5,6 +5,7 @@ using Avalonia.Threading;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 using StudyDocumentManager.Core;
+using StudyDocumentManager.Core.Services;
 using StudyDocumentManager.Models;
 using StudyDocumentManager.Views;
 using StudyDocumentManager.Core.Interfaces;
@@ -27,6 +28,8 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        Dispatcher.UIThread.UnhandledException += OnDispatcherUnhandledException;
+
         RemoveDataAnnotationsValidationPlugin();
         var osCulture = CultureInfo.CurrentUICulture;
         var services = new ServiceCollection();
@@ -48,21 +51,33 @@ public partial class App : Application
         {
             folderWatch.Start();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            Console.Error.WriteLine("Folder watch start skipped.");
+            CrashLogger.Log("folder-watch", ex);
         }
 
-        // Versioned backup housekeeping: keep a fresh restore point without blocking startup.
+        // バージョン付きバックアップの定期処理：起動をブロックせずに新しい復元ポイントを保つ。
+        // インポート受信箱の定期処理：処理済み／保留／失敗の古い行を削除し、テーブルが
+        // 無制限に増えないようにする。どちらも UI スレッドの外で実行する。
         _ = Task.Run(() =>
         {
             try
             {
                 Services.GetRequiredService<IVersionedBackupService>().EnsureFreshBackup(TimeSpan.FromHours(24));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                Console.Error.WriteLine("Versioned backup skipped.");
+                CrashLogger.Log("versioned-backup", ex);
+            }
+
+            try
+            {
+                var inbox = Services.GetRequiredService<IImportInboxRepository>();
+                inbox.PurgeOldRows(ImportInboxRepository.DefaultRetention);
+            }
+            catch (Exception ex)
+            {
+                CrashLogger.Log("import-inbox-purge", ex);
             }
         });
 
@@ -70,7 +85,7 @@ public partial class App : Application
         var settings = Services.GetRequiredService<ISettingsService>();
         InitializeLanguage(localization, settings, osCulture);
 
-        // Avalonia needs the concrete type (implements INotifyPropertyChanged) for indexer binding refresh
+        // インデクサ バインディングの更新には、INotifyPropertyChanged を実装した具象型が必要。
         Resources["Loc"] = localization;
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
@@ -99,6 +114,11 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
+
+    // 未処理の UI スレッド例外も crash.log に残す。Handled は false のままにして
+    // アプリの異常終了を隠さない（診断のみが目的）。
+    private static void OnDispatcherUnhandledException(object? sender, DispatcherUnhandledExceptionEventArgs e)
+        => CrashLogger.Log("Dispatcher", e.Exception);
 
     private static void InitializeLanguage(LocalizationService localization, ISettingsService settings, CultureInfo osCulture)
     {
@@ -157,11 +177,11 @@ public partial class App : Application
 
     private static void ConfigureServices(IServiceCollection services)
     {
-        // Infrastructure
+        // インフラストラクチャ
         services.AddSingleton<IStartupDiagnostics>(_ => new FileStartupDiagnostics(GetStartupDiagnosticsPath()));
         services.AddSingleton<DatabaseHelper>();
 
-        // Repositories
+        // リポジトリ
         services.AddSingleton<DocumentRepository>();
         services.AddSingleton<IDocumentRepository>(sp => sp.GetRequiredService<DocumentRepository>());
         services.AddSingleton<IRecycleBinRepository>(sp => sp.GetRequiredService<DocumentRepository>());
@@ -182,7 +202,7 @@ public partial class App : Application
         services.AddSingleton<PersonalDocumentArchiveRepository>();
         services.AddSingleton<IOfficeMetadataRepository, OfficeMetadataRepository>();
 
-        // Services
+        // サービス
         services.AddKeyedSingleton<HttpClient>("Analytics", (_, _) =>
         {
             var client = new HttpClient
@@ -199,7 +219,8 @@ public partial class App : Application
         services.AddSingleton<IAnalyticsService>(sp => new AnalyticsService(
             sp.GetRequiredKeyedService<HttpClient>("Analytics"),
             sp.GetRequiredService<IInstallationIdentityService>(),
-            sp.GetRequiredService<IPlatformInfo>()));
+            sp.GetRequiredService<IPlatformInfo>(),
+            sp.GetRequiredService<ILog>()));
         services.AddSingleton<NavigationService>();
         services.AddSingleton<INavigationService>(sp => sp.GetRequiredService<NavigationService>());
         services.AddSingleton<DialogService>();
@@ -224,8 +245,8 @@ services.AddSingleton<IVersionedBackupService, VersionedBackupService>();
         services.AddSingleton<IUndoApplier, UndoApplier>();
         services.AddSingleton<IDuplicateReviewService, DuplicateReviewService>();
 
-        // Watched Folder / file-system watcher
-        services.AddSingleton<ILog, TraceLog>();
+        // 監視フォルダ／ファイルシステム ウォッチャ
+        services.AddSingleton<ILog, CrashLog>();
         services.AddSingleton<IFileSystemWatcherAdapterFactory, FileSystemWatcherAdapterFactory>();
         services.AddSingleton<IWatchedFolderWatcherFactory, WatchedFolderWatcherFactory>();
         services.AddSingleton<IFolderWatchService, FolderWatchService>();

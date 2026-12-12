@@ -28,7 +28,7 @@ public sealed class TreeMapModelTests
         Assert.Equal("Math", model.Items[0].Label);
         Assert.Equal(66.666, model.Items[0].Percentage, 2);
         Assert.Contains("66.7%", model.Items[0].DisplayText);
-        Assert.Equal("#1D4ED8", model.Items[0].Color);
+        Assert.Equal("TreeMapBlock1Brush", model.Items[0].ColorKey);
     }
 
     [Fact]
@@ -46,8 +46,8 @@ public sealed class TreeMapModelTests
         Assert.Equal(16, model.TotalDocuments);
         Assert.Equal(16, model.Items.Count);
         Assert.Equal("Type0", model.Items[0].Label);
-        Assert.Equal("#1D4ED8", model.Items[0].Color);
-        Assert.Equal(model.Items[0].Color, model.Items[15].Color);
+        Assert.Equal("TreeMapBlock1Brush", model.Items[0].ColorKey);
+        Assert.Equal(model.Items[0].ColorKey, model.Items[15].ColorKey);
         Assert.Equal(6.25, model.Items[0].Percentage, 2);
         Assert.Equal(1, reports.TypeCalls);
     }
@@ -96,7 +96,7 @@ public sealed class TreeMapModelTests
     }
 
     [Fact]
-    public void PaletteKeepsWhiteTextAtAccessibleContrast()
+    public void BlockColorKeys_RotateAcrossPalette()
     {
         var reports = new ReportStub
         {
@@ -106,32 +106,40 @@ public sealed class TreeMapModelTests
 
         model.ShowByTypeCommand.Execute(null);
 
-        Assert.All(model.Items, item =>
-            Assert.True(ContrastRatio(item.Color, "#FFFFFF") >= 4.5, item.Color));
+        // ビューはこれらのキーを ThemeBrushConverter で解決するため、打ち間違いがあると
+        // ブロックが黙って透明になる。プレフィックスではなく正確なパレットを検証する。
+        var expected = Enumerable.Range(1, 15).Select(i => $"TreeMapBlock{i}Brush").ToArray();
+        Assert.Equal(expected, model.Items.Select(item => item.ColorKey));
+
+        // パレット自体のコントラストは VisualAccessibilityPhase16Tests で ColorTokens.axaml に対して検証する。
+        Assert.Equal(expected.Length, model.Items.Select(item => item.ColorKey).Distinct().Count());
     }
 
-    private static double ContrastRatio(string foreground, string background)
+    [Fact]
+    public void BlockColorKeys_AllFifteenExistAsBrushResourcesInColorTokens()
     {
-        var foregroundColor = Avalonia.Media.Color.Parse(foreground);
-        var backgroundColor = Avalonia.Media.Color.Parse(background);
-        var foregroundLuminance = RelativeLuminance(foregroundColor);
-        var backgroundLuminance = RelativeLuminance(backgroundColor);
-        var lighter = Math.Max(foregroundLuminance, backgroundLuminance);
-        var darker = Math.Min(foregroundLuminance, backgroundLuminance);
-        return (lighter + 0.05) / (darker + 0.05);
-    }
-
-    private static double RelativeLuminance(Avalonia.Media.Color color)
-    {
-        static double Normalize(byte channel)
+        var model = new TreeMapModel(new NavigationStub(), new DocumentRepositoryStub(), new ReportStub
         {
-            var value = channel / 255d;
-            return value <= 0.03928 ? value / 12.92 : Math.Pow((value + 0.055) / 1.055, 2.4);
+            Types = Enumerable.Range(0, 15).Select(i => ($"Type{i}", 1)).ToList()
+        });
+        model.ShowByTypeCommand.Execute(null);
+
+        var tokens = File.ReadAllText(Path.Combine(
+            GetSolutionRoot(), "StudyDocumentManager", "Themes", "ColorTokens.axaml"));
+
+        foreach (var key in model.Items.Select(item => item.ColorKey).Distinct())
+            Assert.Contains($"x:Key=\"{key}\"", tokens);
+    }
+
+    private static string GetSolutionRoot()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "StudyDocumentManager.sln")))
+                return directory.FullName;
         }
 
-        return (0.2126 * Normalize(color.R))
-            + (0.7152 * Normalize(color.G))
-            + (0.0722 * Normalize(color.B));
+        throw new DirectoryNotFoundException("Could not locate the solution root.");
     }
 
     private sealed class ReportStub : IReportRepository
@@ -249,6 +257,7 @@ public sealed class UpdateServiceProofTests
     private sealed class ToastStub : IToastService
     {
         public void Show(string message, ToastType type = ToastType.Info, int durationMs = 3000) { }
+        public void Show(string message, ToastType type, int durationMs, string actionLabel, Action? onAction) { }
     }
 }
 

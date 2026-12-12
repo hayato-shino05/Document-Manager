@@ -25,6 +25,9 @@ public class CollectionRepository : ICollectionRepository
     public List<StudyDocument> GetDocuments(int collectionId)
         => _db.GetDocumentsInCollection(collectionId);
 
+    public IReadOnlyDictionary<int, int> GetDocumentCounts()
+        => _db.GetCollectionDocumentCounts();
+
     public bool AddDocument(int collectionId, int documentId)
         => _db.AddDocumentToCollection(collectionId, documentId);
 

@@ -7,7 +7,11 @@ public interface ICustomDialogService
 {
     Task<string?> ShowChangeCategoryAsync(string documentName, IList<string> existingCategories, string currentCategory);
 
-    Task<int> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections);
+    /// <summary>
+    /// コレクション選択ダイアログを開く。戻り値は選択された id と、
+    /// 「新規作成」選択時の入力名（キャンセル時は id = -1, 名前 = null）。
+    /// </summary>
+    Task<(int SelectedId, string? NewCollectionName)> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections);
 
     Task<List<StudyDocument>?> ShowDocumentPickerAsync(
         string collectionName,

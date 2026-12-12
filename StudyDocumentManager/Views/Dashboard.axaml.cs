@@ -1,6 +1,8 @@
 using System.ComponentModel;
 using Avalonia.Controls;
-using Avalonia.Threading;
+using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
 using StudyDocumentManager.Models;
 
 namespace StudyDocumentManager.Views;
@@ -9,17 +11,21 @@ public partial class Dashboard : UserControl
 {
     private bool _syncing;
     private bool _initialized;
+    private PropertyChangedEventHandler? _vmPropertyChangedHandler;
 
     public Dashboard()
     {
         InitializeComponent();
+
+        DetachedFromVisualTree += (_, _) => DetachVmHandler();
+        DetachedFromLogicalTree += (_, _) => DetachVmHandler();
 
         var dgv = this.FindControl<DataGrid>("dgvDocuments");
         var cboSubject = this.FindControl<ComboBox>("cboSubject");
         var cboType = this.FindControl<ComboBox>("cboType");
         var cboStatus = this.FindControl<ComboBox>("cboStatus");
 
-        // Double-click to open file
+        // ダブルクリックでファイルを開く
         if (dgv != null)
         {
             dgv.DoubleTapped += (s, e) =>
@@ -28,7 +34,7 @@ public partial class Dashboard : UserControl
                     vm.OpenFileCommand.Execute(null);
             };
 
-            // Keyboard navigation: Enter to open, Delete to trash, Space to toggle important
+            // キーボード操作: Enter で開く、Delete でごみ箱へ、Space で重要フラグを切り替え
             dgv.KeyDown += (s, e) =>
             {
                 if (DataContext is not DashboardModel vm || vm.SelectedDocument == null) return;
@@ -48,6 +54,16 @@ public partial class Dashboard : UserControl
                     e.Handled = true;
                     vm.ToggleImportantCommand.Execute(null);
                 }
+                else if (e.Key == Avalonia.Input.Key.F2)
+                {
+                    // F2 で選択行の Name セルをインライン編集開始（Windows Explorer 流儀）
+                    if (dgv.SelectedItem is Core.Entities.StudyDocument doc)
+                    {
+                        e.Handled = true;
+                        dgv.CurrentColumn = dgv.Columns[0];
+                        dgv.BeginEdit();
+                    }
+                }
             };
 
             dgv.SelectionChanged += (s, e) =>
@@ -55,6 +71,18 @@ public partial class Dashboard : UserControl
                 if (_syncing) return;
                 if (DataContext is DashboardModel vm)
                     vm.SelectedDocument = dgv.SelectedItem as Core.Entities.StudyDocument;
+            };
+
+            // 編集終了時: Enter なら改名を確定、Escape/フォーカス喪失ならキャンセル。
+            // 編集中 TextBox の現在値を取得し、対象文書と合わせて確定コマンドへ渡す。
+            dgv.CellEditEnded += (s, e) =>
+            {
+                if (DataContext is not DashboardModel vm) return;
+                if (e.EditAction != DataGridEditAction.Commit) return;
+                if (dgv.SelectedItem is not Core.Entities.StudyDocument doc) return;
+
+                var newName = FindEditingTextBox(dgv)?.Text;
+                vm.RenameDocumentCommand.Execute(new DashboardModel.RenameDocumentRequest(doc, newName));
             };
         }
 
@@ -88,24 +116,13 @@ public partial class Dashboard : UserControl
             };
         }
 
-        // Use AttachedToVisualTree — fires AFTER the control is added to visual tree
-        // but BEFORE layout. We then post with Loaded priority to run after layout.
-        AttachedToVisualTree += (s, e) =>
+        // Loaded はレイアウト後に発火するため、ここで初期化すると以前 StackOverflowException を
+        // 引き起こした DataGrid のレイアウトループを回避できる。ガードにより初期化は 1 回だけになる。
+        Loaded += (_, _) =>
         {
             if (_initialized) return;
             _initialized = true;
-
-            // Use a timer to absolutely guarantee we run AFTER initial layout
-            var timer = new System.Timers.Timer(100);
-            timer.AutoReset = false;
-            timer.Elapsed += (_, _) =>
-            {
-                Dispatcher.UIThread.InvokeAsync(() =>
-                {
-                    InitializeData(dgv, cboSubject, cboType, cboStatus);
-                });
-            };
-            timer.Start();
+            InitializeData(dgv, cboSubject, cboType, cboStatus);
         };
     }
 
@@ -113,14 +130,22 @@ public partial class Dashboard : UserControl
     {
         if (DataContext is not DashboardModel vm) return;
 
-        // Subscribe to ViewModel property changes
-        vm.PropertyChanged += (sender, args) => OnVmPropertyChanged(sender, args, dgv, cboSubject, cboType, cboStatus);
+        // ViewModel のプロパティ変更を購読する（DetachedFromVisualTree で購読解除）
+        _vmPropertyChangedHandler = (sender, args) => OnVmPropertyChanged(sender, args, dgv, cboSubject, cboType, cboStatus);
+        vm.PropertyChanged += _vmPropertyChangedHandler;
 
-        // Initialize data (populates vm.Documents, vm.Subjects, vm.Types)
+        // データを初期化する（vm.Documents、vm.Subjects、vm.Types を設定）
         vm.Initialize();
 
-        // Sync UI controls
+        // UI コントロールを同期する
         SyncAll(vm, dgv, cboSubject, cboType, cboStatus);
+    }
+
+    private void DetachVmHandler()
+    {
+        if (DataContext is DashboardModel vm)
+            vm.PropertyChanged -= _vmPropertyChangedHandler;
+        _vmPropertyChangedHandler = null;
     }
 
     private void OnVmPropertyChanged(object? sender, PropertyChangedEventArgs args,
@@ -197,4 +222,10 @@ public partial class Dashboard : UserControl
 
     private static StatusOption? FindStatusOption(List<StatusOption> options, string value)
         => options.FirstOrDefault(o => o.Value == value);
+
+    /// <summary>編集中セル内の TextBox を探す。編集が既に終わっていれば null。</summary>
+    private static TextBox? FindEditingTextBox(DataGrid grid)
+        => grid.GetVisualDescendants().OfType<DataGridRow>()
+            .SelectMany(r => r.GetVisualDescendants().OfType<TextBox>())
+            .FirstOrDefault();
 }

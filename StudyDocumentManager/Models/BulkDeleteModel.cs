@@ -84,7 +84,7 @@ public partial class BulkDeleteModel : ModelBase
     }
 
     /// <summary>
-    /// Called from code-behind after the view is fully loaded (deferred initialization).
+    /// ビューが完全に読み込まれた後、コードビハインドから呼ばれる（遅延初期化）。
     /// </summary>
     public void Initialize()
     {
@@ -485,6 +485,14 @@ public partial class BulkDeleteModel : ModelBase
         try
         {
             var ids = selected.Select(s => s.Document.Id).ToHashSet();
+            var originals = new List<StudyDocument>();
+            foreach (var id in ids)
+            {
+                var snapshot = _repository.GetById(id);
+                if (snapshot != null)
+                    originals.Add(snapshot);
+            }
+
             var updated = _bulkRepo.BulkToggleImportant([.. ids], true);
             if (updated != selected.Count)
             {
@@ -493,6 +501,7 @@ public partial class BulkDeleteModel : ModelBase
                 return;
             }
 
+            PushMetadataUndo(updated, originals);
             await _dialogService.ShowMessageAsync(_loc["Dialog_Complete"],
                 string.Format(_loc["Bulk_MarkImportantDone"], updated));
             LoadData(ids);
@@ -529,6 +538,14 @@ public partial class BulkDeleteModel : ModelBase
             if (!confirmed) return;
 
             var ids = selected.Select(s => s.Document.Id).ToHashSet();
+            var originals = new List<StudyDocument>();
+            foreach (var id in ids)
+            {
+                var snapshot = _repository.GetById(id);
+                if (snapshot != null)
+                    originals.Add(snapshot);
+            }
+
             var updated = _bulkRepo.BulkUpdateSubject([.. ids], NewSubjectValue);
             if (updated != selected.Count)
             {
@@ -537,6 +554,7 @@ public partial class BulkDeleteModel : ModelBase
                 return;
             }
 
+            PushMetadataUndo(updated, originals);
             await _dialogService.ShowMessageAsync(_loc["Dialog_Complete"],
                 string.Format(_loc["Bulk_ChangeSubjectDone"], updated));
             LoadData(ids);
@@ -566,8 +584,20 @@ public partial class BulkDeleteModel : ModelBase
         NotifySelectionChanged();
     }
 
-    [RelayCommand]
-    private void Cancel() => _navigationService.NavigateTo("dashboard");
+    private void PushMetadataUndo(int count, List<StudyDocument> originals)
+    {
+        if (originals.Count == 0)
+            return;
+
+        _undo.Push(new UndoEntry
+        {
+            DescriptionKey = "BE_UndoDescription",
+            DescriptionArgs = [count],
+            Originals = originals,
+            CreatedAt = DateTime.Now
+        });
+        UndoLastCommand.NotifyCanExecuteChanged();
+    }
 }
 
 public partial class SelectableDocument : ObservableObject

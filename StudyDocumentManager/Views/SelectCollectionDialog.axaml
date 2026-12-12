@@ -8,28 +8,28 @@
         WindowStartupLocation="CenterOwner"
         CanResize="True"
         ShowInTaskbar="False"
-        Background="{StaticResource ContentBackground}">
+        Background="{DynamicResource ContentBackground}">
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24" Spacing="12">
 
         <!-- Document name label -->
         <TextBlock x:Name="DocNameLabel"
-                   FontSize="{StaticResource FontSizeLg}" FontWeight="SemiBold"
-                   Foreground="{StaticResource TextPrimary}"
+                   FontSize="{DynamicResource FontSizeLg}" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimary}"
                    TextWrapping="Wrap"/>
 
         <!-- Collection chips -->
         <StackPanel>
             <TextBlock Text="{loc:Localize SelectCollDialog_SelectChips}"
-                       FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                       FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,6"/>
 
             <!-- Empty state -->
             <TextBlock x:Name="EmptyStateText"
                        AutomationProperties.AutomationId="SelectCollection_EmptyState"
                        AutomationProperties.LiveSetting="Polite"
                        Text="{loc:Localize SelectCollDialog_EmptyState}"
-                       FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextMuted}"
+                       FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextMuted}"
                        IsVisible="False" TextWrapping="Wrap"/>
 
             <!-- Chip list -->
@@ -51,13 +51,41 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+
+            <!-- Create-new entry: always present so one dialog covers both cases -->
+            <Button x:Name="CreateNewChip"
+                    Classes="chip"
+                    AutomationProperties.AutomationId="SelectCollection_CreateNew"
+                    AutomationProperties.Name="{loc:Localize SelectCollDialog_CreateNew}"
+                    Margin="0,0,6,6"
+                    Tag="-2"
+                    Click="OnChipClicked">
+                <TextBlock Text="{loc:Localize SelectCollDialog_CreateNew}"/>
+            </Button>
+
+            <!-- Inline name input, visible only in create-new mode -->
+            <StackPanel x:Name="CreateNewPanel" IsVisible="False" Spacing="4" Margin="0,4,0,0">
+                <TextBlock Text="{loc:Localize Collection_CreateLabel}"
+                           FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBox x:Name="NewNameBox"
+                         AutomationProperties.AutomationId="SelectCollection_NewName"
+                         AutomationProperties.Name="{loc:Localize Collection_CreateLabel}"
+                         Watermark="{loc:Localize SelectCollDialog_NameWatermark}"
+                         MinHeight="{DynamicResource TouchTargetMinHeight}"
+                         VerticalContentAlignment="Center"/>
+                <TextBlock x:Name="NewNameErrorText"
+                           AutomationProperties.AutomationId="SelectCollection_NewNameError"
+                           AutomationProperties.LiveSetting="Polite"
+                           FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource DangerBrush}"
+                           IsVisible="False" TextWrapping="Wrap"/>
+            </StackPanel>
         </StackPanel>
 
         <!-- Selected indicator -->
         <TextBlock x:Name="SelectedLabel"
                    AutomationProperties.AutomationId="SelectCollection_Selected"
                    AutomationProperties.LiveSetting="Polite"
-                   FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}"
+                   FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"
                    Text="{loc:Localize SelectCollDialog_NoneSelected}"/>
 
         <!-- Buttons: OK first, then Cancel -->

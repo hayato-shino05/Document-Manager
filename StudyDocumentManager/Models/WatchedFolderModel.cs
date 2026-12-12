@@ -35,6 +35,7 @@ public partial class WatchedFolderModel : ModelBase, IDisposable
     public bool IsWatching => _service.IsWatching;
     public bool IsStopped => _service.IsStopped;
     public bool HasFolders => Folders.Count > 0;
+    public bool CanStartWatching => HasFolders && !IsWatching;
 
     public WatchedFolderModel(
         IFolderWatchService service,
@@ -77,6 +78,8 @@ public partial class WatchedFolderModel : ModelBase, IDisposable
     {
         OnPropertyChanged(nameof(IsWatching));
         OnPropertyChanged(nameof(HasFolders));
+        OnPropertyChanged(nameof(IsStopped));
+        OnPropertyChanged(nameof(CanStartWatching));
         RefreshStatus();
     }
 

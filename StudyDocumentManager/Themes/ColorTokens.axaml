@@ -13,7 +13,7 @@
 
         <Color x:Key="TextDark">#1C1C1C</Color>
         <Color x:Key="TextMedium">#606060</Color>
-        <Color x:Key="TextLight">#6B7280</Color>
+        <Color x:Key="TextLight">#656D78</Color>
 
         <Color x:Key="BorderSubtle">#E5E5E5</Color>
         <Color x:Key="BorderMedium">#D2D2D2</Color>
@@ -88,13 +88,16 @@
         <SolidColorBrush x:Key="OnColorPrimaryBrush"  Color="{StaticResource OnColorPrimary}"/>
         <SolidColorBrush x:Key="OnColorSecondaryBrush" Color="{StaticResource OnColorSecondary}"/>
 
-        <SolidColorBrush x:Key="DeadlineOverdueBrush"      Color="{StaticResource StatusRed}"/>
-        <SolidColorBrush x:Key="DeadlineUrgentBrush"       Color="{StaticResource StatusAmber}"/>
-        <SolidColorBrush x:Key="DeadlineUpcomingBrush"     Color="{StaticResource StatusYellow}"/>
-        <SolidColorBrush x:Key="DeadlineOverdueTextBrush"  Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="DeadlineUrgentTextBrush"   Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="DeadlineUpcomingTextBrush" Color="#1F2937"/>
+        <!-- 期限セルはゴースト表示: 境界線のみ約 35% の濃さで塗り、文字は白地で 4.5:1 以上を保つ -->
+        <SolidColorBrush x:Key="DeadlineOverdueBrush"      Color="#59C42B1C"/>
+        <SolidColorBrush x:Key="DeadlineUrgentBrush"       Color="#599A6300"/>
+        <SolidColorBrush x:Key="DeadlineUpcomingBrush"     Color="#59EAB308"/>
+        <SolidColorBrush x:Key="DeadlineOverdueTextBrush"  Color="{StaticResource StatusRed}"/>
+        <SolidColorBrush x:Key="DeadlineUrgentTextBrush"   Color="{StaticResource StatusAmber}"/>
+        <SolidColorBrush x:Key="DeadlineUpcomingTextBrush" Color="{StaticResource TextDark}"/>
 
+        <!-- Toast: 背景ブラシは呼び出し側移行まで残す。表示面は白地 + ヘアライン境界のみを使い、
+             重要度はアイコンの前景色だけで表す。 -->
         <SolidColorBrush x:Key="ToastSuccessBrush"             Color="#DCFCE7"/>
         <SolidColorBrush x:Key="ToastErrorBrush"               Color="#FEE2E2"/>
         <SolidColorBrush x:Key="ToastWarningBrush"             Color="#FEF3C7"/>
@@ -102,9 +105,18 @@
         <SolidColorBrush x:Key="ToastSuccessForegroundBrush"  Color="{StaticResource StatusGreen}"/>
         <SolidColorBrush x:Key="ToastErrorForegroundBrush"    Color="{StaticResource StatusRed}"/>
         <SolidColorBrush x:Key="ToastWarningForegroundBrush"  Color="{StaticResource StatusAmber}"/>
-        <SolidColorBrush x:Key="ToastInfoForegroundBrush"     Color="{StaticResource AccentBlueDark}"/>
+        <SolidColorBrush x:Key="ToastInfoForegroundBrush"     Color="{StaticResource AccentBlue}"/>
         <SolidColorBrush x:Key="ToastForegroundBrush"         Color="{StaticResource TextDark}"/>
         <SolidColorBrush x:Key="IconPaperFoldBrush" Color="{StaticResource BorderSubtle}"/>
+
+        <!-- Toast の影: 0/4/16、12% 黒。色だけトークン化し、ジオメトリは ToastService 側で持つ。 -->
+        <Color x:Key="ToastShadowColor">#1F000000</Color>
+        <x:Double x:Key="WidthToast">360</x:Double>
+        <Thickness x:Key="PaddingToast">12</Thickness>
+        <x:Double x:Key="SizeToastIcon">20</x:Double>
+        <x:Double x:Key="SizeToastClose">28</x:Double>
+        <x:Double x:Key="SizeToastCloseGlyph">8</x:Double>
+        <x:Double x:Key="HeightStatusBar">28</x:Double>
 
 
 
@@ -165,6 +177,40 @@
         <SolidColorBrush x:Key="GradientAmber"   Color="{StaticResource StatusAmber}"/>
         <SolidColorBrush x:Key="GradientRose"    Color="{StaticResource StatusRed}"/>
         <SolidColorBrush x:Key="GradientCyan"    Color="{StaticResource IconCyan}"/>
+
+
+        <!-- 文書分布ブロック: 白いラベル文字が各色の上で 4.92:1 以上を保つ -->
+        <Color x:Key="TreeMapBlock1">#1D4ED8</Color>
+        <Color x:Key="TreeMapBlock2">#B91C1C</Color>
+        <Color x:Key="TreeMapBlock3">#15803D</Color>
+        <Color x:Key="TreeMapBlock4">#B45309</Color>
+        <Color x:Key="TreeMapBlock5">#0E7490</Color>
+        <Color x:Key="TreeMapBlock6">#0F766E</Color>
+        <Color x:Key="TreeMapBlock7">#C2410C</Color>
+        <Color x:Key="TreeMapBlock8">#4D7C0F</Color>
+        <Color x:Key="TreeMapBlock9">#0369A1</Color>
+        <Color x:Key="TreeMapBlock10">#A16207</Color>
+        <Color x:Key="TreeMapBlock11">#9A3412</Color>
+        <Color x:Key="TreeMapBlock12">#166534</Color>
+        <Color x:Key="TreeMapBlock13">#075985</Color>
+        <Color x:Key="TreeMapBlock14">#92400E</Color>
+        <Color x:Key="TreeMapBlock15">#7F1D1D</Color>
+
+        <SolidColorBrush x:Key="TreeMapBlock1Brush"  Color="{StaticResource TreeMapBlock1}"/>
+        <SolidColorBrush x:Key="TreeMapBlock2Brush"  Color="{StaticResource TreeMapBlock2}"/>
+        <SolidColorBrush x:Key="TreeMapBlock3Brush"  Color="{StaticResource TreeMapBlock3}"/>
+        <SolidColorBrush x:Key="TreeMapBlock4Brush"  Color="{StaticResource TreeMapBlock4}"/>
+        <SolidColorBrush x:Key="TreeMapBlock5Brush"  Color="{StaticResource TreeMapBlock5}"/>
+        <SolidColorBrush x:Key="TreeMapBlock6Brush"  Color="{StaticResource TreeMapBlock6}"/>
+        <SolidColorBrush x:Key="TreeMapBlock7Brush"  Color="{StaticResource TreeMapBlock7}"/>
+        <SolidColorBrush x:Key="TreeMapBlock8Brush"  Color="{StaticResource TreeMapBlock8}"/>
+        <SolidColorBrush x:Key="TreeMapBlock9Brush"  Color="{StaticResource TreeMapBlock9}"/>
+        <SolidColorBrush x:Key="TreeMapBlock10Brush" Color="{StaticResource TreeMapBlock10}"/>
+        <SolidColorBrush x:Key="TreeMapBlock11Brush" Color="{StaticResource TreeMapBlock11}"/>
+        <SolidColorBrush x:Key="TreeMapBlock12Brush" Color="{StaticResource TreeMapBlock12}"/>
+        <SolidColorBrush x:Key="TreeMapBlock13Brush" Color="{StaticResource TreeMapBlock13}"/>
+        <SolidColorBrush x:Key="TreeMapBlock14Brush" Color="{StaticResource TreeMapBlock14}"/>
+        <SolidColorBrush x:Key="TreeMapBlock15Brush" Color="{StaticResource TreeMapBlock15}"/>
 
 
         <LinearGradientBrush x:Key="GradientStatBlue"  StartPoint="0%,0%" EndPoint="100%,100%">
@@ -235,6 +281,8 @@
         <x:Double x:Key="HeightControl">28</x:Double>
         <x:Double x:Key="HeightButton">30</x:Double>
         <x:Double x:Key="HeightButtonLg">34</x:Double>
+        <x:Double x:Key="HeightControlXl">44</x:Double>
+        <x:Double x:Key="TouchTargetMinHeight">44</x:Double>
 
 
         <x:Double x:Key="FontSizeXs">12</x:Double>
@@ -243,6 +291,52 @@
         <x:Double x:Key="FontSizeLg">15</x:Double>
         <x:Double x:Key="FontSizeXl">18</x:Double>
         <x:Double x:Key="FontSizeHeading">22</x:Double>
+
+
+        <!-- Dashboard 画面の use-site 生数値を置き換えるためのサイズ・余白・不透明度トークン -->
+        <x:Double x:Key="SpaceXs">2</x:Double>
+        <x:Double x:Key="SpaceIcon">5</x:Double>
+
+        <x:Double x:Key="WidthSidebar">200</x:Double>
+        <x:Double x:Key="WidthSearchBox">260</x:Double>
+        <x:Double x:Key="WidthComboSubject">140</x:Double>
+        <x:Double x:Key="WidthComboType">120</x:Double>
+        <x:Double x:Key="WidthComboStatus">130</x:Double>
+        <x:Double x:Key="WidthInputSm">80</x:Double>
+        <x:Double x:Key="WidthDivider">1</x:Double>
+        <x:Double x:Key="WidthSplitter">3</x:Double>
+        <x:Double x:Key="WidthColStar">40</x:Double>
+        <x:Double x:Key="WidthProgress">180</x:Double>
+        <x:Double x:Key="MinWidthFilterActions">110</x:Double>
+        <x:Double x:Key="MinHitSm">24</x:Double>
+
+        <x:Double x:Key="HeightDivider">18</x:Double>
+        <x:Double x:Key="SizePreviewThumb">100</x:Double>
+        <x:Double x:Key="HeightProgress">4</x:Double>
+        <x:Double x:Key="MaxHeightPreview">140</x:Double>
+
+        <Thickness x:Key="PaddingBtnFilter">16,7</Thickness>
+        <Thickness x:Key="PaddingBadgeCount">5,0</Thickness>
+        <Thickness x:Key="PaddingSectionHeader">10,10,10,3</Thickness>
+        <Thickness x:Key="PaddingNavCompact">8,6</Thickness>
+        <Thickness x:Key="PaddingTopSm">0,6,0,0</Thickness>
+        <Thickness x:Key="MarginFilterGroup">0,0,16,0</Thickness>
+        <Thickness x:Key="MarginGreetingSubtitle">12,0,0,0</Thickness>
+        <Thickness x:Key="MarginRightSm">0,0,6,0</Thickness>
+        <Thickness x:Key="MarginToLabel">10,0,6,0</Thickness>
+        <Thickness x:Key="MarginH4">4,0</Thickness>
+        <Thickness x:Key="MarginIconXs">2,0</Thickness>
+        <Thickness x:Key="MarginTopSm">0,8,0,0</Thickness>
+        <Thickness x:Key="MarginPreviewThumb">0,0,16,0</Thickness>
+        <Thickness x:Key="MarginChip">1</Thickness>
+        <Thickness x:Key="MarginSectionHeader">0,6,0,0</Thickness>
+        <Thickness x:Key="MarginTreeItems">4,4</Thickness>
+        <Thickness x:Key="MarginCellH">8,0</Thickness>
+        <Thickness x:Key="PaddingHit">4</Thickness>
+
+        <x:Double x:Key="OpacityIconMuted">0.6</x:Double>
+        <x:Double x:Key="OpacityIconFaint">0.4</x:Double>
+        <x:Double x:Key="OpacityTextHeader">0.8</x:Double>
 
     </Styles.Resources>
 

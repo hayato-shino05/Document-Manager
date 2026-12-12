@@ -16,11 +16,11 @@ public partial class TreeMapModel : ModelBase
     [ObservableProperty] private string _selectedMode = "subject";
     [ObservableProperty] private int _totalDocuments;
 
-    private static readonly string[] BlockColors =
+    private static readonly string[] BlockColorKeys =
     {
-        "#1D4ED8", "#B91C1C", "#15803D", "#B45309", "#0E7490",
-        "#0F766E", "#C2410C", "#4D7C0F", "#0369A1", "#A16207",
-        "#9A3412", "#166534", "#075985", "#92400E", "#7F1D1D"
+        "TreeMapBlock1Brush", "TreeMapBlock2Brush", "TreeMapBlock3Brush", "TreeMapBlock4Brush", "TreeMapBlock5Brush",
+        "TreeMapBlock6Brush", "TreeMapBlock7Brush", "TreeMapBlock8Brush", "TreeMapBlock9Brush", "TreeMapBlock10Brush",
+        "TreeMapBlock11Brush", "TreeMapBlock12Brush", "TreeMapBlock13Brush", "TreeMapBlock14Brush", "TreeMapBlock15Brush"
     };
 
     public TreeMapModel(
@@ -69,7 +69,7 @@ public partial class TreeMapModel : ModelBase
             {
                 Label = item.Label,
                 Count = item.Count,
-                Color = BlockColors[i % BlockColors.Length],
+                ColorKey = BlockColorKeys[i % BlockColorKeys.Length],
                 Percentage = percentage,
                 DisplayText = $"{item.Label}\n{item.Count} ({percentage:F1}%)"
             });
@@ -104,7 +104,12 @@ public class TreeMapItem
 {
     public string Label { get; set; } = string.Empty;
     public int Count { get; set; }
-    public string Color { get; set; } = "#1D4ED8";
+    public string ColorKey { get; set; } = "TreeMapBlock1Brush";
     public double Percentage { get; set; }
     public string DisplayText { get; set; } = string.Empty;
+
+    // ブロックの面積でグループの占有率を表し、均一なカード一覧ではなく分布図として読めるようにする。
+    // shortcut: WrapPanel 内の一発比例配置で、二乗化パッキングはしない。30 グループ以下なら十分。
+    public double BlockWidth => Math.Clamp(96 + (Percentage * 2.4), 96, 360);
+    public double BlockHeight => Math.Clamp(64 + (Percentage * 1.4), 64, 200);
 }

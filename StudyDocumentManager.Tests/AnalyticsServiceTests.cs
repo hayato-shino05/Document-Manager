@@ -78,7 +78,7 @@ public sealed class AnalyticsServiceTests
         };
         var service = new AnalyticsService(client, new InstallationIdentityStub("installation-123"), new PlatformInfoStub(isLinux: false));
 
-        await service.CaptureAsync("document_opened");
+        await service.CaptureAsync("app_opened");
     }
 
     [Fact]

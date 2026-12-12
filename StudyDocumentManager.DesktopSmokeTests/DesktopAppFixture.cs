@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using FlaUI.Core;
 using FlaUI.Core.AutomationElements;
 using FlaUI.UIA3;
@@ -16,6 +17,22 @@ public sealed class DesktopAppFixture : IDisposable
     private int _processId = -1;
     private bool _disposed;
     private UIA3Automation? _automation;
+
+    static DesktopAppFixture()
+    {
+        // testhost が DPI-unaware のままだと、150% モニター上の座標が仮想化されクリックが
+        // 別位置へ飛ぶ。プロセス全体を Per-Monitor V2 にして実座標で操作する。
+        try
+        {
+            SetProcessDpiAwarenessContext(new IntPtr(-4));
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+        {
+        }
+    }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool SetProcessDpiAwarenessContext(IntPtr context);
 
     public DesktopAppFixture()
     {
@@ -41,9 +58,84 @@ public sealed class DesktopAppFixture : IDisposable
 
     public MainWindowPage MainWindow { get; private set; } = null!;
 
+    public UIA3Automation Automation => _automation
+        ?? throw new InvalidOperationException("UIA3Automation is not available before launch or after disposal.");
+
+    /// <summary>
+    /// キーボード入力は前面ウィンドウにしか届かない。SetForegroundWindow は他アプリが
+    /// 前面だと失敗するため、要素 Focus で前面化を強制する。
+    /// </summary>
+    public bool EnsureForeground()
+    {
+        if (_processId <= 0 || HasExited(_processId))
+            return false;
+
+        var hwnd = MainWindowHandle;
+        for (var attempt = 0; attempt < 5; attempt++)
+        {
+            if (GetForegroundWindow() == hwnd)
+                return true;
+
+            if (SetForegroundWindow(hwnd))
+                return GetForegroundWindow() == hwnd;
+
+            try
+            {
+                Window.SetForeground();
+                Window.Focus();
+            }
+            catch (Exception ex) when (ex is FlaUI.Core.Exceptions.FlaUIException
+                                           or System.Runtime.InteropServices.COMException
+                                           or InvalidOperationException)
+            {
+            }
+
+            Task.Delay(200).GetAwaiter().GetResult();
+        }
+
+        return GetForegroundWindow() == hwnd;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool SetForegroundWindow(IntPtr hWnd);
+
     public string PublishFolder { get; }
 
     public string DatabasePath => _databasePath;
+
+    public int ProcessId => _processId;
+
+    public IntPtr MainWindowHandle
+    {
+        get
+        {
+            if (_processId <= 0 || HasExited(_processId))
+                throw new InvalidOperationException("DocumentManager process is not running.");
+
+            using var process = Process.GetProcessById(_processId);
+            return process.MainWindowHandle;
+        }
+    }
+
+    public void SeedSetting(string key, string value)
+    {
+        if (_disposed)
+            throw new ObjectDisposedException(nameof(DesktopAppFixture));
+
+        var database = new DatabaseHelper();
+        database.SetDatabasePath(_databasePath);
+        try
+        {
+            database.SetSetting(key, value);
+        }
+        finally
+        {
+            database.CloseAllConnections();
+        }
+    }
 
     public void RestartProcess()
     {
@@ -53,6 +145,24 @@ public sealed class DesktopAppFixture : IDisposable
         CloseCurrentProcess();
         App.Dispose();
         LaunchProcess();
+    }
+
+    /// <summary>
+    /// テスト間の独立性を保つため、既知の Dashboard 状態に戻す。
+    /// UI で復帰できない場合はプロセスを再起動する。
+    /// </summary>
+    public void ResetToDashboard()
+    {
+        EnsureForeground();
+        MainWindow.EnsureDashboard();
+        if (!MainWindow.RequiresRestart())
+        {
+            EnsureForeground();
+            return;
+        }
+
+        RestartProcess();
+        EnsureForeground();
     }
 
     public void Dispose()
@@ -152,6 +262,10 @@ public sealed class DesktopAppFixture : IDisposable
         var database = new DatabaseHelper();
         database.SetDatabasePath(databasePath);
         database.InitializeDatabase();
+        // UI smoke は起動直後の onboarding modal と OS culture 依存の言語で揺れないよう、
+        // 日本語 UI と onboarding 既完了を固定する。
+        database.SetSetting("language", "Japanese");
+        database.SetSetting("onboarding_completed", "true");
         database.InsertDocumentWithCatalogs(new StudyDocument
         {
             Name = "Desktop smoke document",
@@ -171,6 +285,8 @@ public sealed class DesktopAppFixture : IDisposable
             UseShellExecute = false
         };
         startInfo.Environment["SDM_DATABASE_PATH"] = _databasePath;
+        // スモークテストのウィンドウがユーザーのメイン画面を占有しないよう、サブモニター（既定 DISPLAY1）へ出す。
+        startInfo.Environment["SDM_TEST_SCREEN"] = Environment.GetEnvironmentVariable("SDM_TEST_SCREEN") ?? "DISPLAY1";
 
         using var process = Process.Start(startInfo)
             ?? throw new InvalidOperationException("DocumentManager process を開始できませんでした。");

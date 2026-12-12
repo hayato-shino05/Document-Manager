@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
@@ -46,7 +47,7 @@ public class OfficeMetadataRepository : IOfficeMetadataRepository
             ) VALUES (
                 @documentId, @documentNumber, @contactName, @organizationOrProject,
                 @effectiveDate, @expiryDate, @confidentialityLevel,
-                @reminderEnabled, @reminderDaysBefore, @createdAt, @updatedAt
+                @reminderEnabled, @reminderDaysBefore, @createdAt, datetime('now', 'localtime')
             )
             ON CONFLICT(document_id) DO UPDATE SET
                 document_number = excluded.document_number,
@@ -69,7 +70,6 @@ public class OfficeMetadataRepository : IOfficeMetadataRepository
         cmd.Parameters.AddWithValue("@reminderEnabled", metadata.ReminderEnabled ? 1 : 0);
         cmd.Parameters.AddWithValue("@reminderDaysBefore", metadata.ReminderDaysBefore);
         cmd.Parameters.AddWithValue("@createdAt", metadata.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss"));
-        cmd.Parameters.AddWithValue("@updatedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
 
         return cmd.ExecuteNonQuery() > 0;
     }
@@ -103,7 +103,7 @@ public class OfficeMetadataRepository : IOfficeMetadataRepository
             string docName = reader.GetString(1);
             string? docNum = reader.IsDBNull(2) ? null : reader.GetString(2);
             string? org = reader.IsDBNull(3) ? null : reader.GetString(3);
-            DateTime? expiryDate = reader.IsDBNull(4) ? null : DateTime.Parse(reader.GetString(4));
+            DateTime? expiryDate = reader.IsDBNull(4) ? null : ParseSqliteDate(reader.GetString(4));
             bool reminderEnabled = reader.GetInt32(5) != 0;
             int reminderDays = reader.GetInt32(6);
             if (reminderDays <= 0)
@@ -155,12 +155,17 @@ public class OfficeMetadataRepository : IOfficeMetadataRepository
         DocumentNumber = reader.IsDBNull(2) ? null : reader.GetString(2),
         ContactName = reader.IsDBNull(3) ? null : reader.GetString(3),
         OrganizationOrProject = reader.IsDBNull(4) ? null : reader.GetString(4),
-        EffectiveDate = reader.IsDBNull(5) ? null : DateTime.Parse(reader.GetString(5)),
-        ExpiryDate = reader.IsDBNull(6) ? null : DateTime.Parse(reader.GetString(6)),
+        EffectiveDate = reader.IsDBNull(5) ? null : ParseSqliteDate(reader.GetString(5)),
+        ExpiryDate = reader.IsDBNull(6) ? null : ParseSqliteDate(reader.GetString(6)),
         ConfidentialityLevel = reader.GetString(7),
         ReminderEnabled = reader.GetInt32(8) != 0,
         ReminderDaysBefore = reader.GetInt32(9),
-        CreatedAt = DateTime.Parse(reader.GetString(10)),
-        UpdatedAt = DateTime.Parse(reader.GetString(11))
+        CreatedAt = ParseSqliteDate(reader.GetString(10)),
+        UpdatedAt = ParseSqliteDate(reader.GetString(11))
     };
+
+    // SQLite の日時テキストは固定グレゴリオ暦。アンビエントなカレンダー
+    // （th-TH/ar-SA）で解析すると年がずれるため invariant で読む。
+    private static DateTime ParseSqliteDate(string value)
+        => DateTime.Parse(value, CultureInfo.InvariantCulture);
 }

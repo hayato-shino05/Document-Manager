@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using StudyDocumentManager.Core.Entities;
@@ -7,15 +7,16 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class DuplicateDetectionModel : ModelBase
+public partial class DuplicateDetectionModel : ModelBase, IDisposable
 {
     private readonly IDocumentRepository _repository;
     private readonly IDialogService _dialogService;
     private readonly ILocalizationService _loc;
+    private bool _isDisposed;
     private readonly IProcessLauncherService? _processLauncher;
     private readonly IUndoRepository? _undoRepository;
     private readonly IUndoService? _undo;
-    private readonly IDuplicateReviewService? _duplicateReviewService;
+    private readonly IDuplicateReviewService _duplicateReviewService;
 
     [ObservableProperty] private ObservableCollection<DuplicateGroup> _duplicateGroups = new();
     [ObservableProperty] private bool _isScanning;
@@ -26,10 +27,10 @@ public partial class DuplicateDetectionModel : ModelBase
         IDocumentRepository repository,
         IDialogService dialogService,
         ILocalizationService loc,
+        IDuplicateReviewService duplicateReviewService,
         IProcessLauncherService? processLauncher = null,
         IUndoRepository? undoRepository = null,
-        IUndoService? undo = null,
-        IDuplicateReviewService? duplicateReviewService = null)
+        IUndoService? undo = null)
     {
         _repository = repository;
         _dialogService = dialogService;
@@ -37,8 +38,25 @@ public partial class DuplicateDetectionModel : ModelBase
         _processLauncher = processLauncher;
         _undoRepository = undoRepository;
         _undo = undo;
+        ArgumentNullException.ThrowIfNull(duplicateReviewService);
         _duplicateReviewService = duplicateReviewService;
-        _loc.LanguageChanged += (_, _) => OnPropertyChanged(nameof(CleanSummaryText));
+        _loc.LanguageChanged += OnLanguageChanged;
+    }
+
+    public void Dispose()
+    {
+        if (_isDisposed)
+            return;
+        _isDisposed = true;
+        _loc.LanguageChanged -= OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e)
+    {
+        OnPropertyChanged(nameof(CleanSummaryText));
+        // スキャン時のスナップショットを保持せず、保存済みの理由を新しい言語で再描画する。
+        foreach (var group in DuplicateGroups)
+            group.MatchInfo = string.Format(_loc[DuplicateMatchKeys.For(group.Reason)], group.Count);
     }
 
     public bool HasResults => DuplicateGroups.Count > 0;
@@ -60,41 +78,21 @@ public partial class DuplicateDetectionModel : ModelBase
         try
         {
             var docs = _repository.GetAll();
-            if (_duplicateReviewService != null)
+            var reviewGroups = _duplicateReviewService.DetectDuplicates(docs);
+            foreach (var group in reviewGroups)
             {
-                var reviewGroups = _duplicateReviewService.DetectDuplicates(docs);
-                foreach (var group in reviewGroups)
-                {
-                    var displayName = !string.IsNullOrWhiteSpace(group.Candidates[0].Name)
-                        ? group.Candidates[0].Name
-                        : System.IO.Path.GetFileName(group.Candidates[0].FilePath);
+                var displayName = !string.IsNullOrWhiteSpace(group.Candidates[0].Name)
+                    ? group.Candidates[0].Name
+                    : System.IO.Path.GetFileName(group.Candidates[0].FilePath);
 
-                    DuplicateGroups.Add(new DuplicateGroup
-                    {
-                        GroupName = displayName,
-                        Documents = new ObservableCollection<StudyDocument>(group.Candidates),
-                        Count = group.Candidates.Count,
-                        MatchInfo = group.MatchDescription
-                    });
-                }
-            }
-            else
-            {
-                var groups = docs
-                    .GroupBy(d => d.Name.Trim(), StringComparer.OrdinalIgnoreCase)
-                    .Where(g => g.Count() > 1)
-                    .ToList();
-
-                foreach (var group in groups)
+                DuplicateGroups.Add(new DuplicateGroup
                 {
-                    DuplicateGroups.Add(new DuplicateGroup
-                    {
-                        GroupName = group.First().Name,
-                        Documents = new ObservableCollection<StudyDocument>(group.ToList()),
-                        Count = group.Count(),
-                        MatchInfo = string.Format(_loc["Duplicate_MatchInfo"], group.Count())
-                    });
-                }
+                    GroupName = displayName,
+                    Documents = new ObservableCollection<StudyDocument>(group.Candidates),
+                    Count = group.Candidates.Count,
+                    Reason = group.Reason,
+                    MatchInfo = group.MatchDescription
+                });
             }
 
             TotalGroups = DuplicateGroups.Count;
@@ -232,11 +230,12 @@ public partial class DuplicateDetectionModel : ModelBase
     }
 }
 
-public class DuplicateGroup
+public partial class DuplicateGroup : ObservableObject
 {
     public string GroupName { get; set; } = string.Empty;
     public ObservableCollection<StudyDocument> Documents { get; set; } = new();
     public int Count { get; set; }
     public string GroupTitle => GroupName;
-    public string MatchInfo { get; set; } = string.Empty;
+    internal DuplicateMatchReason Reason { get; set; }
+    [ObservableProperty] private string _matchInfo = string.Empty;
 }

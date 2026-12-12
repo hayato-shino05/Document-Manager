@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -26,7 +26,7 @@ public partial class RecycleBinModel : ModelBase
     public bool HasCheckedItems => DeletedItems.Any(d => d.IsSelected);
     public int SelectedCount => DeletedItems.Count(d => d.IsSelected);
     public bool HasDeletedDocuments => DeletedDocuments.Count > 0;
-    public string SelectedCountText => string.Format(_loc["BulkDelete_SelectedCount"] ?? "{0} items selected", SelectedCount);
+    public string SelectedCountText => string.Format(_loc["BulkDelete_SelectedCount"], SelectedCount);
 
     public RecycleBinModel(IRecycleBinRepository docRepo, IDialogService dialogService, ILocalizationService loc)
     {
@@ -129,7 +129,8 @@ public partial class RecycleBinModel : ModelBase
                 ? string.Format(_loc["Recycle_ConfirmRestore"], singleTarget.Name)
                 : string.Format(_loc["Recycle_ConfirmRestore"], $"{targets.Count} items");
 
-            var confirmed = await _dialogService.ShowConfirmAsync(_loc["Dialog_Confirm"], prompt);
+            var confirmed = await _dialogService.ShowConfirmAsync(_loc["Dialog_Confirm"], prompt,
+                _loc["Action_Restore"]);
             if (!confirmed) return;
 
             if (singleTarget != null)
@@ -161,7 +162,7 @@ public partial class RecycleBinModel : ModelBase
                 else
                 {
                     await _dialogService.ShowErrorAsync(_loc["Dialog_Error"],
-                        string.Format(_loc["Operation_Partial"] ?? "{0}/{1} restored", successCount, targets.Count));
+                        string.Format(_loc["Operation_Partial"], successCount, targets.Count));
                 }
             }
         }
@@ -227,7 +228,7 @@ public partial class RecycleBinModel : ModelBase
                 else
                 {
                     await _dialogService.ShowErrorAsync(_loc["Dialog_Error"],
-                        string.Format(_loc["Operation_Partial"] ?? "{0}/{1} deleted", successCount, targets.Count));
+                        string.Format(_loc["Operation_Partial"], successCount, targets.Count));
                 }
             }
         }

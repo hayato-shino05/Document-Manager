@@ -42,6 +42,28 @@ test("accepts a valid event and normalizes the timestamp before persistence", as
   assert.deepEqual(received?.properties, validEvent.properties);
 });
 
+test("accepts a linux desktop payload and preserves the platform", async () => {
+  let received: Record<string, unknown> | undefined;
+  const response = await handlePost(request({ ...validEvent, platform: "linux" }), writer((input) => { received = input; }));
+
+  assert.equal(response.status, 202);
+  assert.equal(received?.platform, "linux");
+});
+
+test("rejects unknown platforms", async () => {
+  const response = await handlePost(request({ ...validEvent, platform: "macos" }), writer());
+
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error.code, "INVALID_EVENT");
+});
+
+test("rejects event names that have no desktop call site", async () => {
+  const response = await handlePost(request({ ...validEvent, event: "app_closed" }), writer());
+
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error.code, "INVALID_EVENT");
+});
+
 test("rejects malformed UUIDs", async () => {
   const response = await handlePost(request({ ...validEvent, installation_id: "not-a-uuid" }), writer());
 

@@ -14,7 +14,8 @@ public class DesktopQualityBatch1Tests
         var officeWorkspace = File.ReadAllText(
             GetSourceFilePath("StudyDocumentManager", "Views", "OfficeWorkspace.axaml"));
 
-        var matches = System.Text.RegularExpressions.Regex.Matches(officeWorkspace, @"\{StaticResource\s+([A-Za-z0-9_]+)\}");
+        // ビューはテーマ連動のため DynamicResource を使う（StaticResource も許容）
+        var matches = System.Text.RegularExpressions.Regex.Matches(officeWorkspace, @"\{(?:Static|Dynamic)Resource\s+([A-Za-z0-9_]+)\}");
         var colorOrBrushTokens = matches
             .Select(m => m.Groups[1].Value)
             .Where(t => t.EndsWith("Text") || t.EndsWith("Border") || t.EndsWith("Brush") || t.EndsWith("Bg") || t.EndsWith("Background") || t == "Accent")
@@ -29,19 +30,22 @@ public class DesktopQualityBatch1Tests
     }
 
     [Fact]
-    public void MainWindow_MenuFile_HasHotKeysMatchingInputGestures()
+    public void MainWindow_MenuFile_HasInputGesturesWithoutWindowHotKeys()
     {
         var mainWindow = File.ReadAllText(
             GetSourceFilePath("StudyDocumentManager", "Views", "MainWindow.axaml"));
 
-        Assert.Contains("InputGesture=\"Ctrl+N\" HotKey=\"Ctrl+N\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+O\" HotKey=\"Ctrl+O\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+U\" HotKey=\"Ctrl+U\"", mainWindow);
-        Assert.Contains("InputGesture=\"Delete\" HotKey=\"Delete\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+E\" HotKey=\"Ctrl+E\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+Shift+I\" HotKey=\"Ctrl+Shift+I\"", mainWindow);
-        Assert.Contains("InputGesture=\"F5\" HotKey=\"F5\"", mainWindow);
-        Assert.Contains("InputGesture=\"Ctrl+M\" HotKey=\"Ctrl+M\"", mainWindow);
+        // MenuItem.HotKey はウィンドウレベルの KeyBinding を登録し、フォーカス中の
+        // テキストエディタに届く前に Delete/Ctrl+Z を奪う。そのためジェスチャはメニュー項目だけに置く。
+        Assert.Contains("InputGesture=\"Ctrl+N\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+O\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+U\"", mainWindow);
+        Assert.Contains("InputGesture=\"Delete\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+E\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+Shift+I\"", mainWindow);
+        Assert.Contains("InputGesture=\"F5\"", mainWindow);
+        Assert.Contains("InputGesture=\"Ctrl+M\"", mainWindow);
+        Assert.DoesNotContain("HotKey=", mainWindow);
     }
 
     [Fact]
@@ -50,7 +54,7 @@ public class DesktopQualityBatch1Tests
         var onboarding = File.ReadAllText(
             GetSourceFilePath("StudyDocumentManager", "Views", "OnboardingDialog.axaml"));
 
-        // Assert that the SkipButton element specifically contains IsCancel="True"
+        // SkipButton 要素そのものに IsCancel="True" があることを確認する
         var skipButtonStart = onboarding.IndexOf("Name=\"SkipButton\"", StringComparison.Ordinal);
         Assert.True(skipButtonStart >= 0);
         var skipButtonEnd = onboarding.IndexOf("/>", skipButtonStart, StringComparison.Ordinal);

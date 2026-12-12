@@ -1,16 +1,19 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="using:Avalonia.Automation"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:loc="using:StudyDocumentManager.Markup"
+             xmlns:conv="using:StudyDocumentManager.Converters"
              x:Class="StudyDocumentManager.Views.PersonalNote"
              x:DataType="vm:PersonalNoteModel"
              x:Name="root"
-             AutomationProperties.AutomationId="Screen_PersonalNote">
+             AutomationProperties.AutomationId="Screen_PersonalNote"
+             automation:AutomationProperties.AccessibilityView="Control">
 
     <Border Background="{DynamicResource ContentBackground}"
             Padding="{DynamicResource PaddingPage}">
         <DockPanel>
-            <!-- Top Header & Navigation -->
+            <!-- 上部ヘッダーとナビゲーション -->
             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
                 <Button x:Name="btnNoteBack"
                         Classes="secondary"
@@ -57,7 +60,7 @@
                 </StackPanel>
             </DockPanel>
 
-            <!-- Document Context Banner -->
+            <!-- 文書コンテキストバナー -->
             <Border DockPanel.Dock="Top"
                     Background="{DynamicResource CardBackground}"
                     CornerRadius="{DynamicResource RadiusMd}"
@@ -84,10 +87,10 @@
                 </StackPanel>
             </Border>
 
-            <!-- Main 2-Column Split: Notes List (Left) + Editor (Right) -->
+            <!-- メイン 2 カラム分割: メモリスト（左）とエディター（右） -->
             <Grid ColumnDefinitions="360,14,*">
 
-                <!-- Left Column: Notes List & Filter Panel -->
+                <!-- 左カラム: メモリストとフィルターパネル -->
                 <Border Grid.Column="0"
                         Background="{DynamicResource CardBackground}"
                         CornerRadius="{DynamicResource RadiusMd}"
@@ -95,7 +98,7 @@
                         BorderThickness="1"
                         ClipToBounds="True">
                     <DockPanel>
-                        <!-- List Header -->
+                        <!-- リストヘッダー -->
                         <Border DockPanel.Dock="Top"
                                 Background="{DynamicResource SidebarBackground}"
                                 Padding="{DynamicResource PaddingMd}"
@@ -142,12 +145,13 @@
                             </DockPanel>
                         </Border>
 
-                        <!-- Search & Filter Controls -->
+                        <!-- 検索とフィルターコントロール -->
                         <Border DockPanel.Dock="Top"
                                 Background="{DynamicResource CardBackground}"
                                 Padding="10,8,10,6"
                                 BorderBrush="{DynamicResource CardBorder}"
                                 BorderThickness="0,0,0,1">
+                            <StackPanel>
                             <TextBox Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      Watermark="{loc:Localize PersonalNote_SearchPlaceholder}"
                                      Height="30"
@@ -162,9 +166,22 @@
                                            VerticalAlignment="Center"/>
                                 </TextBox.InnerLeftContent>
                             </TextBox>
+                            <ComboBox Margin="0,4,0,0"
+                                      MinHeight="30"
+                                      ItemsSource="{Binding TypeFilters}"
+                                      SelectedItem="{Binding SelectedTypeFilter, Mode=TwoWay}"
+                                      AutomationProperties.AutomationId="PersonalNote_TypeFilter"
+                                      AutomationProperties.Name="{loc:Localize PersonalNote_Type}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={x:Static conv:NoteTypeLabelConverter.Instance}}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            </StackPanel>
                         </Border>
 
-                        <!-- Notes List & Empty State -->
+                        <!-- メモリストと空状態 -->
                         <Panel>
                             <ListBox x:Name="lstNotes"
                                      ItemsSource="{Binding FilteredNotes}"
@@ -196,7 +213,7 @@
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <DockPanel LastChildFill="True">
-                                            <!-- Top Row: Note Type Badge & Pinned Icon -->
+                                            <!-- 上部行: メモタイプバッジとピンアイコン -->
                                             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
                                                 <Border Background="{DynamicResource SidebarBackground}"
                                                         BorderBrush="{DynamicResource CardBorder}"
@@ -218,7 +235,7 @@
                                                        ToolTip.Tip="{loc:Localize PersonalNote_Pinned}"/>
                                             </DockPanel>
 
-                                            <!-- Content Snippet -->
+                                            <!-- 内容の抜粋 -->
                                             <TextBlock Text="{Binding Content}"
                                                        FontSize="{DynamicResource FontSizeSm}"
                                                        Foreground="{DynamicResource TextPrimary}"
@@ -230,7 +247,7 @@
                                 </ListBox.ItemTemplate>
                             </ListBox>
 
-                            <!-- Empty State inside list -->
+                            <!-- リスト内の空状態 -->
                             <StackPanel Classes="empty-state"
                                         IsVisible="{Binding !FilteredNotesCount}"
                                         HorizontalAlignment="Center"
@@ -259,7 +276,7 @@
                     </DockPanel>
                 </Border>
 
-                <!-- Right Column: Note Editor & Details Panel -->
+                <!-- 右カラム: メモエディターと詳細パネル -->
                 <Border Grid.Column="2"
                         Background="{DynamicResource CardBackground}"
                         CornerRadius="{DynamicResource RadiusMd}"
@@ -267,7 +284,7 @@
                         BorderThickness="1"
                         ClipToBounds="True">
                     <DockPanel>
-                        <!-- Editor Toolbar Header -->
+                        <!-- エディターツールバーヘッダー -->
                         <Border DockPanel.Dock="Top"
                                 Background="{DynamicResource SidebarBackground}"
                                 Padding="{DynamicResource PaddingMd}"
@@ -317,7 +334,7 @@
                                     </Button>
                                 </StackPanel>
 
-                                <!-- Editor Status & Copy Button -->
+                                <!-- エディターステータスとコピーボタン -->
                                 <StackPanel DockPanel.Dock="Right"
                                             Orientation="Horizontal"
                                             Spacing="{DynamicResource Space2}"
@@ -360,7 +377,7 @@
                             </DockPanel>
                         </Border>
 
-                        <!-- Saved Note Preview Banner (compact & elegant reference banner) -->
+                        <!-- 保存済みメモのプレビューバナー（コンパクトで上品な参照バナー） -->
                         <Border x:Name="savedNotePreviewCard"
                                 DockPanel.Dock="Top"
                                 Background="{DynamicResource SidebarBackground}"
@@ -400,7 +417,7 @@
                             </DockPanel>
                         </Border>
 
-                        <!-- Action Footer Bar -->
+                        <!-- アクションフッターバー -->
                         <Border DockPanel.Dock="Bottom"
                                 Background="{DynamicResource SidebarBackground}"
                                 Padding="{DynamicResource PaddingMd}"
@@ -467,7 +484,7 @@
                             </DockPanel>
                         </Border>
 
-                        <!-- Main Text Box Editor -->
+                        <!-- メインのテキストボックスエディター -->
                         <TextBox x:Name="txtNoteContent"
                                  AutomationProperties.AutomationId="PersonalNote_Content"
                                  Text="{Binding NoteContent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"

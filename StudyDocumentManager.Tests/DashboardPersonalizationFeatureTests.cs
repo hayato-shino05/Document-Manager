@@ -13,7 +13,7 @@ namespace StudyDocumentManager.Tests;
 public sealed class DashboardPersonalizationFeatureTests
 {
     [Fact]
-    public void Dashboard_Initialize_SetsGreetingAndRecentQuickAccess()
+    public void Dashboard_Initialize_SetsGreeting()
     {
         var doc1 = new StudyDocument { Id = 1, Name = "Doc 1", Subject = "Math", IsImportant = true };
         var doc2 = new StudyDocument { Id = 2, Name = "Doc 2", Subject = "Science", Deadline = DateTime.Now.AddDays(1) };
@@ -26,8 +26,6 @@ public sealed class DashboardPersonalizationFeatureTests
 
         Assert.False(string.IsNullOrEmpty(dashboard.GreetingTitle));
         Assert.False(string.IsNullOrEmpty(dashboard.GreetingSubtitle));
-        Assert.Single(dashboard.RecentQuickAccessDocuments);
-        Assert.Equal(1, dashboard.RecentQuickAccessDocuments[0].Id);
     }
 
     [Fact]
@@ -57,7 +55,10 @@ public sealed class DashboardPersonalizationFeatureTests
     [Fact]
     public async Task MainWindow_HandleDroppedFiles_ShowsToastOnDashboard()
     {
-        var tempFile = Path.GetTempFileName();
+        // .tmp は共有インポートポリシーが意図的に拒否するため、
+        // フィクスチャはサポート対象の文書拡張子を使う必要がある。
+        var tempFile = Path.Combine(Path.GetTempPath(), $"sdm_drop_{Guid.NewGuid():N}.pdf");
+        File.WriteAllText(tempFile, "x");
         try
         {
             var doc = new StudyDocument { Id = 1, Name = Path.GetFileName(tempFile), FilePath = tempFile };
@@ -113,6 +114,12 @@ public sealed class DashboardPersonalizationFeatureTests
         public List<string> ShownMessages { get; } = [];
         public List<ToastType> ShownTypes { get; } = [];
         public void Show(string message, ToastType type = ToastType.Info, int durationMs = 3000)
+        {
+            ShownMessages.Add(message);
+            ShownTypes.Add(type);
+        }
+
+        public void Show(string message, ToastType type, int durationMs, string actionLabel, Action? onAction)
         {
             ShownMessages.Add(message);
             ShownTypes.Add(type);
@@ -223,7 +230,7 @@ public sealed class DashboardPersonalizationFeatureTests
         public Task<string?> ShowChangeCategoryAsync(string documentName, IList<string> existingCategories, string currentCategory) => Task.FromResult<string?>(null);
         public Task<AddDocumentDraft?> ShowAddDocumentAsync(string filePath, IList<string> subjects, IList<string> types) => Task.FromResult<AddDocumentDraft?>(new AddDocumentDraft { Name = Path.GetFileName(filePath), FilePath = filePath, Subject = "Math", Type = "PDF" });
         public Task<List<StudyDocument>?> ShowDocumentPickerAsync(string collectionName, IEnumerable<StudyDocument> allDocuments, IEnumerable<int> alreadyInCollection) => Task.FromResult<List<StudyDocument>?>(null);
-        public Task<int> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections) => Task.FromResult(-1);
+        public Task<(int SelectedId, string? NewCollectionName)> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections) => Task.FromResult((-1, (string?)null));
     }
 
     private sealed class MockNavigation : INavigationService

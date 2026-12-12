@@ -258,13 +258,15 @@ public static class DatabaseMigrator
             ExecuteSql(conn, transaction, "DROP INDEX IF EXISTS idx_documents_file_path_unique");
             ExecuteSql(conn, transaction, "CREATE UNIQUE INDEX idx_documents_file_path_unique ON documents(file_path COLLATE BINARY) WHERE file_path IS NOT NULL AND file_path <> ''");
             EnsureForeignKeyCheckIsClean(conn, transaction);
+
+            // seed / 正規化 / schema_version の書き込みを本体と同じ transaction に入れる。
+            // 途中で落ちても schema_version だけ先に進む状態を作らない。
+            MigrateSeedCategories(conn, transaction);
+            MigrateNormalizeFileTypes(conn, transaction);
+            MigrateNeutralizeLabels(conn, transaction);
+            MigrateWriteSchemaVersion4(conn, transaction);
             transaction.Commit();
         }
-
-        MigrateSeedCategories(conn);
-        MigrateNormalizeFileTypes(conn);
-        MigrateNeutralizeLabels(conn);
-        MigrateWriteSchemaVersion4(conn);
     }
 
     private sealed record MigrationPreflight(IReadOnlyList<string> TablesToRebuild, bool RebuildDocuments);
@@ -879,14 +881,14 @@ public static class DatabaseMigrator
             "CREATE UNIQUE INDEX IF NOT EXISTS ux_import_inbox_source ON import_inbox(source_path COLLATE NOCASE)");
     }
 
-    private static void MigrateSeedCategories(SqliteConnection conn)
+    private static void MigrateSeedCategories(SqliteConnection conn, SqliteTransaction transaction)
     {
         using var cmd1 = new SqliteCommand(
-            "INSERT OR IGNORE INTO categories (name) SELECT DISTINCT subject FROM documents WHERE subject IS NOT NULL AND subject != ''", conn);
+            "INSERT OR IGNORE INTO categories (name) SELECT DISTINCT subject FROM documents WHERE subject IS NOT NULL AND subject != ''", conn, transaction);
         cmd1.ExecuteNonQuery();
 
         using var cmd2 = new SqliteCommand(
-            "INSERT OR IGNORE INTO document_types (name) SELECT DISTINCT type FROM documents WHERE type IS NOT NULL AND type != ''", conn);
+            "INSERT OR IGNORE INTO document_types (name) SELECT DISTINCT type FROM documents WHERE type IS NOT NULL AND type != ''", conn, transaction);
         cmd2.ExecuteNonQuery();
 
         var defaultSubjects = new[]
@@ -905,20 +907,20 @@ public static class DatabaseMigrator
 
         foreach (var s in defaultSubjects)
         {
-            using var ins = new SqliteCommand("INSERT OR IGNORE INTO categories (name) VALUES (@name)", conn);
+            using var ins = new SqliteCommand("INSERT OR IGNORE INTO categories (name) VALUES (@name)", conn, transaction);
             ins.Parameters.AddWithValue("@name", s);
             ins.ExecuteNonQuery();
         }
 
         foreach (var t in defaultTypes)
         {
-            using var ins = new SqliteCommand("INSERT OR IGNORE INTO document_types (name) VALUES (@name)", conn);
+            using var ins = new SqliteCommand("INSERT OR IGNORE INTO document_types (name) VALUES (@name)", conn, transaction);
             ins.Parameters.AddWithValue("@name", t);
             ins.ExecuteNonQuery();
         }
     }
 
-    private static void MigrateNormalizeFileTypes(SqliteConnection conn)
+    private static void MigrateNormalizeFileTypes(SqliteConnection conn, SqliteTransaction transaction)
     {
         var mappings = new (string[] RawExts, string Label)[]
         {
@@ -963,7 +965,7 @@ public static class DatabaseMigrator
                   )
                 """;
 
-            using var cmd = new SqliteCommand(sql, conn);
+            using var cmd = new SqliteCommand(sql, conn, transaction);
             cmd.Parameters.AddWithValue("@label", label);
             for (int i = 0; i < rawExts.Length; i++)
             {
@@ -1024,7 +1026,7 @@ public static class DatabaseMigrator
                   AND ({whereLike})
                 """;
 
-            using var pathCmd = new SqliteCommand(pathSql, conn);
+            using var pathCmd = new SqliteCommand(pathSql, conn, transaction);
             pathCmd.Parameters.AddWithValue(labelParam, label);
             int startIdx = pIdx - exts.Length;
             for (int i = 0; i < exts.Length; i++)
@@ -1036,13 +1038,14 @@ public static class DatabaseMigrator
 
         using var reseed = new SqliteCommand(
             "INSERT OR IGNORE INTO document_types (name) SELECT DISTINCT type FROM documents WHERE type IS NOT NULL AND type != ''",
-            conn);
+            conn, transaction);
         reseed.ExecuteNonQuery();
     }
 
-    private static void MigrateNeutralizeLabels(SqliteConnection conn)
+    private static void MigrateNeutralizeLabels(SqliteConnection conn, SqliteTransaction transaction)
     {
         using var checkCmd = conn.CreateCommand();
+        checkCmd.Transaction = transaction;
         checkCmd.CommandText = "SELECT value FROM app_settings WHERE key = 'schema_version'";
         var currentVersion = checkCmd.ExecuteScalar()?.ToString();
         if (int.TryParse(currentVersion, out var ver) && ver >= 3)
@@ -1065,20 +1068,18 @@ public static class DatabaseMigrator
             ("Nén", "Archive"), ("Khác", "Other")
         };
 
-        using var tx = conn.BeginTransaction();
-        try
         {
             foreach (var (oldVal, newVal) in categoryMap)
             {
                 using var docCmd = conn.CreateCommand();
-                docCmd.Transaction = tx;
+                docCmd.Transaction = transaction;
                 docCmd.CommandText = "UPDATE documents SET subject = @new WHERE subject = @old";
                 docCmd.Parameters.AddWithValue("@old", oldVal);
                 docCmd.Parameters.AddWithValue("@new", newVal);
                 docCmd.ExecuteNonQuery();
 
                 using var chk = conn.CreateCommand();
-                chk.Transaction = tx;
+                chk.Transaction = transaction;
                 chk.CommandText = "SELECT COUNT(*) FROM categories WHERE name = @new";
                 chk.Parameters.AddWithValue("@new", newVal);
                 var exists = Convert.ToInt64(chk.ExecuteScalar()) > 0;
@@ -1086,7 +1087,7 @@ public static class DatabaseMigrator
                 if (exists)
                 {
                     using var del = conn.CreateCommand();
-                    del.Transaction = tx;
+                    del.Transaction = transaction;
                     del.CommandText = "DELETE FROM categories WHERE name = @old";
                     del.Parameters.AddWithValue("@old", oldVal);
                     del.ExecuteNonQuery();
@@ -1094,7 +1095,7 @@ public static class DatabaseMigrator
                 else
                 {
                     using var ren = conn.CreateCommand();
-                    ren.Transaction = tx;
+                    ren.Transaction = transaction;
                     ren.CommandText = "UPDATE categories SET name = @new WHERE name = @old";
                     ren.Parameters.AddWithValue("@old", oldVal);
                     ren.Parameters.AddWithValue("@new", newVal);
@@ -1105,14 +1106,14 @@ public static class DatabaseMigrator
             foreach (var (oldVal, newVal) in typeMap)
             {
                 using var docCmd = conn.CreateCommand();
-                docCmd.Transaction = tx;
+                docCmd.Transaction = transaction;
                 docCmd.CommandText = "UPDATE documents SET type = @new WHERE type = @old";
                 docCmd.Parameters.AddWithValue("@old", oldVal);
                 docCmd.Parameters.AddWithValue("@new", newVal);
                 docCmd.ExecuteNonQuery();
 
                 using var chk = conn.CreateCommand();
-                chk.Transaction = tx;
+                chk.Transaction = transaction;
                 chk.CommandText = "SELECT COUNT(*) FROM document_types WHERE name = @new";
                 chk.Parameters.AddWithValue("@new", newVal);
                 var exists = Convert.ToInt64(chk.ExecuteScalar()) > 0;
@@ -1120,7 +1121,7 @@ public static class DatabaseMigrator
                 if (exists)
                 {
                     using var del = conn.CreateCommand();
-                    del.Transaction = tx;
+                    del.Transaction = transaction;
                     del.CommandText = "DELETE FROM document_types WHERE name = @old";
                     del.Parameters.AddWithValue("@old", oldVal);
                     del.ExecuteNonQuery();
@@ -1128,7 +1129,7 @@ public static class DatabaseMigrator
                 else
                 {
                     using var ren = conn.CreateCommand();
-                    ren.Transaction = tx;
+                    ren.Transaction = transaction;
                     ren.CommandText = "UPDATE document_types SET name = @new WHERE name = @old";
                     ren.Parameters.AddWithValue("@old", oldVal);
                     ren.Parameters.AddWithValue("@new", newVal);
@@ -1137,28 +1138,22 @@ public static class DatabaseMigrator
             }
 
             using var verCmd = conn.CreateCommand();
-            verCmd.Transaction = tx;
+            verCmd.Transaction = transaction;
             verCmd.CommandText = "INSERT OR REPLACE INTO app_settings (key, value) VALUES ('schema_version', '3')";
             verCmd.ExecuteNonQuery();
-
-            tx.Commit();
-        }
-        catch
-        {
-            tx.Rollback();
-            throw;
         }
     }
 
-    private static void MigrateWriteSchemaVersion4(SqliteConnection conn)
+    private static void MigrateWriteSchemaVersion4(SqliteConnection conn, SqliteTransaction transaction)
     {
         using var checkCmd = conn.CreateCommand();
+        checkCmd.Transaction = transaction;
         checkCmd.CommandText = "SELECT value FROM app_settings WHERE key = 'schema_version'";
         var currentVersion = checkCmd.ExecuteScalar()?.ToString();
         if (int.TryParse(currentVersion, out var ver) && ver >= 4)
             return;
 
-        using var cmd = new SqliteCommand("INSERT OR REPLACE INTO app_settings (key, value) VALUES ('schema_version', '4')", conn);
+        using var cmd = new SqliteCommand("INSERT OR REPLACE INTO app_settings (key, value) VALUES ('schema_version', '4')", conn, transaction);
         cmd.ExecuteNonQuery();
     }
 }

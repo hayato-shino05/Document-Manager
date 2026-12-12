@@ -48,6 +48,13 @@ Document Manager は、ローカルの SQLite データベースを使って文�
 ## 主な機能
 
 - 文書の追加、編集、削除、検索、複合フィルター
+- 保存済み検索（スマートビュー）による検索条件の再利用
+- 学生ワークスペース（コース・セメスター・課題管理）
+- 業務文書ワークスペース（メタデータ管理と期限リマインダー）
+- 監視フォルダーとインポートインボックスによる自動取り込み
+- Undo（削除・マージ・コレクション操作の取り消し）
+- バージョン管理バックアップとリカバリーセンター
+- 重複レビューとマージ
 - カテゴリ、文書タイプ、コレクション、関連文書による整理
 - 重要フラグ、期限、個人メモ、ごみ箱による管理
 - 一括インポート、重複検出、ファイル整合性確認
@@ -123,13 +130,13 @@ bash ./scripts/build-debian-package.sh
 生成物は `artifacts/installer/` に作成されます。Debian/Ubuntu では生成した versioned package と SHA-256 checksum を取得して検証します。
 
 ```bash
-package="artifacts/installer/document-manager.deb"
+package="artifacts/installer/document-manager_${version}_amd64.deb"
 test -n "$package"
 sha256sum "$package"
 sudo apt install "$package"
 ```
 
-タグ付き Release では `document-manager.deb` と対応する `.sha256` が release assets として公開されます。インストール後の lifecycle 検証は `.github/workflows/linux-deb-lifecycle.yml` を参照してください。workflow は versioned Release asset の URL と SHA-256 を `workflow_dispatch` で受け取り、checksum と package metadata を検証してから install、`xvfb-run` 下の launch/database initialization、purge、application files の消失、user database の存続を fail-closed で確認します。
+タグ付き Release では `document-manager_${version}_amd64.deb` と対応する `.sha256` が release assets として公開されます。インストール後の lifecycle 検証は `.github/workflows/linux-deb-lifecycle.yml` を参照してください。workflow は versioned Release asset の URL と SHA-256 を `workflow_dispatch` で受け取り、checksum と package metadata を検証してから install、`xvfb-run` 下の launch/database initialization、purge、application files の消失、user database の存続を fail-closed で確認します。
 
 アプリケーション本体は `/usr/lib/document-manager/`、起動コマンドは `/usr/bin/document-manager` に配置されます。ユーザーデータはパッケージ領域に書き込みません。データベースは `XDG_DATA_HOME` または `$HOME/.local/share` 配下の `StudyDocumentManager/data/study_documents.db` に保存されます。
 

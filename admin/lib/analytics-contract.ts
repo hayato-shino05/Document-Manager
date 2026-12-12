@@ -1,15 +1,14 @@
 export const ALLOWED_EVENT_NAMES = [
   "app_opened",
   "session_started",
-  "app_closed",
-  "document_added",
-  "document_opened",
   "batch_import_completed",
-  "export_completed",
-  "app_updated",
 ] as const;
 
 export type AllowedEventName = (typeof ALLOWED_EVENT_NAMES)[number];
+
+export const ALLOWED_PLATFORMS = ["windows", "linux"] as const;
+
+export type AnalyticsPlatform = (typeof ALLOWED_PLATFORMS)[number];
 
 export const ALLOWED_PROPERTY_KEYS = [
   "count",
@@ -25,9 +24,14 @@ export const ALLOWED_PROPERTY_KEYS = [
 
 const ALLOWED_EVENT_NAME_SET = new Set<string>(ALLOWED_EVENT_NAMES);
 const ALLOWED_PROPERTY_KEY_SET = new Set<string>(ALLOWED_PROPERTY_KEYS);
+const ALLOWED_PLATFORM_SET = new Set<string>(ALLOWED_PLATFORMS);
 
 function isAllowedEventName(value: string): value is AllowedEventName {
   return ALLOWED_EVENT_NAME_SET.has(value);
+}
+
+function isAllowedPlatform(value: unknown): value is AnalyticsPlatform {
+  return typeof value === "string" && ALLOWED_PLATFORM_SET.has(value);
 }
 const FORBIDDEN_PROPERTY_KEYS = new Set([
   "name",
@@ -49,7 +53,7 @@ export type AnalyticsEventPayload = {
   installation_id: string;
   event: AllowedEventName;
   app_version: string;
-  platform: "windows";
+  platform: AnalyticsPlatform;
   occurred_at: string;
   properties?: Record<string, number | boolean | string>;
 };
@@ -58,7 +62,7 @@ export type NormalizedAnalyticsEvent = {
   installationId: string;
   eventName: AllowedEventName;
   appVersion: string;
-  platform: "windows";
+  platform: AnalyticsPlatform;
   occurredAt: Date;
   properties: Record<string, number | boolean | string>;
 };
@@ -112,8 +116,9 @@ export function parseAnalyticsEvent(value: unknown): NormalizedAnalyticsEvent {
     invalid("app_version must be a non-empty string of at most 32 characters.");
   }
 
-  if (value.platform !== "windows") {
-    invalid("platform must be windows.");
+  const platform = value.platform;
+  if (!isAllowedPlatform(platform)) {
+    invalid("platform must be windows or linux.");
   }
 
   const occurredAt = value.occurred_at;
@@ -162,7 +167,7 @@ export function parseAnalyticsEvent(value: unknown): NormalizedAnalyticsEvent {
     installationId,
     eventName: event,
     appVersion,
-    platform: "windows",
+    platform,
     occurredAt: normalizedOccurredAt,
     properties,
   };

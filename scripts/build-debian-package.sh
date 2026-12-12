@@ -26,6 +26,12 @@ for command in dpkg dpkg-deb; do
     command -v "$command" >/dev/null 2>&1 || fail "Required command not found: $command"
 done
 
+# Stray CR bytes break shebangs and shell parsing on Linux (CRLF checkout on Windows).
+# Normalize every script copied into the package before building the .deb.
+while IFS= read -r -d '' script; do
+    sed -i 's/\r$//' "$script"
+done < <(find "$repo_root/packaging/debian" -type f -print0)
+
 app_version_file="$repo_root/StudyDocumentManager.Core/Services/AppVersion.cs"
 app_version="$(sed -nE 's/.*Current => "([^"]+)".*/\1/p' "$app_version_file" | head -n 1)"
 [ -n "$app_version" ] || fail "Could not read AppVersion.Current from $app_version_file"
@@ -36,7 +42,7 @@ dpkg --validate-version "$version" || fail "Invalid Debian package version: $ver
 publish_dir="$repo_root/artifacts/publish/linux-x64"
 output_dir="$repo_root/artifacts/installer"
 template_dir="$repo_root/packaging/debian"
-output_file="$output_dir/document-manager.deb"
+output_file="$output_dir/document-manager_${version}_amd64.deb"
 
 mkdir -p "$output_dir"
 package_dir="$(mktemp -d "/tmp/.document-manager.XXXXXX")"

@@ -9,10 +9,19 @@ public enum DuplicateMatchReason
     ExactName,
     /// <summary>ファイルパスが完全一致</summary>
     ExactPath,
-    /// <summary>文書名および文書タイプが一致</summary>
-    SameNameAndType,
     /// <summary>文書名およびファイルサイズが一致</summary>
     SameNameAndSize
+}
+
+/// <summary>
+/// 判定理由をローカライズキーへ対応付ける。検出から時間が経った後でも、
+/// 現在の言語で理由を再描画できるようにするため。
+/// </summary>
+public static class DuplicateMatchKeys
+{
+    public const string Prefix = "Duplicate_Match_";
+
+    public static string For(DuplicateMatchReason reason) => Prefix + reason;
 }
 
 /// <summary>

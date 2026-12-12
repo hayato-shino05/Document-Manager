@@ -404,6 +404,21 @@
   <data name="SelectCollDialog_BtnAdd" xml:space="preserve">
     <value>添加</value>
   </data>
+  <data name="SelectCollDialog_CreateNew" xml:space="preserve">
+    <value>＋ 创建新收藏集...</value>
+  </data>
+  <data name="SelectCollection_CreateNewSelected" xml:space="preserve">
+    <value>请输入新收藏集的名称</value>
+  </data>
+  <data name="SelectCollDialog_NameWatermark" xml:space="preserve">
+    <value>收藏集名称</value>
+  </data>
+  <data name="SelectCollection_NameRequired" xml:space="preserve">
+    <value>请输入收藏集名称</value>
+  </data>
+  <data name="Collection_AlreadyExists" xml:space="preserve">
+    <value>'{0}' 已存在</value>
+  </data>
   <data name="MainWindow_Title" xml:space="preserve"><value>Document Manager - Professional Edition</value></data>
   <data name="AddEdit_PlaceholderTags" xml:space="preserve"><value>标签1、标签2、标签3...</value></data>
   <data name="AddDocDialog_Title" xml:space="preserve"><value>添加文档</value></data>
@@ -458,6 +473,12 @@
   <data name="Note_ConfirmDiscard" xml:space="preserve"><value>要放弃未保存的更改吗？</value></data>
   <data name="Note_Discard" xml:space="preserve"><value>放弃更改</value></data>
   <data name="Note_DeleteSuccess" xml:space="preserve"><value>备注已删除</value></data>
+  <data name="Note_Type_general" xml:space="preserve"><value>一般</value></data>
+  <data name="Note_Type_summary" xml:space="preserve"><value>摘要</value></data>
+  <data name="Note_Type_action" xml:space="preserve"><value>行动项</value></data>
+  <data name="Note_Type_quote" xml:space="preserve"><value>引用</value></data>
+  <data name="Note_Type_lecture" xml:space="preserve"><value>讲义</value></data>
+  <data name="Note_Type_meeting" xml:space="preserve"><value>会议</value></data>
   <data name="Recent_ConfirmClear" xml:space="preserve"><value>要清除全部浏览历史吗？</value></data>
   <data name="Recent_FileExists" xml:space="preserve"><value>✓</value></data>
   <data name="Recent_FileMissing" xml:space="preserve"><value>✗ 文件不存在</value></data>
@@ -602,6 +623,7 @@
   <data name="ImportInbox_State_Held" xml:space="preserve"><value>保留</value></data>
   <data name="ImportInbox_State_Failed" xml:space="preserve"><value>失败</value></data>
   <data name="ImportInbox_State_Processed" xml:space="preserve"><value>已处理</value></data>
+  <data name="ImportInbox_ResolveHeld" xml:space="preserve"><value>标记为已处理</value></data>
   <data name="ImportInbox_State_MissingMetadata" xml:space="preserve"><value>缺少元数据</value></data>
   <data name="ImportInbox_State_Ambiguous" xml:space="preserve"><value>名称不明确</value></data>
   <data name="ImportInbox_Failure" xml:space="preserve"><value>失败原因</value></data>
@@ -676,6 +698,15 @@
   <data name="Dashboard_CtxPersonalNote" xml:space="preserve"><value>个人备注</value></data>
   <data name="Dashboard_CtxAddToCollection" xml:space="preserve"><value>添加到收藏集</value></data>
   <data name="Dashboard_CtxRelatedDocs" xml:space="preserve"><value>相关文档</value></data>
+  <data name="Dashboard_CtxUnmarkImportant" xml:space="preserve"><value>取消重要标记</value></data>
+  <data name="Dashboard_TipOpenFile" xml:space="preserve"><value>用默认应用打开文件（Enter）</value></data>
+  <data name="Dashboard_TipEditDoc" xml:space="preserve"><value>打开文档编辑画面</value></data>
+  <data name="Dashboard_TipChangeCategory" xml:space="preserve"><value>更改文档分类（科目）</value></data>
+  <data name="Dashboard_TipDeleteToTrash" xml:space="preserve"><value>将文档移入回收站（可恢复）（Del）</value></data>
+  <data name="Dashboard_TipCopyName" xml:space="preserve"><value>复制文档名到剪贴板</value></data>
+  <data name="Dashboard_TipMarkImportant" xml:space="preserve"><value>切换重要标记</value></data>
+  <data name="Dashboard_TipAddToCollection" xml:space="preserve"><value>添加到收藏集</value></data>
+  <data name="Dashboard_TipRelatedDocs" xml:space="preserve"><value>打开关联文档管理画面</value></data>
   <data name="Dashboard_ColDocName" xml:space="preserve"><value>文档名称</value></data>
   <data name="Dashboard_ColDeadline" xml:space="preserve"><value>截止日期</value></data>
   <data name="Dashboard_BtnRefresh" xml:space="preserve"><value>刷新</value></data>
@@ -718,6 +749,7 @@
   <data name="RecentFiles_ColAction" xml:space="preserve"><value>操作</value></data>
   <data name="RecentFiles_BtnOpen" xml:space="preserve"><value>打开</value></data>
   <data name="Dashboard_EmptyState" xml:space="preserve"><value>没有可显示的文档</value></data>
+  <data name="Dashboard_EmptyFilterResult" xml:space="preserve"><value>没有符合当前筛选条件的文档，请清除筛选条件查看全部</value></data>
   <data name="Dashboard_LoadError" xml:space="preserve"><value>无法加载文档，请重试</value></data>
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>重试</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>暂无最近打开的文件</value></data>
@@ -807,7 +839,7 @@
   <data name="RelatedDocs_ColName" xml:space="preserve"><value>文档名称</value></data>
   <data name="RelatedDocs_ColRelationType" xml:space="preserve"><value>关系</value></data>
   <data name="RelatedDocs_EmptyState" xml:space="preserve"><value>暂无相关文档</value></data>
-  <data name="TreeMap_Title" xml:space="preserve"><value>树状图</value></data>
+  <data name="TreeMap_Title" xml:space="preserve"><value>文档构成图</value></data>
   <data name="AddEdit_LblName" xml:space="preserve"><value>文档名称：</value></data>
   <data name="AddEdit_LblSubject" xml:space="preserve"><value>科目：</value></data>
   <data name="AddEdit_LblType" xml:space="preserve"><value>类型：</value></data>
@@ -916,7 +948,7 @@
   <data name="FileType_Design" xml:space="preserve"><value>设计</value></data>
   <data name="FileType_Other" xml:space="preserve"><value>其他</value></data>
 
-  <!-- SmartViews View -->
+  <!-- スマートビュー画面 -->
   <data name="Menu_SmartViews" xml:space="preserve"><value>智能视图</value></data>
   <data name="SV_Title" xml:space="preserve"><value>智能视图</value></data>
   <data name="SV_ListHeader" xml:space="preserve"><value>已保存视图列表</value></data>
@@ -953,7 +985,7 @@
   <data name="SV_Field_DeadlineDays" xml:space="preserve"><value>截止期限天数</value></data>
   <data name="SV_Status_Applied" xml:space="preserve"><value>已运行智能视图“{0}”</value></data>
 
-  <!-- Document Status -->
+  <!-- 文書ステータス -->
   <data name="DS_FilterAll" xml:space="preserve"><value>所有状态</value></data>
   <data name="DS_Label_Status" xml:space="preserve"><value>状态</value></data>
   <data name="DS_Kind_Unread" xml:space="preserve"><value>未读</value></data>
@@ -965,7 +997,7 @@
   <data name="DS_Error_InvalidStatus" xml:space="preserve"><value>请选择有效的状态</value></data>
   <data name="RS_StatusCounts_Title" xml:space="preserve"><value>按状态统计报表</value></data>
 
-  <!-- Bulk Edit -->
+  <!-- 一括編集 -->
   <data name="BE_SectionTitle" xml:space="preserve"><value>批量编辑</value></data>
   <data name="BE_Field_Subject" xml:space="preserve"><value>科目</value></data>
   <data name="BE_Field_Type" xml:space="preserve"><value>类型</value></data>
@@ -988,7 +1020,7 @@
   <data name="BE_NoFieldsEnabledHint" xml:space="preserve"><value>请启用至少一个字段并填写值</value></data>
   <data name="BE_CollectionNone" xml:space="preserve"><value>（无收藏集）</value></data>
 
-  <!-- Undo / Affected preview -->
+  <!-- Undo / 影響範囲プレビュー -->
   <data name="Menu_Undo" xml:space="preserve"><value>撤销</value></data>
   <data name="UN_Applied" xml:space="preserve"><value>已撤销：{0}</value></data>
   <data name="UN_DeletedDocuments" xml:space="preserve"><value>删除了 {0} 个文档</value></data>
@@ -1194,4 +1226,48 @@
   <data name="AffectedPreview_Items" xml:space="preserve"><value>受影响项目列表</value></data>
   <data name="OW_FilterExpiry" xml:space="preserve"><value>期限筛选</value></data>
   <data name="OW_FilterConfidentiality" xml:space="preserve"><value>保密级别筛选</value></data>
+  <data name="Common_NoData" xml:space="preserve"><value>没有可用数据</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>错误</value></data>
+  <data name="Error_SaveFailed" xml:space="preserve"><value>保存失败。</value></data>
+  <data name="DuplicateDetection_Merge" xml:space="preserve"><value>合并</value></data>
+  <data name="BulkDelete_SelectedCount" xml:space="preserve"><value>已选择 {0} 项</value></data>
+  <data name="Message_SavedSuccessfully" xml:space="preserve"><value>保存成功。</value></data>
+  <data name="DuplicateReview_MatchReason" xml:space="preserve"><value>匹配原因：{0}</value></data>
+  <data name="DuplicateReview_Instruction" xml:space="preserve"><value>请选择一份要保留为代表记录的文档。被合并文档的标签、收藏集、个人笔记和相关文档将转移到代表文档，原文档会安全地移入回收站。</value></data>
+  <data name="DuplicateReview_Reversibility" xml:space="preserve"><value>注意：已合并的文档不会被自动删除，可从回收站或通过撤销恢复。</value></data>
+  <data name="DuplicateReview_NotSet" xml:space="preserve"><value>(未设置)</value></data>
+  <data name="DuplicateReview_NoTags" xml:space="preserve"><value>(无)</value></data>
+  <data name="DuplicateReview_ModifiedOn" xml:space="preserve"><value>修改日期：{0}</value></data>
+  <data name="DuplicateReview_CreatedOn" xml:space="preserve"><value>添加日期：{0}</value></data>
+  <data name="DuplicateReview_SizeAndDate" xml:space="preserve"><value>大小：{0} | {1}</value></data>
+  <data name="Duplicate_Match_ExactPath" xml:space="preserve"><value>文件路径完全一致（{0} 个文档）</value></data>
+  <data name="Duplicate_Match_SameNameAndSize" xml:space="preserve"><value>文档名和文件大小一致（{0} 个文档）</value></data>
+  <data name="Duplicate_Match_ExactName" xml:space="preserve"><value>文档名完全一致（{0} 个文档）</value></data>
+  <!-- オンボーディング用ショートカット一覧: キーキャップのラベル（キー名は全ロケールで同一のまま） -->
+  <data name="Onboarding_Key_F1" xml:space="preserve"><value>F1</value></data>
+  <data name="Onboarding_Key_AltLeft" xml:space="preserve"><value>Alt + Left</value></data>
+  <data name="Onboarding_Key_F5CtrlR" xml:space="preserve"><value>F5 / Ctrl + R</value></data>
+  <data name="Onboarding_Key_CtrlZ" xml:space="preserve"><value>Ctrl + Z</value></data>
+  <data name="Onboarding_Key_Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="Onboarding_Key_Space" xml:space="preserve"><value>Space</value></data>
+  <data name="Onboarding_Key_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Onboarding_Key_CtrlN" xml:space="preserve"><value>Ctrl + N</value></data>
+  <data name="Onboarding_Key_CtrlShiftI" xml:space="preserve"><value>Ctrl + Shift + I</value></data>
+  <data name="Onboarding_Key_CtrlS" xml:space="preserve"><value>Ctrl + S</value></data>
+  <data name="Onboarding_Key_CtrlF" xml:space="preserve"><value>Ctrl + F</value></data>
+  <data name="Onboarding_Key_CtrlShiftC" xml:space="preserve"><value>Ctrl + Shift + C</value></data>
+  <data name="Onboarding_Key_CtrlShiftL" xml:space="preserve"><value>Ctrl + Shift + L</value></data>
+  <data name="Onboarding_Key_CtrlShiftR" xml:space="preserve"><value>Ctrl + Shift + R</value></data>
+  <data name="Onboarding_Key_CtrlD" xml:space="preserve"><value>Ctrl + D</value></data>
+  <data name="Onboarding_Key_CtrlH" xml:space="preserve"><value>Ctrl + H</value></data>
+  <data name="DuplicateReview_RadioLabel" xml:space="preserve"><value>ID: {0} - {1}</value></data>
+  <data name="DuplicateReview_FileSize" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>保存（仅文档编辑界面）</value></data>
+  <data name="AddEdit_DiscardTitle" xml:space="preserve"><value>未保存的更改</value></data>
+  <data name="Toast_ActionRestored" xml:space="preserve"><value>已恢复</value></data>
+  <data name="RC_ErrorRestoreRollbackFailed" xml:space="preserve"><value>还原失败，且回退到原始数据库也失败。请从备份手动还原。</value></data>
+  <data name="AddEdit_PathDuplicateActive" xml:space="preserve"><value>已存在具有相同文件路径的文档。</value></data>
+  <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>回收站中已存在具有相同文件路径的文档。</value></data>
+  <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>注意：已合并的文档可从回收站恢复；其集合、备注和关联仅能通过“撤销”恢复。</value></data>
+  <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>编辑文档名称（Enter 确认，Esc 取消）</value></data>
 </root>

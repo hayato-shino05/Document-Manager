@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
+using StudyDocumentManager.Core.Services;
 using StudyDocumentManager.Models;
 
 namespace StudyDocumentManager.Views;
@@ -25,8 +28,9 @@ public partial class MainWindow : Window
         InitializeComponent();
         Opened += OnOpened;
         Closed += OnClosed;
+        Closing += OnClosing;
 
-        // Enable drag & drop with tunnel and bubble strategies across platforms (Windows & Linux)
+        // プラットフォーム（Windows と Linux）を問わず、トンネルとバブルの両戦略でドラッグ＆ドロップを有効にする
         AddHandler(DragDrop.DropEvent, OnDrop, RoutingStrategies.Bubble | RoutingStrategies.Tunnel);
         AddHandler(DragDrop.DragOverEvent, OnDragOver, RoutingStrategies.Bubble | RoutingStrategies.Tunnel);
         AddHandler(DragDrop.DragEnterEvent, OnDragOver, RoutingStrategies.Bubble | RoutingStrategies.Tunnel);
@@ -35,6 +39,8 @@ public partial class MainWindow : Window
 
     private async void OnOpened(object? sender, EventArgs e)
     {
+        ApplyTestScreenPlacement();
+
         if (DataContext is not MainWindowModel model || _onboardingModelFactory is null)
             return;
 
@@ -48,6 +54,45 @@ public partial class MainWindow : Window
     {
         if (DataContext is MainWindowModel model)
             model.HelpRequested -= OnHelpRequested;
+    }
+
+    // スモークテスト実行時のみウィンドウを指定画面へ移動する。
+    // 通常起動の動作は一切変えない。
+    private void ApplyTestScreenPlacement()
+    {
+        var screenName = Environment.GetEnvironmentVariable("SDM_TEST_SCREEN");
+        if (string.IsNullOrEmpty(screenName))
+            return;
+
+        try
+        {
+            var screenNames = Screens.All.Select(screen => (string?)screen.DisplayName).ToArray();
+            var index = TestScreenPolicy.PickScreenIndex(screenNames, screenName);
+            if (index < 0)
+                return;
+
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            var bounds = Screens.All[index].Bounds;
+            Position = new PixelPoint(bounds.X + 40, bounds.Y + 40);
+        }
+        catch (Exception ex)
+        {
+            Core.Services.CrashLogger.Log("test-screen", ex);
+        }
+    }
+
+    private async void OnClosing(object? sender, WindowClosingEventArgs e)
+    {
+        if (DataContext is not MainWindowModel model || !model.HasUnsavedChanges)
+            return;
+        if (model.DiscardConfirmed)
+            return;
+
+        // 確認ダイアログは Closing 内で await できないため、まず閉じる処理をキャンセルする。
+        // ユーザーが確認した後にだけ再度閉じる。
+        e.Cancel = true;
+        if (await model.ConfirmDiscardAsync())
+            Close();
     }
 
     private async void OnHelpRequested(object? sender, EventArgs e)
@@ -64,13 +109,36 @@ public partial class MainWindow : Window
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
-        if (DataContext is MainWindowModel { CurrentView: AddEditModel addEdit }
+        // Ctrl+S はテキストフィールドにフォーカスがあっても AddEdit フォームを保存する。
+        // Delete や Ctrl+Z のような入力系キーではなくコマンドショートカットである。
+        // Save ボタン自身の HotKey が既に処理した場合はスキップする。
+        if (!e.Handled
+            && DataContext is MainWindowModel { CurrentView: AddEditModel addEdit }
             && e.KeyModifiers == KeyModifiers.Control
             && e.Key == Key.S)
         {
             addEdit.SaveCommand.Execute(null);
             e.Handled = true;
             return;
+        }
+
+        // フォーカス中のテキストエディターは入力系キーを所有する。グローバルな文書コマンドが
+        // Delete や Ctrl+Z を奪ってはならない。Dashboard のコマンドショートカット（Ctrl+F/E/O/U、F5）は引き続き動作する。
+        if (IsTextEditingElement(FocusManager?.GetFocusedElement())
+            && (e.Key == Key.Delete || (e.KeyModifiers == KeyModifiers.Control && e.Key == Key.Z)))
+        {
+            base.OnKeyDown(e);
+            return;
+        }
+
+        if (e.KeyModifiers == KeyModifiers.Control && e.Key == Key.Z)
+        {
+            if (DataContext is MainWindowModel undoModel && undoModel.UndoLastCommand.CanExecute(null))
+            {
+                undoModel.UndoLastCommand.Execute(null);
+                e.Handled = true;
+                return;
+            }
         }
 
         var vm = DataContext as MainWindowModel;
@@ -96,6 +164,10 @@ public partial class MainWindow : Window
                         dashboard.OpenFileCommand.Execute(null);
                         e.Handled = true;
                         return;
+                    case Key.U:
+                        dashboard.EditDocumentCommand.Execute(null);
+                        e.Handled = true;
+                        return;
                 }
             }
             else if (e.KeyModifiers == KeyModifiers.None)
@@ -115,6 +187,19 @@ public partial class MainWindow : Window
         }
 
         base.OnKeyDown(e);
+    }
+
+    private static bool IsTextEditingElement(IInputElement? focused)
+    {
+        var current = focused as Visual;
+        while (current is not null)
+        {
+            if (current is TextBox)
+                return true;
+            current = current.GetVisualParent();
+        }
+
+        return false;
     }
 
     private void OnDragOver(object? sender, DragEventArgs e)
@@ -182,7 +267,7 @@ public partial class MainWindow : Window
 
         var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        // 1. Storage items (IStorageItem / IStorageFile)
+        // 1. ストレージアイテム（IStorageItem / IStorageFile）
         try
         {
             var files = data.GetFiles();
@@ -216,7 +301,7 @@ public partial class MainWindow : Window
         }
         catch { }
 
-        // 2. FileNames / String paths (Standard Linux / Windows XDnD formats)
+        // 2. FileNames と文字列パス（標準的な Linux / Windows XDnD 形式）
         try
         {
 #pragma warning disable CS0618
@@ -243,7 +328,7 @@ public partial class MainWindow : Window
         }
         catch { }
 
-        // 3. text/uri-list MIME type (Standard Linux GNOME / KDE / XFCE file manager drag source)
+        // 3. text/uri-list MIME タイプ（標準的な Linux GNOME / KDE / XFCE ファイルマネージャーのドラッグ元）
         try
         {
             if (data.Contains("text/uri-list"))
@@ -282,7 +367,7 @@ public partial class MainWindow : Window
         }
         catch { }
 
-        // 4. Text / Plain URI fallback
+        // 4. テキスト / プレーンの URI フォールバック
         try
         {
             var text = data.GetText();

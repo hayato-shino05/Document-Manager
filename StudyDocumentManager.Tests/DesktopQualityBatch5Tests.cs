@@ -20,7 +20,7 @@ public sealed class DesktopQualityBatch5Tests
         var xaml = File.ReadAllText(Path.Combine("..", "..", "..", "..", "StudyDocumentManager", "Views", "MainWindow.axaml"));
 
         Assert.Contains("Gesture=\"Ctrl+N\"", xaml);
-        Assert.Contains("Gesture=\"Ctrl+Z\"", xaml);
+        Assert.DoesNotContain("Gesture=\"Ctrl+Z\"", xaml); // Ctrl+Z は MainWindow.OnKeyDown でテキスト入力ガード付きで処理する
         Assert.Contains("Gesture=\"Ctrl+Shift+I\"", xaml);
         Assert.Contains("Gesture=\"Ctrl+Shift+R\"", xaml);
         Assert.Contains("Gesture=\"Ctrl+D\"", xaml);
@@ -60,19 +60,19 @@ public sealed class DesktopQualityBatch5Tests
         var affectedPreview = File.ReadAllText(Path.Combine("..", "..", "..", "..", "StudyDocumentManager", "Views", "AffectedItemsPreviewDialog.axaml"));
         var bulkEditPreview = File.ReadAllText(Path.Combine("..", "..", "..", "..", "StudyDocumentManager", "Views", "BulkEditPreviewDialog.axaml"));
 
-        // Report
+        // Report 画面
         Assert.Contains("Classes=\"page-wrapper\"", report);
         Assert.Contains("Classes=\"secondary\"", report);
         Assert.Contains("IconReport", report);
         Assert.Contains("IconRefresh", report);
 
-        // TreeMap
+        // TreeMap 画面
         Assert.Contains("Classes=\"page-wrapper\"", treeMap);
         Assert.Contains("Classes.primary=\"{Binding IsAllMode}\"", treeMap);
         Assert.Contains("Classes.secondary=\"{Binding !IsAllMode}\"", treeMap);
         Assert.Contains("IconTreeMap", treeMap);
 
-        // SmartViews
+        // SmartViews 画面
         Assert.Contains("Classes=\"page-wrapper\"", smartViews);
         Assert.Contains("Classes=\"primary\" x:Name=\"btnNew\"", smartViews);
         Assert.Contains("Classes=\"primary\" x:Name=\"btnOpen\"", smartViews);
@@ -85,7 +85,7 @@ public sealed class DesktopQualityBatch5Tests
         Assert.Contains("IconDeleteWhite", smartViews);
         Assert.Contains("IconAddWhite", smartViews);
 
-        // RecentFiles
+        // RecentFiles 画面
         Assert.Contains("Classes=\"page-wrapper\"", recentFiles);
         Assert.Contains("Classes=\"secondary\" AutomationProperties.AutomationId=\"RecentFiles_Refresh\"", recentFiles);
         Assert.Contains("Classes=\"danger\" AutomationProperties.AutomationId=\"RecentFiles_ClearHistory\"", recentFiles);
@@ -93,7 +93,7 @@ public sealed class DesktopQualityBatch5Tests
         Assert.Contains("IconRefresh", recentFiles);
         Assert.Contains("IconOpenFile", recentFiles);
 
-        // OnboardingDialog
+        // OnboardingDialog 画面
         Assert.Matches(@"(?s)<Button[^>]*Name=""SkipButton""[^>]*Classes=""secondary""", onboarding);
         Assert.Matches(@"(?s)<Button[^>]*Name=""PrevButton""[^>]*Classes=""secondary""", onboarding);
         Assert.Matches(@"(?s)<Button[^>]*Name=""NextButton""[^>]*Classes=""primary""", onboarding);
@@ -108,13 +108,13 @@ public sealed class DesktopQualityBatch5Tests
         Assert.Contains("IconIntegrity", onboarding);
         Assert.Contains("IconRestore", onboarding);
 
-        // AffectedItemsPreviewDialog
+        // AffectedItemsPreviewDialog 画面
         Assert.Matches(@"(?s)<Button[^>]*x:Name=""CancelButton""[^>]*Classes=""secondary""", affectedPreview);
         Assert.Matches(@"(?s)<Button[^>]*x:Name=""ConfirmButton""[^>]*Classes=""danger""", affectedPreview);
         Assert.Contains("AutomationProperties.AutomationId=\"AffectedPreview_Cancel\"", affectedPreview);
         Assert.Contains("AutomationProperties.AutomationId=\"AffectedPreview_Confirm\"", affectedPreview);
 
-        // BulkEditPreviewDialog
+        // BulkEditPreviewDialog 画面
         Assert.Matches(@"(?s)<Button[^>]*x:Name=""CancelButton""[^>]*Classes=""secondary""", bulkEditPreview);
         Assert.Matches(@"(?s)<Button[^>]*x:Name=""ConfirmButton""[^>]*Classes=""primary""", bulkEditPreview);
         Assert.Contains("AutomationProperties.AutomationId=\"BulkEditPreview_Cancel\"", bulkEditPreview);

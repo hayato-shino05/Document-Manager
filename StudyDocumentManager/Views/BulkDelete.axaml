@@ -1,11 +1,13 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="using:Avalonia.Automation"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:conv="using:StudyDocumentManager.Converters"
              xmlns:loc="using:StudyDocumentManager.Markup"
              x:Class="StudyDocumentManager.Views.BulkDelete"
              x:DataType="vm:BulkDeleteModel"
-             AutomationProperties.AutomationId="Screen_BulkDelete">
+             AutomationProperties.AutomationId="Screen_BulkDelete"
+             automation:AutomationProperties.AccessibilityView="Control">
 
     <Border Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
         <DockPanel>
@@ -47,7 +49,7 @@
 
                     <Border Width="1" Height="20" Background="{DynamicResource CardBorder}" Margin="4,0"/>
 
-                    <TextBlock Text="{loc:Localize AddEdit_LblSubject}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
+                    <TextBlock Text="{loc:Localize Dashboard_LblCategory}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextSecondary}"/>
                     <ComboBox Name="cboSubject" Width="130" FontSize="{DynamicResource FontSizeSm}" Height="28" VerticalAlignment="Center"/>
 
@@ -67,12 +69,12 @@
                         <UniformGrid Columns="2" Margin="0,8,0,0">
                         <StackPanel Spacing="{DynamicResource Space1}" Margin="0,0,12,8">
                             <CheckBox AutomationProperties.AutomationId="BulkEdit_EnableSubject"
-                                      Content="{loc:Localize BE_Field_Subject}"
+                                      Content="{loc:Localize BulkDelete_ColSubject}"
                                       IsChecked="{Binding EnableSubject}"/>
                             <TextBox Height="28" Text="{Binding NewSubject, Mode=TwoWay}"
                                      IsEnabled="{Binding EnableSubject}"
                                      AutomationProperties.AutomationId="BulkEdit_NewSubject"
-                                     AutomationProperties.Name="{loc:Localize BE_Field_Subject}"/>
+                                     AutomationProperties.Name="{loc:Localize BulkDelete_ColSubject}"/>
                         </StackPanel>
                         <StackPanel Spacing="{DynamicResource Space1}" Margin="0,0,0,8">
                             <CheckBox AutomationProperties.AutomationId="BulkEdit_EnableType"
@@ -147,7 +149,7 @@
                             </ComboBox>
                         </StackPanel>
                         </UniformGrid>
-                        <Button Classes="primary"
+                        <Button MinHeight="{DynamicResource TouchTargetMinHeight}" Classes="primary"
                                 AutomationProperties.AutomationId="BulkEdit_Apply"
                                 AutomationProperties.Name="{loc:Localize BE_ConfirmApply}"
                                 Command="{Binding ApplyBulkEditCommand}"
@@ -204,7 +206,7 @@
                                 <Border Width="1" Height="20" Background="{DynamicResource CardBorder}" Margin="2,0"/>
 
                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                                    <TextBlock Text="{loc:Localize AddEdit_LblSubject}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize Dashboard_LblCategory}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
                                     <ComboBox Name="cboNewSubject" Width="140" FontSize="{DynamicResource FontSizeSm}" Height="28" VerticalAlignment="Center"/>
                                     <Button AutomationProperties.AutomationId="BulkDelete_ChangeSubject"
                                             AutomationProperties.Name="{loc:Localize BulkDelete_BtnChangeSubject}"
@@ -220,7 +222,7 @@
                         </ScrollViewer>
 
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                            <Button AutomationProperties.AutomationId="BulkDelete_DeleteSelected"
+                            <Button MinHeight="{DynamicResource TouchTargetMinHeight}" AutomationProperties.AutomationId="BulkDelete_DeleteSelected"
                                     AutomationProperties.Name="{loc:Localize BulkDelete_BtnDelete}"
                                     Padding="{DynamicResource PaddingBtnPrimary}" Command="{Binding DeleteSelectedCommand}"
                                     IsEnabled="{Binding HasSelection}" Classes="danger">
@@ -262,7 +264,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Header="{loc:Localize AddEdit_LblSubject}" Width="140" MinWidth="120" SortMemberPath="Document.Subject">
+                            <DataGridTemplateColumn Header="{loc:Localize BulkDelete_ColSubject}" Width="140" MinWidth="120" SortMemberPath="Document.Subject">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate x:DataType="vm:SelectableDocument">
                                         <TextBlock Text="{Binding Document.Subject}" VerticalAlignment="Center" Margin="8,0"

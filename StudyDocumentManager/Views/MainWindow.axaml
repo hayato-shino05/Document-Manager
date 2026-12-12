@@ -14,7 +14,7 @@
         MinWidth="960" MinHeight="640"
         WindowStartupLocation="CenterScreen"
         DragDrop.AllowDrop="True"
-        Background="{StaticResource ContentBackground}">
+        Background="{DynamicResource ContentBackground}">
 
     <Window.Resources>
         <conv:LangDisplayConverter x:Key="LangDisplayConverter"/>
@@ -22,27 +22,28 @@
 
     <Window.KeyBindings>
         <KeyBinding Gesture="Ctrl+N" Command="{Binding NavigateCommand}" CommandParameter="add"/>
-        <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoLastCommand}"/>
-        <KeyBinding Gesture="Ctrl+Shift+I" Command="{Binding NavigateCommand}" CommandParameter="batch_import"/>
-        <KeyBinding Gesture="Ctrl+Shift+R" Command="{Binding NavigateCommand}" CommandParameter="recycle_bin"/>
-        <KeyBinding Gesture="Ctrl+D" Command="{Binding NavigateCommand}" CommandParameter="duplicate_detection"/>
-        <KeyBinding Gesture="Ctrl+H" Command="{Binding NavigateCommand}" CommandParameter="file_integrity"/>
-        <KeyBinding Gesture="Ctrl+Shift+C" Command="{Binding NavigateCommand}" CommandParameter="category_management"/>
-        <KeyBinding Gesture="Ctrl+Shift+L" Command="{Binding NavigateCommand}" CommandParameter="collection_management"/>
+        <KeyBinding Gesture="Ctrl+Shift+I" Command="{Binding ImportArchiveCommand}"/>
+        <KeyBinding Gesture="Ctrl+Shift+R" Command="{Binding NavigateCommand}" CommandParameter="recycle"/>
+        <KeyBinding Gesture="Ctrl+D" Command="{Binding NavigateCommand}" CommandParameter="duplicates"/>
+        <KeyBinding Gesture="Ctrl+H" Command="{Binding NavigateCommand}" CommandParameter="integrity"/>
+        <KeyBinding Gesture="Ctrl+Shift+C" Command="{Binding NavigateCommand}" CommandParameter="categories"/>
+        <KeyBinding Gesture="Ctrl+M" Command="{Binding NavigateCommand}" CommandParameter="categories"/>
+        <KeyBinding Gesture="Ctrl+Shift+L" Command="{Binding NavigateCommand}" CommandParameter="collections"/>
         <KeyBinding Gesture="Alt+Left" Command="{Binding GoBackCommand}"/>
         <KeyBinding Gesture="F1" Command="{Binding ShowHelpCommand}"/>
         <KeyBinding Gesture="F5" Command="{Binding RefreshCommand}"/>
         <KeyBinding Gesture="Ctrl+R" Command="{Binding RefreshCommand}"/>
     </Window.KeyBindings>
 
+    <Grid>
     <DockPanel>
 
-        <!-- ═══ MENU BAR ═══ -->
+        <!-- ═══ メニューバー ═══ -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource CardBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1"
                 Padding="2,0" Height="32">
             <DockPanel>
-                <!-- Language selector (right side) — Button+Flyout -->
+                <!-- 言語セレクター（右側）: Button+Flyout -->
                 <Button DockPanel.Dock="Right"
                         Classes="secondary"
                         Margin="4,0,8,0"
@@ -85,15 +86,15 @@
                 <Menu Background="Transparent" Padding="4,0" VerticalAlignment="Center">
                     <MenuItem Header="{loc:Localize Menu_File}"
                               AutomationProperties.AutomationId="Menu_File">
-                        <MenuItem Header="{loc:Localize Menu_AddNewDocument}" Command="{Binding NavigateCommand}" CommandParameter="add" InputGesture="Ctrl+N" HotKey="Ctrl+N"/>
-                        <MenuItem Header="{loc:Localize Menu_OpenDocument}" Command="{Binding OpenFileCommand}" InputGesture="Ctrl+O" HotKey="Ctrl+O"/>
-                        <MenuItem Header="{loc:Localize Menu_EditDocument}" Command="{Binding EditDocumentCommand}" InputGesture="Ctrl+U" HotKey="Ctrl+U"/>
-                        <MenuItem Header="{loc:Localize Menu_DeleteDocument}" Command="{Binding DeleteDocumentCommand}" InputGesture="Delete" HotKey="Delete"/>
+                        <MenuItem Header="{loc:Localize Menu_AddNewDocument}" Command="{Binding NavigateCommand}" CommandParameter="add" InputGesture="Ctrl+N"/>
+                        <MenuItem Header="{loc:Localize Menu_OpenDocument}" Command="{Binding OpenFileCommand}" InputGesture="Ctrl+O"/>
+                        <MenuItem Header="{loc:Localize Menu_EditDocument}" Command="{Binding EditDocumentCommand}" InputGesture="Ctrl+U"/>
+                        <MenuItem Header="{loc:Localize Menu_DeleteDocument}" Command="{Binding DeleteDocumentCommand}" InputGesture="Delete"/>
                         <Separator/>
-                        <MenuItem Header="{loc:Localize Menu_ExportCsv}" Command="{Binding ExportCsvCommand}" InputGesture="Ctrl+E" HotKey="Ctrl+E"/>
+                        <MenuItem Header="{loc:Localize Menu_ExportCsv}" Command="{Binding ExportCsvCommand}" InputGesture="Ctrl+E"/>
                         <MenuItem Header="{loc:Localize Menu_ExportArchive}" Command="{Binding ExportArchiveCommand}" AutomationProperties.AutomationId="Menu_ExportArchive"/>
-                        <MenuItem Header="{loc:Localize Menu_ImportArchive}" Command="{Binding ImportArchiveCommand}" AutomationProperties.AutomationId="Menu_ImportArchive" InputGesture="Ctrl+Shift+I" HotKey="Ctrl+Shift+I"/>
-                        <MenuItem Header="{loc:Localize Menu_RefreshList}" Command="{Binding RefreshCommand}" InputGesture="F5" HotKey="F5"/>
+                        <MenuItem Header="{loc:Localize Menu_ImportArchive}" Command="{Binding ImportArchiveCommand}" AutomationProperties.AutomationId="Menu_ImportArchive" InputGesture="Ctrl+Shift+I"/>
+                        <MenuItem Header="{loc:Localize Menu_RefreshList}" Command="{Binding RefreshCommand}" IsEnabled="{Binding CanRefresh}" InputGesture="F5"/>
                         <MenuItem Header="{loc:Localize RecentFiles_Title}" Command="{Binding NavigateCommand}" CommandParameter="recentfiles"/>
                         <MenuItem Header="{loc:Localize Menu_BackupDb}" Command="{Binding BackupDatabaseCommand}"/>
                         <MenuItem Header="{loc:Localize Menu_RestoreDb}" Command="{Binding RestoreDatabaseCommand}"/>
@@ -102,7 +103,7 @@
                     </MenuItem>
                     <MenuItem Header="{loc:Localize Menu_Organize}"
                               AutomationProperties.AutomationId="Menu_Organize">
-                        <MenuItem Header="{loc:Localize Menu_ManageCategories}" Command="{Binding NavigateCommand}" CommandParameter="categories" InputGesture="Ctrl+M" HotKey="Ctrl+M"/>
+                        <MenuItem Header="{loc:Localize Menu_ManageCategories}" Command="{Binding NavigateCommand}" CommandParameter="categories" InputGesture="Ctrl+M"/>
                         <MenuItem Header="{loc:Localize Menu_Collections}" Command="{Binding NavigateCommand}" CommandParameter="collections"/>
                         <MenuItem Header="{loc:Localize Menu_SmartViews}" Command="{Binding NavigateCommand}" CommandParameter="smartviews"/>
                         <MenuItem Header="{loc:Localize SW_Title}" Command="{Binding NavigateCommand}" CommandParameter="student-workspace"/>
@@ -138,13 +139,13 @@
             </DockPanel>
         </Border>
 
-        <!-- ═══ TOOLBAR (Fluent 2 Action Bar with solid accent primary button) ═══ -->
+        <!-- ═══ TOOLBAR: ツールバー（Fluent 2 アクションバー、アクセントカラーの塗りつぶし主ボタン） ═══ -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource SidebarBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1"
                 Padding="8,4">
             <DockPanel>
                 <StackPanel Orientation="Horizontal" Spacing="4">
-                    <!-- Primary Accent Action: Add Document -->
+                    <!-- 主要アクセント操作: 文書を追加 -->
                     <Button Classes="primary toolbar-btn" Command="{Binding NavigateCommand}" CommandParameter="add"
                             AutomationProperties.AutomationId="Toolbar_Add"
                             AutomationProperties.Name="{loc:Localize Toolbar_Add}"
@@ -177,6 +178,7 @@
                         </StackPanel>
                     </Button>
                     <Button Classes="secondary toolbar-btn" Command="{Binding RefreshCommand}"
+                            IsEnabled="{Binding CanRefresh}"
                             AutomationProperties.AutomationId="Toolbar_Refresh"
                             AutomationProperties.Name="{loc:Localize Action_Refresh}"
                             AutomationProperties.HelpText="{loc:Localize Menu_RefreshList}">
@@ -247,7 +249,7 @@
 
                 </StackPanel>
 
-                <!-- Right side (Buttons pinned from right to left) -->
+                <!-- 右側（ボタンを右から左へ並べる） -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6"
                             HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Button Classes="toolbar-btn"
@@ -273,7 +275,7 @@
                             AutomationProperties.HelpText="{loc:Localize Menu_Undo}"
                             IsVisible="{Binding CanUndo}">
                         <StackPanel Classes="toolbar-btn-stack">
-                            <Image Source="{DynamicResource IconBack}" Classes="toolbar-btn-icon"/>
+                            <Image Source="{DynamicResource IconRestore}" Classes="toolbar-btn-icon"/>
                             <TextBlock Text="{loc:Localize Menu_Undo}" Classes="toolbar-btn-label"/>
                         </StackPanel>
                     </Button>
@@ -291,27 +293,31 @@
             </DockPanel>
         </Border>
 
-        <!-- ═══ STATUS BAR (bottom) ═══ -->
+        <!-- ═══ STATUS BAR: ステータスバー（下部） ═══ -->
         <Border DockPanel.Dock="Bottom" Background="{DynamicResource CardBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0"
                 Padding="12,4" Height="28">
             <DockPanel>
-                <!-- Version label (right) -->
+                <!-- バージョンラベル（右） -->
                 <TextBlock DockPanel.Dock="Right"
                            Text="{Binding AppVersion, StringFormat='v{0}'}"
                            FontSize="{DynamicResource FontSizeXs}"
                            Foreground="{DynamicResource TextMuted}"
                            VerticalAlignment="Center" Margin="0,0,4,0"/>
 
-                <!-- Status text (fills left) -->
+                <!-- ステータステキスト（左側を埋める）。Dashboard では画面内の
+                     Dashboard_StatusText と重複するため非表示にする（QA D-08）。 -->
                 <TextBlock FontSize="{DynamicResource FontSizeSm}"
                            Foreground="{DynamicResource TextSecondary}"
                            VerticalAlignment="Center"
+                           AutomationProperties.AutomationId="Shell_StatusText"
+                           AutomationProperties.LiveSetting="Polite"
+                           IsVisible="{Binding !CanRefresh}"
                            Text="{Binding StatusText}"/>
             </DockPanel>
         </Border>
 
-        <!-- ═══ MAIN CONTENT ═══ -->
+        <!-- ═══ メインコンテンツ ═══ -->
         <ContentControl Content="{Binding CurrentView}"
                         AutomationProperties.AutomationId="MainShellRoot">
             <ContentControl.DataTemplates>
@@ -378,5 +384,13 @@
             </ContentControl.DataTemplates>
         </ContentControl>
     </DockPanel>
+
+        <!-- トーストオーバーレイ: ウィンドウ幅全体を受け取れるよう DockPanel の外側に置く -->
+        <StackPanel x:Name="ToastHost"
+                    IsHitTestVisible="False"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,48,16,0"/>
+    </Grid>
 
 </Window>
