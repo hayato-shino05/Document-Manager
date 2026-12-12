@@ -566,6 +566,8 @@ public partial class DashboardModel : ModelBase, IDisposable
             var collections = _collectionRepo.GetAll();
             if (collections.Count > 0)
             {
+                // 件数はグループ化クエリ 1 回で取得し、コレクションごとの GetDocuments 呼び出しを避ける。
+                var counts = _collectionRepo.GetDocumentCounts();
                 items.Add(new CategoryTreeItem
                 {
                     Name = _loc["CategoryTree_Collection"],
@@ -575,7 +577,7 @@ public partial class DashboardModel : ModelBase, IDisposable
                 });
                 foreach (var col in collections)
                 {
-                    int colCount = _collectionRepo.GetDocuments(col.Id)?.Count ?? 0;
+                    int colCount = counts.GetValueOrDefault(col.Id);
                     items.Add(new CategoryTreeItem
                     {
                         Name = col.Name, Count = colCount,
@@ -1240,9 +1242,10 @@ public partial class DashboardModel : ModelBase, IDisposable
         // 文書数付きのピッカー項目を構築する。ダイアログ側が常に「新規作成」項目を持つため、
         // コレクションが無い場合も同じダイアログ1つで完結する
         var rawCollections = _collectionRepo.GetAll();
+        // 件数はグループ化クエリ 1 回で取得し、コレクションごとの GetDocuments 呼び出しを避ける。
+        var counts = _collectionRepo.GetDocumentCounts();
         var items = rawCollections
-            .Select(c => (c.Id, c.Name,
-                DocCount: _collectionRepo.GetDocuments(c.Id)?.Count ?? 0))
+            .Select(c => (c.Id, c.Name, DocCount: counts.GetValueOrDefault(c.Id)))
             .ToList();
 
         var (selectedId, newCollectionName) = await _customDialogService.ShowSelectCollectionAsync(

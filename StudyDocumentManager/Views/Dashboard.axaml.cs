@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using StudyDocumentManager.Models;
 
@@ -10,10 +11,14 @@ public partial class Dashboard : UserControl
 {
     private bool _syncing;
     private bool _initialized;
+    private PropertyChangedEventHandler? _vmPropertyChangedHandler;
 
     public Dashboard()
     {
         InitializeComponent();
+
+        DetachedFromVisualTree += (_, _) => DetachVmHandler();
+        DetachedFromLogicalTree += (_, _) => DetachVmHandler();
 
         var dgv = this.FindControl<DataGrid>("dgvDocuments");
         var cboSubject = this.FindControl<ComboBox>("cboSubject");
@@ -125,14 +130,22 @@ public partial class Dashboard : UserControl
     {
         if (DataContext is not DashboardModel vm) return;
 
-        // ViewModel のプロパティ変更を購読する
-        vm.PropertyChanged += (sender, args) => OnVmPropertyChanged(sender, args, dgv, cboSubject, cboType, cboStatus);
+        // ViewModel のプロパティ変更を購読する（DetachedFromVisualTree で購読解除）
+        _vmPropertyChangedHandler = (sender, args) => OnVmPropertyChanged(sender, args, dgv, cboSubject, cboType, cboStatus);
+        vm.PropertyChanged += _vmPropertyChangedHandler;
 
         // データを初期化する（vm.Documents、vm.Subjects、vm.Types を設定）
         vm.Initialize();
 
         // UI コントロールを同期する
         SyncAll(vm, dgv, cboSubject, cboType, cboStatus);
+    }
+
+    private void DetachVmHandler()
+    {
+        if (DataContext is DashboardModel vm)
+            vm.PropertyChanged -= _vmPropertyChangedHandler;
+        _vmPropertyChangedHandler = null;
     }
 
     private void OnVmPropertyChanged(object? sender, PropertyChangedEventArgs args,

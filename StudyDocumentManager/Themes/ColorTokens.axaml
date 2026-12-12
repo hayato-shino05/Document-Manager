@@ -95,6 +95,8 @@
         <SolidColorBrush x:Key="DeadlineUrgentTextBrush"   Color="#FFFFFF"/>
         <SolidColorBrush x:Key="DeadlineUpcomingTextBrush" Color="#1F2937"/>
 
+        <!-- Toast: 背景ブラシは呼び出し側移行まで残す。表示面は白地 + ヘアライン境界のみを使い、
+             重要度はアイコンの前景色だけで表す。 -->
         <SolidColorBrush x:Key="ToastSuccessBrush"             Color="#DCFCE7"/>
         <SolidColorBrush x:Key="ToastErrorBrush"               Color="#FEE2E2"/>
         <SolidColorBrush x:Key="ToastWarningBrush"             Color="#FEF3C7"/>
@@ -102,9 +104,18 @@
         <SolidColorBrush x:Key="ToastSuccessForegroundBrush"  Color="{StaticResource StatusGreen}"/>
         <SolidColorBrush x:Key="ToastErrorForegroundBrush"    Color="{StaticResource StatusRed}"/>
         <SolidColorBrush x:Key="ToastWarningForegroundBrush"  Color="{StaticResource StatusAmber}"/>
-        <SolidColorBrush x:Key="ToastInfoForegroundBrush"     Color="{StaticResource AccentBlueDark}"/>
+        <SolidColorBrush x:Key="ToastInfoForegroundBrush"     Color="{StaticResource AccentBlue}"/>
         <SolidColorBrush x:Key="ToastForegroundBrush"         Color="{StaticResource TextDark}"/>
         <SolidColorBrush x:Key="IconPaperFoldBrush" Color="{StaticResource BorderSubtle}"/>
+
+        <!-- Toast の影: 0/4/16、12% 黒。色だけトークン化し、ジオメトリは ToastService 側で持つ。 -->
+        <Color x:Key="ToastShadowColor">#1F000000</Color>
+        <x:Double x:Key="WidthToast">360</x:Double>
+        <Thickness x:Key="PaddingToast">12</Thickness>
+        <x:Double x:Key="SizeToastIcon">20</x:Double>
+        <x:Double x:Key="SizeToastClose">28</x:Double>
+        <x:Double x:Key="SizeToastCloseGlyph">8</x:Double>
+        <x:Double x:Key="HeightStatusBar">28</x:Double>
 
 
 

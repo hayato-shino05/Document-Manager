@@ -7,7 +7,7 @@
              x:DataType="vm:StudentWorkspaceModel"
              automation:AutomationProperties.AutomationId="Screen_StudentWorkspace"
              automation:AutomationProperties.AccessibilityView="Control">
-    <Border Background="{StaticResource ContentBackground}" Padding="{StaticResource PaddingPage}">
+    <Border Background="{DynamicResource ContentBackground}" Padding="{StaticResource PaddingPage}">
         <DockPanel>
             <!-- ═══ HEADER & ACADEMIC CONTEXT CARD ═══ -->
             <Border DockPanel.Dock="Top" Classes="card" Padding="{StaticResource PaddingCard}" Margin="0,0,0,12">
@@ -15,11 +15,11 @@
                     <!-- Title Bar -->
                     <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                         <Image Source="{StaticResource IconSchool}" Width="20" Height="20" VerticalAlignment="Center"/>
-                        <TextBlock Text="{loc:Localize SW_Title}" FontSize="{StaticResource FontSizeHeading}" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{loc:Localize SW_Title}" FontSize="{DynamicResource FontSizeHeading}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                     </StackPanel>
 
                     <!-- Academic Context Subheading -->
-                    <TextBlock Text="{loc:Localize SW_AcademicContext}" FontSize="{StaticResource FontSizeMd}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                    <TextBlock Text="{loc:Localize SW_AcademicContext}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
 
                     <!-- 5 Context Inputs & Save Button in WrapPanel -->
                     <WrapPanel Orientation="Horizontal">
@@ -34,7 +34,7 @@
                                 <TextBlock Text="{loc:Localize SW_SaveContext}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Foreground="{StaticResource SuccessText}" automation:AutomationProperties.LiveSetting="Polite" Margin="4,0,0,6"/>
+                        <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Foreground="{DynamicResource SuccessText}" automation:AutomationProperties.LiveSetting="Polite" Margin="4,0,0,6"/>
                     </WrapPanel>
                 </StackPanel>
             </Border>
@@ -46,14 +46,14 @@
                 <Border Grid.Column="0" Classes="card" Padding="12" Margin="0,0,8,0">
                     <DockPanel>
                         <!-- Header -->
-                        <Border DockPanel.Dock="Top" Background="{StaticResource SidebarBackground}" CornerRadius="{StaticResource RadiusSm}" Padding="10,6" Margin="0,0,0,8" BorderBrush="{StaticResource CardBorder}" BorderThickness="1">
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource SidebarBackground}" CornerRadius="{StaticResource RadiusSm}" Padding="10,6" Margin="0,0,0,8" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
                             <DockPanel>
-                                <Border DockPanel.Dock="Right" Background="{StaticResource StatBlueBg}" CornerRadius="{StaticResource RadiusPill}" Padding="6,2">
-                                    <TextBlock Text="{Binding Courses.Count, StringFormat='{}{0}'}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+                                <Border DockPanel.Dock="Right" Background="{DynamicResource StatBlueBg}" CornerRadius="{StaticResource RadiusPill}" Padding="6,2">
+                                    <TextBlock Text="{Binding Courses.Count, StringFormat='{}{0}'}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
                                 </Border>
                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                     <Image Source="{StaticResource IconBook}" Width="14" Height="14" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{loc:Localize SW_Courses}" FontWeight="Bold" FontSize="{StaticResource FontSizeMd}" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize SW_Courses}" FontWeight="Bold" FontSize="{DynamicResource FontSizeMd}" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
@@ -65,7 +65,7 @@
                                     automation:AutomationProperties.Name="{loc:Localize SW_AddCourse}">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <Image Source="{StaticResource IconAdd}" Width="14" Height="14" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{loc:Localize SW_AddCourse}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize SW_AddCourse}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button Command="{Binding DeleteCourseCommand}" Classes="danger"
@@ -74,7 +74,7 @@
                                     automation:AutomationProperties.Name="{loc:Localize Action_Delete}">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <Image Source="{StaticResource IconDeleteWhite}" Width="12" Height="12" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{loc:Localize Action_Delete}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize Action_Delete}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -84,7 +84,7 @@
                             <Border IsVisible="{Binding !Courses.Count}" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="8">
                                 <StackPanel Spacing="6" HorizontalAlignment="Center">
                                     <Image Source="{StaticResource IconBook}" Width="28" Height="28" HorizontalAlignment="Center" Opacity="0.4"/>
-                                    <TextBlock Text="{loc:Localize SW_EmptyCourses}" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center" TextAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize SW_EmptyCourses}" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center" TextAlignment="Center"/>
                                 </StackPanel>
                             </Border>
                             <ListBox ItemsSource="{Binding Courses}" SelectedItem="{Binding SelectedCourse, Mode=TwoWay}"
@@ -92,8 +92,8 @@
                                      Background="Transparent">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Padding="6,4" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,0,0,1">
-                                            <TextBlock Text="{Binding Name}" FontWeight="Medium" FontSize="{StaticResource FontSizeSm}"/>
+                                        <Border Padding="6,4" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Medium" FontSize="{DynamicResource FontSizeSm}"/>
                                         </Border>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
@@ -106,14 +106,14 @@
                 <Border Grid.Column="1" Classes="card" Padding="12" Margin="0,0,8,0">
                     <DockPanel>
                         <!-- Header -->
-                        <Border DockPanel.Dock="Top" Background="{StaticResource SidebarBackground}" CornerRadius="{StaticResource RadiusSm}" Padding="10,6" Margin="0,0,0,8" BorderBrush="{StaticResource CardBorder}" BorderThickness="1">
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource SidebarBackground}" CornerRadius="{StaticResource RadiusSm}" Padding="10,6" Margin="0,0,0,8" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
                             <DockPanel>
-                                <Border DockPanel.Dock="Right" Background="{StaticResource StatBlueBg}" CornerRadius="{StaticResource RadiusPill}" Padding="6,2">
-                                    <TextBlock Text="{Binding Semesters.Count, StringFormat='{}{0}'}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+                                <Border DockPanel.Dock="Right" Background="{DynamicResource StatBlueBg}" CornerRadius="{StaticResource RadiusPill}" Padding="6,2">
+                                    <TextBlock Text="{Binding Semesters.Count, StringFormat='{}{0}'}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
                                 </Border>
                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                     <Image Source="{StaticResource IconCalendar}" Width="14" Height="14" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{loc:Localize SW_Semesters}" FontWeight="Bold" FontSize="{StaticResource FontSizeMd}" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize SW_Semesters}" FontWeight="Bold" FontSize="{DynamicResource FontSizeMd}" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
@@ -125,7 +125,7 @@
                                     automation:AutomationProperties.Name="{loc:Localize SW_AddSemester}">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <Image Source="{StaticResource IconAdd}" Width="14" Height="14" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{loc:Localize SW_AddSemester}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize SW_AddSemester}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button x:Name="StudentWorkspace_DeleteSemester" Command="{Binding DeleteSemesterCommand}" Classes="danger"
@@ -134,7 +134,7 @@
                                     automation:AutomationProperties.Name="{loc:Localize Action_Delete}">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <Image Source="{StaticResource IconDeleteWhite}" Width="12" Height="12" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{loc:Localize Action_Delete}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize Action_Delete}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -144,7 +144,7 @@
                             <Border IsVisible="{Binding !Semesters.Count}" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="8">
                                 <StackPanel Spacing="6" HorizontalAlignment="Center">
                                     <Image Source="{StaticResource IconCalendar}" Width="28" Height="28" HorizontalAlignment="Center" Opacity="0.4"/>
-                                    <TextBlock Text="{loc:Localize SW_EmptySemesters}" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center" TextAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize SW_EmptySemesters}" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center" TextAlignment="Center"/>
                                 </StackPanel>
                             </Border>
                             <ListBox ItemsSource="{Binding Semesters}" SelectedItem="{Binding SelectedSemester, Mode=TwoWay}"
@@ -152,12 +152,12 @@
                                      Background="Transparent">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Padding="6,4" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,0,0,1">
+                                        <Border Padding="6,4" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
                                             <DockPanel>
-                                                <Border DockPanel.Dock="Right" Background="{StaticResource StatGreenBg}" CornerRadius="{StaticResource RadiusPill}" Padding="5,1" IsVisible="{Binding IsActive}" Margin="4,0,0,0">
-                                                    <TextBlock Text="{loc:Localize SW_Active}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource SuccessText}"/>
+                                                <Border DockPanel.Dock="Right" Background="{DynamicResource StatGreenBg}" CornerRadius="{StaticResource RadiusPill}" Padding="5,1" IsVisible="{Binding IsActive}" Margin="4,0,0,0">
+                                                    <TextBlock Text="{loc:Localize SW_Active}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource SuccessText}"/>
                                                 </Border>
-                                                <TextBlock Text="{Binding Name}" FontWeight="Medium" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{Binding Name}" FontWeight="Medium" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                             </DockPanel>
                                         </Border>
                                     </DataTemplate>
@@ -174,7 +174,7 @@
                         <WrapPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
                             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="0,0,12,6">
                                 <Image Source="{StaticResource IconNote}" Width="16" Height="16" VerticalAlignment="Center"/>
-                                <TextBlock Text="{loc:Localize SW_Assignments}" FontWeight="Bold" FontSize="{StaticResource FontSizeLg}" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{loc:Localize SW_Assignments}" FontWeight="Bold" FontSize="{DynamicResource FontSizeLg}" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                             </StackPanel>
                             <CheckBox Content="{loc:Localize SW_ShowHistory}" IsChecked="{Binding ShowHistory}"
                                       automation:AutomationProperties.Name="{loc:Localize SW_ShowHistory}"
@@ -184,7 +184,7 @@
                                     Margin="0,0,6,6">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <Image Source="{StaticResource IconAddWhite}" Width="13" Height="13" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{loc:Localize SW_NewAssignment}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize SW_NewAssignment}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button Command="{Binding EditAssignmentCommand}" IsEnabled="{Binding HasSelection}" Classes="secondary"
@@ -192,7 +192,7 @@
                                     Margin="0,0,6,6">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <Image Source="{StaticResource IconEdit}" Width="13" Height="13" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{loc:Localize Action_Edit}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize Action_Edit}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button Command="{Binding RefreshCommand}" Classes="secondary"
@@ -200,7 +200,7 @@
                                     Margin="0,0,0,6">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                     <Image Source="{StaticResource IconRefresh}" Width="13" Height="13" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{loc:Localize Action_Refresh}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{loc:Localize Action_Refresh}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                         </WrapPanel>
@@ -208,12 +208,12 @@
                         <!-- Sub Grid: Assignments List (Left) + Editor (Right) -->
                         <Grid ColumnDefinitions="1*,1.2*">
                             <!-- Assignment List -->
-                            <Border Grid.Column="0" Background="{StaticResource SidebarBackground}" CornerRadius="{StaticResource RadiusSm}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" Padding="6" Margin="0,0,8,0">
+                            <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}" CornerRadius="{StaticResource RadiusSm}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="6" Margin="0,0,8,0">
                                 <Panel>
                                     <Border IsVisible="{Binding !Assignments.Count}" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="12">
                                         <StackPanel Spacing="6" HorizontalAlignment="Center">
                                             <Image Source="{StaticResource IconEmptyDoc}" Width="32" Height="32" HorizontalAlignment="Center" Opacity="0.4"/>
-                                            <TextBlock Text="{loc:Localize SW_EmptyAssignments}" FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center" TextAlignment="Center"/>
+                                            <TextBlock Text="{loc:Localize SW_EmptyAssignments}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center" TextAlignment="Center"/>
                                         </StackPanel>
                                     </Border>
                                     <ListBox ItemsSource="{Binding Assignments}" SelectedItem="{Binding SelectedAssignment, Mode=TwoWay}"
@@ -221,14 +221,14 @@
                                              Background="Transparent">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate DataType="vm:AssignmentRow">
-                                                <Border Padding="8,6" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,0,0,1">
+                                                <Border Padding="8,6" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
                                                     <StackPanel Spacing="4">
-                                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="{StaticResource FontSizeSm}" TextTrimming="CharacterEllipsis"/>
+                                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeSm}" TextTrimming="CharacterEllipsis"/>
                                                         <DockPanel>
-                                                            <TextBlock DockPanel.Dock="Right" Text="{Binding DeadlineStateLabel}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource WarningText}"/>
+                                                            <TextBlock DockPanel.Dock="Right" Text="{Binding DeadlineStateLabel}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource WarningText}"/>
                                                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                                                <TextBlock Text="{Binding StatusLabel}" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}"/>
-                                                                <TextBlock Text="{Binding PriorityLabel}" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource Accent}"/>
+                                                                <TextBlock Text="{Binding StatusLabel}" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"/>
+                                                                <TextBlock Text="{Binding PriorityLabel}" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource Accent}"/>
                                                             </StackPanel>
                                                         </DockPanel>
                                                     </StackPanel>
@@ -240,19 +240,19 @@
                             </Border>
 
                             <!-- Assignment Editor Form -->
-                            <Border Grid.Column="1" Background="{StaticResource CardBackground}" CornerRadius="{StaticResource RadiusSm}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" Padding="12">
+                            <Border Grid.Column="1" Background="{DynamicResource CardBackground}" CornerRadius="{StaticResource RadiusSm}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="12">
                                 <DockPanel>
                                     <!-- Header Title -->
-                                    <TextBlock DockPanel.Dock="Top" Text="{loc:Localize SW_AssignmentEditor}" FontWeight="Bold" FontSize="{StaticResource FontSizeMd}" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,8"/>
+                                    <TextBlock DockPanel.Dock="Top" Text="{loc:Localize SW_AssignmentEditor}" FontWeight="Bold" FontSize="{DynamicResource FontSizeMd}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"/>
 
                                     <!-- Pinned Action Footer -->
-                                    <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,8,0,0">
+                                    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,8,0,0">
                                         <WrapPanel Orientation="Horizontal">
                                             <Button Command="{Binding SaveAssignmentCommand}" Classes="primary"
                                                     automation:AutomationProperties.Name="{loc:Localize Action_Save}" Margin="0,0,6,4">
                                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                                     <Image Source="{StaticResource IconSaveWhite}" Width="13" Height="13" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="{loc:Localize Action_Save}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{loc:Localize Action_Save}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </Button>
                                             <Button Content="{loc:Localize Action_Cancel}" Command="{Binding CancelEditCommand}" Classes="secondary"
@@ -262,39 +262,39 @@
                                                     automation:AutomationProperties.Name="{loc:Localize Action_Delete}" Margin="0,0,6,4">
                                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                                     <Image Source="{StaticResource IconDeleteWhite}" Width="12" Height="12" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="{loc:Localize Action_Delete}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{loc:Localize Action_Delete}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </Button>
                                             <Button Command="{Binding OpenRelatedDocumentCommand}" IsEnabled="{Binding HasRelatedDocuments}" Classes="secondary"
                                                     automation:AutomationProperties.Name="{loc:Localize SW_OpenRelatedDocument}" Margin="0,0,0,4">
                                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                                     <Image Source="{StaticResource IconOpenFile}" Width="13" Height="13" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="{loc:Localize SW_OpenRelatedDocument}" FontSize="{StaticResource FontSizeSm}" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{loc:Localize SW_OpenRelatedDocument}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </Button>
                                         </WrapPanel>
                                     </Border>
 
                                     <!-- Scrollable Form Inputs -->
-                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                        <StackPanel Spacing="8" Margin="0,0,4,0">
+                                    <!-- スクロールは外部 ScrollViewer に任せる。DockPanel の最終子として残りの領域を使う -->
+                                    <StackPanel Spacing="8" Margin="0,0,4,0">
                                             <!-- Title -->
                                             <StackPanel Spacing="2">
-                                                <TextBlock Text="{loc:Localize SW_AssignmentTitle}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                                                <TextBlock Text="{loc:Localize SW_AssignmentTitle}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                                                 <TextBox Text="{Binding EditorTitle, Mode=TwoWay}" Watermark="{loc:Localize SW_AssignmentTitle}"
                                                          automation:AutomationProperties.Name="{loc:Localize SW_AssignmentTitle}"/>
                                             </StackPanel>
 
                                             <!-- Course & Semester Grid -->
                                             <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
-                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Localize SW_CourseName}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,4,2"/>
+                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Localize SW_CourseName}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="0,0,4,2"/>
                                                 <ComboBox Grid.Row="1" Grid.Column="0" ItemsSource="{Binding Courses}" SelectedItem="{Binding EditorCourse, Mode=TwoWay}"
                                                           PlaceholderText="{loc:Localize SW_CourseName}" HorizontalAlignment="Stretch" Margin="0,0,4,0"
                                                           automation:AutomationProperties.Name="{loc:Localize SW_CourseName}">
                                                     <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}"/></DataTemplate></ComboBox.ItemTemplate>
                                                 </ComboBox>
 
-                                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize SW_SemesterName}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="4,0,0,2"/>
+                                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize SW_SemesterName}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="4,0,0,2"/>
                                                 <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Semesters}" SelectedItem="{Binding EditorSemester, Mode=TwoWay}"
                                                           PlaceholderText="{loc:Localize SW_SemesterName}" HorizontalAlignment="Stretch" Margin="4,0,0,0"
                                                           automation:AutomationProperties.Name="{loc:Localize SW_SemesterName}">
@@ -304,7 +304,7 @@
 
                                             <!-- Official Deadline -->
                                             <StackPanel Spacing="2">
-                                                <TextBlock Text="{loc:Localize SW_OfficialDeadline}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                                                <TextBlock Text="{loc:Localize SW_OfficialDeadline}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                                                 <DatePicker SelectedDate="{Binding EditorOfficialDeadline}" HorizontalAlignment="Stretch"
                                                             DayFormat="d" MonthFormat="MM" YearFormat="yy"
                                                             automation:AutomationProperties.Name="{loc:Localize SW_OfficialDeadline}"/>
@@ -312,7 +312,7 @@
 
                                             <!-- Personal Deadline -->
                                             <StackPanel Spacing="2">
-                                                <TextBlock Text="{loc:Localize SW_PersonalDeadline}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                                                <TextBlock Text="{loc:Localize SW_PersonalDeadline}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                                                 <DatePicker SelectedDate="{Binding EditorPersonalDeadline}" HorizontalAlignment="Stretch"
                                                             DayFormat="d" MonthFormat="MM" YearFormat="yy"
                                                             automation:AutomationProperties.Name="{loc:Localize SW_PersonalDeadline}"/>
@@ -320,14 +320,14 @@
 
                                             <!-- Status & Priority Grid -->
                                             <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
-                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Localize SW_Status}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,4,2"/>
+                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Localize SW_Status}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="0,0,4,2"/>
                                                 <ComboBox Grid.Row="1" Grid.Column="0" ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatusOption, Mode=TwoWay}"
                                                           HorizontalAlignment="Stretch" Margin="0,0,4,0"
                                                           automation:AutomationProperties.Name="{loc:Localize SW_Status}">
                                                     <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}"/></DataTemplate></ComboBox.ItemTemplate>
                                                 </ComboBox>
 
-                                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize SW_Priority}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="4,0,0,2"/>
+                                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize SW_Priority}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="4,0,0,2"/>
                                                 <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding PriorityOptions}" SelectedItem="{Binding SelectedPriorityOption, Mode=TwoWay}"
                                                           HorizontalAlignment="Stretch" Margin="4,0,0,0"
                                                           automation:AutomationProperties.Name="{loc:Localize SW_Priority}">
@@ -337,20 +337,19 @@
 
                                             <!-- Milestone -->
                                             <StackPanel Spacing="2">
-                                                <TextBlock Text="{loc:Localize SW_Milestone}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                                                <TextBlock Text="{loc:Localize SW_Milestone}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                                                 <TextBox Text="{Binding EditorMilestone, Mode=TwoWay}" Watermark="{loc:Localize SW_Milestone}"
                                                          automation:AutomationProperties.Name="{loc:Localize SW_Milestone}"/>
                                             </StackPanel>
 
                                             <!-- Notes -->
                                             <StackPanel Spacing="2">
-                                                <TextBlock Text="{loc:Localize SW_Notes}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                                                <TextBlock Text="{loc:Localize SW_Notes}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                                                 <TextBox Text="{Binding EditorNotes, Mode=TwoWay}" Watermark="{loc:Localize SW_Notes}"
                                                          AcceptsReturn="True" TextWrapping="Wrap" MinHeight="50"
                                                          automation:AutomationProperties.Name="{loc:Localize SW_Notes}"/>
                                             </StackPanel>
                                         </StackPanel>
-                                    </ScrollViewer>
                                 </DockPanel>
                             </Border>
                         </Grid>

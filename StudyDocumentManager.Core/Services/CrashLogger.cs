@@ -107,16 +107,44 @@ public static class CrashLogger
     private static void Rotate(string directory, string path)
     {
         var oldest = Path.Combine(directory, $"{FileName}.{MaxFiles - 1}");
-        if (File.Exists(oldest))
-            File.Delete(oldest);
+        TryDelete(oldest);
         for (var index = MaxFiles - 2; index >= 1; index--)
         {
             var from = Path.Combine(directory, $"{FileName}.{index}");
             if (!File.Exists(from))
                 continue;
-            File.Move(from, Path.Combine(directory, $"{FileName}.{index + 1}"), overwrite: true);
+            MoveOrCopy(from, Path.Combine(directory, $"{FileName}.{index + 1}"));
         }
-        File.Move(path, Path.Combine(directory, $"{FileName}.1"), overwrite: true);
+
+        MoveOrCopy(path, Path.Combine(directory, $"{FileName}.1"));
+    }
+
+    // 別インスタンスがログを読み取り中だと File.Move は削除権限で失敗する。
+    // 読み取り中のコピーは成功するため、コピー後に元ファイルだけを best effort で消す。
+    private static void MoveOrCopy(string source, string destination)
+    {
+        try
+        {
+            File.Move(source, destination, overwrite: true);
+        }
+        catch (IOException)
+        {
+            File.Copy(source, destination, overwrite: true);
+            TryDelete(source);
+        }
+    }
+
+    private static void TryDelete(string path)
+    {
+        try
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // ログのローテーションは best effort。次回の追記時に再試行される。
+        }
     }
 
     // DatabaseHelper.GetDefaultDatabasePath と揃え、ログを稼働中DBの隣に置く。

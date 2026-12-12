@@ -8,7 +8,7 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class AddEditModel : ModelBase
+public partial class AddEditModel : ModelBase, IDisposable
 {
     private readonly IDocumentRepository _repository;
     private readonly ICategoryRepository _categoryRepo;
@@ -76,6 +76,9 @@ public partial class AddEditModel : ModelBase
         _loc.LanguageChanged -= OnLanguageChanged;
         _localizationSubscribed = false;
     }
+
+    // 画面を離れたら購読を外す。AttachLocalization で再購読できる。
+    public void Dispose() => DetachLocalization();
 
     private void OnLanguageChanged(object? sender, EventArgs e)
     {

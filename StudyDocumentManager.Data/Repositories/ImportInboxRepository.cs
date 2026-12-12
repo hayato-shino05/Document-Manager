@@ -112,12 +112,13 @@ public sealed class ImportInboxRepository(DatabaseHelper db) : IImportInboxRepos
     {
         // updated_at は SQLite の固定グレゴリオ暦テキスト。アンビエントなカルチャーだと
         // 仏暦やヒジュラ暦の年を書き出し、全削除または全件残存になってしまう。
-        var cutoff = DateTime.Now - retention;
+        // cutoff も書き込み側と同じ SQLite の localtime で計算し、C# の時計と混在させない。
+        var retentionModifier = $"-{retention.TotalDays.ToString(CultureInfo.InvariantCulture)} days";
         using var conn = db.OpenConnection();
         using var cmd = conn.CreateCommand();
         cmd.CommandText =
-            "DELETE FROM import_inbox WHERE state IN ('Held','Failed') AND updated_at < @cutoff";
-        cmd.Parameters.AddWithValue("@cutoff", cutoff.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
+            "DELETE FROM import_inbox WHERE state IN ('Held','Failed') AND updated_at < datetime('now','localtime', @retention)";
+        cmd.Parameters.AddWithValue("@retention", retentionModifier);
         return cmd.ExecuteNonQuery();
     }
 }

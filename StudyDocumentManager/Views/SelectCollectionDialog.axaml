@@ -8,28 +8,28 @@
         WindowStartupLocation="CenterOwner"
         CanResize="True"
         ShowInTaskbar="False"
-        Background="{StaticResource ContentBackground}">
+        Background="{DynamicResource ContentBackground}">
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24" Spacing="12">
 
         <!-- Document name label -->
         <TextBlock x:Name="DocNameLabel"
-                   FontSize="{StaticResource FontSizeLg}" FontWeight="SemiBold"
-                   Foreground="{StaticResource TextPrimary}"
+                   FontSize="{DynamicResource FontSizeLg}" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimary}"
                    TextWrapping="Wrap"/>
 
         <!-- Collection chips -->
         <StackPanel>
             <TextBlock Text="{loc:Localize SelectCollDialog_SelectChips}"
-                       FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                       FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,6"/>
 
             <!-- Empty state -->
             <TextBlock x:Name="EmptyStateText"
                        AutomationProperties.AutomationId="SelectCollection_EmptyState"
                        AutomationProperties.LiveSetting="Polite"
                        Text="{loc:Localize SelectCollDialog_EmptyState}"
-                       FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextMuted}"
+                       FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextMuted}"
                        IsVisible="False" TextWrapping="Wrap"/>
 
             <!-- Chip list -->
@@ -66,7 +66,7 @@
             <!-- Inline name input, visible only in create-new mode -->
             <StackPanel x:Name="CreateNewPanel" IsVisible="False" Spacing="4" Margin="0,4,0,0">
                 <TextBlock Text="{loc:Localize Collection_CreateLabel}"
-                           FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}"/>
+                           FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"/>
                 <TextBox x:Name="NewNameBox"
                          AutomationProperties.AutomationId="SelectCollection_NewName"
                          AutomationProperties.Name="{loc:Localize Collection_CreateLabel}"
@@ -76,7 +76,7 @@
                 <TextBlock x:Name="NewNameErrorText"
                            AutomationProperties.AutomationId="SelectCollection_NewNameError"
                            AutomationProperties.LiveSetting="Polite"
-                           FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource DangerBrush}"
+                           FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource DangerBrush}"
                            IsVisible="False" TextWrapping="Wrap"/>
             </StackPanel>
         </StackPanel>
@@ -85,7 +85,7 @@
         <TextBlock x:Name="SelectedLabel"
                    AutomationProperties.AutomationId="SelectCollection_Selected"
                    AutomationProperties.LiveSetting="Polite"
-                   FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}"
+                   FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"
                    Text="{loc:Localize SelectCollDialog_NoneSelected}"/>
 
         <!-- Buttons: OK first, then Cancel -->

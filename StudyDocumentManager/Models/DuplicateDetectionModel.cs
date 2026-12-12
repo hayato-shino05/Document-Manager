@@ -7,11 +7,12 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class DuplicateDetectionModel : ModelBase
+public partial class DuplicateDetectionModel : ModelBase, IDisposable
 {
     private readonly IDocumentRepository _repository;
     private readonly IDialogService _dialogService;
     private readonly ILocalizationService _loc;
+    private bool _isDisposed;
     private readonly IProcessLauncherService? _processLauncher;
     private readonly IUndoRepository? _undoRepository;
     private readonly IUndoService? _undo;
@@ -40,6 +41,14 @@ public partial class DuplicateDetectionModel : ModelBase
         ArgumentNullException.ThrowIfNull(duplicateReviewService);
         _duplicateReviewService = duplicateReviewService;
         _loc.LanguageChanged += OnLanguageChanged;
+    }
+
+    public void Dispose()
+    {
+        if (_isDisposed)
+            return;
+        _isDisposed = true;
+        _loc.LanguageChanged -= OnLanguageChanged;
     }
 
     private void OnLanguageChanged(object? sender, EventArgs e)

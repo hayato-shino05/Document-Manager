@@ -14,7 +14,7 @@
         MinWidth="960" MinHeight="640"
         WindowStartupLocation="CenterScreen"
         DragDrop.AllowDrop="True"
-        Background="{StaticResource ContentBackground}">
+        Background="{DynamicResource ContentBackground}">
 
     <Window.Resources>
         <conv:LangDisplayConverter x:Key="LangDisplayConverter"/>

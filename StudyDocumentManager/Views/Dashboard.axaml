@@ -502,7 +502,7 @@
                                   GridLinesVisibility="Horizontal"
                                   BorderThickness="0"
                                   SelectionMode="Single"
-                                  IsReadOnly="True">
+                                  IsReadOnly="False">
                             <!-- コンテキストメニュー -->
                             <DataGrid.ContextMenu>
                                 <ContextMenu>
@@ -616,7 +616,7 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellEditingTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColSubject}" Width="120" SortMemberPath="Subject">
+                                <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColSubject}" Width="120" SortMemberPath="Subject" IsReadOnly="True">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate x:DataType="core:StudyDocument">
                                             <TextBlock Text="{Binding Subject}" VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}"
@@ -626,12 +626,12 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="{loc:Localize Dashboard_ColType}" Binding="{Binding Type, Mode=OneWay}" Width="80" SortMemberPath="Type"/>
+                                <DataGridTextColumn Header="{loc:Localize Dashboard_ColType}" Binding="{Binding Type, Mode=OneWay}" Width="80" SortMemberPath="Type" IsReadOnly="True"/>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColDate}"
-                                    Binding="{Binding CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="110" SortMemberPath="CreatedAt"/>
+                                    Binding="{Binding CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="110" SortMemberPath="CreatedAt" IsReadOnly="True"/>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColSize}"
-                                    Binding="{Binding FileSize, Mode=OneWay, StringFormat=\{0:F2\}}" Width="80" SortMemberPath="FileSize"/>
-                                <DataGridTemplateColumn Width="40">
+                                    Binding="{Binding FileSize, Mode=OneWay, StringFormat=\{0:F2\}}" Width="80" SortMemberPath="FileSize" IsReadOnly="True"/>
+                                <DataGridTemplateColumn Width="40" IsReadOnly="True">
                                     <DataGridTemplateColumn.Header>
                                         <Image Source="{DynamicResource IconStar}" Width="13" Height="13" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                AutomationProperties.Name="{loc:Localize Dashboard_LblImportantOnly}"/>
@@ -657,7 +657,7 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColDeadline}" Width="110" SortMemberPath="Deadline">
+                                <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColDeadline}" Width="110" SortMemberPath="Deadline" IsReadOnly="True">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type core:StudyDocument}">
                                             <Border Background="{Binding Deadline, Converter={x:Static conv:DeadlineBrushConverter.Instance}}"

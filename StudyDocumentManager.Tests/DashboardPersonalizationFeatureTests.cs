@@ -118,6 +118,12 @@ public sealed class DashboardPersonalizationFeatureTests
             ShownMessages.Add(message);
             ShownTypes.Add(type);
         }
+
+        public void Show(string message, ToastType type, int durationMs, string actionLabel, Action? onAction)
+        {
+            ShownMessages.Add(message);
+            ShownTypes.Add(type);
+        }
     }
 
     private sealed class MockDroppedImportService : IDroppedFileImportService

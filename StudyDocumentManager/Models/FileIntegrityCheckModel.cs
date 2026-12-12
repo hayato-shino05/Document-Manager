@@ -8,9 +8,10 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class FileIntegrityCheckModel : ModelBase
+public partial class FileIntegrityCheckModel : ModelBase, IDisposable
 {
     private readonly IDocumentRepository _repository;
+    private bool _isDisposed;
     private readonly IFileIntegrityRepository? _fileIntegrityRepo;
     private readonly IDialogService _dialogService;
     private readonly IFileDialogService _fileDialogService;
@@ -49,10 +50,22 @@ public partial class FileIntegrityCheckModel : ModelBase
         _rootReadyProbe = rootReadyProbe ?? FileStateClassifier.RootReadyProbe;
         _loc = loc;
         _scanProgress = scanProgress;
-        _loc.LanguageChanged += (_, _) => RefreshLocalizedStrings();
+        _loc.LanguageChanged += OnLanguageChanged;
         DatabaseLocation = _fileIntegrityRepo?.DatabasePath ?? string.Empty;
         SetLocalizedStatus("Status_ScanPrompt");
     }
+
+    public void Dispose()
+    {
+        if (_isDisposed)
+            return;
+        _isDisposed = true;
+        _loc.LanguageChanged -= OnLanguageChanged;
+        _checkCancellation?.Dispose();
+        _checkCancellation = null;
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e) => RefreshLocalizedStrings();
 
     [RelayCommand]
     private async Task CheckIntegrityAsync()

@@ -7,7 +7,7 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class SmartViewsModel : ModelBase
+public partial class SmartViewsModel : ModelBase, IDisposable
 {
     private readonly ISavedSearchRepository _savedSearchRepo;
     private readonly ICategoryRepository _categoryRepo;
@@ -98,6 +98,9 @@ public partial class SmartViewsModel : ModelBase
         RefreshKindLabels();
         StatusText = FormatLocalizedStatus();
     }
+
+    // 画面を離れたら購読を外す。AttachLocalization で再購読できる。
+    public void Dispose() => DetachLocalization();
 
     private void RefreshKindLabels()
     {

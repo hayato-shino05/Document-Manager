@@ -7,51 +7,51 @@
              x:DataType="vm:OfficeWorkspaceModel"
              automation:AutomationProperties.AutomationId="Screen_OfficeWorkspace"
              automation:AutomationProperties.AccessibilityView="Control">
-    <Border Background="{StaticResource ContentBackground}" Padding="{StaticResource PaddingPage}">
+    <Border Background="{DynamicResource ContentBackground}" Padding="{StaticResource PaddingPage}">
         <DockPanel>
             <!-- ═══ ヘッダーと概要カード ═══ -->
             <StackPanel DockPanel.Dock="Top" Spacing="12" Margin="0,0,0,12">
                 <!-- タイトルバー -->
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                     <Image Source="{StaticResource IconBriefcase}" Width="20" Height="20" VerticalAlignment="Center"/>
-                    <TextBlock Text="{loc:Localize OW_Title}" FontSize="{StaticResource FontSizeHeading}" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{loc:Localize OW_Title}" FontSize="{DynamicResource FontSizeHeading}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                 </StackPanel>
 
                 <!-- KPI 統計カード -->
                 <Grid ColumnDefinitions="*,*,*,*,*" Margin="0,2,0,0">
                     <!-- 合計 / すべて -->
-                    <Border Grid.Column="0" Background="{StaticResource StatBlueBg}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="0,0,4,0">
+                    <Border Grid.Column="0" Background="{DynamicResource StatBlueBg}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="0,0,4,0">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="{loc:Localize Common_All}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
-                            <TextBlock Text="{Binding TotalCount}" FontSize="{StaticResource FontSizeXl}" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                            <TextBlock Text="{loc:Localize Common_All}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBlock Text="{Binding TotalCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
                         </StackPanel>
                     </Border>
                     <!-- 期限切れ -->
-                    <Border Grid.Column="1" Background="{StaticResource StatRedBg}" BorderBrush="{StaticResource DangerBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
+                    <Border Grid.Column="1" Background="{DynamicResource StatRedBg}" BorderBrush="{DynamicResource DangerBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="{loc:Localize OW_ExpiryState_Overdue}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource DangerText}"/>
-                            <TextBlock Text="{Binding OverdueCount}" FontSize="{StaticResource FontSizeXl}" FontWeight="Bold" Foreground="{StaticResource DangerText}"/>
+                            <TextBlock Text="{loc:Localize OW_ExpiryState_Overdue}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource DangerText}"/>
+                            <TextBlock Text="{Binding OverdueCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource DangerText}"/>
                         </StackPanel>
                     </Border>
                     <!-- 期限間近 -->
-                    <Border Grid.Column="2" Background="{StaticResource StatAmberBg}" BorderBrush="{StaticResource WarningBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
+                    <Border Grid.Column="2" Background="{DynamicResource StatAmberBg}" BorderBrush="{DynamicResource WarningBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="{loc:Localize OW_ExpiryState_DueSoon}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource WarningText}"/>
-                            <TextBlock Text="{Binding DueSoonCount}" FontSize="{StaticResource FontSizeXl}" FontWeight="Bold" Foreground="{StaticResource WarningText}"/>
+                            <TextBlock Text="{loc:Localize OW_ExpiryState_DueSoon}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource WarningText}"/>
+                            <TextBlock Text="{Binding DueSoonCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource WarningText}"/>
                         </StackPanel>
                     </Border>
                     <!-- 有効 -->
-                    <Border Grid.Column="3" Background="{StaticResource StatGreenBg}" BorderBrush="{StaticResource SuccessBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
+                    <Border Grid.Column="3" Background="{DynamicResource StatGreenBg}" BorderBrush="{DynamicResource SuccessBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="{loc:Localize OW_ExpiryState_Active}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource SuccessText}"/>
-                            <TextBlock Text="{Binding ActiveCount}" FontSize="{StaticResource FontSizeXl}" FontWeight="Bold" Foreground="{StaticResource SuccessText}"/>
+                            <TextBlock Text="{loc:Localize OW_ExpiryState_Active}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource SuccessText}"/>
+                            <TextBlock Text="{Binding ActiveCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource SuccessText}"/>
                         </StackPanel>
                     </Border>
                     <!-- 期限なし -->
-                    <Border Grid.Column="4" Background="{StaticResource CardBackground}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,0,0">
+                    <Border Grid.Column="4" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,0,0">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="{loc:Localize OW_ExpiryState_None}" FontSize="{StaticResource FontSizeXs}" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}"/>
-                            <TextBlock Text="{Binding NoExpiryCount}" FontSize="{StaticResource FontSizeXl}" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                            <TextBlock Text="{loc:Localize OW_ExpiryState_None}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextMuted}"/>
+                            <TextBlock Text="{Binding NoExpiryCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -111,26 +111,26 @@
                              Background="Transparent">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:OfficeDocumentRow">
-                                <Border Padding="10,8" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,0,0,1">
+                                <Border Padding="10,8" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
                                     <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
-                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontWeight="SemiBold" FontSize="{StaticResource FontSizeMd}" TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ExpiryStateLabel}" FontWeight="Bold" FontSize="{StaticResource FontSizeXs}"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ExpiryStateLabel}" FontWeight="Bold" FontSize="{DynamicResource FontSizeXs}"/>
                                         
                                         <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
-                                            <TextBlock Text="{Binding StatusLabel}" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}"
+                                            <TextBlock Text="{Binding StatusLabel}" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"
                                                        IsVisible="{Binding StatusLabel, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
                                             <StackPanel Orientation="Horizontal" Spacing="2"
                                                         IsVisible="{Binding DocumentNumber, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-                                                <TextBlock Text="{loc:Localize OW_DocNoPrefix}" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}"/>
-                                                <TextBlock Text="{Binding DocumentNumber}" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}"/>
+                                                <TextBlock Text="{loc:Localize OW_DocNoPrefix}" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"/>
+                                                <TextBlock Text="{Binding DocumentNumber}" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"/>
                                             </StackPanel>
-                                            <TextBlock Text="{Binding OrganizationOrProject}" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}"
+                                            <TextBlock Text="{Binding OrganizationOrProject}" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"
                                                        IsVisible="{Binding OrganizationOrProject, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
-                                            <TextBlock Text="{Binding ConfidentialityLabel, StringFormat='[{0}]'}" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource Accent}"/>
+                                            <TextBlock Text="{Binding ConfidentialityLabel, StringFormat='[{0}]'}" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource Accent}"/>
                                         </StackPanel>
 
                                         <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ExpiryDate, StringFormat='{}{0:yyyy-MM-dd}'}"
-                                                   FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                                                   FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                             </DataTemplate>
@@ -144,11 +144,11 @@
                         <!-- 未選択状態 -->
                         <Border IsVisible="{Binding !HasSelection}" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="16">
                             <StackPanel Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="300">
-                                <Border Width="64" Height="64" Background="{StaticResource StatBlueBg}" CornerRadius="{StaticResource RadiusFull}" HorizontalAlignment="Center">
+                                <Border Width="64" Height="64" Background="{DynamicResource StatBlueBg}" CornerRadius="{StaticResource RadiusFull}" HorizontalAlignment="Center">
                                     <Image Source="{StaticResource IconBriefcase}" Width="32" Height="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
-                                <TextBlock Text="{loc:Localize OW_EmptySelection}" FontSize="{StaticResource FontSizeLg}" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" TextAlignment="Center"/>
-                                <TextBlock Text="{loc:Localize OW_EmptySelectionDesc}" FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+                                <TextBlock Text="{loc:Localize OW_EmptySelection}" FontSize="{DynamicResource FontSizeLg}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" HorizontalAlignment="Center" TextAlignment="Center"/>
+                                <TextBlock Text="{loc:Localize OW_EmptySelectionDesc}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
 
@@ -157,11 +157,11 @@
                             <!-- ヘッダータイトル -->
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
                                 <Image Source="{StaticResource IconBriefcase}" Width="16" Height="16" VerticalAlignment="Center"/>
-                                <TextBlock Text="{loc:Localize Details_Title}" FontSize="{StaticResource FontSizeLg}" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                                <TextBlock Text="{loc:Localize Details_Title}" FontSize="{DynamicResource FontSizeLg}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
                             </StackPanel>
 
                             <!-- 固定アクションフッター -->
-                            <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,12,0,0">
+                            <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,12,0,0">
                                 <StackPanel Spacing="8">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <Button MinHeight="{DynamicResource TouchTargetMinHeight}" Command="{Binding SaveMetadataCommand}"
@@ -185,8 +185,8 @@
                                     </StackPanel>
 
                                     <!-- ステータステキスト -->
-                                    <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource SuccessText}"
-                                               FontSize="{StaticResource FontSizeSm}"
+                                    <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource SuccessText}"
+                                               FontSize="{DynamicResource FontSizeSm}"
                                                IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                                automation:AutomationProperties.LiveSetting="Polite"/>
                                 </StackPanel>
@@ -197,7 +197,7 @@
                                 <StackPanel Spacing="12" Margin="0,0,4,0">
                                     <!-- 文書番号 -->
                                     <StackPanel Spacing="4">
-                                        <TextBlock Text="{loc:Localize OW_DocumentNumber}" FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBlock Text="{loc:Localize OW_DocumentNumber}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <TextBox Text="{Binding EditingDocumentNumber, Mode=TwoWay}"
                                                  automation:AutomationProperties.AutomationId="OfficeWorkspace_DocNumber"
                                                  automation:AutomationProperties.Name="{loc:Localize OW_DocumentNumber}"/>
@@ -205,7 +205,7 @@
 
                                     <!-- 組織 / プロジェクト -->
                                     <StackPanel Spacing="4">
-                                        <TextBlock Text="{loc:Localize OW_OrganizationOrProject}" FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBlock Text="{loc:Localize OW_OrganizationOrProject}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <TextBox Text="{Binding EditingOrganizationOrProject, Mode=TwoWay}"
                                                  automation:AutomationProperties.AutomationId="OfficeWorkspace_Org"
                                                  automation:AutomationProperties.Name="{loc:Localize OW_OrganizationOrProject}"/>
@@ -213,7 +213,7 @@
 
                                     <!-- 担当者名 -->
                                     <StackPanel Spacing="4">
-                                        <TextBlock Text="{loc:Localize OW_ContactName}" FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBlock Text="{loc:Localize OW_ContactName}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <TextBox Text="{Binding EditingContactName, Mode=TwoWay}"
                                                  automation:AutomationProperties.AutomationId="OfficeWorkspace_Contact"
                                                  automation:AutomationProperties.Name="{loc:Localize OW_ContactName}"/>
@@ -221,7 +221,7 @@
 
                                     <!-- 発効日 -->
                                     <StackPanel Spacing="4">
-                                        <TextBlock Text="{loc:Localize OW_EffectiveDate}" FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBlock Text="{loc:Localize OW_EffectiveDate}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <DatePicker SelectedDate="{Binding EditingEffectiveDate, Mode=TwoWay}"
                                                     DayFormat="{loc:Localize AddEdit_DateDayFormat}" MonthFormat="{loc:Localize AddEdit_DateMonthFormat}" YearFormat="{loc:Localize AddEdit_DateYearFormat}"
                                                     HorizontalAlignment="Stretch"
@@ -231,7 +231,7 @@
 
                                     <!-- 有効期限日 -->
                                     <StackPanel Spacing="4">
-                                        <TextBlock Text="{loc:Localize OW_ExpiryDate}" FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBlock Text="{loc:Localize OW_ExpiryDate}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <DatePicker SelectedDate="{Binding EditingExpiryDate, Mode=TwoWay}"
                                                     DayFormat="{loc:Localize AddEdit_DateDayFormat}" MonthFormat="{loc:Localize AddEdit_DateMonthFormat}" YearFormat="{loc:Localize AddEdit_DateYearFormat}"
                                                     HorizontalAlignment="Stretch"
@@ -241,7 +241,7 @@
 
                                     <!-- 機密レベル -->
                                     <StackPanel Spacing="4">
-                                        <TextBlock Text="{loc:Localize OW_Confidentiality}" FontSize="{StaticResource FontSizeSm}" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBlock Text="{loc:Localize OW_Confidentiality}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <ComboBox ItemsSource="{Binding ConfidentialityLevelOptions}"
                                                   SelectedValueBinding="{Binding Key}"
                                                   SelectedValue="{Binding EditingConfidentialityLevel, Mode=TwoWay}"
@@ -257,13 +257,13 @@
                                     </StackPanel>
 
                                     <!-- リマインダー設定 -->
-                                    <Border Background="{StaticResource SidebarBackground}" CornerRadius="{StaticResource RadiusSm}" Padding="12,10" Margin="0,4,0,0" BorderBrush="{StaticResource CardBorder}" BorderThickness="1">
+                                    <Border Background="{DynamicResource SidebarBackground}" CornerRadius="{StaticResource RadiusSm}" Padding="12,10" Margin="0,4,0,0" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
                                         <StackPanel Spacing="8">
                                             <CheckBox Content="{loc:Localize OW_Reminder}" IsChecked="{Binding EditingReminderEnabled, Mode=TwoWay}"
                                                       automation:AutomationProperties.AutomationId="OfficeWorkspace_ReminderEnabled"
                                                       automation:AutomationProperties.Name="{loc:Localize OW_Reminder}"/>
                                             <DockPanel IsEnabled="{Binding EditingReminderEnabled}">
-                                                <TextBlock Text="{loc:Localize OW_DaysRemaining}" VerticalAlignment="Center" FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}"/>
+                                                <TextBlock Text="{loc:Localize OW_DaysRemaining}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"/>
                                                 <NumericUpDown Value="{Binding EditingReminderDaysBefore, Mode=TwoWay}" Minimum="1" Maximum="365"
                                                                HorizontalAlignment="Right" Width="100"
                                                                automation:AutomationProperties.AutomationId="OfficeWorkspace_ReminderDays"

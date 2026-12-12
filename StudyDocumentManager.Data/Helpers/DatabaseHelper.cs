@@ -5,6 +5,7 @@ using Microsoft.Data.Sqlite;
 using StudyDocumentManager.Core.DTOs;
 using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
+using StudyDocumentManager.Core.Services;
 
 namespace StudyDocumentManager.Data.Helpers;
 
@@ -14,13 +15,16 @@ namespace StudyDocumentManager.Data.Helpers;
 public class DatabaseHelper
 {
     private const string DatabasePathEnvironmentVariable = "SDM_DATABASE_PATH";
+    private const int MaxIdsPerStatement = 500;
     private readonly IStartupDiagnostics? _startupDiagnostics;
+    private readonly ILog? _log;
     private string? _databasePath;
     private string? _connectionString;
 
-    public DatabaseHelper(IStartupDiagnostics? startupDiagnostics = null)
+    public DatabaseHelper(IStartupDiagnostics? startupDiagnostics = null, ILog? log = null)
     {
         _startupDiagnostics = startupDiagnostics;
+        _log = log;
     }
 
     /// <summary>
@@ -371,7 +375,7 @@ public class DatabaseHelper
                 command.Transaction = transaction;
                 command.CommandText = """
                     INSERT INTO documents (archive_export_key, name, subject, type, file_path, notes, created_at, file_size, author, is_important, tags, deadline, is_deleted, deleted_at, status)
-                    VALUES (@archiveExportKey, @name, @subject, @type, @filePath, @notes, @createdAt, @fileSize, @author, @isImportant, @tags, @deadline, @isDeleted, @deletedAt, @status);
+                    VALUES (@archiveExportKey, @name, @subject, @type, @filePath, @notes, @createdAt, @fileSize, @author, @isImportant, @tags, @deadline, @isDeleted, CASE WHEN @isDeleted = 1 THEN COALESCE(@deletedAt, datetime('now', 'localtime')) ELSE NULL END, @status);
                     SELECT last_insert_rowid();
                     """;
                 command.Parameters.AddWithValue("@archiveExportKey", parsedKey.Value);
@@ -387,7 +391,7 @@ public class DatabaseHelper
                 command.Parameters.AddWithValue("@tags", (object?)source.Tags ?? DBNull.Value);
                 command.Parameters.AddWithValue("@deadline", (object?)source.Deadline ?? DBNull.Value);
                 command.Parameters.AddWithValue("@isDeleted", source.IsDeleted ? 1 : 0);
-                command.Parameters.AddWithValue("@deletedAt", source.IsDeleted ? source.DeletedAt ?? DateTime.Now : DBNull.Value);
+                command.Parameters.AddWithValue("@deletedAt", (object?)source.DeletedAt ?? DBNull.Value);
                 command.Parameters.AddWithValue("@status", string.IsNullOrWhiteSpace(source.Status) ? DocumentStatus.Unread : source.Status);
                 ids[parsedKey.Value] = Convert.ToInt32(command.ExecuteScalar());
             }
@@ -1077,16 +1081,11 @@ public class DatabaseHelper
             return 0;
 
         using var connection = OpenConnection();
-        using var command = connection.CreateCommand();
-        var names = new List<string>();
-        foreach (var id in ids.Distinct())
-        {
-            var name = $"@id{names.Count}";
-            names.Add(name);
-            command.Parameters.AddWithValue(name, id);
-        }
-        command.CommandText = $"DELETE FROM documents WHERE is_deleted = 1 AND id IN ({string.Join(",", names)})";
-        return command.ExecuteNonQuery();
+        return ExecuteChunkedInClause(
+            connection,
+            ids,
+            names => $"DELETE FROM documents WHERE is_deleted = 1 AND id IN ({string.Join(",", names)})",
+            static _ => { });
     }
 
     public int SoftDeleteDocuments(IReadOnlyList<int> ids)
@@ -1141,8 +1140,11 @@ public class DatabaseHelper
 
             return true;
         }
-        catch
+        catch (Exception exception)
         {
+            // バックアップの失敗を黙って false にすると、復元ポイントがあると
+            // ユーザーが誤解する。パスと操作だけを残し、例外内容はログへ。
+            LogFailure("database-backup", $"Backup to '{destPath}' failed.", exception);
             return false;
         }
         finally
@@ -1218,7 +1220,7 @@ public class DatabaseHelper
             ValidateBackupCandidate(DatabasePath);
             return true;
         }
-        catch
+        catch (Exception exception)
         {
             if (swapped && rollbackPath is not null && File.Exists(rollbackPath))
             {
@@ -1234,6 +1236,7 @@ public class DatabaseHelper
                     // 稼働中ファイルは中途半端な入れ替え状態の可能性がある。単純な
                     // false で隠さず、復元前のコピーをディスクに残して場所を呼び出し元へ伝える。
                     preserveRollbackCopy = true;
+                    LogFailure("database-restore-rollback", $"Restore of '{sourcePath}' failed and rollback also failed.", rollbackException);
                     throw new DatabaseRestoreRollbackFailedException(
                         "Database restore failed and the rollback swap also failed; the live database is in an unknown state.",
                         rollbackException,
@@ -1241,6 +1244,9 @@ public class DatabaseHelper
                 }
             }
 
+            // 復元失敗の原因（検証・migration・IO）を呼び出し元の generic メッセージだけに
+            // 残さない。false を返す前に、元の例外をスタック付きでログへ残す。
+            LogFailure("database-restore", $"Restore from '{sourcePath}' failed.", exception);
             return false;
         }
         finally
@@ -1260,14 +1266,40 @@ public class DatabaseHelper
     protected virtual bool ShouldAbortOperation(CancellationToken cancellationToken)
         => cancellationToken.IsCancellationRequested;
 
+    /// <summary>
+    /// バックアップ／復元の失敗を追跡可能にする唯一のログ経路。
+    /// 例外本文には文書内容を含めず、操作とパスのみを残す。
+    /// </summary>
+    private void LogFailure(string source, string message, Exception exception)
+    {
+        if (_log is not null)
+        {
+            _log.Error(message, exception);
+            return;
+        }
+
+        CrashLogger.Log(source, $"{message} {CrashLogger.Describe(exception)}");
+    }
+
     private static void InsertCatalogValue(SqliteConnection connection, SqliteTransaction transaction, string tableName, string value)
     {
+        if (!CatalogTableNames.TryGetValue(tableName, out var validatedTableName))
+            throw new ArgumentOutOfRangeException(nameof(tableName), tableName, "Only catalog tables can receive inserted values.");
+
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
-        command.CommandText = $"INSERT OR IGNORE INTO {tableName} (name) VALUES (@name)";
+        command.CommandText = $"INSERT OR IGNORE INTO {validatedTableName} (name) VALUES (@name)";
         command.Parameters.AddWithValue("@name", value);
         command.ExecuteNonQuery();
     }
+
+    // 呼び出し元は literal のみだが、将来の動的入力を SQL へ直接流さないために
+    // ここで許可表に固定する。
+    private static readonly Dictionary<string, string> CatalogTableNames = new(StringComparer.Ordinal)
+    {
+        ["categories"] = "categories",
+        ["document_types"] = "document_types"
+    };
 
     internal SqliteConnection OpenConnection()
         => OpenConnection(DatabasePath);
@@ -1308,6 +1340,10 @@ public class DatabaseHelper
     }
 
     // ponytail: 同一DBを使う協調プロセスのみ直列化する。外部SQLite書き込みの調停が必要になればDBブローカーへ移行する。
+    // このロックは接続を開く区間だけを直列化し、複数コマンドにまたがる業務操作は守らない。
+    // 業務操作の原子性は各メソッドの 1 文 SQL または transaction（BeginTransaction）で担保する。
+    // WaitOne にタイムアウトは無い。協調プロセスが Mutex を保持したまま停止すると待ち続けるため、
+    // 実運用で問題になった場合は timeout 付き WaitOne とエラー経路の追加が必要。
 
     private static DatabaseOperationLock AcquireDatabaseOperationLock(string databasePath)
     {
@@ -1355,7 +1391,57 @@ public class DatabaseHelper
         var comparison = OperatingSystem.IsWindows()
             ? StringComparison.OrdinalIgnoreCase
             : StringComparison.Ordinal;
-        return string.Equals(Path.GetFullPath(firstPath), Path.GetFullPath(secondPath), comparison);
+        return string.Equals(
+            ResolveCanonicalPath(firstPath),
+            ResolveCanonicalPath(secondPath),
+            comparison);
+    }
+
+    // junction / symlink 越しのパスは文字列一致では同じファイルと判定できない。
+    // 最終ターゲットまで辿り、辿れない（未作成・権限なし）場合は
+    // それまでの解決結果に残りの相対パスを連結して正規化する。
+    private static string ResolveCanonicalPath(string path, int depth = 0)
+    {
+        var fullPath = Path.GetFullPath(path);
+        if (depth > 8)
+            return fullPath;
+
+        try
+        {
+            var isDirectory = Directory.Exists(fullPath);
+            if (!isDirectory && !File.Exists(fullPath))
+            {
+                var missingParent = Path.GetDirectoryName(fullPath);
+                return string.IsNullOrEmpty(missingParent)
+                    ? fullPath
+                    : Path.Combine(ResolveCanonicalPath(missingParent, depth + 1), Path.GetFileName(fullPath));
+            }
+
+            FileSystemInfo self = isDirectory ? new DirectoryInfo(fullPath) : new FileInfo(fullPath);
+            var selfTarget = self.ResolveLinkTarget(returnFinalTarget: true);
+            if (selfTarget is not null)
+                return ResolveCanonicalPath(selfTarget.FullName, depth + 1);
+
+            // 祖先ディレクトリが junction の場合、子ファイル自体は reparse point ではないため
+            // File.ResolveLinkTarget は null を返す。ディレクトリを辿ってから連結する。
+            for (var ancestor = isDirectory ? self : Directory.GetParent(fullPath); ancestor is not null; ancestor = ancestor is DirectoryInfo directory ? directory.Parent : null)
+            {
+                var ancestorTarget = ancestor.ResolveLinkTarget(returnFinalTarget: true);
+                if (ancestorTarget is null)
+                    continue;
+
+                var canonicalAncestor = ResolveCanonicalPath(ancestorTarget.FullName, depth + 1);
+                var remainder = Path.GetRelativePath(ancestor.FullName, fullPath);
+                return remainder == "." ? canonicalAncestor : Path.Combine(canonicalAncestor, remainder);
+            }
+
+            return fullPath;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            // 解決できないパスは元の正規化パスのまま比較する（従来動作にフォールバック）。
+            return fullPath;
+        }
     }
 
     private static string CreateStagingPath(string targetPath)
@@ -1518,7 +1604,7 @@ public class DatabaseHelper
             collectionCommand.CommandText = "SELECT created_at FROM collections";
             using var collectionReader = collectionCommand.ExecuteReader();
             while (collectionReader.Read())
-                DateTime.Parse(collectionReader.GetString(0));
+                ParseSqliteDate(collectionReader.GetString(0));
         }
 
         using (var recentFilesCommand = connection.CreateCommand())
@@ -1526,7 +1612,7 @@ public class DatabaseHelper
             recentFilesCommand.CommandText = "SELECT opened_at FROM recent_files";
             using var recentFilesReader = recentFilesCommand.ExecuteReader();
             while (recentFilesReader.Read())
-                DateTime.Parse(recentFilesReader.GetString(0));
+                ParseSqliteDate(recentFilesReader.GetString(0));
         }
 
         if (hasOfficeMetadata)
@@ -1537,9 +1623,9 @@ public class DatabaseHelper
             while (officeReader.Read())
             {
                 if (!officeReader.IsDBNull(0))
-                    DateTime.Parse(officeReader.GetString(0));
+                    ParseSqliteDate(officeReader.GetString(0));
                 if (!officeReader.IsDBNull(1))
-                    DateTime.Parse(officeReader.GetString(1));
+                    ParseSqliteDate(officeReader.GetString(1));
                 if (officeReader.GetInt32(2) < 0)
                     throw new InvalidOperationException("Backup database contains invalid office metadata reminder days.");
                 if (!OfficeConfidentialityLevel.IsValid(officeReader.GetString(3)))
@@ -1824,15 +1910,15 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
             Type = reader["type"]?.ToString() ?? string.Empty,
             FilePath = reader["file_path"]?.ToString() ?? string.Empty,
             Notes = reader["notes"]?.ToString() ?? string.Empty,
-            CreatedAt = reader["created_at"] is DBNull ? DateTime.Now : DateTime.Parse(reader["created_at"].ToString()!),
+            CreatedAt = reader["created_at"] is DBNull ? DateTime.Now : ParseSqliteDate(reader["created_at"].ToString()!),
             FileSize = reader["file_size"] is DBNull ? null : Convert.ToDouble(reader["file_size"]),
             Author = reader["author"]?.ToString() ?? string.Empty,
             IsImportant = reader["is_important"] is not DBNull && Convert.ToInt32(reader["is_important"]) == 1,
             Tags = reader["tags"]?.ToString() ?? string.Empty,
-            Deadline = reader["deadline"] is DBNull ? null : DateTime.Parse(reader["deadline"].ToString()!),
+            Deadline = reader["deadline"] is DBNull ? null : ParseSqliteDate(reader["deadline"].ToString()!),
             Status = ReadStatus(reader),
             IsDeleted = reader["is_deleted"] is not DBNull && Convert.ToInt32(reader["is_deleted"]) == 1,
-            DeletedAt = reader["deleted_at"] is DBNull ? null : DateTime.Parse(reader["deleted_at"].ToString()!)
+            DeletedAt = reader["deleted_at"] is DBNull ? null : ParseSqliteDate(reader["deleted_at"].ToString()!)
         };
     }
 
@@ -2170,6 +2256,27 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
         return results;
     }
 
+    /// <summary>
+    /// コレクションごとの active document 件数を 1 クエリで返す。
+    /// 件数だけが必要な呼び出し元が GetDocuments(collectionId) を N 回呼ぶのを避ける。
+    /// 0 件のコレクションは辞書に含めない（未登録 = 0 件として扱う）。
+    /// </summary>
+    public Dictionary<int, int> GetCollectionDocumentCounts()
+    {
+        var results = new Dictionary<int, int>();
+        using var conn = OpenConnection();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = @"SELECT ci.collection_id, COUNT(*)
+                            FROM collection_items ci
+                            INNER JOIN documents d ON ci.document_id = d.id
+                            WHERE d.is_deleted IS NULL OR d.is_deleted = 0
+                            GROUP BY ci.collection_id";
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read())
+            results[reader.GetInt32(0)] = reader.GetInt32(1);
+        return results;
+    }
+
     public int CreateCollection(string name, string? description = null)
     {
         using var conn = OpenConnection();
@@ -2244,20 +2351,12 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
 
     public bool AddDocumentToCollection(int collectionId, int documentId)
     {
+        // 1 文で判定と挿入を完結させ、check-then-act の TOCTOU をなくす。
+        // 重複だけを OR IGNORE が 0 行として吸収し、存在しない親 (FK 違反) は
+        // 従来どおり SqliteException として呼び出し元へ伝わる。
         using var conn = OpenConnection();
-
-        using (var check = conn.CreateCommand())
-        {
-            check.CommandText = "SELECT COUNT(*) FROM collection_items WHERE collection_id = @colId AND document_id = @docId";
-            check.Parameters.AddWithValue("@colId", collectionId);
-            check.Parameters.AddWithValue("@docId", documentId);
-            var exists = check.ExecuteScalar();
-            if (exists != null && Convert.ToInt32(exists) > 0)
-                return false;
-        }
-
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "INSERT INTO collection_items (collection_id, document_id) VALUES (@colId, @docId)";
+        cmd.CommandText = "INSERT OR IGNORE INTO collection_items (collection_id, document_id) VALUES (@colId, @docId)";
         cmd.Parameters.AddWithValue("@colId", collectionId);
         cmd.Parameters.AddWithValue("@docId", documentId);
         return cmd.ExecuteNonQuery() > 0;
@@ -2461,48 +2560,33 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
     {
         if (ids == null || ids.Count == 0) return 0;
         using var conn = OpenConnection();
-
-        var paramNames = new List<string>();
-        using var cmd = conn.CreateCommand();
-        for (int i = 0; i < ids.Count; i++)
-        {
-            paramNames.Add($"@id{i}");
-            cmd.Parameters.AddWithValue($"@id{i}", ids[i]);
-        }
-        cmd.CommandText = $"UPDATE documents SET is_deleted = 1, deleted_at = datetime('now','localtime') WHERE id IN ({string.Join(",", paramNames)})";
-        return cmd.ExecuteNonQuery();
+        return ExecuteChunkedInClause(
+            conn,
+            ids,
+            names => $"UPDATE documents SET is_deleted = 1, deleted_at = datetime('now','localtime') WHERE id IN ({string.Join(",", names)})",
+            static _ => { });
     }
 
     public int BulkUpdateSubject(List<int> ids, string subject)
     {
         if (ids == null || ids.Count == 0) return 0;
         using var conn = OpenConnection();
-        var paramNames = new List<string>();
-        using var cmd = conn.CreateCommand();
-        for (int i = 0; i < ids.Count; i++)
-        {
-            paramNames.Add($"@id{i}");
-            cmd.Parameters.AddWithValue($"@id{i}", ids[i]);
-        }
-        cmd.Parameters.AddWithValue("@subject", subject ?? "");
-        cmd.CommandText = $"UPDATE documents SET subject = @subject WHERE id IN ({string.Join(",", paramNames)})";
-        return cmd.ExecuteNonQuery();
+        return ExecuteChunkedInClause(
+            conn,
+            ids,
+            names => $"UPDATE documents SET subject = @subject WHERE id IN ({string.Join(",", names)})",
+            command => command.Parameters.AddWithValue("@subject", subject ?? ""));
     }
 
     public int BulkToggleImportant(List<int> ids, bool important)
     {
         if (ids == null || ids.Count == 0) return 0;
         using var conn = OpenConnection();
-        var paramNames = new List<string>();
-        using var cmd = conn.CreateCommand();
-        for (int i = 0; i < ids.Count; i++)
-        {
-            paramNames.Add($"@id{i}");
-            cmd.Parameters.AddWithValue($"@id{i}", ids[i]);
-        }
-        cmd.Parameters.AddWithValue("@val", important ? 1 : 0);
-        cmd.CommandText = $"UPDATE documents SET is_important = @val WHERE id IN ({string.Join(",", paramNames)})";
-        return cmd.ExecuteNonQuery();
+        return ExecuteChunkedInClause(
+            conn,
+            ids,
+            names => $"UPDATE documents SET is_important = @val WHERE id IN ({string.Join(",", names)})",
+            command => command.Parameters.AddWithValue("@val", important ? 1 : 0));
     }
 
     public int BulkUpdateStatus(List<int> ids, string status)
@@ -2510,16 +2594,39 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
         if (ids == null || ids.Count == 0) return 0;
         if (!DocumentStatus.IsValid(status)) return 0;
         using var conn = OpenConnection();
-        var paramNames = new List<string>();
-        using var cmd = conn.CreateCommand();
-        for (int i = 0; i < ids.Count; i++)
+        return ExecuteChunkedInClause(
+            conn,
+            ids,
+            names => $"UPDATE documents SET status = @status WHERE id IN ({string.Join(",", names)}) AND (is_deleted IS NULL OR is_deleted = 0)",
+            command => command.Parameters.AddWithValue("@status", status));
+    }
+
+    // SQLite のバインド変数上限（旧 999 / 新 32766）を超えないよう id を分割する。
+    // チャンクごとに独立した文なので、途中失敗時はそれ以前のチャンクの効果が残る。
+    private static int ExecuteChunkedInClause(
+        SqliteConnection connection,
+        IReadOnlyList<int> ids,
+        Func<string, string> buildSql,
+        Action<SqliteCommand> addExtraParameters)
+    {
+        var affected = 0;
+        foreach (var chunk in ids.Distinct().Chunk(MaxIdsPerStatement))
         {
-            paramNames.Add($"@id{i}");
-            cmd.Parameters.AddWithValue($"@id{i}", ids[i]);
+            using var command = connection.CreateCommand();
+            var names = new List<string>(chunk.Length);
+            for (var index = 0; index < chunk.Length; index++)
+            {
+                var name = $"@id{index}";
+                names.Add(name);
+                command.Parameters.AddWithValue(name, chunk[index]);
+            }
+
+            addExtraParameters(command);
+            command.CommandText = buildSql(string.Join(",", names));
+            affected += command.ExecuteNonQuery();
         }
-        cmd.Parameters.AddWithValue("@status", status);
-        cmd.CommandText = $"UPDATE documents SET status = @status WHERE id IN ({string.Join(",", paramNames)}) AND (is_deleted IS NULL OR is_deleted = 0)";
-        return cmd.ExecuteNonQuery();
+
+        return affected;
     }
 
     public BulkEditOutcome BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes)
@@ -2954,7 +3061,7 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
             Id = reader.GetInt32(reader.GetOrdinal("id")),
             Name = reader["name"]?.ToString() ?? string.Empty,
             CriteriaJson = reader["criteria_json"]?.ToString() ?? string.Empty,
-            CreatedAt = reader["created_at"] is DBNull ? DateTime.Now : DateTime.Parse(reader["created_at"].ToString()!)
+            CreatedAt = reader["created_at"] is DBNull ? DateTime.Now : ParseSqliteDate(reader["created_at"].ToString()!)
         };
     }
 
@@ -3044,8 +3151,8 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
             {
                 Id = reader.GetInt32(0),
                 Name = reader.GetString(1),
-                StartsOn = reader.IsDBNull(2) ? null : DateTime.Parse(reader.GetString(2)),
-                EndsOn = reader.IsDBNull(3) ? null : DateTime.Parse(reader.GetString(3)),
+                StartsOn = reader.IsDBNull(2) ? null : ParseSqliteDate(reader.GetString(2)),
+                EndsOn = reader.IsDBNull(3) ? null : ParseSqliteDate(reader.GetString(3)),
                 IsActive = reader.GetInt64(4) != 0
             });
         }
@@ -3223,8 +3330,8 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
             Title = reader.GetString(1),
             CourseId = reader.IsDBNull(2) ? null : reader.GetInt32(2),
             SemesterId = reader.IsDBNull(3) ? null : reader.GetInt32(3),
-            OfficialDeadline = reader.IsDBNull(4) ? null : DateTime.Parse(reader.GetString(4)),
-            PersonalDeadline = reader.IsDBNull(5) ? null : DateTime.Parse(reader.GetString(5)),
+            OfficialDeadline = reader.IsDBNull(4) ? null : ParseSqliteDate(reader.GetString(4)),
+            PersonalDeadline = reader.IsDBNull(5) ? null : ParseSqliteDate(reader.GetString(5)),
             Status = reader.GetString(6),
             Priority = reader.GetString(7),
             Milestone = reader.GetString(8),
@@ -3376,8 +3483,8 @@ private static void ValidateDocumentPathIndex(SqliteConnection connection, bool 
         FolderPath = reader.GetString(1),
         Enabled = reader.GetInt32(2) != 0,
         IncludeSubdirectories = reader.GetInt32(3) != 0,
-        LastScanAt = reader.IsDBNull(4) ? null : DateTime.Parse(reader.GetString(4)),
-        CreatedAt = DateTime.Parse(reader.GetString(5))
+        LastScanAt = reader.IsDBNull(4) ? null : ParseSqliteDate(reader.GetString(4)),
+        CreatedAt = ParseSqliteDate(reader.GetString(5))
     };
 
 

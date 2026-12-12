@@ -14,7 +14,8 @@ public class DesktopQualityBatch1Tests
         var officeWorkspace = File.ReadAllText(
             GetSourceFilePath("StudyDocumentManager", "Views", "OfficeWorkspace.axaml"));
 
-        var matches = System.Text.RegularExpressions.Regex.Matches(officeWorkspace, @"\{StaticResource\s+([A-Za-z0-9_]+)\}");
+        // ビューはテーマ連動のため DynamicResource を使う（StaticResource も許容）
+        var matches = System.Text.RegularExpressions.Regex.Matches(officeWorkspace, @"\{(?:Static|Dynamic)Resource\s+([A-Za-z0-9_]+)\}");
         var colorOrBrushTokens = matches
             .Select(m => m.Groups[1].Value)
             .Where(t => t.EndsWith("Text") || t.EndsWith("Border") || t.EndsWith("Brush") || t.EndsWith("Bg") || t.EndsWith("Background") || t == "Accent")

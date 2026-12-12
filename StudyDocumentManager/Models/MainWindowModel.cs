@@ -133,8 +133,10 @@ public partial class MainWindowModel : ModelBase
                         5000);
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                // 更新確認の失敗は UI に出さないが、黙って握りつぶさず診断ログに残す。
+                CrashLogger.Log("update-check", ex);
             }
         });
     }

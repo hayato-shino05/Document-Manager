@@ -4,6 +4,11 @@
 * text=auto
 
 ###############################################################################
+# Shell scripts must stay LF or they break with shebang 'bash\r' in Git Bash/WSL.
+###############################################################################
+*.sh text eol=lf
+
+###############################################################################
 # Set default behavior for command prompt diff.
 #
 # This is need for earlier builds of msysgit that does not have it on by

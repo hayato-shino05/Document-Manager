@@ -257,6 +257,7 @@ public sealed class UpdateServiceProofTests
     private sealed class ToastStub : IToastService
     {
         public void Show(string message, ToastType type = ToastType.Info, int durationMs = 3000) { }
+        public void Show(string message, ToastType type, int durationMs, string actionLabel, Action? onAction) { }
     }
 }
 
