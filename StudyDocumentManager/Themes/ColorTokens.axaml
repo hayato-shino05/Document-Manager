@@ -269,6 +269,7 @@
         <x:Double x:Key="HeightControl">28</x:Double>
         <x:Double x:Key="HeightButton">30</x:Double>
         <x:Double x:Key="HeightButtonLg">34</x:Double>
+        <x:Double x:Key="HeightControlXl">44</x:Double>
         <x:Double x:Key="TouchTargetMinHeight">44</x:Double>
 
 

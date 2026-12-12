@@ -1143,6 +1143,7 @@
   <data name="AddEdit_PathDuplicateActive" xml:space="preserve"><value>同じファイルパスを持つ文書が既に存在します。</value></data>
   <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>同じファイルパスの文書がごみ箱にあります。</value></data>
   <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>※ マージした文書はゴミ箱から復元できます。コレクション・メモ・関連文書の引き継ぎは「元に戻す」でのみ復元されます。</value></data>
+  <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>文書名を編集（Enter で確定、Esc でキャンセル）</value></data>
 </root>
 
 

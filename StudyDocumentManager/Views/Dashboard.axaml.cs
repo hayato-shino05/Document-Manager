@@ -1,5 +1,7 @@
 using System.ComponentModel;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.VisualTree;
 using StudyDocumentManager.Models;
 
 namespace StudyDocumentManager.Views;
@@ -47,6 +49,16 @@ public partial class Dashboard : UserControl
                     e.Handled = true;
                     vm.ToggleImportantCommand.Execute(null);
                 }
+                else if (e.Key == Avalonia.Input.Key.F2)
+                {
+                    // F2 で選択行の Name セルをインライン編集開始（Windows Explorer 流儀）
+                    if (dgv.SelectedItem is Core.Entities.StudyDocument doc)
+                    {
+                        e.Handled = true;
+                        dgv.CurrentColumn = dgv.Columns[0];
+                        dgv.BeginEdit();
+                    }
+                }
             };
 
             dgv.SelectionChanged += (s, e) =>
@@ -54,6 +66,18 @@ public partial class Dashboard : UserControl
                 if (_syncing) return;
                 if (DataContext is DashboardModel vm)
                     vm.SelectedDocument = dgv.SelectedItem as Core.Entities.StudyDocument;
+            };
+
+            // 編集終了時: Enter なら改名を確定、Escape/フォーカス喪失ならキャンセル。
+            // 編集中 TextBox の現在値を取得し、対象文書と合わせて確定コマンドへ渡す。
+            dgv.CellEditEnded += (s, e) =>
+            {
+                if (DataContext is not DashboardModel vm) return;
+                if (e.EditAction != DataGridEditAction.Commit) return;
+                if (dgv.SelectedItem is not Core.Entities.StudyDocument doc) return;
+
+                var newName = FindEditingTextBox(dgv)?.Text;
+                vm.RenameDocumentCommand.Execute(new DashboardModel.RenameDocumentRequest(doc, newName));
             };
         }
 
@@ -185,4 +209,10 @@ public partial class Dashboard : UserControl
 
     private static StatusOption? FindStatusOption(List<StatusOption> options, string value)
         => options.FirstOrDefault(o => o.Value == value);
+
+    /// <summary>編集中セル内の TextBox を探す。編集が既に終わっていれば null。</summary>
+    private static TextBox? FindEditingTextBox(DataGrid grid)
+        => grid.GetVisualDescendants().OfType<DataGridRow>()
+            .SelectMany(r => r.GetVisualDescendants().OfType<TextBox>())
+            .FirstOrDefault();
 }

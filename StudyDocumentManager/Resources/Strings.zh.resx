@@ -1244,4 +1244,5 @@
   <data name="AddEdit_PathDuplicateActive" xml:space="preserve"><value>已存在具有相同文件路径的文档。</value></data>
   <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>回收站中已存在具有相同文件路径的文档。</value></data>
   <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>注意：已合并的文档可从回收站恢复；其集合、备注和关联仅能通过“撤销”恢复。</value></data>
+  <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>编辑文档名称（Enter 确认，Esc 取消）</value></data>
 </root>

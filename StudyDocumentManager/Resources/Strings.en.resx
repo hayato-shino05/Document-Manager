@@ -1035,4 +1035,5 @@ Please check your network connection.</value></data>
   <data name="AddEdit_PathDuplicateActive" xml:space="preserve"><value>A document with the same file path already exists.</value></data>
   <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>A document with the same file path is in the recycle bin.</value></data>
   <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>Note: merged documents can be restored from the Recycle Bin. Their collections, notes, and relations are restored only via Undo.</value></data>
+  <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>Edit document name (Enter to confirm, Esc to cancel)</value></data>
 </root>

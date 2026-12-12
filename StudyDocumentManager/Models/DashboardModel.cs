@@ -769,6 +769,90 @@ public partial class DashboardModel : ModelBase, IDisposable
         LoadData();
     }
 
+    // ——— F2 インライン改名と画像プレビュー ———
+    [ObservableProperty]
+    private Avalonia.Media.Imaging.Bitmap? _previewThumbnail;
+
+    partial void OnSelectedDocumentChanged(StudyDocument? value)
+    {
+        _ = LoadPreviewThumbnailAsync(value);
+    }
+
+    /// <summary>
+    /// 選択中の文書が画像ファイルならサムネイルを非同期で読み込む。
+    /// 読み込みは UI スレッドをブロックせず、失敗時は null のまま（アイコン表示にフォールバック）。
+    /// </summary>
+    private async Task LoadPreviewThumbnailAsync(StudyDocument? doc)
+    {
+        var path = doc?.FilePath;
+        if (string.IsNullOrEmpty(path)
+            || FileTypeDetector.DetectFromPath(path) != "Image"
+            || !File.Exists(path))
+        {
+            PreviewThumbnail = null;
+            return;
+        }
+
+        const int thumbSize = 100; // SizePreviewThumb トークン相当
+        Avalonia.Media.Imaging.Bitmap? bitmap = null;
+        try
+        {
+            bitmap = await Task.Run(() =>
+            {
+                using var stream = File.OpenRead(path);
+                return Avalonia.Media.Imaging.Bitmap.DecodeToHeight(
+                    stream, thumbSize, Avalonia.Media.Imaging.BitmapInterpolationMode.MediumQuality);
+            });
+        }
+        catch
+        {
+            bitmap = null;
+        }
+
+        // 選択が変わっていれば結果を捨てる
+        if (SelectedDocument == doc)
+            PreviewThumbnail = bitmap;
+    }
+
+    /// <summary>
+    /// F2 で開始したインライン改名を確定する。新しい名前は <paramref name="newName"/> で渡す。
+    /// 空名・重複名はエラーを表示して更新しない。キャンセル時は呼ばない。
+    /// </summary>
+    [RelayCommand]
+    private async Task RenameDocumentAsync(RenameDocumentRequest? request)
+    {
+        if (request?.Document is not { } doc) return;
+
+        var original = doc.Name;
+        var newName = (request.NewName ?? doc.Name).Trim();
+        if (newName.Length == 0)
+        {
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["AddEdit_NameRequired"]);
+            return;
+        }
+
+        if (newName == original) return;
+
+        if (_repository.FindActiveByName(newName).Any(d => d.Id != doc.Id))
+        {
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"],
+                string.Format(_loc["Category_AlreadyExists"], newName));
+            return;
+        }
+
+        doc.Name = newName;
+        if (_repository.Update(doc))
+            LoadData();
+        else
+        {
+            doc.Name = original;
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+        }
+    }
+
+    /// <summary>インライン改名コマンドの引数。対象文書と編集中の新しい名前を運ぶ。</summary>
+    public sealed record RenameDocumentRequest(StudyDocument Document, string? NewName);
+
     [RelayCommand]
     private async Task BackupDatabaseAsync()
     {

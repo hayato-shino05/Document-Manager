@@ -1244,4 +1244,5 @@
   <data name="AddEdit_PathDuplicateActive" xml:space="preserve"><value>Đã tồn tại tài liệu có cùng đường dẫn tệp.</value></data>
   <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>Đã có tài liệu cùng đường dẫn trong thùng rác.</value></data>
   <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>Lưu ý: tài liệu đã gộp có thể khôi phục từ Thùng rác. Phần collection/memo/liên kết đã chuyển chỉ khôi phục được bằng Hoàn tác.</value></data>
+  <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>Sửa tên tài liệu (Enter để xác nhận, Esc để hủy)</value></data>
 </root>
