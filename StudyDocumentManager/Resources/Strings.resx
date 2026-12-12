@@ -525,6 +525,7 @@
   <data name="RecentFiles_ColAction" xml:space="preserve"><value>操作</value></data>
   <data name="RecentFiles_BtnOpen" xml:space="preserve"><value>開く</value></data>
   <data name="Dashboard_EmptyState" xml:space="preserve"><value>表示する文書がありません</value></data>
+  <data name="Dashboard_EmptyFilterResult" xml:space="preserve"><value>この条件に一致する文書はありません。フィルタを解除してください</value></data>
   <data name="Dashboard_LoadError" xml:space="preserve"><value>文書を読み込めません。再試行してください</value></data>
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>再試行</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>最近開いたファイルはありません</value></data>

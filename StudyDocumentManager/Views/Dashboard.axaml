@@ -673,16 +673,29 @@
                                     Padding="{DynamicResource PaddingBtnSm}"
                                     Content="{loc:Localize Dashboard_BtnRetry}"/>
                         </StackPanel>
+                        <!-- 結果 0 件: DB 空なら従来の空状態、フィルタ 0 件なら専用メッセージ -->
                         <StackPanel Classes="empty-state" IsVisible="{Binding IsEmptyState}" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <Image Classes="empty-state-icon" Source="{DynamicResource IconDocPage}"/>
-                            <TextBlock Classes="empty-state-text" Text="{Binding StateMessage}"
-                                       AutomationProperties.AutomationId="Dashboard_EmptyStateMessage"
+                            <StackPanel IsVisible="{Binding IsDatabaseEmpty}" HorizontalAlignment="Center">
+                                <Image Classes="empty-state-icon" Source="{DynamicResource IconDocPage}"/>
+                                <TextBlock Classes="empty-state-text" Text="{Binding StateMessage}"
+                                           AutomationProperties.AutomationId="Dashboard_EmptyStateMessage"
+                                           AutomationProperties.LiveSetting="Polite"/>
+                                <Button Classes="primary" Command="{Binding AddDocumentCommand}"
+                                        Padding="{DynamicResource PaddingBtnSm}" Margin="{DynamicResource MarginTopSm}"
+                                        Content="{loc:Localize Toolbar_Add}"
+                                        AutomationProperties.AutomationId="Dashboard_EmptyState_AddButton"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <!-- DB に文書はあるがフィルタ結果が 0 件のときの専用空状態 -->
+                        <StackPanel Classes="empty-state" IsVisible="{Binding IsFilterEmptyResult}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Image Classes="empty-state-icon" Source="{DynamicResource IconSearch}"/>
+                            <TextBlock Classes="empty-state-text" Text="{loc:Localize Dashboard_EmptyFilterResult}"
+                                       AutomationProperties.AutomationId="Dashboard_EmptyFilterResultMessage"
                                        AutomationProperties.LiveSetting="Polite"/>
-                            <Button Classes="primary" Command="{Binding AddDocumentCommand}"
-                                    IsVisible="{Binding IsDatabaseEmpty}"
+                            <Button Classes="secondary" Command="{Binding ClearFilterToShowAllCommand}"
                                     Padding="{DynamicResource PaddingBtnSm}" Margin="{DynamicResource MarginTopSm}"
-                                    Content="{loc:Localize Toolbar_Add}"
-                                    AutomationProperties.AutomationId="Dashboard_EmptyState_AddButton"/>
+                                    Content="{loc:Localize Dashboard_BtnClearFilter}"
+                                    AutomationProperties.AutomationId="Dashboard_EmptyFilter_ClearButton"/>
                         </StackPanel>
                         </Panel>
                     </Border>

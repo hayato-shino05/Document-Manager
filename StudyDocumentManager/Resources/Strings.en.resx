@@ -462,6 +462,7 @@ Please check your network connection.</value></data>
   <data name="RecentFiles_ColAction" xml:space="preserve"><value>Action</value></data>
   <data name="RecentFiles_BtnOpen" xml:space="preserve"><value>Open</value></data>
   <data name="Dashboard_EmptyState" xml:space="preserve"><value>No documents to display</value></data>
+  <data name="Dashboard_EmptyFilterResult" xml:space="preserve"><value>No documents match the current filters. Clear the filters to see all documents.</value></data>
   <data name="Dashboard_LoadError" xml:space="preserve"><value>Could not load documents. Please retry.</value></data>
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>Retry</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>No recently opened files</value></data>

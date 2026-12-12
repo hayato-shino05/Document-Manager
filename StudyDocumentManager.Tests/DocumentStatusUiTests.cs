@@ -88,7 +88,7 @@ public sealed class DocumentStatusUiTests : DatabaseTestBase
     }
 
     [Fact]
-    public void Dashboard_RefreshCommand_ResetsStatusToSentinelAndReloadsAll()
+    public void Dashboard_RefreshCommand_KeepsStatusFilterAndReloadsAll()
     {
         SeedDoc("One", "Math", DocumentStatus.Unread);
         SeedDoc("Two", "Math", DocumentStatus.Read);
@@ -102,9 +102,10 @@ public sealed class DocumentStatusUiTests : DatabaseTestBase
 
         model.RefreshCommand.Execute(null);
 
-        Assert.Equal(DashboardModel.FILTER_ALL_STATUS_KEY, model.SelectedStatus);
-        Assert.Equal(0, model.ActiveFilterCount);
-        Assert.Equal(3, model.Documents.Count);
+        // Refresh はフィルタを保持する（仕様変更: 旧仕様はセンチネルへリセットしていた）
+        Assert.Equal(DocumentStatus.Archived, model.SelectedStatus);
+        Assert.Equal(1, model.ActiveFilterCount);
+        Assert.Equal(["Three"], [.. model.Documents.Select(d => d.Name)]);
     }
 
     [Fact]

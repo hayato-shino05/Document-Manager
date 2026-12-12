@@ -70,7 +70,7 @@ public sealed class Task5DashboardRecentFilesTests
     }
 
     [Fact]
-    public void Dashboard_OverdueQuickFilter_UpdatesEmptyStateAndStats()
+    public void Dashboard_OverdueQuickFilter_UpdatesFilterEmptyResultAndStats()
     {
         var repository = new Task5DocumentRepository([new StudyDocument { Id = 1, Name = "All", IsImportant = true }]);
         var model = CreateDashboard(repository);
@@ -81,13 +81,14 @@ public sealed class Task5DashboardRecentFilesTests
         Assert.Empty(model.Documents);
         Assert.Equal(0, model.TotalDocuments);
         Assert.Equal(0, model.ImportantDocuments);
-        Assert.True(model.IsEmptyState);
-        Assert.Equal("empty", model.StateMessage);
+        // DB に文書があるのでフィルタ用空状態が立つ
+        Assert.True(model.IsFilterEmptyResult);
+        Assert.Equal(string.Empty, model.StateMessage);
         Assert.Contains("Status_Overdue", model.StatusText);
     }
 
     [Fact]
-    public void Dashboard_CollectionFilter_UpdatesStatsAndEmptyState()
+    public void Dashboard_CollectionFilter_UpdatesStatsAndFilterEmptyResult()
     {
         var repository = new Task5DocumentRepository([new StudyDocument { Id = 1, Name = "All" }]);
         var collections = new Task5CollectionRepository
@@ -104,6 +105,7 @@ public sealed class Task5DashboardRecentFilesTests
         Assert.Equal(1, model.ImportantDocuments);
         Assert.Equal(1, model.NoFileDocuments);
         Assert.False(model.IsEmptyState);
+        Assert.False(model.IsFilterEmptyResult);
         Assert.Contains("1", model.StatusText);
 
         collections.CollectionDocuments = [];
@@ -112,8 +114,8 @@ public sealed class Task5DashboardRecentFilesTests
         Assert.Empty(model.Documents);
         Assert.Equal(0, model.TotalDocuments);
         Assert.Equal(0, model.ImportantDocuments);
-        Assert.True(model.IsEmptyState);
-        Assert.Equal("empty", model.StateMessage);
+        // DB に文書があるのでフィルタ用空状態
+        Assert.True(model.IsFilterEmptyResult);
         Assert.Contains("0", model.StatusText);
     }
 

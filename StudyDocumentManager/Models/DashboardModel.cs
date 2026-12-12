@@ -38,6 +38,9 @@ public partial class DashboardModel : ModelBase, IDisposable
     private bool _isApplyingFilters;
     private CancellationTokenSource? _backupCancellation;
     private CancellationTokenSource? _restoreCancellation;
+    private System.Threading.Timer? _backupStripTimer;
+    // キャンセル・エラー表示をこの時間後に自動で閉じる
+    private const int BackupStripHideDelayMs = 5000;
 
     // ═══ 挨拶とパーソナライズ ═══
     [ObservableProperty] private string _greetingTitle = string.Empty;
@@ -243,6 +246,35 @@ public partial class DashboardModel : ModelBase, IDisposable
             _restoreCancellation = null;
         }
         _loc.LanguageChanged -= OnLanguageChanged;
+        _backupStripTimer?.Dispose();
+        _backupStripTimer = null;
+    }
+
+    // キャンセル/エラー後は一定時間だけ表示し、その後は自動で閉じる。
+    // テスト環境（Dispatcher 未初期化）では同期スレッドで即時実行する。
+    private void ScheduleBackupStripHide()
+    {
+        _backupStripTimer?.Dispose();
+        void Hide()
+        {
+            BackupCancelled = false;
+            RestoreCancelled = false;
+            BackupError = string.Empty;
+            RestoreError = string.Empty;
+        }
+
+        if (Avalonia.Application.Current != null)
+        {
+            // 実アプリでは UI スレッドにマーシャルしてプロパティを更新する
+            _backupStripTimer = new System.Threading.Timer(
+                _ => Avalonia.Threading.Dispatcher.UIThread.Post(Hide),
+                null, BackupStripHideDelayMs, System.Threading.Timeout.Infinite);
+        }
+        else
+        {
+            // テスト環境（Avalonia 未初期化）ではスレッドプールで直接更新する
+            _backupStripTimer = new System.Threading.Timer(_ => Hide(), null, BackupStripHideDelayMs, System.Threading.Timeout.Infinite);
+        }
     }
 
     /// <summary>
@@ -255,11 +287,13 @@ public partial class DashboardModel : ModelBase, IDisposable
         LoadData();
     }
 
-    private void LoadData()
+    private void LoadData() => LoadDataCore(preserveFilters: false);
+
+    private void LoadDataCore(bool preserveFilters)
     {
         _isLoadingData = true;
         IsLoading = true;
-        SelectedDocument = null;
+        if (!preserveFilters) SelectedDocument = null;
 
         try
         {
@@ -273,27 +307,43 @@ public partial class DashboardModel : ModelBase, IDisposable
             _availableSubjects = [..subjects];
             _availableTypes = [..types];
 
-            TotalDocuments = docs.Count;
-            ImportantDocuments = docs.Count(d => d.IsImportant);
-            OverdueDocuments = _repository.GetOverdueDocuments().Count;
-            NoFileDocuments = docs.Count(d => string.IsNullOrEmpty(d.FilePath));
-            TotalCategories = subjects.Count;
+            ApplyStats(docs, categoryFromSet: false);
             DeletedCount = _recycleBinRepo.GetDeletedDocumentCount();
 
             Subjects = [FILTER_ALL_SUBJECTS_KEY, ..subjects];
             Types = [FILTER_ALL_TYPES_KEY, ..types];
-            SelectedSubject = FILTER_ALL_SUBJECTS_KEY;
-            SelectedType = FILTER_ALL_TYPES_KEY;
-            SelectedStatus = FILTER_ALL_STATUS_KEY;
-            Documents = docs.ToList();
+            if (!preserveFilters)
+            {
+                SelectedSubject = FILTER_ALL_SUBJECTS_KEY;
+                SelectedType = FILTER_ALL_TYPES_KEY;
+                SelectedStatus = FILTER_ALL_STATUS_KEY;
+                SearchKeyword = string.Empty;
+                IsAdvancedFilterVisible = false;
+                IsDateFilterEnabled = false;
+                FilterFromDate = null;
+                FilterToDate = null;
+                IsSizeFilterEnabled = false;
+                FilterMinSize = 0;
+                FilterMaxSize = 100;
+                IsImportantOnly = false;
+                Documents = docs.ToList();
+            }
             BuildCategoryTree(docs, subjects, types);
 
             HasLoadError = false;
-            IsEmptyState = docs.Count == 0;
-            StateMessage = IsEmptyState ? _loc["Dashboard_EmptyState"] : string.Empty;
             UpdateGreeting();
-            SetLocalizedStatus("Status_TotalSummary", TotalDocuments, ImportantDocuments, OverdueDocuments);
-            NotifyStatPropertiesChanged();
+
+            if (preserveFilters)
+            {
+                // 保持しているフィルターを新しいデータに再適用する
+                ApplyFiltersCore();
+            }
+            else
+            {
+                SetLocalizedStatus("Status_TotalSummary", TotalDocuments, ImportantDocuments, OverdueDocuments);
+                NotifyStatPropertiesChanged();
+                IsEmptyState = Documents.Count == 0;
+            }
         }
         catch
         {
@@ -304,19 +354,37 @@ public partial class DashboardModel : ModelBase, IDisposable
             SetLocalizedStatus("Dashboard_LoadError");
             NotifyStatPropertiesChanged();
         }
+        // StateMessage の設定は partial 側の OnIsEmptyStateChanged が担う
         finally
         {
             _isLoadingData = false;
             IsLoading = false;
         }
 
-        if (_pendingSavedSearch != null)
+        if (!preserveFilters && _pendingSavedSearch != null)
         {
             var pending = _pendingSavedSearch;
             _pendingSavedSearch = null;
             ApplySavedSearch(pending);
         }
     }
+
+    // 統計カード計算の単一の集約ポイント。LoadData（全件）と UpdateVisibleState（絞り込み）が
+    // 同じロジックを使うため、両経路の結果が一致する。
+    private void ApplyStats(IList<StudyDocument> docs, bool categoryFromSet)
+    {
+        TotalDocuments = docs.Count;
+        ImportantDocuments = docs.Count(d => d.IsImportant);
+        OverdueDocuments = CountOverdue(docs);
+        NoFileDocuments = docs.Count(d => string.IsNullOrEmpty(d.FilePath));
+        TotalCategories = categoryFromSet
+            ? docs.Select(d => d.Subject).Where(s => !string.IsNullOrEmpty(s)).Distinct().Count()
+            : _availableSubjects.Count;
+    }
+
+    // SQL の date(deadline) < date('now','localtime') と同じ日付比較に統一する
+    private static int CountOverdue(IEnumerable<StudyDocument> docs)
+        => docs.Count(d => d.Deadline.HasValue && d.Deadline.Value.Date < DateTime.Today);
 
     private void UpdateGreeting()
     {
@@ -364,13 +432,11 @@ public partial class DashboardModel : ModelBase, IDisposable
     {
         SelectedDocument = null;
         Documents = documents.ToList();
-        TotalDocuments = documents.Count;
-        ImportantDocuments = documents.Count(d => d.IsImportant);
-        OverdueDocuments = documents.Count(d => d.Deadline.HasValue && d.Deadline.Value < DateTime.Now);
-        NoFileDocuments = documents.Count(d => string.IsNullOrEmpty(d.FilePath));
+        ApplyStats(documents, categoryFromSet: true);
+        // 結果 0 件の扱いは partial 側の OnIsEmptyStateChanged に集約する
+        // （DB 空なら従来どおり IsEmptyState、フィルタ 0 件なら IsFilterEmptyResult）
         IsEmptyState = documents.Count == 0;
         HasLoadError = false;
-        StateMessage = IsEmptyState ? _loc["Dashboard_EmptyState"] : string.Empty;
         SetLocalizedStatus("Status_TotalSummary", TotalDocuments, ImportantDocuments, OverdueDocuments);
         NotifyStatPropertiesChanged();
     }
@@ -754,7 +820,8 @@ public partial class DashboardModel : ModelBase, IDisposable
 
         SelectedDocument.IsImportant = !SelectedDocument.IsImportant;
         _repository.Update(SelectedDocument);
-        LoadData();
+        ReplaceInAllDocuments(SelectedDocument);
+        UpdateStatsForCurrentView();
     }
 
     /// <summary>
@@ -766,7 +833,23 @@ public partial class DashboardModel : ModelBase, IDisposable
         if (doc == null) return;
         doc.IsImportant = !doc.IsImportant;
         _repository.Update(doc);
-        LoadData();
+        ReplaceInAllDocuments(doc);
+        UpdateStatsForCurrentView();
+    }
+
+    // 重要フラグ変更は行データを直接更新するだけ。全件 LoadData は行わず、
+    // _allDocuments 内の該当行も同じ内容に更新してから統計カードだけ再計算する。
+    private void ReplaceInAllDocuments(StudyDocument doc)
+    {
+        var index = _allDocuments.FindIndex(d => d.Id == doc.Id);
+        if (index >= 0) _allDocuments[index] = doc;
+    }
+
+    private void UpdateStatsForCurrentView()
+    {
+        ApplyStats(Documents,
+            categoryFromSet: HasActiveFilters || !string.IsNullOrWhiteSpace(SearchKeyword));
+        NotifyStatPropertiesChanged();
     }
 
     // ——— F2 インライン改名と画像プレビュー ———
@@ -858,6 +941,8 @@ public partial class DashboardModel : ModelBase, IDisposable
     {
         if (IsBackingUp || IsRestoring) return;
 
+        _backupStripTimer?.Dispose();
+        _backupStripTimer = null;
         _backupCancellation?.Dispose();
         _backupCancellation = new CancellationTokenSource();
         var cancellationToken = _backupCancellation.Token;
@@ -878,12 +963,14 @@ public partial class DashboardModel : ModelBase, IDisposable
             {
                 BackupCancelled = true;
                 BackupProgress = 0;
+                ScheduleBackupStripHide();
                 return;
             }
             else if (error != null)
             {
                 BackupError = _loc["Dashboard_BackupFailed"];
                 await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], string.Format(_loc["Dashboard_BackupError"], BackupError));
+                ScheduleBackupStripHide();
             }
         }
         catch (Exception)
@@ -892,9 +979,13 @@ public partial class DashboardModel : ModelBase, IDisposable
             {
                 BackupError = _loc["Dashboard_BackupFailed"];
                 await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], string.Format(_loc["Dashboard_BackupError"], BackupError));
+                ScheduleBackupStripHide();
             }
             else
+            {
                 BackupCancelled = true;
+                ScheduleBackupStripHide();
+            }
         }
         finally
         {
@@ -975,6 +1066,8 @@ public partial class DashboardModel : ModelBase, IDisposable
     {
         if (IsBackingUp || IsRestoring) return;
 
+        _backupStripTimer?.Dispose();
+        _backupStripTimer = null;
         _restoreCancellation?.Dispose();
         _restoreCancellation = new CancellationTokenSource();
         var cancellationToken = _restoreCancellation.Token;
@@ -991,12 +1084,14 @@ public partial class DashboardModel : ModelBase, IDisposable
             else if (cancellationToken.IsCancellationRequested)
             {
                 RestoreCancelled = true;
+                ScheduleBackupStripHide();
                 return;
             }
             else if (error is not null)
             {
                 RestoreError = _loc["Dashboard_RestoreFailed"];
                 await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], string.Format(_loc["Dashboard_RestoreError"], RestoreError));
+                ScheduleBackupStripHide();
             }
         }
         catch (Exception)
@@ -1007,9 +1102,13 @@ public partial class DashboardModel : ModelBase, IDisposable
                 await _dialogService.ShowErrorAsync(
                     _loc["Dialog_Error"],
                     string.Format(_loc["Dashboard_RestoreError"], RestoreError));
+                ScheduleBackupStripHide();
             }
             else
+            {
                 RestoreCancelled = true;
+                ScheduleBackupStripHide();
+            }
         }
         finally
         {
@@ -1025,27 +1124,8 @@ public partial class DashboardModel : ModelBase, IDisposable
     [RelayCommand]
     private void Refresh()
     {
-        // ApplyFilters の再入を防ぐため、プロパティ変更より先にガードを設定する
-        _isLoadingData = true;
-        SearchKeyword = string.Empty;
-        SelectedSubject = FILTER_ALL_SUBJECTS_KEY;
-        SelectedType = FILTER_ALL_TYPES_KEY;
-        SelectedStatus = FILTER_ALL_STATUS_KEY;
-        IsAdvancedFilterVisible = false;
-        IsDateFilterEnabled = false;
-        FilterFromDate = null;
-        FilterToDate = null;
-        IsSizeFilterEnabled = false;
-        FilterMinSize = 0;
-        FilterMaxSize = 100;
-        IsImportantOnly = false;
-        _isLoadingData = false;
-        // 上のフィルター リセットは _isLoadingData ガードの下で実行されるため、ApplyFiltersCore
-        //（バッジを通知するもう一方の経路）は動作しない。計算済みバッジをここで通知する。
-        OnPropertyChanged(nameof(ActiveFilterCount));
-        OnPropertyChanged(nameof(HasActiveFilters));
-        // データ再読み込みは LoadData() が自身の _isLoadingData ガードで処理する
-        LoadData();
+        // 再読み込みのみを行い、検索キーワードとフィルター状態は保持する
+        LoadDataCore(preserveFilters: true);
     }
 
     // ——— ナビゲーション コマンド ———
@@ -1101,9 +1181,10 @@ public partial class DashboardModel : ModelBase, IDisposable
             await _clipboardService.SetTextAsync(doc.FilePath);
             SetLocalizedStatus("Integrity_PathCopied");
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], ex.Message);
+            // 例外メッセージにはシステムの内部情報が含まれることがあるため表示しない
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
         }
     }
 
@@ -1240,9 +1321,10 @@ public partial class DashboardModel : ModelBase, IDisposable
         {
             _processLauncher.RevealInExplorer(path);
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], ex.Message);
+            // 例外メッセージにはシステムの内部情報が含まれることがあるため表示しない
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
         }
     }
 

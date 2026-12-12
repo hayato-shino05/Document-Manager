@@ -282,7 +282,7 @@ public sealed class DashboardPhase12Tests : DatabaseTestBase
     }
 
     [Fact]
-    public void Refresh_AfterFilterReset_NotifiesActiveFilterBadge()
+    public void Refresh_KeepsFilters_AndNotifiesBadgeUnchanged()
     {
         Seed("Filtered doc");
         var model = CreateModel(new Phase12Localization());
@@ -296,8 +296,10 @@ public sealed class DashboardPhase12Tests : DatabaseTestBase
 
         model.RefreshCommand.Execute(null);
 
-        Assert.False(model.HasActiveFilters);
-        Assert.Equal(0, model.ActiveFilterCount);
+        // Refresh はフィルタを保持する（仕様変更: 旧仕様はリセットしていた）
+        Assert.True(model.HasActiveFilters);
+        Assert.Equal(1, model.ActiveFilterCount);
+        Assert.Equal(DocumentStatus.Read, model.SelectedStatus);
         Assert.Contains(nameof(DashboardModel.HasActiveFilters), changed);
         Assert.Contains(nameof(DashboardModel.ActiveFilterCount), changed);
     }
