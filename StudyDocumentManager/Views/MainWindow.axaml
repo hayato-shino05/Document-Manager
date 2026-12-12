@@ -305,12 +305,14 @@
                            Foreground="{DynamicResource TextMuted}"
                            VerticalAlignment="Center" Margin="0,0,4,0"/>
 
-                <!-- ステータステキスト（左側を埋める） -->
+                <!-- ステータステキスト（左側を埋める）。Dashboard では画面内の
+                     Dashboard_StatusText と重複するため非表示にする（QA D-08）。 -->
                 <TextBlock FontSize="{DynamicResource FontSizeSm}"
                            Foreground="{DynamicResource TextSecondary}"
                            VerticalAlignment="Center"
                            AutomationProperties.AutomationId="Shell_StatusText"
                            AutomationProperties.LiveSetting="Polite"
+                           IsVisible="{Binding !CanRefresh}"
                            Text="{Binding StatusText}"/>
             </DockPanel>
         </Border>

@@ -88,12 +88,13 @@
         <SolidColorBrush x:Key="OnColorPrimaryBrush"  Color="{StaticResource OnColorPrimary}"/>
         <SolidColorBrush x:Key="OnColorSecondaryBrush" Color="{StaticResource OnColorSecondary}"/>
 
-        <SolidColorBrush x:Key="DeadlineOverdueBrush"      Color="{StaticResource StatusRed}"/>
-        <SolidColorBrush x:Key="DeadlineUrgentBrush"       Color="{StaticResource StatusAmber}"/>
-        <SolidColorBrush x:Key="DeadlineUpcomingBrush"     Color="{StaticResource StatusYellow}"/>
-        <SolidColorBrush x:Key="DeadlineOverdueTextBrush"  Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="DeadlineUrgentTextBrush"   Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="DeadlineUpcomingTextBrush" Color="#1F2937"/>
+        <!-- 期限セルはゴースト表示: 境界線のみ約 35% の濃さで塗り、文字は白地で 4.5:1 以上を保つ -->
+        <SolidColorBrush x:Key="DeadlineOverdueBrush"      Color="#59C42B1C"/>
+        <SolidColorBrush x:Key="DeadlineUrgentBrush"       Color="#599A6300"/>
+        <SolidColorBrush x:Key="DeadlineUpcomingBrush"     Color="#59EAB308"/>
+        <SolidColorBrush x:Key="DeadlineOverdueTextBrush"  Color="{StaticResource StatusRed}"/>
+        <SolidColorBrush x:Key="DeadlineUrgentTextBrush"   Color="{StaticResource StatusAmber}"/>
+        <SolidColorBrush x:Key="DeadlineUpcomingTextBrush" Color="{StaticResource TextDark}"/>
 
         <!-- Toast: 背景ブラシは呼び出し側移行まで残す。表示面は白地 + ヘアライン境界のみを使い、
              重要度はアイコンの前景色だけで表す。 -->
@@ -319,7 +320,8 @@
         <Thickness x:Key="PaddingSectionHeader">10,10,10,3</Thickness>
         <Thickness x:Key="PaddingNavCompact">8,6</Thickness>
         <Thickness x:Key="PaddingTopSm">0,6,0,0</Thickness>
-        <Thickness x:Key="MarginFilterGroup">0,0,8,0</Thickness>
+        <Thickness x:Key="MarginFilterGroup">0,0,16,0</Thickness>
+        <Thickness x:Key="MarginGreetingSubtitle">12,0,0,0</Thickness>
         <Thickness x:Key="MarginRightSm">0,0,6,0</Thickness>
         <Thickness x:Key="MarginToLabel">10,0,6,0</Thickness>
         <Thickness x:Key="MarginH4">4,0</Thickness>

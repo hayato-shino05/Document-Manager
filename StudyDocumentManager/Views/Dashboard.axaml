@@ -5,10 +5,18 @@
              xmlns:conv="using:StudyDocumentManager.Converters"
              xmlns:core="using:StudyDocumentManager.Core.Entities"
         xmlns:loc="using:StudyDocumentManager.Markup"
-                     x:Class="StudyDocumentManager.Views.Dashboard"
+             x:Class="StudyDocumentManager.Views.Dashboard"
              x:DataType="vm:DashboardModel"
              AutomationProperties.AutomationId="Screen_Dashboard"
              AutomationProperties.AccessibilityView="Control">
+
+    <UserControl.Resources>
+        <!-- 種別列は DataGridTextColumn のまま保ち、セル全体に切り詰め前の値をツールチップで出す -->
+        <ControlTheme x:Key="DashboardTypeCellTheme" TargetType="DataGridCell"
+                      BasedOn="{StaticResource {x:Type DataGridCell}}">
+            <Setter Property="ToolTip.Tip" Value="{Binding Type}"/>
+        </ControlTheme>
+    </UserControl.Resources>
 
     <DockPanel>
 
@@ -45,7 +53,8 @@
                     <Border Width="{DynamicResource WidthDivider}" Height="{DynamicResource HeightDivider}" Background="{DynamicResource CardBorder}" Margin="{DynamicResource MarginH4}"/>
 
                     <TextBlock Text="{loc:Localize Dashboard_LblCategory}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
-                               Foreground="{DynamicResource TextSecondary}"/>
+                               Foreground="{DynamicResource TextSecondary}"
+                               IsVisible="{Binding $parent[UserControl].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                     <ComboBox Name="cboSubject" Width="{DynamicResource WidthComboSubject}" FontSize="{DynamicResource FontSizeSm}"
                               Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                               AutomationProperties.Name="{loc:Localize Dashboard_LblCategory}">
@@ -57,7 +66,8 @@
                     </ComboBox>
 
                     <TextBlock Text="{loc:Localize Dashboard_LblType}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
-                               Foreground="{DynamicResource TextSecondary}"/>
+                               Foreground="{DynamicResource TextSecondary}"
+                               IsVisible="{Binding $parent[UserControl].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                     <ComboBox Name="cboType" Width="{DynamicResource WidthComboType}" FontSize="{DynamicResource FontSizeSm}"
                               Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                               AutomationProperties.Name="{loc:Localize Dashboard_LblType}">
@@ -69,7 +79,8 @@
                     </ComboBox>
 
                     <TextBlock Text="{loc:Localize DS_Label_Status}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
-                               Foreground="{DynamicResource TextSecondary}"/>
+                               Foreground="{DynamicResource TextSecondary}"
+                               IsVisible="{Binding $parent[UserControl].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                     <ComboBox Name="cboStatus" Width="{DynamicResource WidthComboStatus}" FontSize="{DynamicResource FontSizeSm}"
                               Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                               AutomationProperties.Name="{loc:Localize DS_Label_Status}">
@@ -359,17 +370,18 @@
                                 Padding="{DynamicResource PaddingCardLg}"
                                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1">
                             <Grid ColumnDefinitions="*,Auto">
-                                <StackPanel Spacing="{DynamicResource SpaceXs}" VerticalAlignment="Center">
+                                <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding GreetingTitle}"
                                                FontSize="{DynamicResource FontSizeLg}"
                                                FontWeight="Bold"
                                                Foreground="{DynamicResource TextPrimary}"
                                                VerticalAlignment="Center"/>
-                                    <TextBlock Text="{Binding GreetingSubtitle}"
+                                    <TextBlock Grid.Column="1" Text="{Binding GreetingSubtitle}"
                                                FontSize="{DynamicResource FontSizeSm}"
                                                Foreground="{DynamicResource TextSecondary}"
-                                               VerticalAlignment="Center"/>
-                                </StackPanel>
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginGreetingSubtitle}"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </Grid>
 
                                 <!-- 最近の文書へのクイックアクセスボタン -->
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
@@ -397,12 +409,13 @@
                                 <Grid ColumnDefinitions="*,*,*,*,*,*">
 
                             <!-- カード 1: 合計 -->
-                            <Border CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatBlueBg}"
+                            <Border CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
-                                        <Image Source="{DynamicResource IconAllDocs}" Width="12" Height="12"/>
+                                        <Border Width="8" Height="8" CornerRadius="{DynamicResource RadiusFull}" VerticalAlignment="Center"
+                                                Background="{DynamicResource AccentBrush}"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatTotal}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
@@ -412,12 +425,13 @@
                             </Border>
 
                             <!-- カード 2: 科目 -->
-                            <Border Grid.Column="1" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatGreenBg}"
+                            <Border Grid.Column="1" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
-                                        <Image Source="{DynamicResource IconCategory}" Width="12" Height="12"/>
+                                        <Border Width="8" Height="8" CornerRadius="{DynamicResource RadiusFull}" VerticalAlignment="Center"
+                                                Background="{DynamicResource SuccessBrush}"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatCategories}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
@@ -427,12 +441,13 @@
                             </Border>
 
                             <!-- カード 3: 重要 -->
-                            <Border Grid.Column="2" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatAmberBg}"
+                            <Border Grid.Column="2" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
-                                        <Image Source="{DynamicResource IconStar}" Width="12" Height="12"/>
+                                        <Border Width="8" Height="8" CornerRadius="{DynamicResource RadiusFull}" VerticalAlignment="Center"
+                                                Background="{DynamicResource WarningBrush}"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatImportant}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
@@ -442,12 +457,13 @@
                             </Border>
 
                             <!-- カード 4: 期限切れ -->
-                            <Border Grid.Column="3" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource StatRedBg}"
+                            <Border Grid.Column="3" CornerRadius="{DynamicResource RadiusMd}" Background="{DynamicResource CardBackground}"
                                     BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
-                                        <Image Source="{DynamicResource IconClock}" Width="12" Height="12"/>
+                                        <Border Width="8" Height="8" CornerRadius="{DynamicResource RadiusFull}" VerticalAlignment="Center"
+                                                Background="{DynamicResource DangerBrush}"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatOverdue}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
@@ -462,7 +478,8 @@
                                     Padding="{DynamicResource PaddingNavItem}" Margin="{DynamicResource MarginRightSm}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
-                                        <Image Source="{DynamicResource IconWarning}" Width="12" Height="12"/>
+                                        <Border Width="8" Height="8" CornerRadius="{DynamicResource RadiusFull}" VerticalAlignment="Center"
+                                                Background="{DynamicResource TextMuted}"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatNoFile}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
@@ -477,7 +494,8 @@
                                     Padding="{DynamicResource PaddingNavItem}">
                                 <StackPanel Spacing="{DynamicResource Space1}">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
-                                        <Image Source="{DynamicResource IconRecycle}" Width="12" Height="12"/>
+                                        <Border Width="8" Height="8" CornerRadius="{DynamicResource RadiusFull}" VerticalAlignment="Center"
+                                                Background="{DynamicResource TextMuted}"/>
                                         <TextBlock Text="{loc:Localize Dashboard_StatRecycleBin}" FontSize="{DynamicResource FontSizeXs}"
                                                    Foreground="{DynamicResource TextSecondary}"/>
                                     </StackPanel>
@@ -626,11 +644,12 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="{loc:Localize Dashboard_ColType}" Binding="{Binding Type, Mode=OneWay}" Width="80" SortMemberPath="Type" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="{loc:Localize Dashboard_ColType}" Binding="{Binding Type, Mode=OneWay}" Width="80" SortMemberPath="Type" IsReadOnly="True"
+                                                    CellTheme="{StaticResource DashboardTypeCellTheme}"/>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColDate}"
                                     Binding="{Binding CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="110" SortMemberPath="CreatedAt" IsReadOnly="True"/>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColSize}"
-                                    Binding="{Binding FileSize, Mode=OneWay, StringFormat=\{0:F2\}}" Width="80" SortMemberPath="FileSize" IsReadOnly="True"/>
+                                    Binding="{Binding FileSize, Mode=OneWay, StringFormat=\{0:F2\} MB}" Width="80" SortMemberPath="FileSize" IsReadOnly="True"/>
                                 <DataGridTemplateColumn Width="40" IsReadOnly="True">
                                     <DataGridTemplateColumn.Header>
                                         <Image Source="{DynamicResource IconStar}" Width="13" Height="13" HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -660,7 +679,9 @@
                                 <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColDeadline}" Width="110" SortMemberPath="Deadline" IsReadOnly="True">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type core:StudyDocument}">
-                                            <Border Background="{Binding Deadline, Converter={x:Static conv:DeadlineBrushConverter.Instance}}"
+                                            <Border Background="{DynamicResource CardBackground}"
+                                                    BorderBrush="{Binding Deadline, Converter={x:Static conv:DeadlineBrushConverter.Instance}}"
+                                                    BorderThickness="1"
                                                     ToolTip.Tip="{Binding Deadline, Converter={x:Static conv:DeadlineStatusConverter.Instance}}"
                                                     CornerRadius="{DynamicResource RadiusXs}" Padding="{DynamicResource PaddingXs}" Margin="{DynamicResource MarginChip}">
                                                 <TextBlock Text="{Binding Deadline, StringFormat=\{0:dd/MM/yyyy\}}"
