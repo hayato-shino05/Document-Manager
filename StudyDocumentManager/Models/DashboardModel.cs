@@ -53,6 +53,10 @@ public partial class DashboardModel : ModelBase, IDisposable
     [ObservableProperty]
     private StudyDocument? _selectedDocument;
 
+    // コンテキストメニューの重要マーク項目は選択文書の状態でラベルを出し分ける
+    public string ImportantToggleHeaderText =>
+        _loc[SelectedDocument?.IsImportant == true ? "Dashboard_CtxUnmarkImportant" : "Dashboard_CtxMarkImportant"];
+
     partial void OnDocumentsChanged(List<StudyDocument> value)
     {
         if (_isLoadingData) return;
@@ -229,6 +233,7 @@ public partial class DashboardModel : ModelBase, IDisposable
                 : string.Empty;
         UpdateGreeting();
         RefreshLocalizedStatus();
+        OnPropertyChanged(nameof(ImportantToggleHeaderText));
     }
 
     public void Dispose()
@@ -859,6 +864,7 @@ public partial class DashboardModel : ModelBase, IDisposable
     partial void OnSelectedDocumentChanged(StudyDocument? value)
     {
         _ = LoadPreviewThumbnailAsync(value);
+        OnPropertyChanged(nameof(ImportantToggleHeaderText));
     }
 
     /// <summary>
@@ -1227,17 +1233,38 @@ public partial class DashboardModel : ModelBase, IDisposable
     {
         if (SelectedDocument == null) return;
 
+        // 文書数付きのピッカー項目を構築する。ダイアログ側が常に「新規作成」項目を持つため、
+        // コレクションが無い場合も同じダイアログ1つで完結する
         var rawCollections = _collectionRepo.GetAll();
-        if (rawCollections.Count == 0)
+        var items = rawCollections
+            .Select(c => (c.Id, c.Name,
+                DocCount: _collectionRepo.GetDocuments(c.Id)?.Count ?? 0))
+            .ToList();
+
+        var (selectedId, newCollectionName) = await _customDialogService.ShowSelectCollectionAsync(
+            SelectedDocument.Name, items);
+
+        if (selectedId == -1) return; // キャンセル
+
+        string collectionName;
+        int collectionId;
+
+        if (selectedId == SelectCollectionDialogState.CreateNewId)
         {
-            var collectionName = await _dialogService.ShowInputAsync(
-                _loc["Collection_CreateTitle"],
-                _loc["Collection_CreateLabel"]);
-            if (string.IsNullOrWhiteSpace(collectionName))
+            // ダイアログ内のインライン入力で検証済みの名前を受け取る
+            collectionName = (newCollectionName ?? string.Empty).Trim();
+            if (collectionName.Length == 0)
                 return;
 
-            collectionName = collectionName.Trim();
-            var collectionId = _collectionRepo.Create(collectionName);
+            if (rawCollections.Any(c => string.Equals(c.Name, collectionName, StringComparison.OrdinalIgnoreCase)))
+            {
+                await _dialogService.ShowErrorAsync(
+                    _loc["Dialog_Error"],
+                    string.Format(_loc["Collection_AlreadyExists"], collectionName));
+                return;
+            }
+
+            collectionId = _collectionRepo.Create(collectionName);
             if (collectionId <= 0)
             {
                 await _dialogService.ShowErrorAsync(
@@ -1245,45 +1272,25 @@ public partial class DashboardModel : ModelBase, IDisposable
                     string.Format(_loc["Collection_CreateError"], collectionName));
                 return;
             }
-
-            if (_collectionRepo.AddDocument(collectionId, SelectedDocument.Id))
-            {
-                await _dialogService.ShowMessageAsync(
-                    _loc["Dialog_Success"],
-                    string.Format(_loc["Dashboard_AddedToCollection"], SelectedDocument.Name, collectionName));
-                Refresh();
-                return;
-            }
-
-            await _dialogService.ShowErrorAsync(
-                _loc["Dialog_Error"],
-                string.Format(_loc["Collection_AddError"], collectionName));
-            return;
+        }
+        else
+        {
+            var collection = rawCollections.FirstOrDefault(c => c.Id == selectedId);
+            if (collection.Name == null) return;
+            collectionId = collection.Id;
+            collectionName = collection.Name;
         }
 
-        // 文書数付きのピッカー項目を構築する
-        var items = rawCollections
-            .Select(c => (c.Id, c.Name,
-                DocCount: _collectionRepo.GetDocuments(c.Id)?.Count ?? 0))
-            .ToList();
-
-        var selectedId = await _customDialogService.ShowSelectCollectionAsync(
-            SelectedDocument.Name, items);
-
-        if (selectedId < 0) return; // キャンセル
-
-        var collection = rawCollections.First(c => c.Id == selectedId);
-
-        if (_collectionRepo.AddDocument(collection.Id, SelectedDocument.Id))
+        if (_collectionRepo.AddDocument(collectionId, SelectedDocument.Id))
         {
             await _dialogService.ShowMessageAsync(_loc["Dialog_Success"],
-                string.Format(_loc["Dashboard_AddedToCollection"], SelectedDocument.Name, collection.Name));
+                string.Format(_loc["Dashboard_AddedToCollection"], SelectedDocument.Name, collectionName));
             Refresh();
         }
         else
         {
             await _dialogService.ShowMessageAsync(_loc["Dialog_Notice"],
-                string.Format(_loc["Dashboard_AlreadyInCollection"], collection.Name));
+                string.Format(_loc["Dashboard_AlreadyInCollection"], collectionName));
         }
     }
 

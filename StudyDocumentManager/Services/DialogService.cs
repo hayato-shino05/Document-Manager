@@ -278,16 +278,16 @@ public class DialogService : IDialogService, IFileDialogService, ICustomDialogSe
         return dialog.Result;
     }
 
-    public async Task<int> ShowSelectCollectionAsync(
+    public async Task<(int SelectedId, string? NewCollectionName)> ShowSelectCollectionAsync(
         string documentName,
         IList<(int Id, string Name, int DocCount)> collections)
     {
         var owner = GetMainWindow();
-        if (owner == null) return -1;
+        if (owner == null) return (-1, null);
 
         var dialog = new SelectCollectionDialog(documentName, collections, _loc);
         await dialog.ShowDialog(owner);
-        return dialog.Result;
+        return (dialog.Result, dialog.NewCollectionName);
     }
 
     public async Task<bool> ShowBulkEditPreviewAsync(int affectedCount, IReadOnlyList<(string FieldLabel, string NewValue)> changes)

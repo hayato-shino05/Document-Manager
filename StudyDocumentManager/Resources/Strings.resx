@@ -453,6 +453,15 @@
   <data name="Dashboard_CtxPersonalNote" xml:space="preserve"><value>個人メモ</value></data>
   <data name="Dashboard_CtxAddToCollection" xml:space="preserve"><value>コレクションに追加</value></data>
   <data name="Dashboard_CtxRelatedDocs" xml:space="preserve"><value>関連文書</value></data>
+  <data name="Dashboard_CtxUnmarkImportant" xml:space="preserve"><value>重要マーク解除</value></data>
+  <data name="Dashboard_TipOpenFile" xml:space="preserve"><value>ファイルを既定のアプリで開く（Enter）</value></data>
+  <data name="Dashboard_TipEditDoc" xml:space="preserve"><value>文書の情報を編集画面で開く</value></data>
+  <data name="Dashboard_TipChangeCategory" xml:space="preserve"><value>文書のカテゴリ（科目）を変更</value></data>
+  <data name="Dashboard_TipDeleteToTrash" xml:space="preserve"><value>文書をゴミ箱へ移動（元に戻せます）（Del）</value></data>
+  <data name="Dashboard_TipCopyName" xml:space="preserve"><value>文書名をクリップボードにコピー</value></data>
+  <data name="Dashboard_TipMarkImportant" xml:space="preserve"><value>重要マークを付ける／外す</value></data>
+  <data name="Dashboard_TipAddToCollection" xml:space="preserve"><value>コレクションに追加</value></data>
+  <data name="Dashboard_TipRelatedDocs" xml:space="preserve"><value>関連文書の管理画面を開く</value></data>
 
   <!-- ダッシュボード - DataGrid 列 -->
   <data name="Dashboard_ColDocName" xml:space="preserve"><value>文書名</value></data>
@@ -541,6 +550,11 @@
   <data name="SelectCollDialog_EmptyState" xml:space="preserve"><value>コレクションがありません — コレクションメニューから作成してください</value></data>
   <data name="SelectCollDialog_NoneSelected" xml:space="preserve"><value>コレクションが未選択です</value></data>
   <data name="SelectCollDialog_BtnAdd" xml:space="preserve"><value>追加</value></data>
+  <data name="SelectCollDialog_CreateNew" xml:space="preserve"><value>＋ 新しいコレクションを作成...</value></data>
+  <data name="SelectCollection_CreateNewSelected" xml:space="preserve"><value>新しいコレクション名を入力してください</value></data>
+  <data name="SelectCollDialog_NameWatermark" xml:space="preserve"><value>コレクション名</value></data>
+  <data name="SelectCollection_NameRequired" xml:space="preserve"><value>コレクション名を入力してください</value></data>
+  <data name="Collection_AlreadyExists" xml:space="preserve"><value>'{0}' は既に存在します</value></data>
 
   <!-- ダッシュボードのツールチップ -->
   <data name="Dashboard_TipSearch" xml:space="preserve"><value>検索開始</value></data>

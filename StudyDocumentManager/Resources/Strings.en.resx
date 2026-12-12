@@ -410,6 +410,15 @@ Please check your network connection.</value></data>
   <data name="Dashboard_CtxPersonalNote" xml:space="preserve"><value>Personal Note</value></data>
   <data name="Dashboard_CtxAddToCollection" xml:space="preserve"><value>Add to Collection</value></data>
   <data name="Dashboard_CtxRelatedDocs" xml:space="preserve"><value>Related Documents</value></data>
+  <data name="Dashboard_CtxUnmarkImportant" xml:space="preserve"><value>Unmark Important</value></data>
+  <data name="Dashboard_TipOpenFile" xml:space="preserve"><value>Open the file with the default app (Enter)</value></data>
+  <data name="Dashboard_TipEditDoc" xml:space="preserve"><value>Open the document edit screen</value></data>
+  <data name="Dashboard_TipChangeCategory" xml:space="preserve"><value>Change the document category (subject)</value></data>
+  <data name="Dashboard_TipDeleteToTrash" xml:space="preserve"><value>Move the document to the recycle bin (can be restored) (Del)</value></data>
+  <data name="Dashboard_TipCopyName" xml:space="preserve"><value>Copy the document name to the clipboard</value></data>
+  <data name="Dashboard_TipMarkImportant" xml:space="preserve"><value>Toggle the important mark</value></data>
+  <data name="Dashboard_TipAddToCollection" xml:space="preserve"><value>Add to a collection</value></data>
+  <data name="Dashboard_TipRelatedDocs" xml:space="preserve"><value>Open the related documents screen</value></data>
   <data name="Dashboard_ColDocName" xml:space="preserve"><value>Document Name</value></data>
   <data name="Dashboard_ColDeadline" xml:space="preserve"><value>Deadline</value></data>
   <data name="Dashboard_BtnRefresh" xml:space="preserve"><value>Refresh</value></data>
@@ -474,6 +483,11 @@ Please check your network connection.</value></data>
   <data name="SelectCollDialog_EmptyState" xml:space="preserve"><value>No collections - create one from the Collections menu</value></data>
   <data name="SelectCollDialog_NoneSelected" xml:space="preserve"><value>No collection selected</value></data>
   <data name="SelectCollDialog_BtnAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="SelectCollDialog_CreateNew" xml:space="preserve"><value>+ Create new collection...</value></data>
+  <data name="SelectCollection_CreateNewSelected" xml:space="preserve"><value>Enter a name for the new collection</value></data>
+  <data name="SelectCollDialog_NameWatermark" xml:space="preserve"><value>Collection name</value></data>
+  <data name="SelectCollection_NameRequired" xml:space="preserve"><value>Please enter a collection name</value></data>
+  <data name="Collection_AlreadyExists" xml:space="preserve"><value>'{0}' already exists</value></data>
   <data name="Dashboard_TipSearch" xml:space="preserve"><value>Start Search</value></data>
   <data name="Dashboard_TipAdvancedFilter" xml:space="preserve"><value>Toggle Advanced Filter</value></data>
   <data name="Dashboard_TipApplyFilter" xml:space="preserve"><value>Apply Filter</value></data>

@@ -316,11 +316,15 @@ public class DashboardFlowTests : DatabaseTestBase
     }
 
     [Fact]
-    public async Task AddToCollection_EmptyCatalog_CreatesCollectionAndAddsSelectedDocument()
+    public async Task AddToCollection_EmptyCatalog_OpensSinglePicker_NotSeparateInputDialog()
     {
         var document = new StudyDocument { Id = 9, Name = "Calculus" };
         var collection = new DashboardCollectionRepository();
-        var dialog = new DashboardDialogService { InputResult = "  Study Set  " };
+        var dialog = new DashboardDialogService();
+        var customDialog = new DashboardCustomDialogService
+        {
+            SelectCollectionResult = (-1, null) // ユーザーがキャンセル
+        };
         var model = new DashboardModel(
             new DashboardDocumentRepository([document]),
             new DashboardRecycleBinRepository(),
@@ -329,7 +333,7 @@ public class DashboardFlowTests : DatabaseTestBase
             new DashboardRecentFileRepository(),
             dialog,
             new DashboardFileDialogService(),
-            new DashboardCustomDialogService(),
+            customDialog,
             new DashboardNavigationService(),
             new DashboardClipboardService(),
             new DashboardProcessLauncherService(),
@@ -342,9 +346,11 @@ public class DashboardFlowTests : DatabaseTestBase
 
         await model.AddToCollectionCommand.ExecuteAsync(null);
 
-        Assert.Equal(["Study Set"], collection.CreatedNames);
-        Assert.Equal([(41, document.Id)], collection.AddedDocuments);
-        Assert.Equal("Dashboard_AddedToCollection", dialog.LastMessage);
+        // コレクションが無くても ShowInputAsync は呼ばれず、ピッカーが1回だけ開かれる
+        Assert.Null(dialog.LastInputLabel);
+        Assert.Equal(1, customDialog.SelectCollectionCallCount);
+        Assert.NotNull(customDialog.LastCollections);
+        Assert.Empty(collection.CreatedNames);
     }
 
 
@@ -525,6 +531,7 @@ file sealed class DashboardDialogService : IDialogService
         public bool ConfirmResult { get; set; }
         public bool CancelConfirmation { get; set; }
         public string? InputResult { get; set; }
+        public string? LastInputLabel { get; private set; }
         public string? LastConfirmMessage { get; private set; }
         public string? LastMessage { get; private set; }
         public string? LastErrorMessage { get; private set; }
@@ -554,7 +561,10 @@ file sealed class DashboardDialogService : IDialogService
         }
 
         public Task<string?> ShowInputAsync(string title, string label, string defaultValue = "", string watermark = "")
-            => Task.FromResult(InputResult);
+        {
+            LastInputLabel = label;
+            return Task.FromResult(InputResult);
+        }
     }
 
 file sealed class DashboardFileDialogService : IFileDialogService
@@ -567,6 +577,9 @@ file sealed class DashboardFileDialogService : IFileDialogService
 file sealed class DashboardCustomDialogService : ICustomDialogService
     {
         public string? ChangeCategoryResult { get; set; }
+        public (int SelectedId, string? NewCollectionName) SelectCollectionResult { get; set; } = (-1, null);
+        public int SelectCollectionCallCount { get; private set; }
+        public IList<(int Id, string Name, int DocCount)>? LastCollections { get; private set; }
         public Task<string?> ShowOpenFileAsync(string title, string? filter = null) => Task.FromResult<string?>(null);
         public Task<string?> ShowOpenFolderAsync(string title) => Task.FromResult<string?>(null);
         public Task<string?> ShowSaveFileAsync(string title, string defaultFileName, string? filter = null) => Task.FromResult<string?>(null);
@@ -574,7 +587,12 @@ file sealed class DashboardCustomDialogService : ICustomDialogService
             => Task.FromResult(ChangeCategoryResult);
         public Task<StudyDocumentManager.Core.DTOs.AddDocumentDraft?> ShowAddDocumentAsync(string filePath, IList<string> subjects, IList<string> types) => Task.FromResult<StudyDocumentManager.Core.DTOs.AddDocumentDraft?>(null);
         public Task<List<StudyDocument>?> ShowDocumentPickerAsync(string collectionName, IEnumerable<StudyDocument> allDocuments, IEnumerable<int> alreadyInCollection) => Task.FromResult<List<StudyDocument>?>(null);
-        public Task<int> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections) => Task.FromResult(-1);
+        public Task<(int SelectedId, string? NewCollectionName)> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections)
+        {
+            SelectCollectionCallCount++;
+            LastCollections = collections;
+            return Task.FromResult(SelectCollectionResult);
+        }
     }
 
 file sealed class DashboardNavigationService : INavigationService

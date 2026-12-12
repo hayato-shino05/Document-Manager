@@ -51,6 +51,34 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+
+            <!-- Create-new entry: always present so one dialog covers both cases -->
+            <Button x:Name="CreateNewChip"
+                    Classes="chip"
+                    AutomationProperties.AutomationId="SelectCollection_CreateNew"
+                    AutomationProperties.Name="{loc:Localize SelectCollDialog_CreateNew}"
+                    Margin="0,0,6,6"
+                    Tag="-2"
+                    Click="OnChipClicked">
+                <TextBlock Text="{loc:Localize SelectCollDialog_CreateNew}"/>
+            </Button>
+
+            <!-- Inline name input, visible only in create-new mode -->
+            <StackPanel x:Name="CreateNewPanel" IsVisible="False" Spacing="4" Margin="0,4,0,0">
+                <TextBlock Text="{loc:Localize Collection_CreateLabel}"
+                           FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource TextSecondary}"/>
+                <TextBox x:Name="NewNameBox"
+                         AutomationProperties.AutomationId="SelectCollection_NewName"
+                         AutomationProperties.Name="{loc:Localize Collection_CreateLabel}"
+                         Watermark="{loc:Localize SelectCollDialog_NameWatermark}"
+                         MinHeight="{DynamicResource TouchTargetMinHeight}"
+                         VerticalContentAlignment="Center"/>
+                <TextBlock x:Name="NewNameErrorText"
+                           AutomationProperties.AutomationId="SelectCollection_NewNameError"
+                           AutomationProperties.LiveSetting="Polite"
+                           FontSize="{StaticResource FontSizeXs}" Foreground="{StaticResource DangerBrush}"
+                           IsVisible="False" TextWrapping="Wrap"/>
+            </StackPanel>
         </StackPanel>
 
         <!-- Selected indicator -->

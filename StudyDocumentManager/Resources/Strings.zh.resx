@@ -404,6 +404,21 @@
   <data name="SelectCollDialog_BtnAdd" xml:space="preserve">
     <value>添加</value>
   </data>
+  <data name="SelectCollDialog_CreateNew" xml:space="preserve">
+    <value>＋ 创建新收藏集...</value>
+  </data>
+  <data name="SelectCollection_CreateNewSelected" xml:space="preserve">
+    <value>请输入新收藏集的名称</value>
+  </data>
+  <data name="SelectCollDialog_NameWatermark" xml:space="preserve">
+    <value>收藏集名称</value>
+  </data>
+  <data name="SelectCollection_NameRequired" xml:space="preserve">
+    <value>请输入收藏集名称</value>
+  </data>
+  <data name="Collection_AlreadyExists" xml:space="preserve">
+    <value>'{0}' 已存在</value>
+  </data>
   <data name="MainWindow_Title" xml:space="preserve"><value>Document Manager - Professional Edition</value></data>
   <data name="AddEdit_PlaceholderTags" xml:space="preserve"><value>标签1、标签2、标签3...</value></data>
   <data name="AddDocDialog_Title" xml:space="preserve"><value>添加文档</value></data>
@@ -683,6 +698,15 @@
   <data name="Dashboard_CtxPersonalNote" xml:space="preserve"><value>个人备注</value></data>
   <data name="Dashboard_CtxAddToCollection" xml:space="preserve"><value>添加到收藏集</value></data>
   <data name="Dashboard_CtxRelatedDocs" xml:space="preserve"><value>相关文档</value></data>
+  <data name="Dashboard_CtxUnmarkImportant" xml:space="preserve"><value>取消重要标记</value></data>
+  <data name="Dashboard_TipOpenFile" xml:space="preserve"><value>用默认应用打开文件（Enter）</value></data>
+  <data name="Dashboard_TipEditDoc" xml:space="preserve"><value>打开文档编辑画面</value></data>
+  <data name="Dashboard_TipChangeCategory" xml:space="preserve"><value>更改文档分类（科目）</value></data>
+  <data name="Dashboard_TipDeleteToTrash" xml:space="preserve"><value>将文档移入回收站（可恢复）（Del）</value></data>
+  <data name="Dashboard_TipCopyName" xml:space="preserve"><value>复制文档名到剪贴板</value></data>
+  <data name="Dashboard_TipMarkImportant" xml:space="preserve"><value>切换重要标记</value></data>
+  <data name="Dashboard_TipAddToCollection" xml:space="preserve"><value>添加到收藏集</value></data>
+  <data name="Dashboard_TipRelatedDocs" xml:space="preserve"><value>打开关联文档管理画面</value></data>
   <data name="Dashboard_ColDocName" xml:space="preserve"><value>文档名称</value></data>
   <data name="Dashboard_ColDeadline" xml:space="preserve"><value>截止日期</value></data>
   <data name="Dashboard_BtnRefresh" xml:space="preserve"><value>刷新</value></data>
