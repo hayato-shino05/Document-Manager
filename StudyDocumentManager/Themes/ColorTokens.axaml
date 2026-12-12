@@ -279,6 +279,51 @@
         <x:Double x:Key="FontSizeXl">18</x:Double>
         <x:Double x:Key="FontSizeHeading">22</x:Double>
 
+
+        <!-- Dashboard 画面の use-site 生数値を置き換えるためのサイズ・余白・不透明度トークン -->
+        <x:Double x:Key="SpaceXs">2</x:Double>
+        <x:Double x:Key="SpaceIcon">5</x:Double>
+
+        <x:Double x:Key="WidthSidebar">200</x:Double>
+        <x:Double x:Key="WidthSearchBox">260</x:Double>
+        <x:Double x:Key="WidthComboSubject">140</x:Double>
+        <x:Double x:Key="WidthComboType">120</x:Double>
+        <x:Double x:Key="WidthComboStatus">130</x:Double>
+        <x:Double x:Key="WidthInputSm">80</x:Double>
+        <x:Double x:Key="WidthDivider">1</x:Double>
+        <x:Double x:Key="WidthSplitter">3</x:Double>
+        <x:Double x:Key="WidthColStar">40</x:Double>
+        <x:Double x:Key="WidthProgress">180</x:Double>
+        <x:Double x:Key="MinWidthFilterActions">110</x:Double>
+        <x:Double x:Key="MinHitSm">24</x:Double>
+
+        <x:Double x:Key="HeightDivider">18</x:Double>
+        <x:Double x:Key="SizePreviewThumb">100</x:Double>
+        <x:Double x:Key="HeightProgress">4</x:Double>
+        <x:Double x:Key="MaxHeightPreview">140</x:Double>
+
+        <Thickness x:Key="PaddingBtnFilter">16,7</Thickness>
+        <Thickness x:Key="PaddingBadgeCount">5,0</Thickness>
+        <Thickness x:Key="PaddingSectionHeader">10,10,10,3</Thickness>
+        <Thickness x:Key="PaddingNavCompact">8,6</Thickness>
+        <Thickness x:Key="PaddingTopSm">0,6,0,0</Thickness>
+        <Thickness x:Key="MarginFilterGroup">0,0,8,0</Thickness>
+        <Thickness x:Key="MarginRightSm">0,0,6,0</Thickness>
+        <Thickness x:Key="MarginToLabel">10,0,6,0</Thickness>
+        <Thickness x:Key="MarginH4">4,0</Thickness>
+        <Thickness x:Key="MarginIconXs">2,0</Thickness>
+        <Thickness x:Key="MarginTopSm">0,8,0,0</Thickness>
+        <Thickness x:Key="MarginPreviewThumb">0,0,16,0</Thickness>
+        <Thickness x:Key="MarginChip">1</Thickness>
+        <Thickness x:Key="MarginSectionHeader">0,6,0,0</Thickness>
+        <Thickness x:Key="MarginTreeItems">4,4</Thickness>
+        <Thickness x:Key="MarginCellH">8,0</Thickness>
+        <Thickness x:Key="PaddingHit">4</Thickness>
+
+        <x:Double x:Key="OpacityIconMuted">0.6</x:Double>
+        <x:Double x:Key="OpacityIconFaint">0.4</x:Double>
+        <x:Double x:Key="OpacityTextHeader">0.8</x:Double>
+
     </Styles.Resources>
 
 </Styles>
