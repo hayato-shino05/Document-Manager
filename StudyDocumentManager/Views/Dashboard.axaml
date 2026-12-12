@@ -35,10 +35,10 @@
                             AutomationProperties.HelpText="{loc:Localize Dashboard_TipSearch}"
                             Padding="{DynamicResource PaddingBtn}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
                             ToolTip.Tip="{loc:Localize Dashboard_TipSearch}">
-                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpaceIcon}">
-                            <Image Source="{DynamicResource IconSearchWhite}" Width="15" Height="15"/>
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpaceIcon}" VerticalAlignment="Center">
+                            <Image Source="{DynamicResource IconSearchWhite}" Width="15" Height="15" VerticalAlignment="Center"/>
                             <TextBlock Text="{loc:Localize Dashboard_BtnSearch}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource OnColorPrimaryBrush}"/>
+                                       Foreground="{DynamicResource OnColorPrimaryBrush}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
@@ -615,7 +615,7 @@
                                 </DataGridTemplateColumn>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColType}" Binding="{Binding Type, Mode=OneWay}" Width="80" SortMemberPath="Type"/>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColDate}"
-                                    Binding="{Binding CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="100" SortMemberPath="CreatedAt"/>
+                                    Binding="{Binding CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="110" SortMemberPath="CreatedAt"/>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColSize}"
                                     Binding="{Binding FileSize, Mode=OneWay, StringFormat=\{0:F2\}}" Width="80" SortMemberPath="FileSize"/>
                                 <DataGridTemplateColumn Width="40">
@@ -644,7 +644,7 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColDeadline}" Width="100" SortMemberPath="Deadline">
+                                <DataGridTemplateColumn Header="{loc:Localize Dashboard_ColDeadline}" Width="110" SortMemberPath="Deadline">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type core:StudyDocument}">
                                             <Border Background="{Binding Deadline, Converter={x:Static conv:DeadlineBrushConverter.Instance}}"
