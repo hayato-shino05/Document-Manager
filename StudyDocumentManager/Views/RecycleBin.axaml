@@ -31,7 +31,7 @@
                     <Button Classes="secondary" AutomationProperties.AutomationId="RecycleBin_SelectAll"
                             AutomationProperties.Name="{loc:Localize Bulk_BtnSelectAll}"
                             Command="{Binding SelectAllCommand}" IsEnabled="{Binding HasDeletedDocuments}"
-                            Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
+                            MinHeight="{DynamicResource HeightControl}" Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <Image Source="{DynamicResource IconCheck}" Width="14" Height="14"/>
                             <TextBlock Text="{loc:Localize Bulk_BtnSelectAll}" FontSize="{DynamicResource FontSizeSm}"/>
@@ -40,7 +40,7 @@
                     <Button Classes="secondary" AutomationProperties.AutomationId="RecycleBin_DeselectAll"
                             AutomationProperties.Name="{loc:Localize Bulk_BtnDeselectAll}"
                             Command="{Binding DeselectAllCommand}" IsEnabled="{Binding HasCheckedItems}"
-                            Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
+                            MinHeight="{DynamicResource HeightControl}" Padding="{DynamicResource PaddingBtnMd}" Margin="0,0,8,0">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <Image Source="{DynamicResource IconClose}" Width="14" Height="14"/>
                             <TextBlock Text="{loc:Localize Bulk_BtnDeselectAll}" FontSize="{DynamicResource FontSizeSm}"/>
@@ -104,7 +104,7 @@
                             </DataGridTemplateColumn>
                             <DataGridTextColumn Header="{loc:Localize RecycleBin_ColSubject}" Binding="{Binding Document.Subject, Mode=OneWay}" Width="110" MinWidth="90" SortMemberPath="Document.Subject"/>
                             <DataGridTextColumn Header="{loc:Localize RecycleBin_ColType}" Binding="{Binding Document.Type, Mode=OneWay}" Width="80" MinWidth="70" SortMemberPath="Document.Type"/>
-                            <DataGridTextColumn Header="{loc:Localize RecycleBin_ColDate}" Binding="{Binding Document.CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="115" MinWidth="105"/>
+                            <DataGridTextColumn Header="{loc:Localize RecycleBin_ColDate}" Binding="{Binding Document.CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="130" MinWidth="120"/>
                         </DataGrid.Columns>
                     </DataGrid>
 
