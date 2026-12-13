@@ -99,6 +99,7 @@
                     Classes="primary"
                     IsDefault="True"
                     IsEnabled="False"
+                    MinHeight="{DynamicResource HeightControl}"
                     MinWidth="100"
                     HorizontalContentAlignment="Center"/>
             <Button x:Name="CancelButton"
@@ -107,6 +108,7 @@
                     Content="{loc:Localize Action_Cancel}"
                     Classes="secondary"
                     IsCancel="True"
+                    MinHeight="{DynamicResource HeightControl}"
                     MinWidth="80"
                     HorizontalContentAlignment="Center"/>
         </StackPanel>

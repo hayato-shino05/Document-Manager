@@ -66,6 +66,7 @@
                         Content="{loc:Localize BE_Cancel}"
                         Classes="secondary"
                         IsCancel="True"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         MinWidth="90"
                         HorizontalContentAlignment="Center"/>
@@ -74,6 +75,7 @@
                         AutomationProperties.Name="{loc:Localize Action_Delete}"
                         AutomationProperties.HelpText="{loc:Localize BE_ConfirmApply}"
                         Classes="danger"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         MinWidth="110"
                         HorizontalContentAlignment="Center"/>

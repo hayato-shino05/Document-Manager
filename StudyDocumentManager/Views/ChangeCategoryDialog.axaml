@@ -68,7 +68,7 @@
                              Watermark="{loc:Localize ChangeCategory_Placeholder}"
                              MinimumPrefixLength="0"
                              FilterMode="Contains"
-                             Height="36"/>
+                             MinHeight="{DynamicResource HeightControl}"/>
         </StackPanel>
 
 
