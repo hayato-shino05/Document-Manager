@@ -38,7 +38,7 @@
                          AutomationProperties.AutomationId="AddToCollection_Search"
                          AutomationProperties.Name="{loc:Localize AddToCollection_SearchPlaceholder}"
                          Watermark="{loc:Localize AddToCollection_SearchPlaceholder}"
-                         Height="30" VerticalContentAlignment="Center"
+                         MinHeight="{DynamicResource HeightControl}" VerticalContentAlignment="Center"
                          Padding="12,4,10,4"
                          FontSize="{DynamicResource FontSizeMd}">
                     <TextBox.InnerLeftContent>
@@ -58,6 +58,7 @@
                         AutomationProperties.AutomationId="AddToCollection_SelectAll"
                         AutomationProperties.Name="{loc:Localize Bulk_BtnSelectAll}"
                         Content="{loc:Localize Bulk_BtnSelectAll}" FontSize="{DynamicResource FontSizeSm}"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{StaticResource PaddingChip}" VerticalAlignment="Center"
                         Classes="secondary" Margin="4,0,0,0"/>
             </Grid>

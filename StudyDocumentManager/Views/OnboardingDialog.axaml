@@ -57,7 +57,7 @@
                     <ComboBox ItemsSource="{Binding AvailableLanguages}"
                               SelectedItem="{Binding SelectedLanguage}"
                               MinWidth="120"
-                              Height="32"
+                              MinHeight="{DynamicResource HeightControl}"
                               VerticalAlignment="Center">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
@@ -582,6 +582,7 @@
                     AutomationProperties.HelpText="{loc:Localize Onboarding_Skip}"
                     Classes="secondary"
                     IsCancel="True"
+                    MinHeight="{DynamicResource HeightControl}"
                     Padding="{DynamicResource PaddingBtnMd}"
                     Command="{Binding SkipCommand}" />
 
@@ -593,6 +594,7 @@
                         AutomationProperties.Name="{loc:Localize Onboarding_Prev}"
                         AutomationProperties.HelpText="{loc:Localize Onboarding_Prev}"
                         Classes="secondary"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         IsVisible="{Binding CanGoPrevious}"
                         Command="{Binding PreviousStepCommand}" />
@@ -602,6 +604,7 @@
                         AutomationProperties.Name="{loc:Localize Onboarding_Next}"
                         AutomationProperties.HelpText="{loc:Localize Onboarding_Next}"
                         Classes="primary"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         IsVisible="{Binding CanGoNext}"
                         Command="{Binding NextStepCommand}" />
@@ -611,6 +614,7 @@
                         AutomationProperties.Name="{loc:Localize Onboarding_Start}"
                         AutomationProperties.HelpText="{loc:Localize Onboarding_Start}"
                         Classes="primary"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         IsDefault="True"
                         IsVisible="{Binding IsLastStep}"

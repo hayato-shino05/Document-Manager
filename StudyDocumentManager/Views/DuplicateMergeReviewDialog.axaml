@@ -112,13 +112,13 @@
                 <Button x:Name="MergeButton"
                         AutomationProperties.AutomationId="DuplicateReview_ConfirmMerge"
                         Classes="primary"
-                        MinWidth="120"
+                        MinWidth="120" MinHeight="{DynamicResource HeightControl}"
                         HorizontalContentAlignment="Center"/>
                 <Button x:Name="CancelButton"
                         AutomationProperties.AutomationId="DuplicateReview_Cancel"
                         Classes="secondary"
                         IsCancel="True"
-                        MinWidth="80"
+                        MinWidth="80" MinHeight="{DynamicResource HeightControl}"
                         HorizontalContentAlignment="Center"/>
             </StackPanel>
         </StackPanel>
