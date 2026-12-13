@@ -99,13 +99,13 @@ public class I18nRuntimeRefreshTests
 
         Assert.Contains("all-jp", model.CategoryTreeItems.Select(item => item.Name));
         Assert.Contains("category-jp", model.CategoryTreeItems.Select(item => item.Name));
-        Assert.Equal("summary-jp:1/1/0", model.StatusText);
+        Assert.Equal("summary-jp:1/1/0.0", model.StatusText);
 
         localization.SetLanguage(SupportedLanguage.English);
 
         Assert.Contains("all-en", model.CategoryTreeItems.Select(item => item.Name));
         Assert.Contains("category-en", model.CategoryTreeItems.Select(item => item.Name));
-        Assert.Equal("summary-en:1/1/0", model.StatusText);
+        Assert.Equal("summary-en:1/1/0.0", model.StatusText);
         Assert.Equal(1, repository.GetAllCalls);
     }
 
@@ -126,11 +126,11 @@ public class I18nRuntimeRefreshTests
         model.SearchKeyword = "Notes";
         model.SearchCommand.Execute(null);
 
-        Assert.Equal("summary-jp:1/1/0", model.StatusText);
+        Assert.Equal("summary-jp:1/1/0.0", model.StatusText);
 
         localization.SetLanguage(SupportedLanguage.English);
 
-        Assert.Equal("summary-en:1/1/0", model.StatusText);
+        Assert.Equal("summary-en:1/1/0.0", model.StatusText);
     }
 
     [Fact]
@@ -214,7 +214,7 @@ public class I18nRuntimeRefreshTests
             (SupportedLanguage.Japanese, "FileType_Video") => "video-jp",
             (SupportedLanguage.English, "FileType_Video") => "video-en",
             (SupportedLanguage.Vietnamese, "FileType_Video") => "Video",
-            (SupportedLanguage.Japanese, "Status_TotalSummary") => "summary-jp:{0}/{1}/{2}",
+            (SupportedLanguage.Japanese, "Status_ShownSummary") => "summary-jp:{0}/{1}/{2:F1}",
             (SupportedLanguage.Japanese, "Status_TotalDocs") => "total-jp:{0}",
             (SupportedLanguage.English, "RelatedDocs_RelationType_related") => "related-en",
             (SupportedLanguage.English, "RelatedDocs_RelationType_reference") => "reference-en",
@@ -226,7 +226,7 @@ public class I18nRuntimeRefreshTests
             (SupportedLanguage.English, "CategoryTree_FileType") => "type-en",
             (SupportedLanguage.English, "CategoryTree_Important") => "important-en",
             (SupportedLanguage.English, "CategoryTree_Collection") => "collection-en",
-            (SupportedLanguage.English, "Status_TotalSummary") => "summary-en:{0}/{1}/{2}",
+            (SupportedLanguage.English, "Status_ShownSummary") => "summary-en:{0}/{1}/{2:F1}",
             (SupportedLanguage.English, "Status_TotalDocs") => "total-en:{0}",
             _ => key
         };

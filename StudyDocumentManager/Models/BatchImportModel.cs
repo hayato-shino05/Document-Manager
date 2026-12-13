@@ -48,11 +48,16 @@ public partial class BatchImportModel : ModelBase, IDisposable
     public bool CanImport => !IsImporting && Files.Any(file => file.IsSelected);
     public string CancelButtonText => IsImporting ? _loc["Action_Cancel"] : _loc["Action_Close"];
     public bool HasFailedItems => Files.Any(file => file.IsFailed);
+    public string ProgressSummary => string.Format(_loc["BatchImport_ProgressSummary"], ProcessedCount, TotalCount, FailedCount);
     partial void OnIsImportingChanged(bool value)
     {
         OnPropertyChanged(nameof(CanImport));
         OnPropertyChanged(nameof(CancelButtonText));
     }
+
+    partial void OnProcessedCountChanged(int value) => OnPropertyChanged(nameof(ProgressSummary));
+    partial void OnTotalCountChanged(int value) => OnPropertyChanged(nameof(ProgressSummary));
+    partial void OnFailedCountChanged(int value) => OnPropertyChanged(nameof(ProgressSummary));
 
     private FileImportItem TrackItem(FileImportItem item)
     {
@@ -250,6 +255,8 @@ public partial class BatchImportModel : ModelBase, IDisposable
             foreach (var item in selected)
             {
                 item.IsFailed = false;
+                item.IsSucceeded = false;
+                item.IsSkipped = false;
                 item.FailureCode = BatchImportFailureCode.None;
                 item.FailureReason = string.Empty;
             }
@@ -366,6 +373,8 @@ public partial class BatchImportModel : ModelBase, IDisposable
                         }
                         item.IsSelected = false;
                         item.IsFailed = false;
+                        item.IsSucceeded = true;
+                        item.IsSkipped = false;
                         item.FailureCode = BatchImportFailureCode.None;
                         item.FailureReason = string.Empty;
                         _operationProgress.RecordSuccess(item.FilePath);
@@ -377,6 +386,8 @@ public partial class BatchImportModel : ModelBase, IDisposable
                         UpdateInboxOutcome(inboxIds, item, null, ImportInboxState.Held, duplicateCandidate);
                         item.IsSelected = false;
                         item.IsFailed = false;
+                        item.IsSucceeded = false;
+                        item.IsSkipped = true;
                         item.FailureCode = BatchImportFailureCode.None;
                         item.FailureReason = string.Empty;
                         _operationProgress.RecordSkipped(item.FilePath);
@@ -526,6 +537,8 @@ public partial class FileImportItem : ObservableObject
     [ObservableProperty] private double _fileSizeMB;
     [ObservableProperty] private bool _isSelected = true;
     [ObservableProperty] private bool _isFailed;
+    [ObservableProperty] private bool _isSucceeded;
+    [ObservableProperty] private bool _isSkipped;
     [ObservableProperty] private BatchImportFailureCode _failureCode;
     [ObservableProperty] private string _failureReason = string.Empty;
 }

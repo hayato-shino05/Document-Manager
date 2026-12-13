@@ -119,8 +119,10 @@
 
   <!-- ステータス -->
   <data name="Status_Ready" xml:space="preserve"><value>準備完了</value></data>
+  <data name="Status_ShownSummary" xml:space="preserve"><value>表示 {0}/{1}件 | 合計 {2:F1} MB</value></data>
   <data name="Status_Loading" xml:space="preserve"><value>読み込み中...</value></data>
-  <data name="Status_TotalSummary" xml:space="preserve"><value>合計: {0}件 | 重要: {1}件 | 期限切れ: {2}件</value></data>
+  <data name="Status_TotalSummary" xml:space="preserve"><value>重要: {1}件 | 期限切れ: {2}件</value></data>
+  <data name="Status_ImportantOverdue" xml:space="preserve"><value>準備完了。左のツリーから絞り込めます</value></data>
   <data name="Status_Showing" xml:space="preserve"><value>{0}件表示中</value></data>
   <data name="Status_CategorySummary" xml:space="preserve"><value>合計: {0}件 | カテゴリ: {1} | 種類: {2}</value></data>
   <data name="Status_CheckingUpdate" xml:space="preserve"><value>アップデート確認中...</value></data>
@@ -257,13 +259,13 @@
   <data name="Dashboard_AddedToCollection" xml:space="preserve"><value>'{0}' をコレクション '{1}' に追加しました</value></data>
   <data name="Dashboard_AlreadyInCollection" xml:space="preserve"><value>この文書は既にコレクション '{0}' に含まれています</value></data>
   <data name="Dashboard_FileMissingMessage" xml:space="preserve"><value>ファイルが見つかりません。ファイル整合性を開いてパスを再リンクまたはクリアしますか？</value></data>
-  <data name="Dashboard_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/study-document-manager</value></data>
+  <data name="Dashboard_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/document-manager</value></data>
 
   <!-- メインウィンドウ -->
   <data name="Main_UpdateTitle" xml:space="preserve"><value>アップデート</value></data>
   <data name="Main_CannotConnect" xml:space="preserve"><value>サーバーに接続できません。&#xA;ネットワーク接続を確認してください。</value></data>
   <data name="Main_AlreadyLatest" xml:space="preserve"><value>最新バージョン (v{0}) をご利用中です。</value></data>
-  <data name="Main_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/study-document-manager</value></data>
+  <data name="Main_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/document-manager</value></data>
 
   <!-- コレクション選択ダイアログ -->
   <data name="SelectCollection_None" xml:space="preserve"><value>コレクションが未選択です</value></data>
@@ -538,6 +540,7 @@
   <data name="Dashboard_LoadError" xml:space="preserve"><value>文書を読み込めません。再試行してください</value></data>
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>再試行</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>最近開いたファイルはありません</value></data>
+  <data name="RecentFiles_EmptyStateHint" xml:space="preserve"><value>文書を開くと、ここに最近の履歴が表示されます</value></data>
 
   <!-- ゴミ箱ビュー（追加） -->
   <data name="RecycleBin_EmptyState" xml:space="preserve"><value>ゴミ箱は空です</value></data>
@@ -678,14 +681,14 @@
   <data name="TreeMap_Title" xml:space="preserve"><value>文書構成マップ</value></data>
 
   <!-- 文書追加・編集ビュー -->
-  <data name="AddEdit_LblName" xml:space="preserve"><value>文書名:</value></data>
-  <data name="AddEdit_LblSubject" xml:space="preserve"><value>科目:</value></data>
-  <data name="AddEdit_LblType" xml:space="preserve"><value>種類:</value></data>
-  <data name="AddEdit_LblAuthor" xml:space="preserve"><value>著者:</value></data>
-  <data name="AddEdit_LblFilePath" xml:space="preserve"><value>ファイルパス:</value></data>
-  <data name="AddEdit_LblNotes" xml:space="preserve"><value>メモ:</value></data>
-  <data name="AddEdit_LblTags" xml:space="preserve"><value>タグ:</value></data>
-  <data name="AddEdit_LblDeadline" xml:space="preserve"><value>期限:</value></data>
+  <data name="AddEdit_LblName" xml:space="preserve"><value>文書名</value></data>
+  <data name="AddEdit_LblSubject" xml:space="preserve"><value>科目</value></data>
+  <data name="AddEdit_LblType" xml:space="preserve"><value>種類</value></data>
+  <data name="AddEdit_LblAuthor" xml:space="preserve"><value>著者</value></data>
+  <data name="AddEdit_LblFilePath" xml:space="preserve"><value>ファイルパス</value></data>
+  <data name="AddEdit_LblNotes" xml:space="preserve"><value>メモ</value></data>
+  <data name="AddEdit_LblTags" xml:space="preserve"><value>タグ</value></data>
+  <data name="AddEdit_LblDeadline" xml:space="preserve"><value>期限</value></data>
   <data name="AddEdit_DateYearFormat" xml:space="preserve"><value>yyyy年</value></data>
   <data name="AddEdit_DateMonthFormat" xml:space="preserve"><value>M月</value></data>
   <data name="AddEdit_DateDayFormat" xml:space="preserve"><value>d日</value></data>
@@ -804,6 +807,8 @@
   <data name="BatchImport_ColPath" xml:space="preserve"><value>パス</value></data>
   <data name="BatchImport_ColSize" xml:space="preserve"><value>サイズ</value></data>
   <data name="BatchImport_ColFailure" xml:space="preserve"><value>失敗理由</value></data>
+  <data name="BatchImport_ColStatus" xml:space="preserve"><value>状態</value></data>
+  <data name="BatchImport_ColType" xml:space="preserve"><value>種類</value></data>
   <data name="BatchImport_ItemFailed" xml:space="preserve"><value>インポートに失敗しました</value></data>
   <data name="BatchImport_FileError" xml:space="preserve"><value>ファイルの読み込みに失敗しました</value></data>
   <data name="BatchImport_PermissionError" xml:space="preserve"><value>アクセス権限がありません</value></data>
@@ -812,6 +817,8 @@
   <data name="BatchImport_LblFolder" xml:space="preserve"><value>フォルダ</value></data>
   <data name="BatchImport_BtnRetryFailed" xml:space="preserve"><value>失敗を再試行</value></data>
   <data name="BatchImport_ProgressLabel" xml:space="preserve"><value>進捗:</value></data>
+  <data name="BatchImport_ProgressSummary" xml:space="preserve"><value>{0} / {1} 件 完了・失敗 {2} 件</value></data>
+  <data name="BatchImport_EmptyStateCta" xml:space="preserve"><value>フォルダを選択してファイルを読み込む</value></data>
   <data name="BatchImport_Cancelled" xml:space="preserve"><value>{1}件中{0}件を処理した時点でインポートをキャンセルしました。</value></data>
   <data name="Bulk_BtnDeselectAll" xml:space="preserve"><value>すべて解除</value></data>
   <data name="BulkDelete_ColDateAdded" xml:space="preserve"><value>追加日</value></data>
@@ -1159,6 +1166,9 @@
   <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>同じファイルパスの文書がごみ箱にあります。</value></data>
   <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>※ マージした文書はゴミ箱から復元できます。コレクション・メモ・関連文書の引き継ぎは「元に戻す」でのみ復元されます。</value></data>
   <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>文書名を編集（Enter で確定、Esc でキャンセル）</value></data>
+  <data name="AddEdit_DatePickerYearPlaceholder" xml:space="preserve"><value>年</value></data>
+  <data name="AddEdit_DatePickerMonthPlaceholder" xml:space="preserve"><value>月</value></data>
+  <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>日</value></data>
 </root>
 
 

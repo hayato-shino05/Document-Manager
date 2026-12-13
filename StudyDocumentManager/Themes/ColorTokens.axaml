@@ -78,6 +78,8 @@
         <SolidColorBrush x:Key="AccentBrush"         Color="{StaticResource AccentBlue}"/>
         <SolidColorBrush x:Key="AccentColor"         Color="{StaticResource AccentBlue}"/>
         <SolidColorBrush x:Key="AccentBrushHover"    Color="{StaticResource AccentBlueDark}"/>
+        <!-- キーボード操作時のフォーカス枠。塗りは持たず輪郭だけで示す。 -->
+        <SolidColorBrush x:Key="FocusRingBrush"      Color="{StaticResource AccentBlue}"/>
         <SolidColorBrush x:Key="SuccessBrush"        Color="{StaticResource StatusGreen}"/>
         <SolidColorBrush x:Key="WarningBrush"        Color="{StaticResource StatusAmber}"/>
         <SolidColorBrush x:Key="DangerBrush"         Color="{StaticResource StatusRed}"/>
@@ -251,6 +253,9 @@
 
 
 
+        <Thickness x:Key="PaddingMenuBar">2,0</Thickness>
+        <Thickness x:Key="PaddingToolbar">8,4</Thickness>
+        <Thickness x:Key="PaddingStatusBar">12,4</Thickness>
         <Thickness x:Key="PaddingXs">4,2</Thickness>
         <Thickness x:Key="PaddingSm">8,4</Thickness>
         <Thickness x:Key="PaddingMd">12,6</Thickness>
@@ -278,11 +283,17 @@
         <Thickness x:Key="PaddingSection">16</Thickness>
 
 
+        <!-- シェル クローム: メニューバー / コマンドバー / ステータスバーの寸法 -->
+        <x:Double x:Key="HeightMenuBar">32</x:Double>
         <x:Double x:Key="HeightControl">28</x:Double>
         <x:Double x:Key="HeightButton">30</x:Double>
         <x:Double x:Key="HeightButtonLg">34</x:Double>
+        <x:Double x:Key="HeightField">32</x:Double>
         <x:Double x:Key="HeightControlXl">44</x:Double>
         <x:Double x:Key="TouchTargetMinHeight">44</x:Double>
+        <!-- Add/Edit のメモ欄: 画面は 7 行相当、ダイアログは 3 行相当で固定する -->
+        <x:Double x:Key="MinHeightNotes">112</x:Double>
+        <x:Double x:Key="HeightNotesSm">60</x:Double>
 
 
         <x:Double x:Key="FontSizeXs">12</x:Double>
@@ -325,11 +336,20 @@
         <Thickness x:Key="MarginRightSm">0,0,6,0</Thickness>
         <Thickness x:Key="MarginToLabel">10,0,6,0</Thickness>
         <Thickness x:Key="MarginH4">4,0</Thickness>
+        <Thickness x:Key="MarginLanguageButton">4,0,8,0</Thickness>
+        <Thickness x:Key="MarginVersionLabel">0,0,4,0</Thickness>
+        <Thickness x:Key="MarginToastHost">0,48,16,0</Thickness>
         <Thickness x:Key="MarginIconXs">2,0</Thickness>
         <Thickness x:Key="MarginTopSm">0,8,0,0</Thickness>
+        <Thickness x:Key="MarginTopMd">0,12,0,0</Thickness>
+        <Thickness x:Key="MarginBottomMd">0,0,0,12</Thickness>
+        <Thickness x:Key="MarginFormRow">0,0,0,8</Thickness>
+        <Thickness x:Key="MarginFormRowTop">0,4,0,0</Thickness>
+        <Thickness x:Key="MarginFormRightRow">16,0,0,8</Thickness>
+        <Thickness x:Key="MarginFormRight">16,0,0,0</Thickness>
         <Thickness x:Key="MarginPreviewThumb">0,0,16,0</Thickness>
         <Thickness x:Key="MarginChip">1</Thickness>
-        <Thickness x:Key="MarginSectionHeader">0,6,0,0</Thickness>
+        <Thickness x:Key="MarginSectionHeader">0,8,0,0</Thickness>
         <Thickness x:Key="MarginTreeItems">4,4</Thickness>
         <Thickness x:Key="MarginCellH">8,0</Thickness>
         <Thickness x:Key="PaddingHit">4</Thickness>

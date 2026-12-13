@@ -123,8 +123,10 @@
   <data name="Btn_OverwriteRestore" xml:space="preserve"><value>Overwrite Restore</value></data>
   <data name="Filter_AllItems" xml:space="preserve"><value>All</value></data>
   <data name="Status_Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Status_ShownSummary" xml:space="preserve"><value>Showing {0}/{1} | Total {2:F1} MB</value></data>
   <data name="Status_Loading" xml:space="preserve"><value>Loading...</value></data>
-  <data name="Status_TotalSummary" xml:space="preserve"><value>Total: {0} | Important: {1} | Overdue: {2}</value></data>
+  <data name="Status_TotalSummary" xml:space="preserve"><value>Important: {1} | Overdue: {2}</value></data>
+  <data name="Status_ImportantOverdue" xml:space="preserve"><value>Ready. Narrow results from the left tree</value></data>
   <data name="Status_Showing" xml:space="preserve"><value>Showing {0} items</value></data>
   <data name="Status_CategorySummary" xml:space="preserve"><value>Total: {0} | Categories: {1} | Types: {2}</value></data>
   <data name="Status_CheckingUpdate" xml:space="preserve"><value>Checking for updates...</value></data>
@@ -250,12 +252,12 @@ Framework: Avalonia UI (.NET 9)
 Database: SQLite (local)
 
 © 2025 hayato-shino05
-GitHub: github.com/hayato-shino05/study-document-manager</value></data>
+GitHub: github.com/hayato-shino05/document-manager</value></data>
   <data name="Main_UpdateTitle" xml:space="preserve"><value>Update</value></data>
   <data name="Main_CannotConnect" xml:space="preserve"><value>Cannot connect to the server.
 Please check your network connection.</value></data>
   <data name="Main_AlreadyLatest" xml:space="preserve"><value>You are using the latest version (v{0}).</value></data>
-  <data name="Main_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;A personal document management application&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/study-document-manager</value></data>
+  <data name="Main_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;A personal document management application&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/document-manager</value></data>
   <data name="SelectCollection_None" xml:space="preserve"><value>No collection selected</value></data>
   <data name="SelectCollection_Selected" xml:space="preserve"><value>Selected: {0}</value></data>
   <data name="AddEdit_PageTitleAdd" xml:space="preserve"><value>Add Document</value></data>
@@ -475,6 +477,7 @@ Please check your network connection.</value></data>
   <data name="Dashboard_LoadError" xml:space="preserve"><value>Could not load documents. Please retry.</value></data>
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>Retry</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>No recently opened files</value></data>
+  <data name="RecentFiles_EmptyStateHint" xml:space="preserve"><value>Open a document and it will appear in this history</value></data>
   <data name="RecycleBin_EmptyState" xml:space="preserve"><value>Recycle bin is empty</value></data>
   <data name="RecycleBin_ColSubject" xml:space="preserve"><value>Category</value></data>
   <data name="RecycleBin_ColType" xml:space="preserve"><value>Type</value></data>
@@ -587,14 +590,14 @@ Please check your network connection.</value></data>
   <data name="RelatedDocs_ColRelationType" xml:space="preserve"><value>Relation</value></data>
   <data name="RelatedDocs_EmptyState" xml:space="preserve"><value>No related documents</value></data>
   <data name="TreeMap_Title" xml:space="preserve"><value>Document Composition Map</value></data>
-  <data name="AddEdit_LblName" xml:space="preserve"><value>Document Name:</value></data>
-  <data name="AddEdit_LblSubject" xml:space="preserve"><value>Subject:</value></data>
-  <data name="AddEdit_LblType" xml:space="preserve"><value>Type:</value></data>
-  <data name="AddEdit_LblAuthor" xml:space="preserve"><value>Author:</value></data>
-  <data name="AddEdit_LblFilePath" xml:space="preserve"><value>File Path:</value></data>
-  <data name="AddEdit_LblNotes" xml:space="preserve"><value>Notes:</value></data>
-  <data name="AddEdit_LblTags" xml:space="preserve"><value>Tags:</value></data>
-  <data name="AddEdit_LblDeadline" xml:space="preserve"><value>Deadline:</value></data>
+  <data name="AddEdit_LblName" xml:space="preserve"><value>Document Name</value></data>
+  <data name="AddEdit_LblSubject" xml:space="preserve"><value>Subject</value></data>
+  <data name="AddEdit_LblType" xml:space="preserve"><value>Type</value></data>
+  <data name="AddEdit_LblAuthor" xml:space="preserve"><value>Author</value></data>
+  <data name="AddEdit_LblFilePath" xml:space="preserve"><value>File Path</value></data>
+  <data name="AddEdit_LblNotes" xml:space="preserve"><value>Notes</value></data>
+  <data name="AddEdit_LblTags" xml:space="preserve"><value>Tags</value></data>
+  <data name="AddEdit_LblDeadline" xml:space="preserve"><value>Deadline</value></data>
   <data name="AddEdit_DateYearFormat" xml:space="preserve"><value>yyyy</value></data>
   <data name="AddEdit_DateMonthFormat" xml:space="preserve"><value>M</value></data>
   <data name="AddEdit_DateDayFormat" xml:space="preserve"><value>d</value></data>
@@ -696,6 +699,8 @@ Please check your network connection.</value></data>
   <data name="BatchImport_ColPath" xml:space="preserve"><value>Path</value></data>
   <data name="BatchImport_ColSize" xml:space="preserve"><value>Size</value></data>
   <data name="BatchImport_ColFailure" xml:space="preserve"><value>Failure reason</value></data>
+  <data name="BatchImport_ColStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="BatchImport_ColType" xml:space="preserve"><value>Type</value></data>
   <data name="BatchImport_ItemFailed" xml:space="preserve"><value>Import failed</value></data>
   <data name="BatchImport_FileError" xml:space="preserve"><value>Could not read the file</value></data>
   <data name="BatchImport_PermissionError" xml:space="preserve"><value>Access denied</value></data>
@@ -704,6 +709,8 @@ Please check your network connection.</value></data>
   <data name="BatchImport_LblFolder" xml:space="preserve"><value>Folder</value></data>
   <data name="BatchImport_BtnRetryFailed" xml:space="preserve"><value>Retry failed</value></data>
   <data name="BatchImport_ProgressLabel" xml:space="preserve"><value>Progress:</value></data>
+  <data name="BatchImport_ProgressSummary" xml:space="preserve"><value>{0} / {1} done, {2} failed</value></data>
+  <data name="BatchImport_EmptyStateCta" xml:space="preserve"><value>Browse for a folder</value></data>
   <data name="BatchImport_Cancelled" xml:space="preserve"><value>Import cancelled: {1} files total, {0} processed.</value></data>
   <data name="Bulk_BtnDeselectAll" xml:space="preserve"><value>Deselect All</value></data>
   <data name="BulkDelete_ColDateAdded" xml:space="preserve"><value>Date Added</value></data>
@@ -1051,4 +1058,7 @@ Please check your network connection.</value></data>
   <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>A document with the same file path is in the recycle bin.</value></data>
   <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>Note: merged documents can be restored from the Recycle Bin. Their collections, notes, and relations are restored only via Undo.</value></data>
   <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>Edit document name (Enter to confirm, Esc to cancel)</value></data>
+  <data name="AddEdit_DatePickerYearPlaceholder" xml:space="preserve"><value>Year</value></data>
+  <data name="AddEdit_DatePickerMonthPlaceholder" xml:space="preserve"><value>Month</value></data>
+  <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>Day</value></data>
 </root>

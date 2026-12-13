@@ -125,7 +125,7 @@ public partial class DashboardModel
 
             HasLoadError = false;
             UpdateGreeting();
-            SetLocalizedStatus("Status_TotalSummary", TotalDocuments, ImportantDocuments, OverdueDocuments);
+            SetLocalizedStatus("Status_ShownSummary", Documents.Count, TotalDocuments, Documents.Sum(d => d.FileSize ?? 0));
             NotifyStatPropertiesChanged();
             IsEmptyState = docs.Count == 0;
         }

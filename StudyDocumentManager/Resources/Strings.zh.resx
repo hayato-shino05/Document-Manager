@@ -447,8 +447,10 @@
   <data name="Btn_OverwriteRestore" xml:space="preserve"><value>覆盖并恢复</value></data>
   <data name="Filter_AllItems" xml:space="preserve"><value>全部</value></data>
   <data name="Status_Ready" xml:space="preserve"><value>就绪</value></data>
+  <data name="Status_ShownSummary" xml:space="preserve"><value>显示 {0}/{1} 个 | 总计 {2:F1} MB</value></data>
   <data name="Status_Loading" xml:space="preserve"><value>正在加载...</value></data>
-  <data name="Status_TotalSummary" xml:space="preserve"><value>总计：{0} 个 | 重要：{1} 个 | 已过期：{2} 个</value></data>
+  <data name="Status_TotalSummary" xml:space="preserve"><value>重要：{1} 个 | 已过期：{2} 个</value></data>
+  <data name="Status_ImportantOverdue" xml:space="preserve"><value>就绪。可从左侧目录筛选</value></data>
   <data name="Status_Showing" xml:space="preserve"><value>正在显示 {0} 个</value></data>
   <data name="Status_CategorySummary" xml:space="preserve"><value>总计：{0} 个 | 分类：{1} | 类型：{2}</value></data>
   <data name="Status_CheckingUpdate" xml:space="preserve"><value>正在检查更新...</value></data>
@@ -540,11 +542,11 @@
   <data name="Dashboard_RestoreError" xml:space="preserve"><value>无法恢复：{0}</value></data>
   <data name="Dashboard_NoCollections" xml:space="preserve"><value>暂无收藏集。请先从“收藏集”菜单创建收藏集。</value></data>
   <data name="Dashboard_AlreadyInCollection" xml:space="preserve"><value>此文档已在收藏集“{0}”中</value></data>
-  <data name="Dashboard_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;个人文档管理应用程序&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/study-document-manager</value></data>
+  <data name="Dashboard_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;个人文档管理应用程序&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/document-manager</value></data>
   <data name="Main_UpdateTitle" xml:space="preserve"><value>更新</value></data>
   <data name="Main_CannotConnect" xml:space="preserve"><value>无法连接到服务器。&#xA;请检查网络连接。</value></data>
   <data name="Main_AlreadyLatest" xml:space="preserve"><value>您正在使用最新版本（v{0}）。</value></data>
-  <data name="Main_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;个人文档管理应用程序&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/study-document-manager</value></data>
+  <data name="Main_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;个人文档管理应用程序&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/document-manager</value></data>
   <data name="SelectCollection_None" xml:space="preserve"><value>未选择收藏集</value></data>
   <data name="SelectCollection_Selected" xml:space="preserve"><value>已选择：{0}</value></data>
   <data name="AddEdit_PageTitleAdd" xml:space="preserve"><value>添加文档</value></data>
@@ -753,6 +755,7 @@
   <data name="Dashboard_LoadError" xml:space="preserve"><value>无法加载文档，请重试</value></data>
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>重试</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>暂无最近打开的文件</value></data>
+  <data name="RecentFiles_EmptyStateHint" xml:space="preserve"><value>打开文档后，最近的使用记录会显示在这里</value></data>
   <data name="RecycleBin_EmptyState" xml:space="preserve"><value>回收站为空</value></data>
   <data name="RecycleBin_ColSubject" xml:space="preserve"><value>分类</value></data>
   <data name="RecycleBin_ColType" xml:space="preserve"><value>类型</value></data>
@@ -840,14 +843,14 @@
   <data name="RelatedDocs_ColRelationType" xml:space="preserve"><value>关系</value></data>
   <data name="RelatedDocs_EmptyState" xml:space="preserve"><value>暂无相关文档</value></data>
   <data name="TreeMap_Title" xml:space="preserve"><value>文档构成图</value></data>
-  <data name="AddEdit_LblName" xml:space="preserve"><value>文档名称：</value></data>
-  <data name="AddEdit_LblSubject" xml:space="preserve"><value>科目：</value></data>
-  <data name="AddEdit_LblType" xml:space="preserve"><value>类型：</value></data>
-  <data name="AddEdit_LblAuthor" xml:space="preserve"><value>作者：</value></data>
-  <data name="AddEdit_LblFilePath" xml:space="preserve"><value>文件路径：</value></data>
-  <data name="AddEdit_LblNotes" xml:space="preserve"><value>备注：</value></data>
-  <data name="AddEdit_LblTags" xml:space="preserve"><value>标签：</value></data>
-  <data name="AddEdit_LblDeadline" xml:space="preserve"><value>截止日期：</value></data>
+  <data name="AddEdit_LblName" xml:space="preserve"><value>文档名称</value></data>
+  <data name="AddEdit_LblSubject" xml:space="preserve"><value>科目</value></data>
+  <data name="AddEdit_LblType" xml:space="preserve"><value>类型</value></data>
+  <data name="AddEdit_LblAuthor" xml:space="preserve"><value>作者</value></data>
+  <data name="AddEdit_LblFilePath" xml:space="preserve"><value>文件路径</value></data>
+  <data name="AddEdit_LblNotes" xml:space="preserve"><value>备注</value></data>
+  <data name="AddEdit_LblTags" xml:space="preserve"><value>标签</value></data>
+  <data name="AddEdit_LblDeadline" xml:space="preserve"><value>截止日期</value></data>
   <data name="AddEdit_DateYearFormat" xml:space="preserve"><value>yyyy年</value></data>
   <data name="AddEdit_DateMonthFormat" xml:space="preserve"><value>M月</value></data>
   <data name="AddEdit_DateDayFormat" xml:space="preserve"><value>d日</value></data>
@@ -915,6 +918,8 @@
   <data name="BatchImport_ColPath" xml:space="preserve"><value>路径</value></data>
   <data name="BatchImport_ColSize" xml:space="preserve"><value>大小</value></data>
   <data name="BatchImport_ColFailure" xml:space="preserve"><value>失败原因</value></data>
+  <data name="BatchImport_ColStatus" xml:space="preserve"><value>状态</value></data>
+  <data name="BatchImport_ColType" xml:space="preserve"><value>类型</value></data>
   <data name="BatchImport_ItemFailed" xml:space="preserve"><value>导入失败</value></data>
   <data name="BatchImport_FileError" xml:space="preserve"><value>无法读取文件</value></data>
   <data name="BatchImport_PermissionError" xml:space="preserve"><value>访问被拒绝</value></data>
@@ -923,6 +928,8 @@
   <data name="BatchImport_LblFolder" xml:space="preserve"><value>文件夹</value></data>
   <data name="BatchImport_BtnRetryFailed" xml:space="preserve"><value>重试失败项</value></data>
   <data name="BatchImport_ProgressLabel" xml:space="preserve"><value>进度：</value></data>
+  <data name="BatchImport_ProgressSummary" xml:space="preserve"><value>{0} / {1} 已完成，失败 {2} 个</value></data>
+  <data name="BatchImport_EmptyStateCta" xml:space="preserve"><value>浏览文件夹</value></data>
   <data name="BatchImport_Cancelled" xml:space="preserve"><value>导入已取消：共 {1} 个文件，已处理 {0} 个。</value></data>
   <data name="Bulk_BtnDeselectAll" xml:space="preserve"><value>取消全选</value></data>
   <data name="BulkDelete_ColDateAdded" xml:space="preserve"><value>添加日期</value></data>
@@ -1270,4 +1277,7 @@
   <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>回收站中已存在具有相同文件路径的文档。</value></data>
   <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>注意：已合并的文档可从回收站恢复；其集合、备注和关联仅能通过“撤销”恢复。</value></data>
   <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>编辑文档名称（Enter 确认，Esc 取消）</value></data>
+  <data name="AddEdit_DatePickerYearPlaceholder" xml:space="preserve"><value>年</value></data>
+  <data name="AddEdit_DatePickerMonthPlaceholder" xml:space="preserve"><value>月</value></data>
+  <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>日</value></data>
 </root>

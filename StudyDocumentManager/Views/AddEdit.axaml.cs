@@ -9,6 +9,7 @@ public partial class AddEdit : UserControl
     private AddEditModel? _model;
     private bool _propertyChangedSubscribed;
     private bool _syncingStatus;
+    private IDisposable? _datePlaceholders;
 
     public AddEdit()
     {
@@ -80,10 +81,15 @@ public partial class AddEdit : UserControl
     {
         _model?.AttachLocalization();
         AttachPropertyChangedHandler();
+        _datePlaceholders ??= DatePickerPlaceholderResources.Attach(Resources);
     }
 
     private void OnDetachedFromVisualTree(object? sender, Avalonia.VisualTreeAttachmentEventArgs e)
-        => DetachModelHandlers();
+    {
+        _datePlaceholders?.Dispose();
+        _datePlaceholders = null;
+        DetachModelHandlers();
+    }
 
     private void AttachPropertyChangedHandler()
     {

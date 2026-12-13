@@ -155,12 +155,12 @@
                             <Grid ColumnDefinitions="Auto,*,Auto,*" IsEnabled="{Binding IsDateFilterEnabled}">
                                 <TextBlock Text="{loc:Localize Dashboard_LblFrom}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                            Foreground="{DynamicResource TextSecondary}" Margin="{DynamicResource MarginRightSm}"/>
-                                <DatePicker Grid.Column="1" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControlXl}"
+                                <DatePicker Grid.Column="1" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControl}"
                                             SelectedDate="{Binding FilterFromDate}"
                                             HorizontalAlignment="Stretch"/>
                                 <TextBlock Grid.Column="2" Text="{loc:Localize Dashboard_LblTo}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                            Foreground="{DynamicResource TextSecondary}" Margin="{DynamicResource MarginToLabel}"/>
-                                <DatePicker Grid.Column="3" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControlXl}"
+                                <DatePicker Grid.Column="3" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControl}"
                                             SelectedDate="{Binding FilterToDate}"
                                             HorizontalAlignment="Stretch"/>
                             </Grid>
@@ -186,12 +186,12 @@
                                         IsEnabled="{Binding IsSizeFilterEnabled}">
                                 <TextBlock Text="{loc:Localize Dashboard_LblSizeFrom}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                            Foreground="{DynamicResource TextSecondary}"/>
-                                <NumericUpDown Width="{DynamicResource WidthInputSm}" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControlXl}"
+                                <NumericUpDown Width="{DynamicResource WidthInputSm}" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControl}"
                                                Value="{Binding FilterMinSize}"
                                                Minimum="0" FormatString="F1"/>
                                 <Image Source="{DynamicResource IconChevronRight}" Width="10" Height="10"
                                        VerticalAlignment="Center" Margin="{DynamicResource MarginIconXs}" Opacity="{DynamicResource OpacityIconMuted}"/>
-                                <NumericUpDown Width="{DynamicResource WidthInputSm}" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControlXl}"
+                                <NumericUpDown Width="{DynamicResource WidthInputSm}" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControl}"
                                                Value="{Binding FilterMaxSize}"
                                                Minimum="0" FormatString="F1"/>
                                 <TextBlock Text="MB" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
@@ -221,11 +221,11 @@
                                 AutomationProperties.AutomationId="Dashboard_ApplyFilter"
                                 AutomationProperties.Name="{loc:Localize Dashboard_BtnApplyFilter}"
                                 AutomationProperties.HelpText="{loc:Localize Dashboard_TipApplyFilter}"
-                                Padding="{DynamicResource PaddingBtnFilter}" Height="{DynamicResource HeightControlXl}" HorizontalAlignment="Stretch"
+                                Padding="{DynamicResource PaddingBtnFilter}" Height="{DynamicResource HeightControl}" HorizontalAlignment="Stretch"
                                 ToolTip.Tip="{loc:Localize Dashboard_TipApplyFilter}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource SpaceIcon}" HorizontalAlignment="Center">
                                 <Image Source="{DynamicResource IconCheck}" Width="12" Height="12"/>
-                                <TextBlock Text="{loc:Localize Dashboard_BtnApplyFilter}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"
+                                <TextBlock Text="{loc:Localize Dashboard_BtnApplyFilter}" FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource OnColorPrimaryBrush}"/>
                             </StackPanel>
                         </Button>
@@ -233,7 +233,7 @@
                                 AutomationProperties.AutomationId="Dashboard_ClearFilter"
                                 AutomationProperties.Name="{loc:Localize Dashboard_BtnClearFilter}"
                                 AutomationProperties.HelpText="{loc:Localize Dashboard_TipClearFilter}"
-                                Padding="{DynamicResource PaddingBtnFilter}" Height="{DynamicResource HeightControlXl}" HorizontalAlignment="Stretch"
+                                Padding="{DynamicResource PaddingBtnFilter}" Height="{DynamicResource HeightControl}" HorizontalAlignment="Stretch"
                                 ToolTip.Tip="{loc:Localize Dashboard_TipClearFilter}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource SpaceIcon}" HorizontalAlignment="Center">
                                 <Image Source="{DynamicResource IconClose}" Width="10" Height="10"/>
@@ -649,7 +649,7 @@
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColDate}"
                                     Binding="{Binding CreatedAt, Mode=OneWay, StringFormat=\{0:dd/MM/yyyy\}}" Width="110" SortMemberPath="CreatedAt" IsReadOnly="True"/>
                                 <DataGridTextColumn Header="{loc:Localize Dashboard_ColSize}"
-                                    Binding="{Binding FileSize, Mode=OneWay, StringFormat=\{0:F2\} MB}" Width="80" SortMemberPath="FileSize" IsReadOnly="True"/>
+                                    Binding="{Binding FileSize, Mode=OneWay, Converter={x:Static conv:FileSizeTextConverter.Instance}}" Width="90" SortMemberPath="FileSize" IsReadOnly="True"/>
                                 <DataGridTemplateColumn Width="40" IsReadOnly="True">
                                     <DataGridTemplateColumn.Header>
                                         <Image Source="{DynamicResource IconStar}" Width="13" Height="13" HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -821,7 +821,8 @@
                         </ContentControl.ContentTemplate>
                     </ContentControl>
 
-                    <!-- ステータスバー -->
+                    <!-- 下部バー。ステータステキストはライブリージョン契約（Issue #64）のため
+                         要素だけ残して非表示にする。バージョンはシェルのステータスバーに表示。 -->
                     <Border Grid.Row="3" Background="{DynamicResource CardBackground}"
                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0"
                             Padding="{DynamicResource PaddingMd}">
@@ -829,6 +830,7 @@
                             <TextBlock Text="{Binding StatusText}" FontSize="{DynamicResource FontSizeSm}"
                                        Foreground="{DynamicResource TextSecondary}"
                                        VerticalAlignment="Center"
+                                       IsVisible="False"
                                        AutomationProperties.AutomationId="Dashboard_StatusText"
                                        AutomationProperties.LiveSetting="Polite"/>
 
@@ -838,7 +840,7 @@
                                     AutomationProperties.Name="{loc:Localize Dashboard_BtnRefresh}"
                                     AutomationProperties.HelpText="{loc:Localize Dashboard_TipRefresh}"
                                     Command="{Binding RefreshCommand}"
-                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                                     ToolTip.Tip="{loc:Localize Dashboard_TipRefresh}">
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
                                     <Image Source="{DynamicResource IconRefresh}" Width="12" Height="12" VerticalAlignment="Center"/>
@@ -850,7 +852,7 @@
                                     AutomationProperties.Name="{loc:Localize Dashboard_BtnUpcoming}"
                                     AutomationProperties.HelpText="{loc:Localize Dashboard_TipUpcoming}"
                                     Command="{Binding ShowUpcomingDeadlinesCommand}"
-                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                                     ToolTip.Tip="{loc:Localize Dashboard_TipUpcoming}">
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
                                     <Image Source="{DynamicResource IconCalendar}" Width="14" Height="14" VerticalAlignment="Center"/>
@@ -862,7 +864,7 @@
                                     AutomationProperties.Name="{loc:Localize Dashboard_BtnOverdue}"
                                     AutomationProperties.HelpText="{loc:Localize Dashboard_TipOverdue}"
                                     Command="{Binding ShowOverdueCommand}"
-                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                                     ToolTip.Tip="{loc:Localize Dashboard_TipOverdue}">
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
                                     <Image Source="{DynamicResource IconWarning}" Width="12" Height="12" VerticalAlignment="Center"/>
@@ -875,7 +877,7 @@
                                     AutomationProperties.HelpText="{loc:Localize Dashboard_TipCopyPath}"
                                     Command="{Binding CopyPathCommand}"
                                     IsEnabled="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                                     ToolTip.Tip="{loc:Localize Dashboard_TipCopyPath}">
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
                                     <Image Source="{DynamicResource IconClipboard}" Width="12" Height="12" VerticalAlignment="Center"/>
@@ -888,7 +890,7 @@
                                     AutomationProperties.HelpText="{loc:Localize Dashboard_TipOpenFolder}"
                                     Command="{Binding OpenFolderCommand}"
                                     IsEnabled="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                                     ToolTip.Tip="{loc:Localize Dashboard_TipOpenFolder}">
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
                                     <Image Source="{DynamicResource IconFolder}" Width="12" Height="12" VerticalAlignment="Center"/>
@@ -900,7 +902,7 @@
                                     AutomationProperties.Name="{loc:Localize Menu_About}"
                                     AutomationProperties.HelpText="{loc:Localize Dashboard_TipAbout}"
                                     Command="{Binding ShowAboutCommand}"
-                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControlXl}" VerticalAlignment="Center"
+                                    Margin="{DynamicResource MarginH4}" Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                                     ToolTip.Tip="{loc:Localize Menu_About}">
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
                                     <Image Source="{DynamicResource IconInfo}" Width="12" Height="12" VerticalAlignment="Center"/>

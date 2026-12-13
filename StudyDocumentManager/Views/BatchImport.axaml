@@ -69,16 +69,14 @@
                     <TextBlock Text="{loc:Localize BatchImport_ProgressLabel}"
                                FontSize="{DynamicResource FontSizeSm}"
                                Foreground="{DynamicResource TextSecondary}"/>
-                    <TextBlock Text="{Binding ProcessedCount}"
-                               FontSize="{DynamicResource FontSizeSm}"
-                               Foreground="{DynamicResource TextSecondary}"/>
-                    <TextBlock Text="/"
-                               FontSize="{DynamicResource FontSizeSm}"
-                               Foreground="{DynamicResource TextSecondary}"/>
-                    <TextBlock Text="{Binding TotalCount}"
+                    <TextBlock Text="{Binding ProgressSummary}"
                                FontSize="{DynamicResource FontSizeSm}"
                                Foreground="{DynamicResource TextSecondary}"/>
                 </StackPanel>
+                <ProgressBar Minimum="0"
+                             Maximum="{Binding TotalCount}"
+                             Value="{Binding ProcessedCount}"
+                             Height="{DynamicResource HeightProgress}"/>
                 <TextBlock AutomationProperties.AutomationId="BatchImport_Status"
                            AutomationProperties.LiveSetting="Polite"
                            Text="{Binding ImportStatusMessage}"
@@ -141,12 +139,27 @@
                 <Panel>
                     <DataGrid AutomationProperties.AutomationId="BatchImport_FileGrid"
                               AutomationProperties.Name="{loc:Localize BatchImport_ColFileName}"
+                              x:Name="FileGrid"
                               ItemsSource="{Binding Files}"
                               AutoGenerateColumns="False"
                               CanUserSortColumns="True"
                               GridLinesVisibility="Horizontal" HeadersVisibility="Column">
                         <DataGrid.Columns>
                             <DataGridCheckBoxColumn Header="" Binding="{Binding IsSelected}" Width="40"/>
+                            <DataGridTemplateColumn Header="{loc:Localize BatchImport_ColStatus}" Width="44" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="vm:FileImportItem">
+                                        <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Image Source="{DynamicResource IconCheckSuccess}" Width="14" Height="14"
+                                                   IsVisible="{Binding IsSucceeded}"/>
+                                            <Image Source="{DynamicResource IconCloseDanger}" Width="14" Height="14"
+                                                   IsVisible="{Binding IsFailed}"/>
+                                            <Image Source="{DynamicResource IconInfo}" Width="14" Height="14"
+                                                   IsVisible="{Binding IsSkipped}"/>
+                                        </Panel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTemplateColumn Header="{loc:Localize BatchImport_ColFileName}" Width="*" MinWidth="200" SortMemberPath="FileName">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate x:DataType="vm:FileImportItem">
@@ -155,8 +168,8 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="{loc:Localize AddEdit_LblType}" Binding="{Binding FileType}" Width="80" MinWidth="80"/>
-                            <DataGridTextColumn Header="{loc:Localize BatchImport_ColSize}" Binding="{Binding FileSizeMB, StringFormat=\{0:F2\}}" Width="110" MinWidth="100"/>
+                            <DataGridTextColumn Header="{loc:Localize BatchImport_ColType}" Binding="{Binding FileType}" Width="80" MinWidth="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="{loc:Localize BatchImport_ColSize}" Binding="{Binding FileSizeMB, StringFormat=\{0:F2\} MB}" Width="110" MinWidth="100" IsReadOnly="True"/>
                             <DataGridTemplateColumn Header="{loc:Localize BatchImport_ColPath}" Width="300" MinWidth="200" SortMemberPath="FilePath">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate x:DataType="vm:FileImportItem">
@@ -176,13 +189,18 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <StackPanel IsVisible="{Binding !Files.Count}"
-                                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" Margin="24">
-                        <Image Source="{DynamicResource IconCategory}" Width="44" Height="44"
-                               HorizontalAlignment="Center" Opacity="0.35"/>
-                        <TextBlock Text="{loc:Localize BatchImport_EmptyState}" FontSize="{DynamicResource FontSizeLg}"
-                                   FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Center"/>
+                    <StackPanel Classes="empty-state" IsVisible="{Binding !HasFiles}">
+                        <Image Classes="empty-state-icon" Source="{DynamicResource IconCategory}"/>
+                        <TextBlock Classes="empty-state-text" Text="{loc:Localize BatchImport_EmptyState}"/>
+                        <Button Classes="secondary"
+                                AutomationProperties.AutomationId="BatchImport_EmptyState_BrowseButton"
+                                Command="{Binding BrowseFolderCommand}"
+                                Padding="{DynamicResource PaddingBtnMd}" Margin="0,8,0,0">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <Image Source="{DynamicResource IconOpenFile}" Width="14" Height="14" VerticalAlignment="Center"/>
+                                <TextBlock Text="{loc:Localize BatchImport_EmptyStateCta}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
                 </Panel>
             </Border>

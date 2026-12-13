@@ -53,9 +53,9 @@ public sealed class CoreFlowSmokeTests
     }
 
     [Fact]
-    public void 更新ボタンを起動してもアプリケーションが利用可能なままである()
+    public void F5キーでリフレッシュしてもアプリケーションが利用可能なままである()
     {
-        _fixture.MainWindow.InvokeButton("Toolbar_Refresh");
+        FlaUI.Core.Input.Keyboard.Type(FlaUI.Core.WindowsAPI.VirtualKeyShort.F5);
 
         Assert.True(_fixture.App.HasExited is false);
         Assert.True(_fixture.Window.IsAvailable);

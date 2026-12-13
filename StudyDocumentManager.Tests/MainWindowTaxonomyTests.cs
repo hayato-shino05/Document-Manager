@@ -32,7 +32,9 @@ public sealed class MainWindowTaxonomyTests
         Assert.Contains("Command=\"{Binding NavigateCommand}\" CommandParameter=\"add\"", toolbar);
         Assert.Contains("Command=\"{Binding OpenFileCommand}\"", toolbar);
         Assert.Contains("Command=\"{Binding ExportCsvCommand}\"", toolbar);
-        Assert.Contains("Command=\"{Binding RefreshCommand}\"", toolbar);
+        // Refresh ボタンは廃止。F5 / Ctrl+R の KeyBinding と File メニューから実行する
+        Assert.DoesNotContain("AutomationProperties.AutomationId=\"Toolbar_Refresh\"", toolbar);
+        Assert.Contains("Command=\"{Binding RefreshCommand}\"", mainWindow);
         Assert.Contains("CommandParameter=\"batch-import\"", toolbar);
         Assert.Contains("CommandParameter=\"report\"", toolbar);
         Assert.Contains("CommandParameter=\"treemap\"", toolbar);
@@ -56,7 +58,6 @@ public sealed class MainWindowTaxonomyTests
             "Toolbar_Add",
             "Toolbar_Open",
             "Toolbar_Export",
-            "Toolbar_Refresh",
             "Toolbar_Import",
             "Toolbar_Report",
             "Toolbar_TreeMap",

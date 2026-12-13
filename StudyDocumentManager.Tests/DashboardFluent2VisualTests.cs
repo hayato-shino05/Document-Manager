@@ -65,8 +65,9 @@ public sealed class DashboardFluent2VisualTests : DatabaseTestBase
     [Fact]
     public void SizeColumn_FormatsWithMegabyteUnit()
     {
+        // FileSizeTextConverter が null を空文字にするため単独の "MB" が残らない
         Assert.Contains(
-            "Binding=\"{Binding FileSize, Mode=OneWay, StringFormat=\\{0:F2\\} MB}\"",
+            "Binding=\"{Binding FileSize, Mode=OneWay, Converter={x:Static conv:FileSizeTextConverter.Instance}}\"",
             ReadDashboard());
     }
 

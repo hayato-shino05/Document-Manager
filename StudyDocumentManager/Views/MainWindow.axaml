@@ -41,29 +41,28 @@
         <!-- ═══ メニューバー ═══ -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource CardBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1"
-                Padding="2,0" Height="32">
+                Padding="{DynamicResource PaddingMenuBar}" Height="{DynamicResource HeightMenuBar}">
             <DockPanel>
                 <!-- 言語セレクター（右側）: Button+Flyout -->
                 <Button DockPanel.Dock="Right"
-                        Classes="secondary"
-                        Margin="4,0,8,0"
-                        Padding="10,4"
+                        Classes="menu-btn"
+                        Margin="{DynamicResource MarginLanguageButton}"
                         VerticalAlignment="Center"
                         CornerRadius="{DynamicResource RadiusSm}"
                         AutomationProperties.AutomationId="Toolbar_Language"
                         AutomationProperties.Name="{loc:Localize Menu_ChangeLanguage}"
                         AutomationProperties.HelpText="{loc:Localize Menu_ChangeLanguage}"
                         ToolTip.Tip="{loc:Localize Menu_ChangeLanguage}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}">
                         <Image Source="{DynamicResource IconLanguage}" Width="15" Height="15" Classes="toolbar-btn-icon"/>
-                        <TextBlock Text="{Binding SelectedLanguage, Converter={StaticResource LangDisplayConverter}}" 
-                                   VerticalAlignment="Center" 
+                        <TextBlock Text="{Binding SelectedLanguage, Converter={StaticResource LangDisplayConverter}}"
+                                   VerticalAlignment="Center"
                                    FontSize="{DynamicResource FontSizeSm}"/>
-                        <Image Source="{DynamicResource IconChevronDown}" 
-                               Width="9" Height="9" 
-                               VerticalAlignment="Center" 
-                               Opacity="0.6"
-                               Margin="2,1,0,0"/>
+                        <Image Source="{DynamicResource IconChevronDown}"
+                               Width="9" Height="9"
+                               VerticalAlignment="Center"
+                               Opacity="{DynamicResource OpacityIconMuted}"
+                               Margin="{DynamicResource MarginIconXs}"/>
                     </StackPanel>
                     <Button.Flyout>
                         <MenuFlyout Placement="BottomEdgeAlignedRight">
@@ -139,17 +138,32 @@
             </DockPanel>
         </Border>
 
-        <!-- ═══ TOOLBAR: ツールバー（Fluent 2 アクションバー、アクセントカラーの塗りつぶし主ボタン） ═══ -->
+        <!-- ═══ TOOLBAR: ツールバー（Fluent 2 コマンドバー。戻るを先頭、主操作はアクセント塗り） ═══ -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource SidebarBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1"
-                Padding="8,4">
+                Padding="{DynamicResource PaddingToolbar}">
             <DockPanel>
-                <StackPanel Orientation="Horizontal" Spacing="4">
-                    <!-- 主要アクセント操作: 文書を追加 -->
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space1}">
+                    <!-- 戻る: サブ画面のみ。Fluent のコマンドバーと同じく先頭に置く -->
+                    <Button Classes="secondary toolbar-btn" Command="{Binding GoBackCommand}"
+                            AutomationProperties.AutomationId="Toolbar_Back"
+                            AutomationProperties.Name="{loc:Localize Toolbar_GoBack}"
+                            AutomationProperties.HelpText="{loc:Localize Toolbar_GoBack}"
+                            ToolTip.Tip="{loc:Localize Toolbar_GoBack}"
+                            IsVisible="{Binding CanGoBack}">
+                        <StackPanel Classes="toolbar-btn-stack">
+                            <Image Source="{DynamicResource IconBack}" Classes="toolbar-btn-icon"/>
+                            <TextBlock Text="{loc:Localize Toolbar_GoBack}" Classes="toolbar-btn-label"
+                                       IsVisible="{Binding $parent[Window].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- 主要アクセント操作: 文書を追加。他より一段高い 36px で視覚的階層を出す -->
                     <Button Classes="primary toolbar-btn" Command="{Binding NavigateCommand}" CommandParameter="add"
                             AutomationProperties.AutomationId="Toolbar_Add"
                             AutomationProperties.Name="{loc:Localize Toolbar_Add}"
                             AutomationProperties.HelpText="{loc:Localize Menu_AddNewDocument}"
+                            MinHeight="{DynamicResource HeightButtonLg}"
                             FontWeight="SemiBold">
                         <StackPanel Classes="toolbar-btn-stack">
                             <Image Source="{DynamicResource IconAddWhite}" Classes="toolbar-btn-icon"/>
@@ -162,29 +176,23 @@
                     <Button Classes="secondary toolbar-btn" Command="{Binding OpenFileCommand}"
                             AutomationProperties.AutomationId="Toolbar_Open"
                             AutomationProperties.Name="{loc:Localize Toolbar_OpenFile}"
-                            AutomationProperties.HelpText="{loc:Localize Menu_OpenDocument}">
+                            AutomationProperties.HelpText="{loc:Localize Menu_OpenDocument}"
+                            ToolTip.Tip="{loc:Localize Menu_OpenDocument}">
                         <StackPanel Classes="toolbar-btn-stack">
                             <Image Source="{DynamicResource IconOpenFile}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize Toolbar_OpenFile}" Classes="toolbar-btn-label"/>
+                            <TextBlock Text="{loc:Localize Toolbar_OpenFile}" Classes="toolbar-btn-label"
+                                       IsVisible="{Binding $parent[Window].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                         </StackPanel>
                     </Button>
                     <Button Classes="secondary toolbar-btn" Command="{Binding ExportCsvCommand}"
                             AutomationProperties.AutomationId="Toolbar_Export"
                             AutomationProperties.Name="{loc:Localize Toolbar_Export}"
-                            AutomationProperties.HelpText="{loc:Localize Menu_ExportCsv}">
+                            AutomationProperties.HelpText="{loc:Localize Menu_ExportCsv}"
+                            ToolTip.Tip="{loc:Localize Menu_ExportCsv}">
                         <StackPanel Classes="toolbar-btn-stack">
                             <Image Source="{DynamicResource IconExport}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize Toolbar_Export}" Classes="toolbar-btn-label"/>
-                        </StackPanel>
-                    </Button>
-                    <Button Classes="secondary toolbar-btn" Command="{Binding RefreshCommand}"
-                            IsEnabled="{Binding CanRefresh}"
-                            AutomationProperties.AutomationId="Toolbar_Refresh"
-                            AutomationProperties.Name="{loc:Localize Action_Refresh}"
-                            AutomationProperties.HelpText="{loc:Localize Menu_RefreshList}">
-                        <StackPanel Classes="toolbar-btn-stack">
-                            <Image Source="{DynamicResource IconRefresh}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize Action_Refresh}" Classes="toolbar-btn-label"/>
+                            <TextBlock Text="{loc:Localize Toolbar_Export}" Classes="toolbar-btn-label"
+                                       IsVisible="{Binding $parent[Window].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                         </StackPanel>
                     </Button>
 
@@ -194,10 +202,12 @@
                             Command="{Binding NavigateCommand}" CommandParameter="batch-import"
                             AutomationProperties.AutomationId="Toolbar_Import"
                             AutomationProperties.Name="{loc:Localize Action_Import}"
-                            AutomationProperties.HelpText="{loc:Localize Menu_BatchImport}">
+                            AutomationProperties.HelpText="{loc:Localize Menu_BatchImport}"
+                            ToolTip.Tip="{loc:Localize Menu_BatchImport}">
                         <StackPanel Classes="toolbar-btn-stack">
                             <Image Source="{DynamicResource IconImport}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize Action_Import}" Classes="toolbar-btn-label"/>
+                            <TextBlock Text="{loc:Localize Action_Import}" Classes="toolbar-btn-label"
+                                       IsVisible="{Binding $parent[Window].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                         </StackPanel>
                     </Button>
 
@@ -207,20 +217,24 @@
                             Command="{Binding NavigateCommand}" CommandParameter="report"
                             AutomationProperties.AutomationId="Toolbar_Report"
                             AutomationProperties.Name="{loc:Localize Menu_Statistics}"
-                            AutomationProperties.HelpText="{loc:Localize Menu_Statistics}">
+                            AutomationProperties.HelpText="{loc:Localize Menu_Statistics}"
+                            ToolTip.Tip="{loc:Localize Menu_Statistics}">
                         <StackPanel Classes="toolbar-btn-stack">
                             <Image Source="{DynamicResource IconReport}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize Menu_Statistics}" Classes="toolbar-btn-label"/>
+                            <TextBlock Text="{loc:Localize Menu_Statistics}" Classes="toolbar-btn-label"
+                                       IsVisible="{Binding $parent[Window].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                         </StackPanel>
                     </Button>
                     <Button Classes="secondary toolbar-btn"
                             Command="{Binding NavigateCommand}" CommandParameter="treemap"
                             AutomationProperties.AutomationId="Toolbar_TreeMap"
                             AutomationProperties.Name="{loc:Localize TreeMap_Title}"
-                            AutomationProperties.HelpText="{loc:Localize TreeMap_Title}">
+                            AutomationProperties.HelpText="{loc:Localize TreeMap_Title}"
+                            ToolTip.Tip="{loc:Localize TreeMap_Title}">
                         <StackPanel Classes="toolbar-btn-stack">
                             <Image Source="{DynamicResource IconTreeMap}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize TreeMap_Title}" Classes="toolbar-btn-label"/>
+                            <TextBlock Text="{loc:Localize TreeMap_Title}" Classes="toolbar-btn-label"
+                                       IsVisible="{Binding $parent[Window].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                         </StackPanel>
                     </Button>
 
@@ -230,63 +244,59 @@
                             Command="{Binding NavigateCommand}" CommandParameter="student-workspace"
                             AutomationProperties.AutomationId="Toolbar_StudentWorkspace"
                             AutomationProperties.Name="{loc:Localize SW_Title}"
-                            AutomationProperties.HelpText="{loc:Localize SW_Title}">
+                            AutomationProperties.HelpText="{loc:Localize SW_Title}"
+                            ToolTip.Tip="{loc:Localize SW_Title}">
                         <StackPanel Classes="toolbar-btn-stack">
                             <Image Source="{DynamicResource IconSchool}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize SW_Title}" Classes="toolbar-btn-label"/>
+                            <TextBlock Text="{loc:Localize SW_Title}" Classes="toolbar-btn-label"
+                                       IsVisible="{Binding $parent[Window].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                         </StackPanel>
                     </Button>
                     <Button Classes="secondary toolbar-btn"
                             Command="{Binding NavigateCommand}" CommandParameter="office-workspace"
                             AutomationProperties.AutomationId="Toolbar_OfficeWorkspace"
                             AutomationProperties.Name="{loc:Localize OW_Title}"
-                            AutomationProperties.HelpText="{loc:Localize OW_Title}">
+                            AutomationProperties.HelpText="{loc:Localize OW_Title}"
+                            ToolTip.Tip="{loc:Localize OW_Title}">
                         <StackPanel Classes="toolbar-btn-stack">
                             <Image Source="{DynamicResource IconBriefcase}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize OW_Title}" Classes="toolbar-btn-label"/>
+                            <TextBlock Text="{loc:Localize OW_Title}" Classes="toolbar-btn-label"
+                                       IsVisible="{Binding $parent[Window].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                         </StackPanel>
                     </Button>
 
                 </StackPanel>
 
                 <!-- 右側（ボタンを右から左へ並べる） -->
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6"
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="{DynamicResource Space2}"
                             HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button Classes="toolbar-btn"
+                    <!-- 更新通知: 面を塗らず、1px の意味色境界と小さなアイコンだけを使う -->
+                    <Button Classes="secondary toolbar-btn"
                             Command="{Binding OpenUpdateDialogCommand}"
                             AutomationProperties.AutomationId="Toolbar_UpdateAvailable"
-                            AutomationProperties.Name="{Binding UpdateVersionText}"
+                            AutomationProperties.Name="{loc:Localize Update_NewVersionTitle}"
                             AutomationProperties.HelpText="{loc:Localize Menu_CheckUpdate}"
-                            Background="{DynamicResource StatGreenBg}"
+                            ToolTip.Tip="{loc:Localize Menu_CheckUpdate}"
                             BorderBrush="{DynamicResource SuccessText}"
                             BorderThickness="1"
                             CornerRadius="{DynamicResource RadiusPill}"
-                            Padding="10,4"
                             Cursor="Hand"
                             IsVisible="{Binding HasUpdateAvailable}">
-                        <StackPanel Classes="toolbar-btn-stack" Spacing="6">
+                        <StackPanel Classes="toolbar-btn-stack" Spacing="{DynamicResource Space2}">
                             <Image Source="{DynamicResource IconRefresh}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{Binding UpdateVersionText}" Classes="toolbar-btn-label" FontWeight="Bold" Foreground="{DynamicResource SuccessText}"/>
+                            <TextBlock Text="{Binding UpdateVersionText}" Classes="toolbar-btn-label" FontWeight="SemiBold" Foreground="{DynamicResource SuccessText}"/>
                         </StackPanel>
                     </Button>
                     <Button Classes="secondary toolbar-btn" Command="{Binding UndoLastCommand}"
                             AutomationProperties.AutomationId="Toolbar_Undo"
                             AutomationProperties.Name="{loc:Localize Menu_Undo}"
                             AutomationProperties.HelpText="{loc:Localize Menu_Undo}"
+                            ToolTip.Tip="{loc:Localize Menu_Undo}"
                             IsVisible="{Binding CanUndo}">
                         <StackPanel Classes="toolbar-btn-stack">
                             <Image Source="{DynamicResource IconRestore}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize Menu_Undo}" Classes="toolbar-btn-label"/>
-                        </StackPanel>
-                    </Button>
-                    <Button Classes="secondary toolbar-btn" Command="{Binding GoBackCommand}"
-                            AutomationProperties.AutomationId="Toolbar_Back"
-                            AutomationProperties.Name="{loc:Localize Toolbar_GoBack}"
-                            AutomationProperties.HelpText="{loc:Localize Toolbar_GoBack}"
-                            IsVisible="{Binding CanGoBack}">
-                        <StackPanel Classes="toolbar-btn-stack">
-                            <Image Source="{DynamicResource IconBack}" Classes="toolbar-btn-icon"/>
-                            <TextBlock Text="{loc:Localize Toolbar_GoBack}" Classes="toolbar-btn-label"/>
+                            <TextBlock Text="{loc:Localize Menu_Undo}" Classes="toolbar-btn-label"
+                                       IsVisible="{Binding $parent[Window].Bounds.Width, Converter={x:Static conv:WidthAtLeastConverter.Instance}, ConverterParameter=1160}"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -296,17 +306,18 @@
         <!-- ═══ STATUS BAR: ステータスバー（下部） ═══ -->
         <Border DockPanel.Dock="Bottom" Background="{DynamicResource CardBackground}"
                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0"
-                Padding="12,4" Height="28">
+                Padding="{DynamicResource PaddingStatusBar}" Height="{DynamicResource HeightStatusBar}">
             <DockPanel>
-                <!-- バージョンラベル（右） -->
+                <!-- バージョンは常時表示（About と重複しないよう簡潔に） -->
                 <TextBlock DockPanel.Dock="Right"
                            Text="{Binding AppVersion, StringFormat='v{0}'}"
                            FontSize="{DynamicResource FontSizeXs}"
                            Foreground="{DynamicResource TextMuted}"
-                           VerticalAlignment="Center" Margin="0,0,4,0"/>
+                           VerticalAlignment="Center" Margin="{DynamicResource MarginVersionLabel}"/>
 
                 <!-- ステータステキスト（左側を埋める）。Dashboard では画面内の
-                     Dashboard_StatusText と重複するため非表示にする（QA D-08）。 -->
+                     Dashboard_StatusText と重複するため非表示にする（QA D-08）。
+                     Refresh ボタンは廃止し F5 / Ctrl+R と File メニューから実行する。 -->
                 <TextBlock FontSize="{DynamicResource FontSizeSm}"
                            Foreground="{DynamicResource TextSecondary}"
                            VerticalAlignment="Center"
@@ -390,7 +401,7 @@
                     IsHitTestVisible="False"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top"
-                    Margin="0,48,16,0"/>
+                    Margin="{DynamicResource MarginToastHost}"/>
     </Grid>
 
 </Window>
