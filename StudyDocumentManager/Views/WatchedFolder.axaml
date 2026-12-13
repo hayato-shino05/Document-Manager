@@ -65,6 +65,7 @@
                      Text="{Binding NewFolderPath}"
                      Watermark="{loc:Localize WF_FolderPath}"
                      FontSize="{DynamicResource FontSizeMd}"
+                     MinHeight="{DynamicResource HeightControl}"
                      VerticalAlignment="Center"/>
             <Button Grid.Column="1"
                     AutomationProperties.AutomationId="WatchedFolder_Browse"
@@ -72,6 +73,7 @@
                     Classes="secondary"
                     Command="{Binding BrowseFolderCommand}"
                     Margin="0,0,8,0"
+                    MinHeight="{DynamicResource HeightControl}"
                     Padding="{DynamicResource PaddingBtnMd}"
                     VerticalAlignment="Center">
               <StackPanel Orientation="Horizontal" Spacing="4">
@@ -156,6 +158,7 @@
                           Command="{Binding DataContext.RetryFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                           CommandParameter="{Binding Id}"
                           Margin="0,0,8,0"
+                          MinHeight="{DynamicResource HeightControl}"
                           Padding="{DynamicResource PaddingSm}">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                       <Image Source="{DynamicResource IconRefresh}" Width="13" Height="13" VerticalAlignment="Center"/>
@@ -168,6 +171,7 @@
                           Classes="danger"
                           Command="{Binding DataContext.RemoveFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                           CommandParameter="{Binding Id}"
+                          MinHeight="{DynamicResource HeightControl}"
                           Padding="{DynamicResource PaddingSm}">
                     <StackPanel Orientation="Horizontal" Spacing="4">
                       <Image Source="{DynamicResource IconDeleteWhite}" Width="13" Height="13" VerticalAlignment="Center"/>

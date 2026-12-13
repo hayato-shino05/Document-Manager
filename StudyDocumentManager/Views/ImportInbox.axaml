@@ -41,7 +41,7 @@
                       AutomationProperties.AutomationId="ImportInbox_StateFilter"
                       AutomationProperties.Name="{loc:Localize ImportInbox_State}"
                       Width="160"
-                      Height="30"
+                      MinHeight="{DynamicResource HeightControl}"
                       PlaceholderText="{loc:Localize ImportInbox_All}"
                       SelectedItem="{Binding SelectedStateOption}"
                       ItemsSource="{Binding StateOptions}"
@@ -60,6 +60,7 @@
                   AutomationProperties.Name="{loc:Localize Btn_Refresh}"
                   Content="{loc:Localize Btn_Refresh}"
                   Command="{Binding RefreshCommand}"
+                  MinHeight="{DynamicResource HeightControl}"
                   Padding="{DynamicResource PaddingBtnMd}"
                   VerticalAlignment="Center"/>
         </Grid>
@@ -98,6 +99,7 @@
                     Classes="secondary"
                     Command="{Binding RetrySelectedCommand}"
                     IsEnabled="{Binding CanRetry}"
+                    MinHeight="{DynamicResource HeightControl}"
                     Padding="{DynamicResource PaddingBtnMd}">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Image Source="{DynamicResource IconRefresh}" Width="14" Height="14" VerticalAlignment="Center"/>
@@ -121,6 +123,7 @@
                     Classes="secondary"
                     Command="{Binding RevealSelectedCommand}"
                     IsEnabled="{Binding HasSelection}"
+                    MinHeight="{DynamicResource HeightControl}"
                     Padding="{DynamicResource PaddingBtnMd}">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Image Source="{DynamicResource IconOpenFile}" Width="14" Height="14" VerticalAlignment="Center"/>
@@ -132,20 +135,21 @@
                      Text="{Binding BulkSubject}"
                      Watermark="{loc:Localize ImportInbox_Subject}"
                      FontSize="{DynamicResource FontSizeSm}"
-                     Height="30"
+                     MinHeight="{DynamicResource HeightControl}"
                      VerticalAlignment="Center"/>
             <TextBox AutomationProperties.AutomationId="ImportInbox_Type"
                      Width="120"
                      Text="{Binding BulkType}"
                      Watermark="{loc:Localize ImportInbox_Type}"
                      FontSize="{DynamicResource FontSizeSm}"
-                     Height="30"
+                     MinHeight="{DynamicResource HeightControl}"
                      VerticalAlignment="Center"/>
             <Button AutomationProperties.AutomationId="ImportInbox_ApplyMetadata"
                     AutomationProperties.Name="{loc:Localize ImportInbox_ApplyMetadata}"
                     Classes="primary"
                     Command="{Binding ApplyBulkMetadataCommand}"
                     IsEnabled="{Binding CanBulkEdit}"
+                    MinHeight="{DynamicResource HeightControl}"
                     Padding="{DynamicResource PaddingBtnMd}">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Image Source="{DynamicResource IconCheck}" Width="14" Height="14" VerticalAlignment="Center"/>
