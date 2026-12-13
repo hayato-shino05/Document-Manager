@@ -8,10 +8,10 @@
              AutomationProperties.AutomationId="Screen_CategoryManagement"
              automation:AutomationProperties.AccessibilityView="Control">
     <UserControl.KeyBindings>
-        <KeyBinding Gesture="Ctrl+N" Command="{Binding AddSubjectCommand}"/>
-        <KeyBinding Gesture="Ctrl+Shift+N" Command="{Binding AddTypeCommand}"/>
+        <KeyBinding Gesture="Ctrl+Alt+N" Command="{Binding AddSubjectCommand}"/>
+        <KeyBinding Gesture="Ctrl+Alt+T" Command="{Binding AddTypeCommand}"/>
         <KeyBinding Gesture="F2" Command="{Binding RenameSubjectCommand}"/>
-        <KeyBinding Gesture="Delete" Command="{Binding DeleteSubjectCommand}"/>
+        <KeyBinding Gesture="Shift+Delete" Command="{Binding DeleteSubjectCommand}"/>
     </UserControl.KeyBindings>
 
     <Border Background="{DynamicResource ContentBackground}" Padding="{StaticResource PaddingPage}">
