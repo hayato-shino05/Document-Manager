@@ -23,12 +23,12 @@
 
                     <!-- 5 Context Inputs & Save Button in WrapPanel -->
                     <WrapPanel Orientation="Horizontal">
-                        <TextBox Text="{Binding StudentContext.AcademicYear, Mode=TwoWay}" Watermark="{loc:Localize SW_AcademicYear}" automation:AutomationProperties.Name="{loc:Localize SW_AcademicYear}" MinWidth="110" Margin="0,0,8,6"/>
-                        <TextBox Text="{Binding StudentContext.Semester, Mode=TwoWay}" Watermark="{loc:Localize SW_ContextSemester}" automation:AutomationProperties.Name="{loc:Localize SW_ContextSemester}" MinWidth="110" Margin="0,0,8,6"/>
-                        <TextBox Text="{Binding StudentContext.Course, Mode=TwoWay}" Watermark="{loc:Localize SW_ContextCourse}" automation:AutomationProperties.Name="{loc:Localize SW_ContextCourse}" MinWidth="130" Margin="0,0,8,6"/>
-                        <TextBox Text="{Binding StudentContext.Module, Mode=TwoWay}" Watermark="{loc:Localize SW_ContextModule}" automation:AutomationProperties.Name="{loc:Localize SW_ContextModule}" MinWidth="130" Margin="0,0,8,6"/>
-                        <TextBox Text="{Binding StudentContext.Owner, Mode=TwoWay}" Watermark="{loc:Localize SW_ContextOwner}" automation:AutomationProperties.Name="{loc:Localize SW_ContextOwner}" MinWidth="110" Margin="0,0,8,6"/>
-                        <Button Command="{Binding SaveContextCommand}" Classes="primary" HorizontalAlignment="Left" automation:AutomationProperties.Name="{loc:Localize SW_SaveContext}" Margin="0,0,8,6">
+                        <TextBox Text="{Binding StudentContext.AcademicYear, Mode=TwoWay}" Watermark="{loc:Localize SW_AcademicYear}" automation:AutomationProperties.Name="{loc:Localize SW_AcademicYear}" MinWidth="110" MinHeight="{DynamicResource HeightControl}" Margin="0,0,8,6"/>
+                        <TextBox Text="{Binding StudentContext.Semester, Mode=TwoWay}" Watermark="{loc:Localize SW_ContextSemester}" automation:AutomationProperties.Name="{loc:Localize SW_ContextSemester}" MinWidth="110" MinHeight="{DynamicResource HeightControl}" Margin="0,0,8,6"/>
+                        <TextBox Text="{Binding StudentContext.Course, Mode=TwoWay}" Watermark="{loc:Localize SW_ContextCourse}" automation:AutomationProperties.Name="{loc:Localize SW_ContextCourse}" MinWidth="130" MinHeight="{DynamicResource HeightControl}" Margin="0,0,8,6"/>
+                        <TextBox Text="{Binding StudentContext.Module, Mode=TwoWay}" Watermark="{loc:Localize SW_ContextModule}" automation:AutomationProperties.Name="{loc:Localize SW_ContextModule}" MinWidth="130" MinHeight="{DynamicResource HeightControl}" Margin="0,0,8,6"/>
+                        <TextBox Text="{Binding StudentContext.Owner, Mode=TwoWay}" Watermark="{loc:Localize SW_ContextOwner}" automation:AutomationProperties.Name="{loc:Localize SW_ContextOwner}" MinWidth="110" MinHeight="{DynamicResource HeightControl}" Margin="0,0,8,6"/>
+                        <Button Command="{Binding SaveContextCommand}" Classes="primary" HorizontalAlignment="Left" MinHeight="{DynamicResource HeightControl}" automation:AutomationProperties.Name="{loc:Localize SW_SaveContext}" Margin="0,0,8,6">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Image Source="{StaticResource IconSaveWhite}" Width="14" Height="14" VerticalAlignment="Center"/>
                                 <TextBlock Text="{loc:Localize SW_SaveContext}" VerticalAlignment="Center"/>
@@ -61,6 +61,7 @@
                         <!-- Bottom Action Bar -->
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,8,0,0">
                             <Button x:Name="StudentWorkspace_AddCourse" Command="{Binding AddCourseCommand}" Classes="secondary"
+                                    MinHeight="{DynamicResource HeightControl}"
                                     automation:AutomationProperties.AutomationId="StudentWorkspace_AddCourse"
                                     automation:AutomationProperties.Name="{loc:Localize SW_AddCourse}">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
@@ -69,6 +70,7 @@
                                 </StackPanel>
                             </Button>
                             <Button Command="{Binding DeleteCourseCommand}" Classes="danger"
+                                    MinHeight="{DynamicResource HeightControl}"
                                     IsEnabled="{Binding SelectedCourse, Converter={x:Static ObjectConverters.IsNotNull}}"
                                     automation:AutomationProperties.AutomationId="StudentWorkspace_DeleteCourse"
                                     automation:AutomationProperties.Name="{loc:Localize Action_Delete}">
@@ -121,6 +123,7 @@
                         <!-- Bottom Action Bar -->
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,8,0,0">
                             <Button Command="{Binding AddSemesterCommand}" Classes="secondary"
+                                    MinHeight="{DynamicResource HeightControl}"
                                     automation:AutomationProperties.AutomationId="StudentWorkspace_AddSemester"
                                     automation:AutomationProperties.Name="{loc:Localize SW_AddSemester}">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
@@ -129,6 +132,7 @@
                                 </StackPanel>
                             </Button>
                             <Button x:Name="StudentWorkspace_DeleteSemester" Command="{Binding DeleteSemesterCommand}" Classes="danger"
+                                    MinHeight="{DynamicResource HeightControl}"
                                     IsEnabled="{Binding SelectedSemester, Converter={x:Static ObjectConverters.IsNotNull}}"
                                     automation:AutomationProperties.AutomationId="StudentWorkspace_DeleteSemester"
                                     automation:AutomationProperties.Name="{loc:Localize Action_Delete}">
@@ -180,6 +184,7 @@
                                       automation:AutomationProperties.Name="{loc:Localize SW_ShowHistory}"
                                       VerticalAlignment="Center" Margin="0,0,10,6"/>
                             <Button Command="{Binding NewAssignmentCommand}" Classes="primary"
+                                    MinHeight="{DynamicResource HeightControl}"
                                     automation:AutomationProperties.Name="{loc:Localize SW_NewAssignment}"
                                     Margin="0,0,6,6">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
@@ -188,6 +193,7 @@
                                 </StackPanel>
                             </Button>
                             <Button Command="{Binding EditAssignmentCommand}" IsEnabled="{Binding HasSelection}" Classes="secondary"
+                                    MinHeight="{DynamicResource HeightControl}"
                                     automation:AutomationProperties.Name="{loc:Localize Action_Edit}"
                                     Margin="0,0,6,6">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
@@ -196,6 +202,7 @@
                                 </StackPanel>
                             </Button>
                             <Button Command="{Binding RefreshCommand}" Classes="secondary"
+                                    MinHeight="{DynamicResource HeightControl}"
                                     automation:AutomationProperties.Name="{loc:Localize Action_Refresh}"
                                     Margin="0,0,0,6">
                                 <StackPanel Orientation="Horizontal" Spacing="4">
@@ -249,6 +256,7 @@
                                     <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,8,0,0">
                                         <WrapPanel Orientation="Horizontal">
                                             <Button Command="{Binding SaveAssignmentCommand}" Classes="primary"
+                                                    MinHeight="{DynamicResource HeightControl}"
                                                     automation:AutomationProperties.Name="{loc:Localize Action_Save}" Margin="0,0,6,4">
                                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                                     <Image Source="{StaticResource IconSaveWhite}" Width="13" Height="13" VerticalAlignment="Center"/>
@@ -256,8 +264,10 @@
                                                 </StackPanel>
                                             </Button>
                                             <Button Content="{loc:Localize Action_Cancel}" Command="{Binding CancelEditCommand}" Classes="secondary"
+                                                    MinHeight="{DynamicResource HeightControl}"
                                                     automation:AutomationProperties.Name="{loc:Localize Action_Cancel}" Margin="0,0,6,4"/>
                                             <Button Command="{Binding DeleteAssignmentCommand}" Classes="danger"
+                                                    MinHeight="{DynamicResource HeightControl}"
                                                     IsEnabled="{Binding HasSelection}"
                                                     automation:AutomationProperties.Name="{loc:Localize Action_Delete}" Margin="0,0,6,4">
                                                 <StackPanel Orientation="Horizontal" Spacing="4">
@@ -266,6 +276,7 @@
                                                 </StackPanel>
                                             </Button>
                                             <Button Command="{Binding OpenRelatedDocumentCommand}" IsEnabled="{Binding HasRelatedDocuments}" Classes="secondary"
+                                                    MinHeight="{DynamicResource HeightControl}"
                                                     automation:AutomationProperties.Name="{loc:Localize SW_OpenRelatedDocument}" Margin="0,0,0,4">
                                                 <StackPanel Orientation="Horizontal" Spacing="4">
                                                     <Image Source="{StaticResource IconOpenFile}" Width="13" Height="13" VerticalAlignment="Center"/>
