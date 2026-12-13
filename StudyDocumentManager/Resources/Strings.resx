@@ -214,6 +214,12 @@
   <data name="Category_AlreadyExists" xml:space="preserve"><value>'{0}' は既に存在します</value></data>
   <data name="Category_AddedSubject" xml:space="preserve"><value>カテゴリ '{0}' を追加しました</value></data>
   <data name="Category_AddedType" xml:space="preserve"><value>種類 '{0}' を追加しました</value></data>
+  <data name="Category_RenameSubjectFailed" xml:space="preserve"><value>カテゴリ名の変更に失敗しました。名前が既に存在するか、無効な文字が含まれている可能性があります。</value></data>
+  <data name="Category_RenameTypeFailed" xml:space="preserve"><value>種類名の変更に失敗しました。名前が既に存在するか、無効な文字が含まれている可能性があります。</value></data>
+  <data name="Category_DeleteSubjectFailed" xml:space="preserve"><value>カテゴリの削除に失敗しました。データベースエラーが発生しました。</value></data>
+  <data name="Category_DeleteTypeFailed" xml:space="preserve"><value>種類の削除に失敗しました。データベースエラーが発生しました。</value></data>
+  <data name="Category_AddSubjectFailed" xml:space="preserve"><value>カテゴリの追加に失敗しました。名前が既に存在するか、無効な文字が含まれている可能性があります。</value></data>
+  <data name="Category_AddTypeFailed" xml:space="preserve"><value>種類の追加に失敗しました。名前が既に存在するか、無効な文字が含まれている可能性があります。</value></data>
 
   <!-- コレクション管理 -->
   <data name="Collection_CreateTitle" xml:space="preserve"><value>コレクション作成</value></data>

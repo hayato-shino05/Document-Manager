@@ -211,6 +211,12 @@ The related {1} document(s) will be moved to the recycle bin.</value></data>
   <data name="Category_AlreadyExists" xml:space="preserve"><value>'{0}' already exists</value></data>
   <data name="Category_AddedSubject" xml:space="preserve"><value>Added category '{0}'</value></data>
   <data name="Category_AddedType" xml:space="preserve"><value>Added type '{0}'</value></data>
+  <data name="Category_RenameSubjectFailed" xml:space="preserve"><value>Failed to rename subject. The name may already exist or contain invalid characters.</value></data>
+  <data name="Category_RenameTypeFailed" xml:space="preserve"><value>Failed to rename type. The name may already exist or contain invalid characters.</value></data>
+  <data name="Category_DeleteSubjectFailed" xml:space="preserve"><value>Failed to delete subject. A database error occurred.</value></data>
+  <data name="Category_DeleteTypeFailed" xml:space="preserve"><value>Failed to delete type. A database error occurred.</value></data>
+  <data name="Category_AddSubjectFailed" xml:space="preserve"><value>Failed to add subject. The name may already exist or contain invalid characters.</value></data>
+  <data name="Category_AddTypeFailed" xml:space="preserve"><value>Failed to add type. The name may already exist or contain invalid characters.</value></data>
   <data name="Collection_CreateTitle" xml:space="preserve"><value>Create Collection</value></data>
   <data name="Collection_CreateLabel" xml:space="preserve"><value>Collection name:</value></data>
   <data name="Collection_Created" xml:space="preserve"><value>Created collection '{0}'</value></data>

@@ -94,7 +94,7 @@ public partial class CategoryManagementModel : ModelBase
             var originals = CaptureOriginalsBySubject(subject.Name);
             if (!_categoryRepo.UpdateSubjectName(subject.Name, newName.Trim()))
             {
-                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_RenameSubjectFailed"]);
                 return;
             }
 
@@ -105,7 +105,7 @@ public partial class CategoryManagementModel : ModelBase
         }
         catch
         {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_RenameSubjectFailed"]);
         }
     }
 
@@ -123,7 +123,7 @@ public partial class CategoryManagementModel : ModelBase
             var originals = CaptureOriginalsByType(type.Name);
             if (!_categoryRepo.UpdateTypeName(type.Name, newName.Trim()))
             {
-                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_RenameTypeFailed"]);
                 return;
             }
 
@@ -134,7 +134,7 @@ public partial class CategoryManagementModel : ModelBase
         }
         catch
         {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_RenameTypeFailed"]);
         }
     }
 
@@ -177,7 +177,7 @@ public partial class CategoryManagementModel : ModelBase
             {
                 if (!_categoryRepo.DeleteDocumentsBySubject(item.Name))
                 {
-                    await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+                    await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_DeleteSubjectFailed"]);
                     return;
                 }
             }
@@ -194,7 +194,7 @@ public partial class CategoryManagementModel : ModelBase
         }
         catch
         {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_DeleteSubjectFailed"]);
         }
     }
 
@@ -237,7 +237,7 @@ public partial class CategoryManagementModel : ModelBase
             {
                 if (!_categoryRepo.DeleteDocumentsByType(item.Name))
                 {
-                    await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+                    await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_DeleteTypeFailed"]);
                     return;
                 }
             }
@@ -254,7 +254,7 @@ public partial class CategoryManagementModel : ModelBase
         }
         catch
         {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_DeleteTypeFailed"]);
         }
     }
 
@@ -304,7 +304,7 @@ public partial class CategoryManagementModel : ModelBase
         {
             if (!_categoryRepo.AddSubject(trimmed))
             {
-                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_AddSubjectFailed"]);
                 return;
             }
 
@@ -314,7 +314,7 @@ public partial class CategoryManagementModel : ModelBase
         }
         catch
         {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_AddSubjectFailed"]);
         }
     }
 
@@ -336,7 +336,7 @@ public partial class CategoryManagementModel : ModelBase
         {
             if (!_categoryRepo.AddType(trimmed))
             {
-                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_AddTypeFailed"]);
                 return;
             }
 
@@ -346,7 +346,7 @@ public partial class CategoryManagementModel : ModelBase
         }
         catch
         {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Msg_Error"]);
+            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Category_AddTypeFailed"]);
         }
     }
 

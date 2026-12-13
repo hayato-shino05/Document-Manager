@@ -524,6 +524,12 @@
   <data name="Category_AlreadyExists" xml:space="preserve"><value>“{0}” đã tồn tại</value></data>
   <data name="Category_AddedSubject" xml:space="preserve"><value>Đã thêm danh mục “{0}”</value></data>
   <data name="Category_AddedType" xml:space="preserve"><value>Đã thêm loại “{0}”</value></data>
+  <data name="Category_RenameSubjectFailed" xml:space="preserve"><value>Không thể đổi tên môn học. Tên đã tồn tại hoặc chứa ký tự không hợp lệ.</value></data>
+  <data name="Category_RenameTypeFailed" xml:space="preserve"><value>Không thể đổi tên loại tài liệu. Tên đã tồn tại hoặc chứa ký tự không hợp lệ.</value></data>
+  <data name="Category_DeleteSubjectFailed" xml:space="preserve"><value>Không thể xóa môn học. Lỗi cơ sở dữ liệu đã xảy ra.</value></data>
+  <data name="Category_DeleteTypeFailed" xml:space="preserve"><value>Không thể xóa loại tài liệu. Lỗi cơ sở dữ liệu đã xảy ra.</value></data>
+  <data name="Category_AddSubjectFailed" xml:space="preserve"><value>Không thể thêm môn học. Tên đã tồn tại hoặc chứa ký tự không hợp lệ.</value></data>
+  <data name="Category_AddTypeFailed" xml:space="preserve"><value>Không thể thêm loại tài liệu. Tên đã tồn tại hoặc chứa ký tự không hợp lệ.</value></data>
   <data name="Dashboard_ConfirmDelete" xml:space="preserve"><value>Chuyển “{0}” vào Thùng rác?</value></data>
   <data name="Dashboard_CannotUpdateCategory" xml:space="preserve"><value>Không thể cập nhật danh mục</value></data>
   <data name="Dashboard_BackupTitle" xml:space="preserve"><value>Sao lưu</value></data>

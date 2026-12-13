@@ -524,6 +524,12 @@
   <data name="Category_AlreadyExists" xml:space="preserve"><value>“{0}”已存在</value></data>
   <data name="Category_AddedSubject" xml:space="preserve"><value>已添加分类“{0}”</value></data>
   <data name="Category_AddedType" xml:space="preserve"><value>已添加类型“{0}”</value></data>
+  <data name="Category_RenameSubjectFailed" xml:space="preserve"><value>重命名学科失败。名称可能已存在或包含无效字符。</value></data>
+  <data name="Category_RenameTypeFailed" xml:space="preserve"><value>重命名类型失败。名称可能已存在或包含无效字符。</value></data>
+  <data name="Category_DeleteSubjectFailed" xml:space="preserve"><value>删除学科失败。发生数据库错误。</value></data>
+  <data name="Category_DeleteTypeFailed" xml:space="preserve"><value>删除类型失败。发生数据库错误。</value></data>
+  <data name="Category_AddSubjectFailed" xml:space="preserve"><value>添加学科失败。名称可能已存在或包含无效字符。</value></data>
+  <data name="Category_AddTypeFailed" xml:space="preserve"><value>添加类型失败。名称可能已存在或包含无效字符。</value></data>
   <data name="Dashboard_ConfirmDelete" xml:space="preserve"><value>要将“{0}”移至回收站吗？</value></data>
   <data name="Dashboard_CannotUpdateCategory" xml:space="preserve"><value>无法更新分类</value></data>
   <data name="Dashboard_BackupTitle" xml:space="preserve"><value>备份</value></data>
