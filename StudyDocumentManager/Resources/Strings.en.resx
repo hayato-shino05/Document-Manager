@@ -661,7 +661,7 @@ Please check your network connection.</value></data>
   <data name="TreeMap_BtnByCategory" xml:space="preserve"><value>By Category</value></data>
   <data name="TreeMap_BtnByType" xml:space="preserve"><value>By Type</value></data>
   <data name="TreeMap_StatTotal" xml:space="preserve"><value>Total: {0}</value></data>
-  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} items</value></data>
+  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} item(s)</value></data>
   <data name="Dashboard_TipCategoryItem" xml:space="preserve"><value>Filter by this item</value></data>
   <data name="Dashboard_TipCopyPath" xml:space="preserve"><value>Copy selected document path</value></data>
   <data name="Dashboard_TipOpenFolder" xml:space="preserve"><value>Open folder of selected document</value></data>
@@ -868,7 +868,7 @@ Please check your network connection.</value></data>
   <data name="SW_ContextOwner" xml:space="preserve"><value>Owner</value></data>
   <data name="SW_SaveContext" xml:space="preserve"><value>Save context</value></data>
   <data name="SW_ContextSaved" xml:space="preserve"><value>Learning context saved</value></data>
-  <data name="SW_StatusReady" xml:space="preserve"><value>{0} assignments</value></data>
+  <data name="SW_StatusReady" xml:space="preserve"><value>{0} assignment(s)</value></data>
   <data name="SW_Courses" xml:space="preserve"><value>Courses</value></data>
   <data name="SW_Semesters" xml:space="preserve"><value>Semesters</value></data>
   <data name="SW_Assignments" xml:space="preserve"><value>Assignments</value></data>

@@ -29,7 +29,7 @@
                                  AutomationProperties.AutomationId="BatchImport_FolderPath"
                                  AutomationProperties.Name="{loc:Localize BatchImport_LblFolder}"
                                  Text="{Binding FolderPath, Mode=TwoWay}" FontSize="{DynamicResource FontSizeMd}"
-                                 Height="32" VerticalAlignment="Center"/>
+                                 MinHeight="{DynamicResource HeightControl}" VerticalAlignment="Center"/>
                         <Button Grid.Column="2" Classes="secondary"
                                 AutomationProperties.AutomationId="BatchImport_BrowseFolder"
                                 AutomationProperties.Name="{loc:Localize BatchImport_BtnBrowse}"
@@ -57,7 +57,7 @@
                         <TextBox AutomationProperties.AutomationId="BatchImport_DefaultSubject"
                                  AutomationProperties.Name="{loc:Localize BatchImport_LblDefaultSubject}"
                                  Text="{Binding DefaultSubject, Mode=TwoWay}" FontSize="{DynamicResource FontSizeMd}"
-                                 Height="30" Width="250" HorizontalAlignment="Left"/>
+                                 MinHeight="{DynamicResource HeightControl}" Width="250" HorizontalAlignment="Left"/>
                     </DockPanel>
                 </StackPanel>
             </Border>

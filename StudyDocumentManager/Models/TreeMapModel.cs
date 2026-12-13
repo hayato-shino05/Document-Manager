@@ -61,9 +61,10 @@ public partial class TreeMapModel : ModelBase
         TotalDocuments = data.Sum(item => item.Count);
 
         var list = new ObservableCollection<TreeMapItem>();
-        for (var i = 0; i < data.Count; i++)
+        var ordered = data.OrderByDescending(item => item.Count).ToList();
+        for (var i = 0; i < ordered.Count; i++)
         {
-            var item = data[i];
+            var item = ordered[i];
             var percentage = TotalDocuments > 0 ? (double)item.Count / TotalDocuments * 100 : 0;
             list.Add(new TreeMapItem
             {
@@ -109,7 +110,8 @@ public class TreeMapItem
     public string DisplayText { get; set; } = string.Empty;
 
     // ブロックの面積でグループの占有率を表し、均一なカード一覧ではなく分布図として読めるようにする。
+    // 大きい順に並ぶため面積比は見た目の順位と一致する。
     // shortcut: WrapPanel 内の一発比例配置で、二乗化パッキングはしない。30 グループ以下なら十分。
-    public double BlockWidth => Math.Clamp(96 + (Percentage * 2.4), 96, 360);
-    public double BlockHeight => Math.Clamp(64 + (Percentage * 1.4), 64, 200);
+    public double BlockWidth => Math.Clamp(110 + (Percentage * 4.2), 110, 420);
+    public double BlockHeight => Math.Clamp(70 + (Percentage * 2.2), 70, 220);
 }

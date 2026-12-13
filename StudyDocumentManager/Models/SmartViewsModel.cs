@@ -88,7 +88,7 @@ public partial class SmartViewsModel : ModelBase, IDisposable
 
     public bool HasSelection => SelectedSavedSearch != null;
     public bool IsEmptyState => !IsLoading && !HasLoadError && SavedViews.Count == 0;
-    public bool ShowNoSelectionHint => SelectedSavedSearch == null && !IsEditing;
+    public bool ShowNoSelectionHint => SelectedSavedSearch == null && !IsEditing && SavedViews.Count > 0;
     public bool IsStandardFieldsVisible => SelectedKindOption?.Key == SavedSearchKinds.Standard;
     public bool IsRecentDaysVisible => SelectedKindOption?.Key == SavedSearchKinds.RecentlyAdded;
     public bool IsDeadlineDaysVisible => SelectedKindOption?.Key == SavedSearchKinds.DueSoon;

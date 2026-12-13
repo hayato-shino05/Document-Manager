@@ -771,7 +771,7 @@
   <data name="TreeMap_BtnByCategory" xml:space="preserve"><value>カテゴリ別</value></data>
   <data name="TreeMap_BtnByType" xml:space="preserve"><value>種類別</value></data>
   <data name="TreeMap_StatTotal" xml:space="preserve"><value>合計: {0}件</value></data>
-  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0}件</value></data>
+  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} 件</value></data>
 
   <!-- ダッシュボードのツールチップ（追加） -->
   <data name="Dashboard_TipCategoryItem" xml:space="preserve"><value>この項目でフィルタ</value></data>

@@ -908,7 +908,7 @@
   <data name="TreeMap_BtnByCategory" xml:space="preserve"><value>Theo danh mục</value></data>
   <data name="TreeMap_BtnByType" xml:space="preserve"><value>Theo loại</value></data>
   <data name="TreeMap_StatTotal" xml:space="preserve"><value>Tổng: {0}</value></data>
-  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} mục</value></data>
+  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} tài liệu</value></data>
   <data name="Dashboard_TipCategoryItem" xml:space="preserve"><value>Lọc theo mục này</value></data>
   <data name="Dashboard_TipCopyPath" xml:space="preserve"><value>Sao chép đường dẫn của tài liệu đã chọn</value></data>
   <data name="Dashboard_TipOpenFolder" xml:space="preserve"><value>Mở thư mục chứa tài liệu đã chọn</value></data>

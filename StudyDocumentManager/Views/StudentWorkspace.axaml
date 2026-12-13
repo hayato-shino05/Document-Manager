@@ -317,7 +317,7 @@
                                             <StackPanel Spacing="2">
                                                 <TextBlock Text="{loc:Localize SW_OfficialDeadline}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                                                 <DatePicker SelectedDate="{Binding EditorOfficialDeadline}" HorizontalAlignment="Stretch"
-                                                            DayFormat="d" MonthFormat="MM" YearFormat="yy"
+                                                            DayFormat="{loc:Localize AddEdit_DateDayFormat}" MonthFormat="{loc:Localize AddEdit_DateMonthFormat}" YearFormat="{loc:Localize AddEdit_DateYearFormat}"
                                                             automation:AutomationProperties.Name="{loc:Localize SW_OfficialDeadline}"/>
                                             </StackPanel>
 
@@ -325,7 +325,7 @@
                                             <StackPanel Spacing="2">
                                                 <TextBlock Text="{loc:Localize SW_PersonalDeadline}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                                                 <DatePicker SelectedDate="{Binding EditorPersonalDeadline}" HorizontalAlignment="Stretch"
-                                                            DayFormat="d" MonthFormat="MM" YearFormat="yy"
+                                                            DayFormat="{loc:Localize AddEdit_DateDayFormat}" MonthFormat="{loc:Localize AddEdit_DateMonthFormat}" YearFormat="{loc:Localize AddEdit_DateYearFormat}"
                                                             automation:AutomationProperties.Name="{loc:Localize SW_PersonalDeadline}"/>
                                             </StackPanel>
 

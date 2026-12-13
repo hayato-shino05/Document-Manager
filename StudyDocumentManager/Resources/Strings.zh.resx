@@ -908,7 +908,7 @@
   <data name="TreeMap_BtnByCategory" xml:space="preserve"><value>按分类</value></data>
   <data name="TreeMap_BtnByType" xml:space="preserve"><value>按类型</value></data>
   <data name="TreeMap_StatTotal" xml:space="preserve"><value>总计：{0} 个</value></data>
-  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} 个</value></data>
+  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} 个文档</value></data>
   <data name="Dashboard_TipCategoryItem" xml:space="preserve"><value>按此项筛选</value></data>
   <data name="Dashboard_TipCopyPath" xml:space="preserve"><value>复制所选文档的路径</value></data>
   <data name="Dashboard_TipOpenFolder" xml:space="preserve"><value>打开所选文档所在的文件夹</value></data>
