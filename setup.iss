@@ -1,7 +1,7 @@
-; Document Manager v4.0.0 用 Inno Setup スクリプト
+; Document Manager v4.2.0 用 Inno Setup スクリプト
 
 #ifndef MyAppVersion
-#define MyAppVersion "4.0.0"
+#define MyAppVersion "4.2.0"
 #endif
 
 #ifndef PublishDir

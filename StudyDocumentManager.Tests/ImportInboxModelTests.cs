@@ -123,6 +123,24 @@ public sealed class ImportInboxModelTests : IDisposable
         Assert.Equal("2", model.StatusText);
     }
 
+    [Theory]
+    [InlineData(ImportInboxState.Processed, false)]
+    [InlineData(ImportInboxState.Pending, true)]
+    [InlineData(ImportInboxState.Failed, true)]
+    [InlineData(ImportInboxState.Held, true)]
+    public void CanRetry_IsFalseOnlyForTerminalRows(ImportInboxState state, bool expected)
+    {
+        var item = new ImportInboxItem { Id = 1, SourcePath = _source, DisplayName = "t", State = state };
+        _repository.Items.Add(item);
+        var model = new ImportInboxModel(_repository, new ModelLauncher(), new ModelNavigation(), new ModelLocalization(), new ModelImportService())
+        { SelectedItem = item };
+
+        Assert.Equal(expected, model.CanRetry);
+        model.SelectedItem = null;
+        Assert.False(model.CanRetry);
+        Assert.False(model.RetrySelectedCommand.CanExecute(null));
+    }
+
     [Fact]
     public void ApplyBulkMetadata_MixedSuccess_OnlySuccessfulBecomesProcessed()
     {
@@ -151,7 +169,7 @@ public sealed class ImportInboxModelTests : IDisposable
         public ImportInboxItem? GetById(int id) => Items.FirstOrDefault(i => i.Id == id);
         public int Add(ImportInboxItem item) { item.Id = Items.Count + 1; Items.Add(item); return item.Id; }
         public bool Update(ImportInboxItem item) => true;
-        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null) { var item = GetById(id)!; item.State = state; item.FailureCode = failureCode; return true; }
+        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null, ImportInboxState? expectedState = null) { var item = GetById(id)!; item.State = state; item.FailureCode = failureCode; return true; }
         public int BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes) => documentIds.Count;
     }
 

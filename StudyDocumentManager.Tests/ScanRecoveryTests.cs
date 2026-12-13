@@ -1,4 +1,4 @@
-using StudyDocumentManager.Core;
+﻿using StudyDocumentManager.Core;
 using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
 using StudyDocumentManager.Models;
@@ -188,7 +188,7 @@ public class ScanRecoveryTests
             ]
         };
         var dialogs = new RecordingDialogService();
-        var model = new DuplicateDetectionModel(repository, dialogs, new LocalizationServiceStub());
+        var model = new DuplicateDetectionModel(repository, dialogs, new LocalizationServiceStub(), new StubDuplicateReviewService(), null, null, null);
 
         await model.ScanDuplicatesCommand.ExecuteAsync(null);
 
@@ -226,7 +226,7 @@ public class ScanRecoveryTests
     {
         var repository = new ThrowingDocumentRepository { ThrowOnGetAll = false };
         var dialogs = new RecordingDialogService { ThrowOnMessage = true };
-        var model = new DuplicateDetectionModel(repository, dialogs, new LocalizationServiceStub());
+        var model = new DuplicateDetectionModel(repository, dialogs, new LocalizationServiceStub(), new StubDuplicateReviewService(), null, null, null);
 
         await model.ScanDuplicatesCommand.ExecuteAsync(null);
 
@@ -254,7 +254,7 @@ public class ScanRecoveryTests
     public async Task ScanDuplicatesAsync_ErrorDialogThrows_StillResetsScanningState()
     {
         var dialogs = new RecordingDialogService { ThrowOnError = true };
-        var model = new DuplicateDetectionModel(new ThrowingDocumentRepository(), dialogs, new LocalizationServiceStub());
+        var model = new DuplicateDetectionModel(new ThrowingDocumentRepository(), dialogs, new LocalizationServiceStub(), new StubDuplicateReviewService(), null, null, null);
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => model.ScanDuplicatesCommand.ExecuteAsync(null));
 
@@ -274,7 +274,7 @@ public class ScanRecoveryTests
             Documents = [new StudyDocument { Id = 1, Name = "Duplicate" }, new StudyDocument { Id = 2, Name = "Duplicate" }]
         };
         var dialogs = new RecordingDialogService { ConfirmResult = true };
-        var model = new DuplicateDetectionModel(repository, dialogs, new LocalizationServiceStub());
+        var model = new DuplicateDetectionModel(repository, dialogs, new LocalizationServiceStub(), new StubDuplicateReviewService(), null, null, null);
         await model.ScanDuplicatesCommand.ExecuteAsync(null);
 
         await model.DeleteDuplicateCommand.ExecuteAsync(model.DuplicateGroups[0].Documents[0]);
@@ -294,7 +294,7 @@ public class ScanRecoveryTests
     {
         var doc = new StudyDocument { Id = 7, Name = "dup.pdf", FilePath = Path.Combine(Path.GetTempPath(), "dup-view.pdf") };
         var launcher = new StubProcessLauncherService();
-        var model = new DuplicateDetectionModel(new ThrowingDocumentRepository(), new RecordingDialogService(), new LocalizationServiceStub(), launcher);
+        var model = new DuplicateDetectionModel(new ThrowingDocumentRepository(), new RecordingDialogService(), new LocalizationServiceStub(), new StubDuplicateReviewService(), launcher, null, null);
 
         model.ViewDocumentCommand.Execute(doc);
 
@@ -305,7 +305,7 @@ public class ScanRecoveryTests
     public void ViewDocumentCommand_IgnoresNullDocumentAndEmptyPath()
     {
         var launcher = new StubProcessLauncherService();
-        var model = new DuplicateDetectionModel(new ThrowingDocumentRepository(), new RecordingDialogService(), new LocalizationServiceStub(), launcher);
+        var model = new DuplicateDetectionModel(new ThrowingDocumentRepository(), new RecordingDialogService(), new LocalizationServiceStub(), new StubDuplicateReviewService(), launcher, null, null);
 
         model.ViewDocumentCommand.Execute(null);
         model.ViewDocumentCommand.Execute(new StudyDocument { Id = 1 });

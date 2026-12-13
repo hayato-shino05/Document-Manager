@@ -431,8 +431,8 @@ public sealed class RegressionCustomDialogService : ICustomDialogService
         => Task.FromResult<string?>(null);
     public Task<AddDocumentDraft?> ShowAddDocumentAsync(string filePath, IList<string> subjects, IList<string> types)
         => Task.FromResult<AddDocumentDraft?>(null);
-    public Task<int> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections)
-        => Task.FromResult(-1);
+    public Task<(int SelectedId, string? NewCollectionName)> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections)
+        => Task.FromResult((-1, (string?)null));
 }
 
 public sealed class RegressionNavigationService : INavigationService

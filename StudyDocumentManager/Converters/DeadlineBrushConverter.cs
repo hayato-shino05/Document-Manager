@@ -12,7 +12,9 @@ internal static class DeadlineBrushResources
 {
     public static IBrush? GetBrush(string key)
     {
-        if (Application.Current?.Resources.TryGetResource(key, null, out var value) == true)
+        // テーマトークンは Application.Styles 経由で読み込む ColorTokens.axaml にあるため、
+        // Resources だけの検索では見つからない。TryFindResource はリソースとスタイルの両方を辿る。
+        if (Application.Current?.TryFindResource(key, out var value) == true)
             return value as IBrush;
 
         return null;
@@ -20,12 +22,12 @@ internal static class DeadlineBrushResources
 }
 
 /// <summary>
-/// Converts a DateTime? deadline to a colored brush:
-/// - Red (#DC2626) if overdue (past due date)
-/// - Orange (#F59E0B) if due within 3 days
-/// - Yellow (#EAB308) if due within 7 days
-/// - Transparent otherwise
-/// Matches legacy WinForms Dashboard behavior.
+/// DateTime? の期限を色付きブラシへ変換する:
+/// - 期限超過（期日経過）は赤 (#DC2626)
+/// - 3 日以内に期限が来る場合は橙 (#F59E0B)
+/// - 7 日以内に期限が来る場合は黄 (#EAB308)
+/// - それ以外は透明
+/// 旧 WinForms 版 Dashboard の挙動に合わせる。
 /// </summary>
 public class DeadlineBrushConverter : IValueConverter
 {
@@ -57,9 +59,9 @@ public class DeadlineBrushConverter : IValueConverter
 }
 
 /// <summary>
-/// Converts a DateTime? deadline to foreground text color:
-/// - White text for overdue/urgent (dark backgrounds)
-/// - Original color otherwise
+/// DateTime? の期限を前景テキスト色へ変換する:
+/// - 期限超過・期限間近（濃い背景）は白文字
+/// - それ以外は元の色
 /// </summary>
 public class DeadlineTextConverter : IValueConverter
 {
@@ -71,19 +73,21 @@ public class DeadlineTextConverter : IValueConverter
 
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
+        // リセット経路は UnsetValue を返し、リサイクルされた DataGrid セルが前の文書の前景色を
+        // 残さないようにする（DoNothing では古い値が保持される）。
         if (value is not DateTime deadline)
-            return null; // use default
+            return AvaloniaProperty.UnsetValue;
 
         var daysLeft = (deadline.Date - DateTime.Today).TotalDays;
 
         if (daysLeft < 0)
-            return DeadlineBrushResources.GetBrush(DeadlineOverdueTextBrushKey);
+            return DeadlineBrushResources.GetBrush(DeadlineOverdueTextBrushKey) ?? AvaloniaProperty.UnsetValue;
         if (daysLeft < 3)
-            return DeadlineBrushResources.GetBrush(DeadlineUrgentTextBrushKey);
+            return DeadlineBrushResources.GetBrush(DeadlineUrgentTextBrushKey) ?? AvaloniaProperty.UnsetValue;
         if (daysLeft < 7)
-            return DeadlineBrushResources.GetBrush(DeadlineUpcomingTextBrushKey);
+            return DeadlineBrushResources.GetBrush(DeadlineUpcomingTextBrushKey) ?? AvaloniaProperty.UnsetValue;
 
-        return null;
+        return AvaloniaProperty.UnsetValue;
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
@@ -124,9 +128,9 @@ public sealed class DeadlineStatusConverter : IValueConverter
 }
 
 /// <summary>
-/// Converts a document status string to TextDecorations:
-/// - Strikethrough for "completed" documents (Directive 1)
-/// - null for all other statuses
+/// 文書ステータス文字列を TextDecorations へ変換する:
+/// - "completed" の文書は打ち消し線（Directive 1）
+/// - それ以外のステータスは null
 /// </summary>
 public sealed class CompletedTextDecorationConverter : IValueConverter
 {

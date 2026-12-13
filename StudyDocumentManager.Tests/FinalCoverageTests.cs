@@ -63,7 +63,7 @@ public class AppVersionFullTests
     [Fact]
     public void IsNewer_LatestNewerThanCurrent_ReturnsTrue()
     {
-        // Current is "4.0.0" per AppVersion.cs
+        // Current is "4.2.0" per AppVersion.cs
         // If latest is 5.0.0, it is truly newer
         bool result = AppVersion.IsNewer("5.0.0");
         Assert.True(result);

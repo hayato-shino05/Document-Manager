@@ -8,7 +8,7 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class AddEditModel : ModelBase
+public partial class AddEditModel : ModelBase, IDisposable
 {
     private readonly IDocumentRepository _repository;
     private readonly ICategoryRepository _categoryRepo;
@@ -35,6 +35,7 @@ public partial class AddEditModel : ModelBase
     [ObservableProperty] private string _selectedStatus = DocumentStatus.Unread;
     [ObservableProperty] private bool _hasStatusValidationError;
     [ObservableProperty] private string _statusValidationMessage = string.Empty;
+    [ObservableProperty] private bool _isDirty;
 
     [ObservableProperty] private ObservableCollection<string> _subjects = new();
     [ObservableProperty] private ObservableCollection<string> _types = new();
@@ -75,6 +76,9 @@ public partial class AddEditModel : ModelBase
         _loc.LanguageChanged -= OnLanguageChanged;
         _localizationSubscribed = false;
     }
+
+    // 画面を離れたら購読を外す。AttachLocalization で再購読できる。
+    public void Dispose() => DetachLocalization();
 
     private void OnLanguageChanged(object? sender, EventArgs e)
     {
@@ -119,10 +123,12 @@ public partial class AddEditModel : ModelBase
         IsImportant = doc.IsImportant;
         Deadline = doc.Deadline.HasValue ? new DateTimeOffset(doc.Deadline.Value) : null;
         SelectedStatus = DocumentStatus.IsValid(doc.Status) ? doc.Status : DocumentStatus.Unread;
+        IsDirty = false;
     }
 
     partial void OnNameChanged(string value)
     {
+        IsDirty = true;
         if (!string.IsNullOrWhiteSpace(value) && HasNameValidationError)
         {
             HasNameValidationError = false;
@@ -130,8 +136,18 @@ public partial class AddEditModel : ModelBase
         }
     }
 
+    partial void OnSubjectChanged(string value) => IsDirty = true;
+    partial void OnTypeChanged(string value) => IsDirty = true;
+    partial void OnFilePathChanged(string value) => IsDirty = true;
+    partial void OnNotesChanged(string value) => IsDirty = true;
+    partial void OnAuthorChanged(string value) => IsDirty = true;
+    partial void OnTagsChanged(string value) => IsDirty = true;
+    partial void OnIsImportantChanged(bool value) => IsDirty = true;
+    partial void OnDeadlineChanged(DateTimeOffset? value) => IsDirty = true;
+
     partial void OnSelectedStatusChanged(string value)
     {
+        IsDirty = true;
         if (DocumentStatus.IsValid(value) && HasStatusValidationError)
         {
             HasStatusValidationError = false;
@@ -213,23 +229,33 @@ public partial class AddEditModel : ModelBase
         }
 
         var filePath = FilePath.Trim();
-        var doc = new StudyDocument
-        {
-            Name = Name.Trim(),
-            Subject = Subject.Trim(),
-            Type = Type.Trim(),
-            FilePath = filePath,
-            Notes = Notes.Trim(),
-            Author = Author.Trim(),
-            Tags = Tags.Trim(),
-            IsImportant = IsImportant,
-            Deadline = Deadline?.DateTime,
-            FileSize = GetFileSize(filePath),
-            Status = SelectedStatus
-        };
-
         try
         {
+            var pathConflict = _repository.FindPathConflict(filePath, IsEditing ? _editingId : null);
+            if (pathConflict != DocumentPathConflict.Ok)
+            {
+                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc[
+                    pathConflict == DocumentPathConflict.DuplicateInBin
+                        ? "AddEdit_PathDuplicateInBin"
+                        : "AddEdit_PathDuplicateActive"]);
+                return;
+            }
+
+            var doc = new StudyDocument
+            {
+                Name = Name.Trim(),
+                Subject = Subject.Trim(),
+                Type = Type.Trim(),
+                FilePath = filePath,
+                Notes = Notes.Trim(),
+                Author = Author.Trim(),
+                Tags = Tags.Trim(),
+                IsImportant = IsImportant,
+                Deadline = Deadline?.DateTime,
+                FileSize = GetFileSize(filePath),
+                Status = SelectedStatus
+            };
+
             bool success;
             if (IsEditing && _editingId.HasValue)
             {
@@ -259,8 +285,12 @@ public partial class AddEditModel : ModelBase
     }
 
     [RelayCommand]
-    private void Cancel()
+    private async Task CancelAsync()
     {
+        if (IsDirty && !await _dialogService.ShowConfirmAsync(
+                _loc["AddEdit_DiscardTitle"], _loc["Note_ConfirmDiscard"], _loc["Note_Discard"]))
+            return;
+
         _navigationService.NavigateTo("dashboard");
     }
 
@@ -282,7 +312,7 @@ public partial class AddEditModel : ModelBase
                 return new FileInfo(path).Length / (1024.0 * 1024.0);
             }
         }
-        catch { /* ignore */ }
+        catch { /* 無視する */ }
         return null;
     }
 }

@@ -1,14 +1,16 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="using:Avalonia.Automation"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:loc="using:StudyDocumentManager.Markup"
              x:Class="StudyDocumentManager.Views.ImportInbox"
              AutomationProperties.AutomationId="Screen_ImportInbox"
+             automation:AutomationProperties.AccessibilityView="Control"
              x:DataType="vm:ImportInboxModel">
 
   <Border Classes="page-wrapper" Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
     <DockPanel>
-      <!-- Header -->
+      <!-- ヘッダー -->
       <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
         <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
           <Image Source="{DynamicResource IconImport}" Width="20" Height="20" VerticalAlignment="Center"/>
@@ -21,7 +23,7 @@
         </StackPanel>
       </DockPanel>
 
-      <!-- Filter Toolbar Card -->
+      <!-- フィルターツールバーカード -->
       <Border DockPanel.Dock="Top"
               Background="{DynamicResource CardBackground}"
               CornerRadius="{DynamicResource RadiusMd}"
@@ -63,7 +65,7 @@
         </Grid>
       </Border>
 
-      <!-- Bottom Status & Actions -->
+      <!-- 下部のステータスとアクション -->
       <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
         <TextBlock AutomationProperties.AutomationId="ImportInbox_Status"
                    AutomationProperties.LiveSetting="Polite"
@@ -95,16 +97,30 @@
                     AutomationProperties.Name="{loc:Localize ImportInbox_Retry}"
                     Classes="secondary"
                     Command="{Binding RetrySelectedCommand}"
+                    IsEnabled="{Binding CanRetry}"
                     Padding="{DynamicResource PaddingBtnMd}">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Image Source="{DynamicResource IconRefresh}" Width="14" Height="14" VerticalAlignment="Center"/>
                 <TextBlock Text="{loc:Localize ImportInbox_Retry}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
               </StackPanel>
             </Button>
+            <Button AutomationProperties.AutomationId="ImportInbox_ResolveHeld"
+                    AutomationProperties.Name="{loc:Localize ImportInbox_ResolveHeld}"
+                    Classes="secondary"
+                    Command="{Binding ResolveHeldCommand}"
+                    IsEnabled="{Binding CanResolveHeld}"
+                    MinHeight="{DynamicResource TouchTargetMinHeight}"
+                    Padding="{DynamicResource PaddingBtnMd}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Image Source="{DynamicResource IconCheck}" Width="14" Height="14" VerticalAlignment="Center"/>
+                <TextBlock Text="{loc:Localize ImportInbox_ResolveHeld}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
             <Button AutomationProperties.AutomationId="ImportInbox_Reveal"
                     AutomationProperties.Name="{loc:Localize ImportInbox_Reveal}"
                     Classes="secondary"
                     Command="{Binding RevealSelectedCommand}"
+                    IsEnabled="{Binding HasSelection}"
                     Padding="{DynamicResource PaddingBtnMd}">
               <StackPanel Orientation="Horizontal" Spacing="4">
                 <Image Source="{DynamicResource IconOpenFile}" Width="14" Height="14" VerticalAlignment="Center"/>
@@ -140,7 +156,7 @@
         </Border>
       </StackPanel>
 
-      <!-- DataGrid Card & Empty State -->
+      <!-- DataGrid カードと空状態 -->
       <Border Background="{DynamicResource CardBackground}"
               CornerRadius="{DynamicResource RadiusMd}"
               BorderBrush="{DynamicResource CardBorder}"
@@ -169,7 +185,7 @@
             </DataGrid.Columns>
           </DataGrid>
 
-          <!-- Empty State -->
+          <!-- 空状態 -->
           <StackPanel Classes="empty-state"
                       IsVisible="{Binding IsEmpty}"
                       HorizontalAlignment="Center"
@@ -181,7 +197,9 @@
                        FontSize="{DynamicResource FontSizeLg}"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource TextMuted}"
-                       HorizontalAlignment="Center"/>
+                       HorizontalAlignment="Center"
+                       AutomationProperties.AutomationId="ImportInbox_EmptyState"
+                       AutomationProperties.LiveSetting="Polite"/>
           </StackPanel>
         </Panel>
       </Border>

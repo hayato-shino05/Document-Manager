@@ -1,25 +1,30 @@
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Controls;
 using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
+using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Views;
 
 public sealed class DuplicateReviewItemViewModel : INotifyPropertyChanged
 {
     private bool _isSelectedSurvivor;
+    private readonly ILocalizationService _loc;
 
-    public DuplicateReviewItemViewModel(StudyDocument document, bool isDefaultSurvivor)
+    public DuplicateReviewItemViewModel(StudyDocument document, bool isDefaultSurvivor, ILocalizationService loc)
     {
         Document = document;
         _isSelectedSurvivor = isDefaultSurvivor;
-        RadioLabel = $"ID: {document.Id} - {document.Name}";
+        _loc = loc;
+        RadioLabel = string.Format(_loc["DuplicateReview_RadioLabel"], document.Id, document.Name);
         AutomationIdRadio = $"DuplicateReview_Radio_{document.Id}";
-        FilePathDisplay = string.IsNullOrWhiteSpace(document.FilePath) ? "(未設定)" : document.FilePath;
-        
+        var notSet = _loc["DuplicateReview_NotSet"];
+        FilePathDisplay = string.IsNullOrWhiteSpace(document.FilePath) ? notSet : document.FilePath;
+
         var sizeStr = document.FileSize.HasValue
-            ? $"{document.FileSize.Value:F1} MB"
-            : "(未設定)";
+            ? string.Format(_loc["DuplicateReview_FileSize"], document.FileSize.Value.ToString("F1"))
+            : notSet;
 
         string dateStr;
         try
@@ -27,28 +32,46 @@ public sealed class DuplicateReviewItemViewModel : INotifyPropertyChanged
             if (!string.IsNullOrWhiteSpace(document.FilePath) && System.IO.File.Exists(document.FilePath))
             {
                 var writeTime = System.IO.File.GetLastWriteTime(document.FilePath);
-                dateStr = $"更新日: {writeTime:yyyy-MM-dd HH:mm}";
+                dateStr = string.Format(_loc["DuplicateReview_ModifiedOn"], writeTime.ToString("yyyy-MM-dd HH:mm"));
             }
             else
             {
-                dateStr = $"登録日: {document.CreatedAt:yyyy-MM-dd HH:mm}";
+                dateStr = string.Format(_loc["DuplicateReview_CreatedOn"], document.CreatedAt.ToString("yyyy-MM-dd HH:mm"));
             }
         }
         catch
         {
-            dateStr = $"登録日: {document.CreatedAt:yyyy-MM-dd HH:mm}";
+            dateStr = string.Format(_loc["DuplicateReview_CreatedOn"], document.CreatedAt.ToString("yyyy-MM-dd HH:mm"));
         }
-        SizeAndDateDisplay = $"サイズ: {sizeStr} | {dateStr}";
+        SizeAndDateDisplay = string.Format(_loc["DuplicateReview_SizeAndDate"], sizeStr, dateStr);
 
-        var subject = string.IsNullOrWhiteSpace(document.Subject) ? "(未設定)" : document.Subject;
-        var type = string.IsNullOrWhiteSpace(document.Type) ? "(未設定)" : document.Type;
+        var subject = string.IsNullOrWhiteSpace(document.Subject) ? notSet : document.Subject;
+        var type = string.IsNullOrWhiteSpace(document.Type) ? notSet : document.Type;
         CategoryAndTypeDisplay = $"{subject} / {type}";
 
         TagsDisplay = string.IsNullOrWhiteSpace(document.Tags)
-            ? "(なし)"
+            ? _loc["DuplicateReview_NoTags"]
             : document.Tags;
 
-        StatusDisplay = string.IsNullOrWhiteSpace(document.Status) ? "unread" : document.Status;
+        StatusDisplay = ResolveStatus(document.Status);
+    }
+
+    private string ResolveStatus(string? status)
+    {
+        var key = status switch
+        {
+            DocumentStatus.Unread => "DS_Kind_Unread",
+            DocumentStatus.InProgress => "DS_Kind_InProgress",
+            DocumentStatus.Read => "DS_Kind_Read",
+            DocumentStatus.NeedsAction => "DS_Kind_NeedsAction",
+            DocumentStatus.Completed => "DS_Kind_Completed",
+            DocumentStatus.Archived => "DS_Kind_Archived",
+            _ => null
+        };
+
+        if (key != null)
+            return _loc[key];
+        return string.IsNullOrWhiteSpace(status) ? _loc["DS_Kind_Unread"] : status;
     }
 
     public StudyDocument Document { get; }
@@ -78,14 +101,18 @@ public sealed class DuplicateReviewItemViewModel : INotifyPropertyChanged
 
 public partial class DuplicateMergeReviewDialog : Window
 {
+    // 実際のマージ undo 契約を表す新しいキー。全 resx ファイルに反映されるまでは DuplicateReview_Reversibility にフォールバックする。
+    internal const string ReversibilityKey = "DuplicateReview_ReversibilityMergeOnly";
+
     public int? SelectedSurvivorId { get; private set; }
 
     private readonly IReadOnlyList<DuplicateReviewItemViewModel> _viewModels = [];
-    private readonly ILocalizationService? _loc;
+    private readonly ILocalizationService _loc;
 
     public DuplicateMergeReviewDialog()
     {
         InitializeComponent();
+        _loc = ResolveLocalization(null);
     }
 
     public DuplicateMergeReviewDialog(
@@ -95,45 +122,45 @@ public partial class DuplicateMergeReviewDialog : Window
         ILocalizationService? loc = null)
     {
         InitializeComponent();
-        _loc = loc;
+        _loc = ResolveLocalization(loc);
 
         var items = new List<DuplicateReviewItemViewModel>();
         for (int i = 0; i < candidates.Count; i++)
         {
-            items.Add(new DuplicateReviewItemViewModel(candidates[i], isDefaultSurvivor: i == 0));
+            items.Add(new DuplicateReviewItemViewModel(candidates[i], isDefaultSurvivor: i == 0, _loc));
         }
         _viewModels = items;
 
         var titleBlock = this.FindControl<TextBlock>("TitleText");
         if (titleBlock != null)
         {
-            titleBlock.Text = _loc != null
-                ? $"{_loc["DuplicateDetection_Title"]} - {groupName}"
-                : $"重複統合レビュー - {groupName}";
+            titleBlock.Text = $"{_loc["DuplicateDetection_Title"]} - {groupName}";
         }
 
         var reasonBlock = this.FindControl<TextBlock>("MatchReasonText");
         if (reasonBlock != null)
         {
-            reasonBlock.Text = $"判定理由: {matchReason}";
+            reasonBlock.Text = string.Format(_loc["DuplicateReview_MatchReason"], matchReason);
         }
 
         var instructionBlock = this.FindControl<TextBlock>("InstructionText");
         if (instructionBlock != null)
         {
-            instructionBlock.Text = "残す文書（代表レコード）を1つ選択してください。統合対象のタグ・コレクション・個人メモ・関連文書は代表レコードへ引き継がれ、元文書は安全にゴミ箱へ移動します。";
+            instructionBlock.Text = _loc["DuplicateReview_Instruction"];
         }
 
         var reversibilityBlock = this.FindControl<TextBlock>("ReversibilityNote");
         if (reversibilityBlock != null)
         {
-            reversibilityBlock.Text = "※ 統合された文書は自動削除されず、ゴミ箱（Recycle Bin）または Undo から復元可能です。";
+            var note = _loc[ReversibilityKey];
+            // 新しいキーが 4 つのリソースファイルすべてに反映されるまでは以前の文言を維持するフォールバック。
+            reversibilityBlock.Text = note == $"[{ReversibilityKey}]" ? _loc["DuplicateReview_Reversibility"] : note;
         }
 
         var mergeBtn = this.FindControl<Button>("MergeButton");
         if (mergeBtn != null)
         {
-            mergeBtn.Content = _loc != null ? _loc["Duplicate_Merge"] : "統合を実行";
+            mergeBtn.Content = _loc["Duplicate_Merge"];
             mergeBtn.Click += (_, _) =>
             {
                 var selected = _viewModels.FirstOrDefault(vm => vm.IsSelectedSurvivor) ?? _viewModels.FirstOrDefault();
@@ -145,7 +172,7 @@ public partial class DuplicateMergeReviewDialog : Window
         var cancelBtn = this.FindControl<Button>("CancelButton");
         if (cancelBtn != null)
         {
-            cancelBtn.Content = _loc != null ? _loc["Action_Cancel"] : "キャンセル";
+            cancelBtn.Content = _loc["Action_Cancel"];
             cancelBtn.Click += (_, _) =>
             {
                 SelectedSurvivorId = null;
@@ -160,5 +187,15 @@ public partial class DuplicateMergeReviewDialog : Window
         }
 
         Opened += (_, _) => cancelBtn?.Focus();
+    }
+
+    private static ILocalizationService ResolveLocalization(ILocalizationService? loc)
+    {
+        if (loc != null)
+            return loc;
+        if (Application.Current?.Resources.TryGetResource("Loc", null, out var resource) == true
+            && resource is ILocalizationService resolved)
+            return resolved;
+        return new LocalizationService();
     }
 }

@@ -1,12 +1,15 @@
 using System.Diagnostics;
 using StudyDocumentManager.Core.Interfaces;
+using StudyDocumentManager.Data.Helpers;
 
 namespace StudyDocumentManager.Services;
 
 /// <summary>
-/// Versioned backup over <see cref="IFileIntegrityRepository"/>: timestamped copies of the
-/// live database stored under <c>&lt;db-folder&gt;/backups</c>, pruned by a persisted retention count.
-/// The live database file is only ever written by <see cref="Restore"/> after explicit caller-side confirmation.
+/// <see cref="IFileIntegrityRepository"/> を介したバージョン付きバックアップ。
+/// 稼働中データベースのタイムスタンプ付きコピーを <c>&lt;db-folder&gt;/backups</c> に保存し、
+/// 永続化された保持件数に従って古いものを削除する。
+/// 稼働中データベースのファイルは、呼び出し側の明示的な確認後に <see cref="Restore"/> が
+/// 実行された場合にのみ書き換えられる。
 /// </summary>
 public class VersionedBackupService : IVersionedBackupService
 {
@@ -16,11 +19,13 @@ public class VersionedBackupService : IVersionedBackupService
 
     private readonly IFileIntegrityRepository _repo;
     private readonly ISettingsService _settings;
+    private readonly ILog? _log;
 
-    public VersionedBackupService(IFileIntegrityRepository repo, ISettingsService settings)
+    public VersionedBackupService(IFileIntegrityRepository repo, ISettingsService settings, ILog? log = null)
     {
         _repo = repo;
         _settings = settings;
+        _log = log;
     }
 
     public string BackupDirectory => Path.Combine(
@@ -98,7 +103,7 @@ public class VersionedBackupService : IVersionedBackupService
             Directory.CreateDirectory(BackupDirectory);
             var destination = Path.Combine(BackupDirectory, BuildFileName(DateTime.Now));
 
-            // Timestamp resolution is seconds; guarantee uniqueness without overwriting.
+            // タイムスタンプの分解能は秒単位。既存ファイルを上書きせず一意性を保証する。
             var attempt = 0;
             while (File.Exists(destination) && attempt < 5)
             {
@@ -119,8 +124,9 @@ public class VersionedBackupService : IVersionedBackupService
                 IsValid: true,
                 IsLatest: true);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            _log?.Error($"Versioned backup creation failed in '{BackupDirectory}'.", ex);
             return null;
         }
     }
@@ -145,9 +151,24 @@ public class VersionedBackupService : IVersionedBackupService
         if (!IsRestorable(sourcePath))
             return new RestoreOutcome(false, RestartRequired: false, ErrorKey: "RC_ErrorInvalidVersion");
 
-        return _repo.RestoreDatabase(sourcePath)
-            ? new RestoreOutcome(true, RestartRequired: true, ErrorKey: null)
-            : new RestoreOutcome(false, RestartRequired: false, ErrorKey: "RC_ErrorRestoreFailed");
+        try
+        {
+            if (_repo.RestoreDatabase(sourcePath))
+                return new RestoreOutcome(true, RestartRequired: true, ErrorKey: null);
+
+            // RestoreDatabase は原因を握りつぶして false を返すため、失敗した復元の
+            // 痕跡はこのログだけが残す。
+            _log?.Error($"Database restore failed for backup '{sourcePath}'.");
+            return new RestoreOutcome(false, RestartRequired: false, ErrorKey: "RC_ErrorRestoreFailed");
+        }
+        catch (DatabaseRestoreRollbackFailedException ex)
+        {
+            _log?.Error($"Database restore rollback failed. Rollback copy: {ex.RollbackCopyPath}", ex);
+            return new RestoreOutcome(
+                false,
+                RestartRequired: false,
+                ErrorKey: "RC_ErrorRestoreRollbackFailed");
+        }
     }
 
     public int PruneRetention()
@@ -167,18 +188,21 @@ public class VersionedBackupService : IVersionedBackupService
                     File.Delete(versions[i].FilePath);
                     removed++;
                 }
-                catch (IOException)
+                catch (IOException ex)
                 {
+                    _log?.Warning($"Could not prune backup '{versions[i].FilePath}'.", ex);
                 }
-                catch (UnauthorizedAccessException)
+                catch (UnauthorizedAccessException ex)
                 {
+                    _log?.Warning($"Access denied while pruning backup '{versions[i].FilePath}'.", ex);
                 }
             }
 
             return removed;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            _log?.Warning($"Versioned backup retention pruning failed for '{BackupDirectory}'.", ex);
             return 0;
         }
     }
@@ -193,8 +217,9 @@ public class VersionedBackupService : IVersionedBackupService
 
             return CreateVersion() is null ? 0 : 1;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            _log?.Warning("Versioned backup freshness check failed.", ex);
             return 0;
         }
     }
@@ -205,8 +230,9 @@ public class VersionedBackupService : IVersionedBackupService
         {
             return File.Exists(path) && _repo.CanRestoreDatabase(path);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            _log?.Warning($"Backup candidate could not be validated: '{path}'.", ex);
             return false;
         }
     }

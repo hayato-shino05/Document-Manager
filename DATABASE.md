@@ -10,7 +10,7 @@
 ## 概要
 
 - エンジン: `Microsoft.Data.Sqlite` 経由の SQLite
-- 既定のファイル: `%LOCALAPPDATA%/DocumentManager/data/study_documents.db`
+- 既定のファイル: `%LOCALAPPDATA%/StudyDocumentManager/data/study_documents.db`
 - 初回起動時、旧配置 `AppDomain.CurrentDomain.BaseDirectory/data/study_documents.db` が存在し、新配置が未作成なら自動移行します
 - installer の既定インストール先は `%LOCALAPPDATA%/Programs/DocumentManager` です
 - テストでは `InitializeDatabase()` の前に `DatabaseHelper.SetDatabasePath(path)` を呼び出してパスを変更できます
@@ -186,7 +186,7 @@
 | `id` | INTEGER PRIMARY KEY AUTOINCREMENT | 主キー |
 | `folder_path` | TEXT NOT NULL | 監視フォルダーパス |
 | `enabled` | INTEGER NOT NULL DEFAULT 1 | 有効フラグ (1: 有効, 0: 無効) |
-| `include_subdirectories` | INTEGER NOT NULL DEFAULT 1 | サブディレクトリ監視フラグ (1: 有効, 0: 無効) |
+| `include_subdirectories` | INTEGER NOT NULL DEFAULT 0 | サブディレクトリ監視フラグ (1: 有効, 0: 無効) |
 | `last_scan_at` | DATETIME | 最終スキャン日時 |
 | `created_at` | DATETIME DEFAULT `datetime('now','localtime')` | 登録日時 |
 
@@ -217,6 +217,82 @@
 
 - `FOREIGN KEY (document_id) REFERENCES documents(id) ON DELETE CASCADE`
 
+### `student_context`
+
+学生コンテキストの単一行設定です。常に最大 1 行のみ存在します。
+
+| カラム | 型 | 説明 |
+| --- | --- | --- |
+| `id` | INTEGER PRIMARY KEY CHECK (`id = 1`) | 主キー。単一行を強制する CHECK 制約 |
+| `academic_year` | TEXT NOT NULL DEFAULT `''` | 学年 |
+| `semester` | TEXT NOT NULL DEFAULT `''` | 学期ラベル |
+| `course` | TEXT NOT NULL DEFAULT `''` | コース・専攻ラベル |
+| `module` | TEXT NOT NULL DEFAULT `''` | モジュールラベル |
+| `owner` | TEXT NOT NULL DEFAULT `''` | 所有者名 |
+
+### `courses`
+
+コースのマスターテーブルです。
+
+| カラム | 型 | 説明 |
+| --- | --- | --- |
+| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | 主キー |
+| `name` | TEXT NOT NULL | コース名 |
+| `code` | TEXT NOT NULL DEFAULT `''` | コースコード |
+
+制約:
+
+- `UNIQUE(name, code)`
+
+### `semesters`
+
+学期のマスターテーブルです。
+
+| カラム | 型 | 説明 |
+| --- | --- | --- |
+| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | 主キー |
+| `name` | TEXT NOT NULL UNIQUE | 学期名 |
+| `starts_on` | DATETIME | 開始日 |
+| `ends_on` | DATETIME | 終了日 |
+| `is_active` | INTEGER NOT NULL DEFAULT 0 | 有効学期フラグ (1: 有効) |
+
+### `assignments`
+
+課題のヘッダー情報です。
+
+| カラム | 型 | 説明 |
+| --- | --- | --- |
+| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | 主キー |
+| `title` | TEXT NOT NULL | 課題名 |
+| `course_id` | INTEGER | `courses(id)` への FK (任意) |
+| `semester_id` | INTEGER | `semesters(id)` への FK (任意) |
+| `official_deadline` | DATETIME | 公式の期限 |
+| `personal_deadline` | DATETIME | 個人設定の期限 |
+| `status` | TEXT NOT NULL DEFAULT 'planned' | 課題の状態 |
+| `priority` | TEXT NOT NULL DEFAULT 'normal' | 優先度 |
+| `milestone` | TEXT NOT NULL DEFAULT `''` | マイルストーンメモ |
+| `notes` | TEXT NOT NULL DEFAULT `''` | メモ |
+
+制約:
+
+- `FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL`
+- `FOREIGN KEY (semester_id) REFERENCES semesters(id) ON DELETE SET NULL`
+
+### `assignment_documents`
+
+`assignments` と `documents` の多対多リンクです。
+
+| カラム | 型 | 説明 |
+| --- | --- | --- |
+| `assignment_id` | INTEGER NOT NULL | 複合主キーの一部。`assignments(id)` への FK |
+| `document_id` | INTEGER NOT NULL | 複合主キーの一部。`documents(id)` への FK |
+
+制約:
+
+- `PRIMARY KEY (assignment_id, document_id)`
+- `FOREIGN KEY (assignment_id) REFERENCES assignments(id) ON DELETE CASCADE`
+- `FOREIGN KEY (document_id) REFERENCES documents(id) ON DELETE CASCADE`
+
 ## インデックス
 
 - `idx_documents_subject`: `documents(subject)`
@@ -244,7 +320,7 @@
 6. 既存の文書データから `categories` と `document_types` を seed し、新規インストールには既定値を追加します。
 7. 既存の値とファイル拡張子に基づいてファイルタイプのラベルを正規化します。
 8. `app_settings` を使い、schema version `3` までの旧 catalog ラベルを無効化します。
-9. 最後に、現在の `schema_version` が `4` 未満の場合に限り `4` に更新します。`saved_searches` テーブルは `CREATE TABLE IF NOT EXISTS` で作成されるため、この手順は冪等です。
+9. 最後に、`MigrateWriteSchemaVersion4()` により、現在の `schema_version` が `4` 未満の場合に限り `4` に更新します。`saved_searches` テーブルは `CREATE TABLE IF NOT EXISTS` で作成されるため、この手順は冪等です。
 
 バックアップ検証（`ValidateBackupCandidate`）は `schema_version` として `3` または `4` を受け付けます。`saved_searches` を含まない旧バックアップ（version `3`）も restore 時に migrator がテーブルを再作成するため復元できます。`documents.status` は additive カラムのため、このカラムを持たない旧バックアップも引き続き検証と restore の対象になります。
 
@@ -274,6 +350,7 @@
 | `IReportRepository` | `ReportRepository` | 集計レポートクエリ |
 | `ISavedSearchRepository` | `SavedSearchRepository` | 保存済み検索 |
 | `ISettingsService` | `SettingsRepository` | key-value 設定 |
+| `IAssignmentRepository` | `AssignmentRepository` | 学生コンテキスト (`student_context`)、コース (`courses`)、学期 (`semesters`)、課題 (`assignments` / `assignment_documents`) の読み書き |
 | `IPersonalDocumentArchiveService` | `PersonalDocumentArchiveService` (in `Data/Services/`) | ZIP エクスポート/インポート、マニフェスト付き |
 |  | `PersonalDocumentArchiveRepository` (in `Data/Repositories/`) | アーカイブ用の一括読み書き、manifest の永続化 |
 

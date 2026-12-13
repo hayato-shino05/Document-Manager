@@ -379,18 +379,18 @@ public sealed class PersonalNoteUiRegressionTests
         Assert.Equal(3, model.Notes.Count);
         Assert.Equal(3, model.FilteredNotes.Count);
 
-        // Filter by text search
+        // テキスト検索でフィルタする
         model.SearchQuery = "homework";
         Assert.Single(model.FilteredNotes);
         Assert.Equal(2, model.FilteredNotes[0].Id);
 
-        // Filter by note type
+        // ノート種別でフィルタする
         model.SearchQuery = string.Empty;
         model.SelectedTypeFilter = "quote";
         Assert.Single(model.FilteredNotes);
         Assert.Equal(3, model.FilteredNotes[0].Id);
 
-        // Reset filter
+        // フィルタをリセットする
         model.SelectedTypeFilter = "all";
         Assert.Equal(3, model.FilteredNotes.Count);
     }
@@ -422,6 +422,46 @@ public sealed class PersonalNoteUiRegressionTests
         await model.CopyContentCommand.ExecuteAsync(null);
 
         Assert.Equal("Copy this text to clipboard", clipboard.Copied.Last());
+    }
+
+    [Fact]
+    public void PersonalNote_TypeOnlyChange_MarksUnsavedChanges()
+    {
+        var repository = new PersonalNoteRepositoryStub
+        {
+            Notes = [new(1, 7, "general", "Saved content", false)]
+        };
+        var model = new PersonalNoteModel(
+            repository, new DialogServiceStub(), new NavigationServiceStub(), new LocalizationServiceStub());
+        model.Load(7, "Algebra");
+
+        Assert.False(model.HasUnsavedChanges);
+
+        model.SelectedNoteType = "action";
+        Assert.True(model.HasUnsavedChanges);
+
+        model.SelectedNoteType = "general";
+        Assert.False(model.HasUnsavedChanges);
+    }
+
+    [Fact]
+    public void PersonalNote_PinChange_MarksUnsavedChanges()
+    {
+        var repository = new PersonalNoteRepositoryStub
+        {
+            Notes = [new(1, 7, "general", "Saved content", false)]
+        };
+        var model = new PersonalNoteModel(
+            repository, new DialogServiceStub(), new NavigationServiceStub(), new LocalizationServiceStub());
+        model.Load(7, "Algebra");
+
+        Assert.False(model.HasUnsavedChanges);
+
+        model.IsPinned = true;
+        Assert.True(model.HasUnsavedChanges);
+
+        model.IsPinned = false;
+        Assert.False(model.HasUnsavedChanges);
     }
 
     private sealed class PersonalNoteRepositoryStub : IPersonalNoteRepository

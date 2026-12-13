@@ -1,10 +1,12 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="using:Avalonia.Automation"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:loc="using:StudyDocumentManager.Markup"
              x:Class="StudyDocumentManager.Views.FileIntegrityCheck"
              x:DataType="vm:FileIntegrityCheckModel"
-             AutomationProperties.AutomationId="Screen_FileIntegrityCheck">
+             AutomationProperties.AutomationId="Screen_FileIntegrityCheck"
+             automation:AutomationProperties.AccessibilityView="Control">
 
     <Border Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
         <DockPanel>
@@ -32,6 +34,14 @@
                             IsVisible="{Binding Results.Count}"
                             IsEnabled="{Binding !IsChecking}">
                         <TextBlock Text="{loc:Localize FileIntegrity_BtnRetryMissing}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
+                    </Button>
+                    <Button Classes="secondary"
+                            AutomationProperties.AutomationId="FileIntegrity_RemoveMissing"
+                            AutomationProperties.Name="{loc:Localize FileIntegrity_BtnRemoveAll}"
+                            Command="{Binding RemoveMissingCommand}"
+                            IsVisible="{Binding Results.Count}"
+                            IsEnabled="{Binding !IsChecking}">
+                        <TextBlock Text="{loc:Localize FileIntegrity_BtnRemoveAll}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                     </Button>
                     <Button Classes="secondary"
                             AutomationProperties.AutomationId="FileIntegrity_Cancel"
@@ -95,7 +105,7 @@
                         </Border>
 
                         <Panel>
-                            <!-- Initial Prompt State (before scan) -->
+                            <!-- 初期プロンプト状態（スキャン前） -->
                             <StackPanel IsVisible="{Binding IsInitialState}"
                                         VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" Margin="0,40">
                                 <Image Source="{DynamicResource IconIntegrity}" Width="48" Height="48" Opacity="0.4" HorizontalAlignment="Center"/>
@@ -113,7 +123,7 @@
                                 </Button>
                             </StackPanel>
 
-                            <!-- Healthy State (scanned, all files intact) -->
+                            <!-- 正常状態（スキャン済み、すべてのファイルが無傷） -->
                             <StackPanel IsVisible="{Binding IsHealthyState}"
                                         VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10" Margin="0,40">
                                 <Image Source="{DynamicResource IconCheckSuccess}" Width="44" Height="44" HorizontalAlignment="Center"/>

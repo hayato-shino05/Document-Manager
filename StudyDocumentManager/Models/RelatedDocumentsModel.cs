@@ -7,13 +7,14 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class RelatedDocumentsModel : ModelBase
+public partial class RelatedDocumentsModel : ModelBase, IDisposable
 {
     private readonly IDocumentRepository _repository;
     private readonly IRelatedDocumentRepository _relatedDocRepo;
     private readonly IDialogService _dialogService;
     private readonly INavigationService _navigationService;
     private readonly ILocalizationService _loc;
+    private bool _isDisposed;
 
     [ObservableProperty] private int _documentId;
     [ObservableProperty] private string _documentName = string.Empty;
@@ -40,9 +41,19 @@ public partial class RelatedDocumentsModel : ModelBase
         _dialogService = dialogService;
         _navigationService = navigationService;
         _loc = loc;
-        _loc.LanguageChanged += (_, _) => RefreshLocalizedStrings();
+        _loc.LanguageChanged += OnLanguageChanged;
         RefreshRelationTypes();
     }
+
+    public void Dispose()
+    {
+        if (_isDisposed)
+            return;
+        _isDisposed = true;
+        _loc.LanguageChanged -= OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e) => RefreshLocalizedStrings();
 
     public void Load(int docId, string docName)
     {

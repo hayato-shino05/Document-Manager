@@ -587,6 +587,95 @@
             </DrawingGroup>
         </DrawingImage>
 
+        <!-- Toast severity: 20 グリッド、1.6px ラウンド ストローク。面は塗りつぶさず、
+             重要度の色だけをアイコンで示す。バウンディング ボックスは拡大率を固定するため。 -->
+        <DrawingImage x:Key="IconToastInfo">
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 L20,0 L20,20 L0,20 Z"/>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource ToastInfoForegroundBrush}" Thickness="1.6" LineCap="Round" LineJoin="Round"/>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <GeometryGroup>
+                            <EllipseGeometry Center="10,10" RadiusX="7.5" RadiusY="7.5"/>
+                            <LineGeometry StartPoint="10,9.6" EndPoint="10,13.6"/>
+                        </GeometryGroup>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="{StaticResource ToastInfoForegroundBrush}"
+                    Geometry="M10,6.1 A1.1,1.1 0 1,0 10,8.3 A1.1,1.1 0 1,0 10,6.1 Z"/>
+            </DrawingGroup>
+        </DrawingImage>
+
+        <DrawingImage x:Key="IconToastSuccess">
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 L20,0 L20,20 L0,20 Z"/>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource ToastSuccessForegroundBrush}" Thickness="1.6" LineCap="Round" LineJoin="Round"/>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <GeometryGroup>
+                            <EllipseGeometry Center="10,10" RadiusX="7.5" RadiusY="7.5"/>
+                            <PathGeometry>
+                                <PathFigure StartPoint="6.3,10.3">
+                                    <LineSegment Point="8.8,12.8"/>
+                                    <LineSegment Point="13.7,7.4"/>
+                                </PathFigure>
+                            </PathGeometry>
+                        </GeometryGroup>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage>
+
+        <DrawingImage x:Key="IconToastWarning">
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 L20,0 L20,20 L0,20 Z"/>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource ToastWarningForegroundBrush}" Thickness="1.6" LineCap="Round" LineJoin="Round"/>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <GeometryGroup>
+                            <PathGeometry>
+                                <PathFigure StartPoint="10,3.1" IsClosed="True">
+                                    <LineSegment Point="17.6,16.6"/>
+                                    <LineSegment Point="2.4,16.6"/>
+                                </PathFigure>
+                            </PathGeometry>
+                            <PathGeometry>
+                                <PathFigure StartPoint="10,8.1">
+                                    <LineSegment Point="10,12.2"/>
+                                </PathFigure>
+                            </PathGeometry>
+                        </GeometryGroup>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="{StaticResource ToastWarningForegroundBrush}"
+                    Geometry="M10,13.8 A0.9,0.9 0 1,0 10,15.6 A0.9,0.9 0 1,0 10,13.8 Z"/>
+            </DrawingGroup>
+        </DrawingImage>
+
+        <DrawingImage x:Key="IconToastError">
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 L20,0 L20,20 L0,20 Z"/>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource ToastErrorForegroundBrush}" Thickness="1.6" LineCap="Round" LineJoin="Round"/>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <GeometryGroup>
+                            <EllipseGeometry Center="10,10" RadiusX="7.5" RadiusY="7.5"/>
+                            <LineGeometry StartPoint="7.2,7.2" EndPoint="12.8,12.8"/>
+                            <LineGeometry StartPoint="12.8,7.2" EndPoint="7.2,12.8"/>
+                        </GeometryGroup>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage>
+
         <!-- Briefcase / Business: professional executive briefcase -->
         <DrawingImage x:Key="IconBriefcase">
             <DrawingGroup>

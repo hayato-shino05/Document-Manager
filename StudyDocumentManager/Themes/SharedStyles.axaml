@@ -65,6 +65,11 @@
         <Setter Property="Background" Value="{StaticResource DangerColorHover}"/>
     </Style>
 
+    <!-- コンテキストメニューの破壊的操作: 通常時は既定色、ホバーで赤に変える -->
+    <Style Selector="MenuItem.danger:pointerover /template/ ContentPresenter#PART_HeaderPresenter">
+        <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+    </Style>
+
     <Style Selector="Button.warning">
         <Setter Property="Background" Value="{StaticResource WarningColor}"/>
         <Setter Property="Foreground" Value="White"/>

@@ -7,7 +7,7 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class PersonalNoteModel : ModelBase
+public partial class PersonalNoteModel : ModelBase, IDisposable
 {
     private readonly IPersonalNoteRepository _noteRepo;
     private readonly IDialogService _dialogService;
@@ -18,6 +18,9 @@ public partial class PersonalNoteModel : ModelBase
     private PersonalNote? _loadedNote;
     private bool _isRestoringSelection;
     private bool _isFiltering;
+    private bool _isDisposed;
+    private string _savedNoteType = "general";
+    private bool _savedIsPinned;
 
     [ObservableProperty] private int _documentId;
     [ObservableProperty] private string _documentName = string.Empty;
@@ -34,11 +37,17 @@ public partial class PersonalNoteModel : ModelBase
     public ObservableCollection<PersonalNote> Notes { get; } = [];
     public ObservableCollection<PersonalNote> FilteredNotes { get; } = [];
     public IReadOnlyList<string> NoteTypes => NoteType.All;
-    public IReadOnlyList<string> TypeFilters { get; } = ["all", "general", "summary", "action", "quote", "lecture", "meeting"];
+
+    // 言語変更時は再充填ではなく置換する。これにより項目テンプレートが
+    // NoteTypeLabelConverter を再実行し、フィルターのラベルが新しい言語に追従する。
+    [ObservableProperty] private IReadOnlyList<string> _typeFilters = BuildTypeFilters();
 
     public bool CanSaveNote => !string.IsNullOrWhiteSpace(NoteContent);
     public bool HasSavedNotePreview => HasExistingNote && !string.IsNullOrWhiteSpace(SavedNoteContent);
-    public bool HasUnsavedChanges => !string.Equals(NoteContent, SavedNoteContent, StringComparison.Ordinal);
+    public bool HasUnsavedChanges
+        => !string.Equals(NoteContent, SavedNoteContent, StringComparison.Ordinal)
+        || !string.Equals(SelectedNoteType, _savedNoteType, StringComparison.Ordinal)
+        || IsPinned != _savedIsPinned;
     public int NotesCount => Notes.Count;
     public int FilteredNotesCount => FilteredNotes.Count;
     public int CharCount => NoteContent.Length;
@@ -64,7 +73,21 @@ public partial class PersonalNoteModel : ModelBase
             OnPropertyChanged(nameof(NotesCount));
             ApplyFilter();
         };
+        _loc.LanguageChanged += OnLanguageChanged;
     }
+
+    public void Dispose()
+    {
+        if (_isDisposed)
+            return;
+        _isDisposed = true;
+        _loc.LanguageChanged -= OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e)
+        => TypeFilters = BuildTypeFilters();
+
+    private static IReadOnlyList<string> BuildTypeFilters() => ["all", .. NoteType.All];
 
     public void Load(int docId, string docName)
     {
@@ -101,12 +124,16 @@ public partial class PersonalNoteModel : ModelBase
     partial void OnSelectedTypeFilterChanged(string value)
         => ApplyFilter();
 
+    partial void OnSelectedNoteTypeChanged(string value) => OnPropertyChanged(nameof(HasUnsavedChanges));
+
+    partial void OnIsPinnedChanged(bool value) => OnPropertyChanged(nameof(HasUnsavedChanges));
+
     partial void OnSelectedNoteChanged(PersonalNote? value)
     {
         if (_isRestoringSelection || _isFiltering)
             return;
 
-        if (!string.Equals(NoteContent, SavedNoteContent, StringComparison.Ordinal))
+        if (HasUnsavedChanges)
         {
             _isRestoringSelection = true;
             SelectedNote = _loadedNote;
@@ -118,6 +145,8 @@ public partial class PersonalNoteModel : ModelBase
         {
             NoteContent = string.Empty;
             SavedNoteContent = string.Empty;
+            _savedNoteType = "general";
+            _savedIsPinned = false;
             SelectedNoteType = "general";
             IsPinned = false;
             HasExistingNote = false;
@@ -128,6 +157,8 @@ public partial class PersonalNoteModel : ModelBase
 
         NoteContent = value.Content;
         SavedNoteContent = value.Content;
+        _savedNoteType = value.NoteType;
+        _savedIsPinned = value.IsPinned;
         SelectedNoteType = value.NoteType;
         IsPinned = value.IsPinned;
         HasExistingNote = true;
@@ -138,12 +169,14 @@ public partial class PersonalNoteModel : ModelBase
     [RelayCommand]
     private void NewNote()
     {
-        if (!string.Equals(NoteContent, SavedNoteContent, StringComparison.Ordinal))
+        if (HasUnsavedChanges)
             return;
 
         SelectedNote = null;
         NoteContent = string.Empty;
         SavedNoteContent = string.Empty;
+        _savedNoteType = "general";
+        _savedIsPinned = false;
         SelectedNoteType = "general";
         IsPinned = false;
         HasExistingNote = false;
@@ -178,7 +211,7 @@ public partial class PersonalNoteModel : ModelBase
             return;
         }
 
-        // Bridge: Sync primary note into document repository notes if documentRepository is available
+        // 橋渡し: documentRepository が利用可能なら、主ノートを文書リポジトリのノートへ同期する
         if (SelectedNoteType == "general" && _documentRepository != null)
         {
             var doc = _documentRepository.GetById(DocumentId);
@@ -190,7 +223,10 @@ public partial class PersonalNoteModel : ModelBase
         }
 
         SavedNoteContent = content;
+        _savedNoteType = note.NoteType;
+        _savedIsPinned = note.IsPinned;
         HasExistingNote = true;
+        OnPropertyChanged(nameof(HasUnsavedChanges));
         var savedNoteId = note.Id != 0
             ? note.Id
             : _noteRepo.GetNotes(DocumentId)
@@ -216,10 +252,16 @@ public partial class PersonalNoteModel : ModelBase
     private async Task TogglePinnedAsync()
     {
         var newValue = !IsPinned;
-        if (SelectedNote is not null && SelectedNote.Id != 0 && !_noteRepo.SetPinned(SelectedNote.Id, newValue))
+        if (SelectedNote is not null && SelectedNote.Id != 0)
         {
-            await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Note_SaveError"]);
-            return;
+            if (!_noteRepo.SetPinned(SelectedNote.Id, newValue))
+            {
+                await _dialogService.ShowErrorAsync(_loc["Dialog_Error"], _loc["Note_SaveError"]);
+                return;
+            }
+
+            // 既存ノートへのピン切り替えは即座に保存されるため、保留中の下書き編集にはならない。
+            _savedIsPinned = newValue;
         }
 
         IsPinned = newValue;
@@ -270,7 +312,7 @@ public partial class PersonalNoteModel : ModelBase
     [RelayCommand]
     private async Task GoBackAsync()
     {
-        if (string.Equals(NoteContent, SavedNoteContent, StringComparison.Ordinal))
+        if (!HasUnsavedChanges)
         {
             _navigationService.GoBack();
             return;

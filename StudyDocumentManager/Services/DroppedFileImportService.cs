@@ -33,6 +33,9 @@ public class DroppedFileImportService(
 
     public DocumentImportOutcome SaveDocument(StudyDocument document)
     {
+        if (_repository.FindPathConflict(document.FilePath) != DocumentPathConflict.Ok)
+            return DocumentImportOutcome.SkippedDuplicate;
+
         try
         {
             return _repository.AddWithCatalogs(document)

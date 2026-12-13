@@ -1,4 +1,4 @@
-using System.Data;
+﻿using System.Data;
 using Microsoft.Data.Sqlite;
 using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
@@ -12,10 +12,12 @@ namespace StudyDocumentManager.Data.Services;
 public class DuplicateReviewService : IDuplicateReviewService
 {
     private readonly DatabaseHelper _db;
+    private readonly ILocalizationService _loc;
 
-    public DuplicateReviewService(DatabaseHelper db)
+    public DuplicateReviewService(DatabaseHelper db, ILocalizationService loc)
     {
         _db = db;
+        _loc = loc;
     }
 
     /// <summary>
@@ -40,7 +42,7 @@ public class DuplicateReviewService : IDuplicateReviewService
             groups.Add(new DuplicateReviewGroup(
                 GroupKey: $"path:{g.Key}",
                 Reason: DuplicateMatchReason.ExactPath,
-                MatchDescription: $"ファイルパス完全一致 ({candidates.Count} 件)",
+                MatchDescription: Describe(DuplicateMatchReason.ExactPath, candidates.Count),
                 Candidates: candidates));
             foreach (var doc in candidates)
                 handledIds.Add(doc.Id);
@@ -59,7 +61,7 @@ public class DuplicateReviewService : IDuplicateReviewService
             groups.Add(new DuplicateReviewGroup(
                 GroupKey: $"namesize:{g.Key}",
                 Reason: DuplicateMatchReason.SameNameAndSize,
-                MatchDescription: $"文書名およびファイルサイズ一致 ({candidates.Count} 件)",
+                MatchDescription: Describe(DuplicateMatchReason.SameNameAndSize, candidates.Count),
                 Candidates: candidates));
             foreach (var doc in candidates)
                 handledIds.Add(doc.Id);
@@ -78,7 +80,7 @@ public class DuplicateReviewService : IDuplicateReviewService
             groups.Add(new DuplicateReviewGroup(
                 GroupKey: $"name:{g.Key}",
                 Reason: DuplicateMatchReason.ExactName,
-                MatchDescription: $"文書名完全一致 ({candidates.Count} 件)",
+                MatchDescription: Describe(DuplicateMatchReason.ExactName, candidates.Count),
                 Candidates: candidates));
             foreach (var doc in candidates)
                 handledIds.Add(doc.Id);
@@ -86,6 +88,9 @@ public class DuplicateReviewService : IDuplicateReviewService
 
         return groups;
     }
+
+    private string Describe(DuplicateMatchReason reason, int count)
+        => string.Format(_loc[DuplicateMatchKeys.For(reason)], count);
 
     /// <summary>
     /// 代表文書と統合対象文書から影響範囲プレビューを生成する。
@@ -111,7 +116,7 @@ public class DuplicateReviewService : IDuplicateReviewService
 
         using (var connection = _db.OpenConnection())
         {
-            // Notes count
+            // メモ件数
             foreach (var dup in duplicates)
             {
                 using var cmd = connection.CreateCommand();
@@ -120,7 +125,7 @@ public class DuplicateReviewService : IDuplicateReviewService
                 transferredNotesCount += Convert.ToInt32(cmd.ExecuteScalar());
             }
 
-            // Collections count
+            // コレクション件数
             var survivorColIds = new HashSet<int>();
             using (var cmd = connection.CreateCommand())
             {
@@ -148,7 +153,7 @@ public class DuplicateReviewService : IDuplicateReviewService
                 }
             }
 
-            // Relations count
+            // 関連件数
             var survivorRelIds = new HashSet<int>();
             using (var cmd = connection.CreateCommand())
             {
@@ -177,7 +182,7 @@ public class DuplicateReviewService : IDuplicateReviewService
             }
         }
 
-        // Merged tags calculation
+        // 統合後のタグを算出
         var tagDelimiters = new[] { ';', ',' };
         var survivorTags = (survivor.Tags ?? string.Empty)
             .Split(tagDelimiters, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);

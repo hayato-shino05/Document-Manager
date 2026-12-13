@@ -16,7 +16,7 @@ public sealed class DuplicateReviewServiceTests : DatabaseTestBase
 
     public DuplicateReviewServiceTests()
     {
-        _service = new DuplicateReviewService(Db);
+        _service = new DuplicateReviewService(Db, new LocalizationService());
         _repo = new DocumentRepository(Db);
     }
 
@@ -115,8 +115,7 @@ public sealed class DuplicateReviewServiceTests : DatabaseTestBase
         var undoRepo = new DocumentRepository(Db);
         var undo = new UndoService();
 
-        var model = new DuplicateDetectionModel(
-            _repo, fakeDialog, loc, null, undoRepo, undo, _service);
+        var model = new DuplicateDetectionModel(_repo, fakeDialog, loc, _service, null, undoRepo, undo);
 
         var group = new DuplicateGroup
         {
@@ -171,8 +170,7 @@ public sealed class DuplicateReviewServiceTests : DatabaseTestBase
         var fakeDialog = new FakeReviewDialogService(selectedSurvivorId: null); // キャンセル
         var loc = new LocalizationService();
 
-        var model = new DuplicateDetectionModel(
-            _repo, fakeDialog, loc, null, null, null, _service);
+        var model = new DuplicateDetectionModel(_repo, fakeDialog, loc, _service, null, null, null);
 
         var group = new DuplicateGroup
         {
@@ -206,7 +204,7 @@ public sealed class DuplicateReviewServiceTests : DatabaseTestBase
         public Task<bool> ShowConfirmAsync(string title, string message, string confirmText, bool isDanger = false) => Task.FromResult(true);
         public Task<string?> ShowInputAsync(string title, string label, string defaultValue = "", string watermark = "") => Task.FromResult<string?>(null);
         public Task<string?> ShowChangeCategoryAsync(string documentName, IList<string> existingCategories, string currentCategory) => Task.FromResult<string?>(null);
-        public Task<int> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections) => Task.FromResult(0);
+        public Task<(int SelectedId, string? NewCollectionName)> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections) => Task.FromResult((0, (string?)null));
         public Task<List<StudyDocument>?> ShowDocumentPickerAsync(string collectionName, IEnumerable<StudyDocument> allDocuments, IEnumerable<int> alreadyInCollection) => Task.FromResult<List<StudyDocument>?>(null);
         public Task<AddDocumentDraft?> ShowAddDocumentAsync(string filePath, IList<string> subjects, IList<string> types) => Task.FromResult<AddDocumentDraft?>(null);
     }

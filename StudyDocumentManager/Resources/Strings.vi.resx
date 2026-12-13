@@ -404,6 +404,21 @@
   <data name="SelectCollDialog_BtnAdd" xml:space="preserve">
     <value>Thêm</value>
   </data>
+  <data name="SelectCollDialog_CreateNew" xml:space="preserve">
+    <value>＋ Tạo bộ sưu tập mới...</value>
+  </data>
+  <data name="SelectCollection_CreateNewSelected" xml:space="preserve">
+    <value>Nhập tên bộ sưu tập mới</value>
+  </data>
+  <data name="SelectCollDialog_NameWatermark" xml:space="preserve">
+    <value>Tên bộ sưu tập</value>
+  </data>
+  <data name="SelectCollection_NameRequired" xml:space="preserve">
+    <value>Vui lòng nhập tên bộ sưu tập</value>
+  </data>
+  <data name="Collection_AlreadyExists" xml:space="preserve">
+    <value>'{0}' đã tồn tại</value>
+  </data>
   <data name="MainWindow_Title" xml:space="preserve"><value>Document Manager - Professional Edition</value></data>
   <data name="AddEdit_PlaceholderTags" xml:space="preserve"><value>thẻ1, thẻ2, thẻ3...</value></data>
   <data name="AddDocDialog_Title" xml:space="preserve"><value>Thêm tài liệu</value></data>
@@ -458,6 +473,12 @@
   <data name="Note_ConfirmDiscard" xml:space="preserve"><value>Hủy các thay đổi chưa lưu?</value></data>
   <data name="Note_Discard" xml:space="preserve"><value>Hủy thay đổi</value></data>
   <data name="Note_DeleteSuccess" xml:space="preserve"><value>Đã xóa ghi chú</value></data>
+  <data name="Note_Type_general" xml:space="preserve"><value>Chung</value></data>
+  <data name="Note_Type_summary" xml:space="preserve"><value>Tóm tắt</value></data>
+  <data name="Note_Type_action" xml:space="preserve"><value>Hành động</value></data>
+  <data name="Note_Type_quote" xml:space="preserve"><value>Trích dẫn</value></data>
+  <data name="Note_Type_lecture" xml:space="preserve"><value>Bài giảng</value></data>
+  <data name="Note_Type_meeting" xml:space="preserve"><value>Cuộc họp</value></data>
   <data name="Recent_ConfirmClear" xml:space="preserve"><value>Xóa toàn bộ lịch sử xem?</value></data>
   <data name="Recent_FileExists" xml:space="preserve"><value>✓</value></data>
   <data name="Recent_FileMissing" xml:space="preserve"><value>✗ Không có tệp</value></data>
@@ -602,6 +623,7 @@
   <data name="ImportInbox_State_Held" xml:space="preserve"><value>Đang giữ</value></data>
   <data name="ImportInbox_State_Failed" xml:space="preserve"><value>Thất bại</value></data>
   <data name="ImportInbox_State_Processed" xml:space="preserve"><value>Đã xử lý</value></data>
+  <data name="ImportInbox_ResolveHeld" xml:space="preserve"><value>Đánh dấu đã xử lý</value></data>
   <data name="ImportInbox_State_MissingMetadata" xml:space="preserve"><value>Thiếu siêu dữ liệu</value></data>
   <data name="ImportInbox_State_Ambiguous" xml:space="preserve"><value>Tên không rõ ràng</value></data>
   <data name="ImportInbox_Failure" xml:space="preserve"><value>Lỗi</value></data>
@@ -676,6 +698,15 @@
   <data name="Dashboard_CtxPersonalNote" xml:space="preserve"><value>Ghi chú cá nhân</value></data>
   <data name="Dashboard_CtxAddToCollection" xml:space="preserve"><value>Thêm vào bộ sưu tập</value></data>
   <data name="Dashboard_CtxRelatedDocs" xml:space="preserve"><value>Tài liệu liên quan</value></data>
+  <data name="Dashboard_CtxUnmarkImportant" xml:space="preserve"><value>Bỏ đánh dấu quan trọng</value></data>
+  <data name="Dashboard_TipOpenFile" xml:space="preserve"><value>Mở tệp bằng ứng dụng mặc định (Enter)</value></data>
+  <data name="Dashboard_TipEditDoc" xml:space="preserve"><value>Mở màn hình chỉnh sửa thông tin tài liệu</value></data>
+  <data name="Dashboard_TipChangeCategory" xml:space="preserve"><value>Đổi danh mục (môn học) của tài liệu</value></data>
+  <data name="Dashboard_TipDeleteToTrash" xml:space="preserve"><value>Đưa tài liệu vào thùng rác (có thể khôi phục) (Del)</value></data>
+  <data name="Dashboard_TipCopyName" xml:space="preserve"><value>Sao chép tên tài liệu vào clipboard</value></data>
+  <data name="Dashboard_TipMarkImportant" xml:space="preserve"><value>Bật/tắt đánh dấu quan trọng</value></data>
+  <data name="Dashboard_TipAddToCollection" xml:space="preserve"><value>Thêm vào bộ sưu tập</value></data>
+  <data name="Dashboard_TipRelatedDocs" xml:space="preserve"><value>Mở màn hình tài liệu liên quan</value></data>
   <data name="Dashboard_ColDocName" xml:space="preserve"><value>Tên tài liệu</value></data>
   <data name="Dashboard_ColDeadline" xml:space="preserve"><value>Hạn chót</value></data>
   <data name="Dashboard_BtnRefresh" xml:space="preserve"><value>Làm mới</value></data>
@@ -718,6 +749,7 @@
   <data name="RecentFiles_ColAction" xml:space="preserve"><value>Thao tác</value></data>
   <data name="RecentFiles_BtnOpen" xml:space="preserve"><value>Mở</value></data>
   <data name="Dashboard_EmptyState" xml:space="preserve"><value>Không có tài liệu để hiển thị</value></data>
+  <data name="Dashboard_EmptyFilterResult" xml:space="preserve"><value>Không có tài liệu nào khớp bộ lọc hiện tại. Hãy xóa bộ lọc để xem toàn bộ.</value></data>
   <data name="Dashboard_LoadError" xml:space="preserve"><value>Không thể tải tài liệu. Vui lòng thử lại.</value></data>
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>Thử lại</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>Chưa có tệp nào được mở gần đây</value></data>
@@ -807,7 +839,7 @@
   <data name="RelatedDocs_ColName" xml:space="preserve"><value>Tên tài liệu</value></data>
   <data name="RelatedDocs_ColRelationType" xml:space="preserve"><value>Quan hệ</value></data>
   <data name="RelatedDocs_EmptyState" xml:space="preserve"><value>Chưa có tài liệu liên quan</value></data>
-  <data name="TreeMap_Title" xml:space="preserve"><value>Bản đồ cây</value></data>
+  <data name="TreeMap_Title" xml:space="preserve"><value>Bản đồ cấu trúc tài liệu</value></data>
   <data name="AddEdit_LblName" xml:space="preserve"><value>Tên tài liệu:</value></data>
   <data name="AddEdit_LblSubject" xml:space="preserve"><value>Danh mục:</value></data>
   <data name="AddEdit_LblType" xml:space="preserve"><value>Loại:</value></data>
@@ -916,7 +948,7 @@
   <data name="FileType_Design" xml:space="preserve"><value>Thiết kế</value></data>
   <data name="FileType_Other" xml:space="preserve"><value>Khác</value></data>
 
-  <!-- SmartViews View -->
+  <!-- スマートビュー画面 -->
   <data name="Menu_SmartViews" xml:space="preserve"><value>Chế độ xem thông minh</value></data>
   <data name="SV_Title" xml:space="preserve"><value>Chế độ xem thông minh</value></data>
   <data name="SV_ListHeader" xml:space="preserve"><value>Danh sách chế độ xem</value></data>
@@ -953,7 +985,7 @@
   <data name="SV_Field_DeadlineDays" xml:space="preserve"><value>Số ngày hạn chót</value></data>
   <data name="SV_Status_Applied" xml:space="preserve"><value>Đã chạy chế độ xem "{0}"</value></data>
 
-  <!-- Document Status -->
+  <!-- 文書ステータス -->
   <data name="DS_FilterAll" xml:space="preserve"><value>Tất cả trạng thái</value></data>
   <data name="DS_Label_Status" xml:space="preserve"><value>Trạng thái</value></data>
   <data name="DS_Kind_Unread" xml:space="preserve"><value>Chưa đọc</value></data>
@@ -965,7 +997,7 @@
   <data name="DS_Error_InvalidStatus" xml:space="preserve"><value>Vui lòng chọn trạng thái hợp lệ</value></data>
   <data name="RS_StatusCounts_Title" xml:space="preserve"><value>Báo cáo theo trạng thái</value></data>
 
-  <!-- Bulk Edit -->
+  <!-- 一括編集 -->
   <data name="BE_SectionTitle" xml:space="preserve"><value>Chỉnh sửa hàng loạt</value></data>
   <data name="BE_Field_Subject" xml:space="preserve"><value>Môn học</value></data>
   <data name="BE_Field_Type" xml:space="preserve"><value>Loại</value></data>
@@ -988,7 +1020,7 @@
   <data name="BE_NoFieldsEnabledHint" xml:space="preserve"><value>Bật ít nhất một trường và nhập giá trị</value></data>
   <data name="BE_CollectionNone" xml:space="preserve"><value>(Không có bộ sưu tập)</value></data>
 
-  <!-- Undo / Affected preview -->
+  <!-- Undo / 影響範囲プレビュー -->
   <data name="Menu_Undo" xml:space="preserve"><value>Hoàn tác</value></data>
   <data name="UN_Applied" xml:space="preserve"><value>Đã hoàn tác: {0}</value></data>
   <data name="UN_DeletedDocuments" xml:space="preserve"><value>Đã xóa {0} tài liệu</value></data>
@@ -1194,4 +1226,48 @@
   <data name="AffectedPreview_Items" xml:space="preserve"><value>Danh sách các mục bị ảnh hưởng</value></data>
   <data name="OW_FilterExpiry" xml:space="preserve"><value>Bộ lọc thời hạn</value></data>
   <data name="OW_FilterConfidentiality" xml:space="preserve"><value>Bộ lọc độ mật</value></data>
+  <data name="Common_NoData" xml:space="preserve"><value>Không có dữ liệu</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="Error_SaveFailed" xml:space="preserve"><value>Lưu thất bại.</value></data>
+  <data name="DuplicateDetection_Merge" xml:space="preserve"><value>Gộp</value></data>
+  <data name="BulkDelete_SelectedCount" xml:space="preserve"><value>Đã chọn {0} mục</value></data>
+  <data name="Message_SavedSuccessfully" xml:space="preserve"><value>Đã lưu thành công.</value></data>
+  <data name="DuplicateReview_MatchReason" xml:space="preserve"><value>Lý do khớp: {0}</value></data>
+  <data name="DuplicateReview_Instruction" xml:space="preserve"><value>Chọn một tài liệu để giữ lại làm bản chính. Thẻ, bộ sưu tập, ghi chú cá nhân và tài liệu liên quan của các tài liệu được gộp sẽ được chuyển sang bản chính, các tài liệu gốc được chuyển an toàn vào Thùng rác.</value></data>
+  <data name="DuplicateReview_Reversibility" xml:space="preserve"><value>Lưu ý: tài liệu đã gộp không bị xóa tự động và có thể khôi phục từ Thùng rác hoặc qua Undo.</value></data>
+  <data name="DuplicateReview_NotSet" xml:space="preserve"><value>(chưa đặt)</value></data>
+  <data name="DuplicateReview_NoTags" xml:space="preserve"><value>(không có)</value></data>
+  <data name="DuplicateReview_ModifiedOn" xml:space="preserve"><value>Cập nhật: {0}</value></data>
+  <data name="DuplicateReview_CreatedOn" xml:space="preserve"><value>Ngày thêm: {0}</value></data>
+  <data name="DuplicateReview_SizeAndDate" xml:space="preserve"><value>Kích thước: {0} | {1}</value></data>
+  <data name="Duplicate_Match_ExactPath" xml:space="preserve"><value>Trùng đường dẫn tệp ({0} tài liệu)</value></data>
+  <data name="Duplicate_Match_SameNameAndSize" xml:space="preserve"><value>Trùng tên và kích thước tệp ({0} tài liệu)</value></data>
+  <data name="Duplicate_Match_ExactName" xml:space="preserve"><value>Trùng tên tài liệu ({0} tài liệu)</value></data>
+  <!-- オンボーディング用ショートカット一覧: キーキャップのラベル（キー名は全ロケールで同一のまま） -->
+  <data name="Onboarding_Key_F1" xml:space="preserve"><value>F1</value></data>
+  <data name="Onboarding_Key_AltLeft" xml:space="preserve"><value>Alt + Left</value></data>
+  <data name="Onboarding_Key_F5CtrlR" xml:space="preserve"><value>F5 / Ctrl + R</value></data>
+  <data name="Onboarding_Key_CtrlZ" xml:space="preserve"><value>Ctrl + Z</value></data>
+  <data name="Onboarding_Key_Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="Onboarding_Key_Space" xml:space="preserve"><value>Space</value></data>
+  <data name="Onboarding_Key_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Onboarding_Key_CtrlN" xml:space="preserve"><value>Ctrl + N</value></data>
+  <data name="Onboarding_Key_CtrlShiftI" xml:space="preserve"><value>Ctrl + Shift + I</value></data>
+  <data name="Onboarding_Key_CtrlS" xml:space="preserve"><value>Ctrl + S</value></data>
+  <data name="Onboarding_Key_CtrlF" xml:space="preserve"><value>Ctrl + F</value></data>
+  <data name="Onboarding_Key_CtrlShiftC" xml:space="preserve"><value>Ctrl + Shift + C</value></data>
+  <data name="Onboarding_Key_CtrlShiftL" xml:space="preserve"><value>Ctrl + Shift + L</value></data>
+  <data name="Onboarding_Key_CtrlShiftR" xml:space="preserve"><value>Ctrl + Shift + R</value></data>
+  <data name="Onboarding_Key_CtrlD" xml:space="preserve"><value>Ctrl + D</value></data>
+  <data name="Onboarding_Key_CtrlH" xml:space="preserve"><value>Ctrl + H</value></data>
+  <data name="DuplicateReview_RadioLabel" xml:space="preserve"><value>ID: {0} - {1}</value></data>
+  <data name="DuplicateReview_FileSize" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>Lưu (chỉ trong màn sửa tài liệu)</value></data>
+  <data name="AddEdit_DiscardTitle" xml:space="preserve"><value>Thay đổi chưa lưu</value></data>
+  <data name="Toast_ActionRestored" xml:space="preserve"><value>Đã khôi phục</value></data>
+  <data name="RC_ErrorRestoreRollbackFailed" xml:space="preserve"><value>Khôi phục thất bại và việc hoàn nguyên về cơ sở dữ liệu gốc cũng thất bại. Hãy khôi phục thủ công từ bản sao lưu.</value></data>
+  <data name="AddEdit_PathDuplicateActive" xml:space="preserve"><value>Đã tồn tại tài liệu có cùng đường dẫn tệp.</value></data>
+  <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>Đã có tài liệu cùng đường dẫn trong thùng rác.</value></data>
+  <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>Lưu ý: tài liệu đã gộp có thể khôi phục từ Thùng rác. Phần collection/memo/liên kết đã chuyển chỉ khôi phục được bằng Hoàn tác.</value></data>
+  <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>Sửa tên tài liệu (Enter để xác nhận, Esc để hủy)</value></data>
 </root>

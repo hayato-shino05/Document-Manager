@@ -6,13 +6,14 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class RecentFilesModel : ModelBase
+public partial class RecentFilesModel : ModelBase, IDisposable
 {
     private readonly IDialogService _dialogService;
     private readonly INavigationService _navigationService;
     private readonly IRecentFileRepository _recentRepo;
     private readonly IProcessLauncherService _processLauncher;
     private readonly ILocalizationService _loc;
+    private bool _isDisposed;
 
     [ObservableProperty] private ObservableCollection<RecentFileItem> _recentFiles = new();
 
@@ -30,9 +31,19 @@ public partial class RecentFilesModel : ModelBase
         _recentRepo = recentRepo;
         _processLauncher = processLauncher;
         _loc = loc;
-        _loc.LanguageChanged += (_, _) => LoadData();
+        _loc.LanguageChanged += OnLanguageChanged;
         LoadData();
     }
+
+    public void Dispose()
+    {
+        if (_isDisposed)
+            return;
+        _isDisposed = true;
+        _loc.LanguageChanged -= OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e) => LoadData();
 
     private void LoadData()
     {

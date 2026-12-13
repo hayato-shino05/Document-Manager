@@ -28,6 +28,10 @@ public sealed class FolderWatchService : IFolderWatchService
     private bool _started;
     private bool _disposed;
     private bool _isStopped;
+    // 全体停止中に個別操作（Retry/Toggle/フォルダ追加）で起動してよいフォルダ。
+    // 全体停止を解除せずに当該フォルダだけ起動し、次の ReloadConfig でも
+    // 他の停止済みフォルダを勝手に再開しないようにする。
+    private readonly Dictionary<int, (string Path, bool IncludeSubdirectories)> _startedWhileStopped = new();
 
     public ObservableCollection<WatchedFolder> Folders { get; } = new();
     public bool IsWatching => _active.Count > 0;
@@ -69,7 +73,8 @@ public sealed class FolderWatchService : IFolderWatchService
     {
         if (_disposed)
             return;
-        _isStopped = false;
+        // _isStopped はここでクリアしない。画面を行き来するたびに Load() が呼ばれても、
+        // ユーザが明示的に停止した監視を勝手に再開しない（再開は StartWatching/操作時のみ）。
         lock (_sync)
         {
             Folders.Clear();
@@ -77,6 +82,8 @@ public sealed class FolderWatchService : IFolderWatchService
             {
                 if (!folder.Enabled)
                     folder.WatcherStatus = WatcherStatus.Disabled;
+                else if (_isStopped)
+                    folder.WatcherStatus = WatcherStatus.Stopped;
                 Folders.Add(folder);
             }
         }
@@ -138,8 +145,9 @@ public sealed class FolderWatchService : IFolderWatchService
             _folders.Add(item);
             Folders.Add(item);
             StartWatcher(item);
+            if (_isStopped)
+                _startedWhileStopped[item.Id] = (item.FolderPath, item.IncludeSubdirectories);
         }
-        _isStopped = false;
         RaiseStateChanged();
         return null;
     }
@@ -149,6 +157,7 @@ public sealed class FolderWatchService : IFolderWatchService
         if (_disposed)
             return;
         StopWatcher(id);
+        _startedWhileStopped.Remove(id);
         _folders.Delete(id);
         lock (_sync)
         {
@@ -176,14 +185,16 @@ public sealed class FolderWatchService : IFolderWatchService
                 item.WatcherStatus = WatcherStatus.Unknown;
                 ClearItemError(item);
                 StartWatcher(item);
+                if (_isStopped)
+                    _startedWhileStopped[item.Id] = (item.FolderPath, item.IncludeSubdirectories);
             }
             else
             {
                 StopWatcher(id);
+                _startedWhileStopped.Remove(id);
                 item.WatcherStatus = WatcherStatus.Disabled;
             }
         }
-        _isStopped = false;
         RaiseStateChanged();
     }
 
@@ -194,15 +205,20 @@ public sealed class FolderWatchService : IFolderWatchService
         var item = Folders.FirstOrDefault(f => f.Id == id);
         if (item is null || !item.Enabled)
             return;
-        _isStopped = false;
         lock (_sync)
         {
             item.WatcherStatus = WatcherStatus.Unknown;
             ClearItemError(item);
             if (_active.TryGetValue(id, out var watcher))
+            {
                 watcher.RetryEnqueues();
+            }
             else
+            {
                 StartWatcher(item);
+                if (_isStopped)
+                    _startedWhileStopped[id] = (item.FolderPath, item.IncludeSubdirectories);
+            }
         }
         RaiseStateChanged();
     }
@@ -212,6 +228,7 @@ public sealed class FolderWatchService : IFolderWatchService
         if (_disposed)
             return;
         _isStopped = false;
+        lock (_sync) _startedWhileStopped.Clear();
         ReconcileWatchers();
     }
 
@@ -220,6 +237,7 @@ public sealed class FolderWatchService : IFolderWatchService
         if (_disposed)
             return;
         _isStopped = true;
+        lock (_sync) _startedWhileStopped.Clear();
         foreach (var id in _active.Keys.ToList())
             StopWatcher(id);
         RaiseStateChanged();
@@ -236,10 +254,15 @@ public sealed class FolderWatchService : IFolderWatchService
     {
         if (_disposed)
             return;
-        _isStopped = false;
         lock (_sync)
         {
-            var desired = Folders.Where(f => f.Enabled).ToList();
+            // ユーザが停止した監視は、明示的な再開（StartWatching）まで起動しない。
+            // 画面遷移（Load→ReloadConfig）で勝手に再開しないようここで防御する。
+            // ただし停止中に個別操作で起動したフォルダ（_startedWhileStopped）は対象外。
+            var desired = Folders
+                .Where(f => f.Enabled)
+                .Where(f => !_isStopped || _startedWhileStopped.ContainsKey(f.Id))
+                .ToList();
             var desiredById = desired.ToDictionary(f => f.Id);
 
             foreach (var id in _active.Keys.ToList())
@@ -305,7 +328,26 @@ public sealed class FolderWatchService : IFolderWatchService
                 watcher = _watcherFactory.Create(item);
                 var captured = watcher;
                 watcher.AdapterError += (_, _) => OnWatcherAdapterError(item.Id, captured);
-                watcher.Start();
+                if (watcher is IBackgroundScanWatcher backgroundScanner)
+                {
+                    // スキャン完了時刻は DB だけでなく、バインド済みエンティティにも反映する。
+                    // スキャンはバックグラウンド スレッドで走るため UI スレッドへマーシャルする。
+                    // ReloadConfig が Folders を作り直すとキャプチャ済みの項目は切り離されるため、
+                    // 現在のインスタンスを id で解決して更新する。
+                    var folderId = item.Id;
+                    backgroundScanner.ScanCompleted += (_, scannedAt) =>
+                        RunMarshaled(() =>
+                        {
+                            var current = Folders.FirstOrDefault(f => f.Id == folderId);
+                            if (current is not null)
+                                current.LastScanAt = scannedAt;
+                        });
+                    backgroundScanner.StartScanInBackground();
+                }
+                else
+                {
+                    watcher.Start();
+                }
             }
             catch (Exception ex)
             {
@@ -338,6 +380,7 @@ public sealed class FolderWatchService : IFolderWatchService
             {
                 item.WatcherStatus = WatcherStatus.Error;
                 SetItemError(item, "WF_Error_StartFailed");
+                _log.Error($"Watcher did not report running after start for '{item.FolderPath}'; status set to Error.");
                 TryDispose(watcher);
             }
         }
@@ -361,6 +404,15 @@ public sealed class FolderWatchService : IFolderWatchService
 
     private void OnWatcherAdapterError(int folderId, IWatchedFolderWatcher? source)
     {
+        // CrashLog は同期的なファイル I/O を行うため、ウォッチャ スレッド上でここでログを残す。
+        // こうすることで、このコールバックがマーシャルされる先の UI スレッドを障害でブロックしない。
+        string? path = null;
+        lock (_sync)
+        {
+            if (_activeConfig.TryGetValue(folderId, out var config))
+                path = config.Path;
+        }
+        _log.Error($"Watched folder adapter error for folder id {folderId} ('{path}'); status set to Error.");
         RunMarshaled(() =>
         {
             // 検証（_disposed／_active の同一インスタンス判定）と、項目の解決・Error 代入を

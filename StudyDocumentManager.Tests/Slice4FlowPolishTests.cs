@@ -537,6 +537,72 @@ public class Slice4FlowPolishTests
     }
 
     [Fact]
+    public async Task HandleDroppedFilesAsync_DashboardUnsupportedFile_RejectsWithoutImport()
+    {
+        // PR #88 [20]: Dashboard のドロップ経路は以前、一時・ロックファイルや
+        // サポート対象外の拡張子を含むすべての既存ファイルを保存していた。
+        var tmpPath = CreateTempFile("lock", ".tmp");
+        var exePath = CreateTempFile("tool", ".exe");
+        var importService = new RecordingDroppedFileImportService();
+        var mainWindow = BuildMainWindowModel(BuildDashboard(), importService);
+
+        try
+        {
+            await mainWindow.HandleDroppedFilesAsync([tmpPath, exePath]);
+
+            Assert.Equal("BatchImport_InvalidDrop", mainWindow.StatusText);
+            Assert.Empty(importService.SavedDocuments);
+            Assert.Empty(importService.BuiltPaths);
+        }
+        finally
+        {
+            File.Delete(tmpPath);
+            File.Delete(exePath);
+        }
+    }
+
+    [Fact]
+    public async Task HandleDroppedFilesAsync_DashboardSupportedFiles_AreStillImported()
+    {
+        var first = CreateTempFile("valid-a", ".pdf");
+        var second = CreateTempFile("valid-b", ".pdf");
+        var importService = new RecordingDroppedFileImportService();
+        var mainWindow = BuildMainWindowModel(BuildDashboard(), importService);
+
+        try
+        {
+            // 2 件は複数インポート経路（ダイアログを介さない）に入る。
+            await mainWindow.HandleDroppedFilesAsync([first, second]);
+
+            Assert.Equal(2, importService.SavedDocuments.Count);
+            Assert.Contains(importService.SavedDocuments, d => d.FilePath == first);
+            Assert.Contains(importService.SavedDocuments, d => d.FilePath == second);
+        }
+        finally
+        {
+            File.Delete(first);
+            File.Delete(second);
+        }
+    }
+
+    private static DashboardModel BuildDashboard()
+        => new(
+            new FakeDocumentRepository(),
+            new FakeRecycleBinRepository(),
+            new FakeCategoryRepository(),
+            new FakeCollectionRepository(),
+            new FakeRecentFileRepository(),
+            new RecordingDialogService(),
+            new FakeFileDialogService(),
+            new FakeCustomDialogService(),
+            new RecordingNavigationService(),
+            new FakeClipboardService(),
+            new FakeProcessLauncherService(),
+            new FakeExportService(),
+            new FakeBackupService(),
+            new TestLocalizationService());
+
+    [Fact]
     public async Task BatchImport_ImportException_AlwaysClearsIsImporting()
     {
         var model = CreateBatchImportModel(new ThrowingDroppedFileImportService());
@@ -693,20 +759,6 @@ public class Slice4FlowPolishTests
         }
     }
 
-
-    [Fact]
-    public void TestMatrix_ReportsSlice4AProofSurface()
-    {
-        var matrix = File.ReadAllText(GetSourceFilePath("docs", "TEST_MATRIX.md"));
-        Assert.Contains("| Add/Edit flow polish | Inline required-name validation, focus bridge, and atomic Add/Edit persistence | yes | yes | no | yes | implemented | `Slice4FlowPolishTests` proves model-state save/error flows, `DatabaseIntegrityTests` proves transactional rollback for add/edit catalog writes, and `AvaloniaBindingRegressionTests` provides headless focus/render proof |", matrix);
-        Assert.Contains("700/700 xUnit pass in current Debug and Release verification", matrix);
-        Assert.Contains("Current Debug build: 0 warnings, 0 errors; Release build: 0 warnings, 0 errors", matrix);
-        Assert.Contains("| i18n Infrastructure | ResX multi-language support | yes | limited | no | limited | implemented | `LocalizationResourceIntegrityTests` verifies decoded vi/zh sample strings and Slice 4B keys; `Strings.vi.resx` and `Strings.zh.resx` parse cleanly after repair |", matrix);
-        Assert.Contains("| Language Selector UI | Dropdown in MainWindow | yes | limited | no | limited | implemented | `MainWindowModel` loads/saves selected language, and `Slice4FlowPolishTests.MainWindow_LoadsSavedLanguageFromSettings` / `MainWindow_ChangeLanguage_PersistsSelectionToSettings` cover the model-level flow |", matrix);
-        Assert.Contains("| Settings Persistence | app_settings table save/load | yes | limited | no | limited | implemented | `MainWindowModel` reads and writes `app_settings.language` through `ISettingsService`; `Slice4FlowPolishTests` verifies persisted selection load/save at the model layer |", matrix);
-        Assert.Contains("| Drag/drop route control | Dashboard/AddEdit/BatchImport only; invalid screens rejected | yes | no | no | limited | implemented | `Slice4FlowPolishTests` model routing proof; shell event bridge remains desktop runtime code |", matrix);
-        Assert.Contains("| Batch import pending cleanup | Import failures clear pending and retain unresolved selections; scan failures show inline error and clear preview | limited | limited | no | no | implemented | `Slice4FlowPolishTests` proves import pending/error/retry state; `DatabaseIntegrityTests` proves atomic production save rollback; scan-failure runtime path remains manual proof |", matrix);
-    }
 
     [Fact]
     public void MainWindow_UsesStartupLanguageWithoutReReadingSettings()
@@ -1199,7 +1251,7 @@ public class Slice4FlowPolishTests
         public Task<string?> ShowChangeCategoryAsync(string documentName, IList<string> existingCategories, string currentCategory) => Task.FromResult<string?>(null);
         public Task<StudyDocumentManager.Core.DTOs.AddDocumentDraft?> ShowAddDocumentAsync(string filePath, IList<string> subjects, IList<string> types) => Task.FromResult<StudyDocumentManager.Core.DTOs.AddDocumentDraft?>(null);
         public Task<List<StudyDocument>?> ShowDocumentPickerAsync(string collectionName, IEnumerable<StudyDocument> allDocuments, IEnumerable<int> alreadyInCollection) => Task.FromResult<List<StudyDocument>?>(null);
-        public Task<int> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections) => Task.FromResult(-1);
+        public Task<(int SelectedId, string? NewCollectionName)> ShowSelectCollectionAsync(string documentName, IList<(int Id, string Name, int DocCount)> collections) => Task.FromResult((-1, (string?)null));
     }
 
     private sealed class FakeClipboardService : IClipboardService

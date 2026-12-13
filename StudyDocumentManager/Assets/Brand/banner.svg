@@ -50,7 +50,7 @@
     <!-- Version & Quality Indicator -->
     <g transform="translate(0, 480)">
       <circle cx="10" cy="10" r="8" fill="#107C10"/>
-      <text x="30" y="16" fill="#172B55" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="600">4.0.0 Ready </text>
+      <text x="30" y="16" fill="#172B55" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="600">4.2.0 Ready</text>
     </g>
   </g>
 

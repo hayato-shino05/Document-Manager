@@ -40,6 +40,17 @@ public partial class MainWindowModel : ModelBase
 
     public bool CanGoBack => _navigationService.CanGoBack;
     public bool CanAcceptDroppedFiles => CurrentView is DashboardModel or AddEditModel or BatchImportModel;
+    public bool CanRefresh => CurrentView is DashboardModel;
+
+    public bool HasUnsavedChanges => CurrentView switch
+    {
+        AddEditModel addEdit => addEdit.IsDirty,
+        PersonalNoteModel note => note.HasUnsavedChanges,
+        _ => false
+    };
+
+    /// <summary>未保存フォームの破棄をユーザーが確認したときに設定し、次のナビゲーションでリセットする。</summary>
+    public bool DiscardConfirmed { get; private set; }
 
     public event EventHandler? HelpRequested;
 
@@ -122,8 +133,10 @@ public partial class MainWindowModel : ModelBase
                         5000);
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                // 更新確認の失敗は UI に出さないが、黙って握りつぶさず診断ログに残す。
+                CrashLogger.Log("update-check", ex);
             }
         });
     }
@@ -187,20 +200,43 @@ public partial class MainWindowModel : ModelBase
     }
 
     [RelayCommand]
-    private void Navigate(string target)
+    private async Task NavigateAsync(string target)
     {
+        if (!await ConfirmDiscardAsync())
+            return;
+
         _navigationService.NavigateTo(target);
         OnPropertyChanged(nameof(CanGoBack));
     }
 
     [RelayCommand]
-    private void GoBack()
+    private async Task GoBackAsync()
     {
-        if (_navigationService.CanGoBack)
-        {
-            _navigationService.GoBack();
-            OnPropertyChanged(nameof(CanGoBack));
-        }
+        if (!_navigationService.CanGoBack)
+            return;
+
+        if (!await ConfirmDiscardAsync())
+            return;
+
+        _navigationService.GoBack();
+        OnPropertyChanged(nameof(CanGoBack));
+    }
+
+    /// <summary>
+    /// ナビゲーションを続行できる場合に true を返す。ダーティなビューでは、ユーザーが
+    /// 未保存の変更の破棄を確認する必要がある。確認済みの破棄は記憶され、
+    /// ウィンドウ終了時の続きの確認で二重に尋ねない。
+    /// </summary>
+    public async Task<bool> ConfirmDiscardAsync()
+    {
+        if (!HasUnsavedChanges)
+            return true;
+
+        var confirmed = await _dialogService.ShowConfirmAsync(
+            _loc["Dialog_Confirm"], _loc["Note_ConfirmDiscard"], _loc["Note_Discard"]);
+        if (confirmed)
+            DiscardConfirmed = true;
+        return confirmed;
     }
 
     [RelayCommand]
@@ -247,10 +283,16 @@ public partial class MainWindowModel : ModelBase
             case CollectionManagementModel collectionManagement:
                 collectionManagement.RefreshCommand.Execute(null);
                 break;
+            case BulkDeleteModel bulkDelete:
+                bulkDelete.SearchCommand.Execute(null);
+                break;
+            case DuplicateDetectionModel duplicateDetection:
+                duplicateDetection.ScanDuplicatesCommand.Execute(null);
+                break;
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanRefresh))]
     private void Refresh()
     {
         if (CurrentView is DashboardModel dashboard)
@@ -317,8 +359,11 @@ public partial class MainWindowModel : ModelBase
     }
 
     [RelayCommand]
-    private void ExitApp()
+    private async Task ExitAppAsync()
     {
+        if (!await ConfirmDiscardAsync())
+            return;
+
         _lifecycleService.Shutdown();
     }
 
@@ -359,6 +404,10 @@ public partial class MainWindowModel : ModelBase
                 break;
         }
         OnPropertyChanged(nameof(CanGoBack));
+        OnPropertyChanged(nameof(CanRefresh));
+        OnPropertyChanged(nameof(HasUnsavedChanges));
+        DiscardConfirmed = false;
+        RefreshCommand.NotifyCanExecuteChanged();
     }
 
     public async Task HandleDroppedFilesAsync(IReadOnlyList<string> filePaths)
@@ -395,11 +444,21 @@ public partial class MainWindowModel : ModelBase
 
                 case DashboardModel dashboard:
                 {
+                    // ダッシュボード経由の取り込みも、Batch Import や監視スキャンと同じ
+                    // 可否判定（一時ファイル・未対応拡張子の除外）を通す。
+                    var supportedPaths = validPaths
+                        .Where(FileTypeDetector.IsSupportedDocument)
+                        .ToList();
+                    if (supportedPaths.Count == 0)
+                    {
+                        ShowInvalidDropStatus();
+                        return;
+                    }
                     var subjects = _droppedFileImportService.GetAvailableSubjects([]);
                     var types = _droppedFileImportService.GetAvailableTypes([]);
-                    int imported = validPaths.Count == 1
-                        ? await ImportSingleFileAsync(validPaths[0], subjects, types)
-                        : ImportMultipleFiles(validPaths);
+                    int imported = supportedPaths.Count == 1
+                        ? await ImportSingleFileAsync(supportedPaths[0], subjects, types)
+                        : ImportMultipleFiles(supportedPaths);
 
                     if (imported == 0)
                         return;
@@ -409,8 +468,8 @@ public partial class MainWindowModel : ModelBase
 
                     if (_toastService != null)
                     {
-                        string message = validPaths.Count == 1
-                            ? string.Format(_loc["Dashboard_DragDropToastSingle"], Path.GetFileName(validPaths[0]))
+                        string message = supportedPaths.Count == 1
+                            ? string.Format(_loc["Dashboard_DragDropToastSingle"], Path.GetFileName(supportedPaths[0]))
                             : string.Format(_loc["Dashboard_DragDropToastMultiple"], imported);
                         _toastService.Show(message, ToastType.Success);
                     }

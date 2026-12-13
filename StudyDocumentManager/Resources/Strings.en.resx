@@ -152,6 +152,12 @@
   <data name="Note_ConfirmDiscard" xml:space="preserve"><value>Discard unsaved changes?</value></data>
   <data name="Note_Discard" xml:space="preserve"><value>Discard</value></data>
   <data name="Note_DeleteSuccess" xml:space="preserve"><value>Note deleted</value></data>
+  <data name="Note_Type_general" xml:space="preserve"><value>General</value></data>
+  <data name="Note_Type_summary" xml:space="preserve"><value>Summary</value></data>
+  <data name="Note_Type_action" xml:space="preserve"><value>Action</value></data>
+  <data name="Note_Type_quote" xml:space="preserve"><value>Quote</value></data>
+  <data name="Note_Type_lecture" xml:space="preserve"><value>Lecture</value></data>
+  <data name="Note_Type_meeting" xml:space="preserve"><value>Meeting</value></data>
   <data name="Recent_ConfirmClear" xml:space="preserve"><value>Clear all browsing history?</value></data>
   <data name="Recent_FileExists" xml:space="preserve"><value>✓</value></data>
   <data name="Recent_FileMissing" xml:space="preserve"><value>File missing</value></data>
@@ -329,6 +335,7 @@ Please check your network connection.</value></data>
   <data name="ImportInbox_State_Held" xml:space="preserve"><value>Held</value></data>
   <data name="ImportInbox_State_Failed" xml:space="preserve"><value>Failed</value></data>
   <data name="ImportInbox_State_Processed" xml:space="preserve"><value>Processed</value></data>
+  <data name="ImportInbox_ResolveHeld" xml:space="preserve"><value>Mark as processed</value></data>
   <data name="ImportInbox_State_MissingMetadata" xml:space="preserve"><value>Missing Metadata</value></data>
   <data name="ImportInbox_State_Ambiguous" xml:space="preserve"><value>Ambiguous Name</value></data>
   <data name="ImportInbox_Failure" xml:space="preserve"><value>Failure</value></data>
@@ -403,6 +410,15 @@ Please check your network connection.</value></data>
   <data name="Dashboard_CtxPersonalNote" xml:space="preserve"><value>Personal Note</value></data>
   <data name="Dashboard_CtxAddToCollection" xml:space="preserve"><value>Add to Collection</value></data>
   <data name="Dashboard_CtxRelatedDocs" xml:space="preserve"><value>Related Documents</value></data>
+  <data name="Dashboard_CtxUnmarkImportant" xml:space="preserve"><value>Unmark Important</value></data>
+  <data name="Dashboard_TipOpenFile" xml:space="preserve"><value>Open the file with the default app (Enter)</value></data>
+  <data name="Dashboard_TipEditDoc" xml:space="preserve"><value>Open the document edit screen</value></data>
+  <data name="Dashboard_TipChangeCategory" xml:space="preserve"><value>Change the document category (subject)</value></data>
+  <data name="Dashboard_TipDeleteToTrash" xml:space="preserve"><value>Move the document to the recycle bin (can be restored) (Del)</value></data>
+  <data name="Dashboard_TipCopyName" xml:space="preserve"><value>Copy the document name to the clipboard</value></data>
+  <data name="Dashboard_TipMarkImportant" xml:space="preserve"><value>Toggle the important mark</value></data>
+  <data name="Dashboard_TipAddToCollection" xml:space="preserve"><value>Add to a collection</value></data>
+  <data name="Dashboard_TipRelatedDocs" xml:space="preserve"><value>Open the related documents screen</value></data>
   <data name="Dashboard_ColDocName" xml:space="preserve"><value>Document Name</value></data>
   <data name="Dashboard_ColDeadline" xml:space="preserve"><value>Deadline</value></data>
   <data name="Dashboard_BtnRefresh" xml:space="preserve"><value>Refresh</value></data>
@@ -455,6 +471,7 @@ Please check your network connection.</value></data>
   <data name="RecentFiles_ColAction" xml:space="preserve"><value>Action</value></data>
   <data name="RecentFiles_BtnOpen" xml:space="preserve"><value>Open</value></data>
   <data name="Dashboard_EmptyState" xml:space="preserve"><value>No documents to display</value></data>
+  <data name="Dashboard_EmptyFilterResult" xml:space="preserve"><value>No documents match the current filters. Clear the filters to see all documents.</value></data>
   <data name="Dashboard_LoadError" xml:space="preserve"><value>Could not load documents. Please retry.</value></data>
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>Retry</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>No recently opened files</value></data>
@@ -466,6 +483,11 @@ Please check your network connection.</value></data>
   <data name="SelectCollDialog_EmptyState" xml:space="preserve"><value>No collections - create one from the Collections menu</value></data>
   <data name="SelectCollDialog_NoneSelected" xml:space="preserve"><value>No collection selected</value></data>
   <data name="SelectCollDialog_BtnAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="SelectCollDialog_CreateNew" xml:space="preserve"><value>+ Create new collection...</value></data>
+  <data name="SelectCollection_CreateNewSelected" xml:space="preserve"><value>Enter a name for the new collection</value></data>
+  <data name="SelectCollDialog_NameWatermark" xml:space="preserve"><value>Collection name</value></data>
+  <data name="SelectCollection_NameRequired" xml:space="preserve"><value>Please enter a collection name</value></data>
+  <data name="Collection_AlreadyExists" xml:space="preserve"><value>'{0}' already exists</value></data>
   <data name="Dashboard_TipSearch" xml:space="preserve"><value>Start Search</value></data>
   <data name="Dashboard_TipAdvancedFilter" xml:space="preserve"><value>Toggle Advanced Filter</value></data>
   <data name="Dashboard_TipApplyFilter" xml:space="preserve"><value>Apply Filter</value></data>
@@ -564,7 +586,7 @@ Please check your network connection.</value></data>
   <data name="RelatedDocs_ColName" xml:space="preserve"><value>Document Name</value></data>
   <data name="RelatedDocs_ColRelationType" xml:space="preserve"><value>Relation</value></data>
   <data name="RelatedDocs_EmptyState" xml:space="preserve"><value>No related documents</value></data>
-  <data name="TreeMap_Title" xml:space="preserve"><value>TreeMap</value></data>
+  <data name="TreeMap_Title" xml:space="preserve"><value>Document Composition Map</value></data>
   <data name="AddEdit_LblName" xml:space="preserve"><value>Document Name:</value></data>
   <data name="AddEdit_LblSubject" xml:space="preserve"><value>Subject:</value></data>
   <data name="AddEdit_LblType" xml:space="preserve"><value>Type:</value></data>
@@ -707,7 +729,7 @@ Please check your network connection.</value></data>
   <data name="FileType_Design" xml:space="preserve"><value>Design</value></data>
   <data name="FileType_Other" xml:space="preserve"><value>Other</value></data>
 
-  <!-- SmartViews View -->
+  <!-- スマートビュー画面 -->
   <data name="Menu_SmartViews" xml:space="preserve"><value>Smart Views</value></data>
   <data name="SV_Title" xml:space="preserve"><value>Smart Views</value></data>
   <data name="SV_ListHeader" xml:space="preserve"><value>Saved Views</value></data>
@@ -744,7 +766,7 @@ Please check your network connection.</value></data>
   <data name="SV_Field_DeadlineDays" xml:space="preserve"><value>Deadline window (days)</value></data>
   <data name="SV_Status_Applied" xml:space="preserve"><value>Smart view "{0}" applied</value></data>
 
-  <!-- Document Status -->
+  <!-- 文書ステータス -->
   <data name="DS_FilterAll" xml:space="preserve"><value>All Statuses</value></data>
   <data name="DS_Label_Status" xml:space="preserve"><value>Status</value></data>
   <data name="DS_Kind_Unread" xml:space="preserve"><value>Unread</value></data>
@@ -756,7 +778,7 @@ Please check your network connection.</value></data>
   <data name="DS_Error_InvalidStatus" xml:space="preserve"><value>Please select a valid status</value></data>
   <data name="RS_StatusCounts_Title" xml:space="preserve"><value>Reports by Status</value></data>
 
-  <!-- Bulk Edit -->
+  <!-- 一括編集 -->
   <data name="BE_SectionTitle" xml:space="preserve"><value>Bulk Edit</value></data>
   <data name="BE_Field_Subject" xml:space="preserve"><value>Subject</value></data>
   <data name="BE_Field_Type" xml:space="preserve"><value>Type</value></data>
@@ -779,7 +801,7 @@ Please check your network connection.</value></data>
   <data name="BE_NoFieldsEnabledHint" xml:space="preserve"><value>Enable at least one field and enter a value</value></data>
   <data name="BE_CollectionNone" xml:space="preserve"><value>(No collection)</value></data>
 
-  <!-- Undo / Affected preview -->
+  <!-- Undo / 影響範囲プレビュー -->
   <data name="Menu_Undo" xml:space="preserve"><value>Undo</value></data>
   <data name="UN_Applied" xml:space="preserve"><value>Undone: {0}</value></data>
   <data name="UN_DeletedDocuments" xml:space="preserve"><value>Deleted {0} documents</value></data>
@@ -985,4 +1007,48 @@ Please check your network connection.</value></data>
   <data name="AffectedPreview_Items" xml:space="preserve"><value>Affected items list</value></data>
   <data name="OW_FilterExpiry" xml:space="preserve"><value>Expiry filter</value></data>
   <data name="OW_FilterConfidentiality" xml:space="preserve"><value>Confidentiality filter</value></data>
+  <data name="Common_NoData" xml:space="preserve"><value>No data available</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Error_SaveFailed" xml:space="preserve"><value>Failed to save.</value></data>
+  <data name="DuplicateDetection_Merge" xml:space="preserve"><value>Merge</value></data>
+  <data name="BulkDelete_SelectedCount" xml:space="preserve"><value>{0} items selected</value></data>
+  <data name="Message_SavedSuccessfully" xml:space="preserve"><value>Saved successfully.</value></data>
+  <data name="DuplicateReview_MatchReason" xml:space="preserve"><value>Match reason: {0}</value></data>
+  <data name="DuplicateReview_Instruction" xml:space="preserve"><value>Select one document to keep as the surviving record. Tags, collections, personal notes, and related documents from the merged documents are carried over to the survivor, and the original documents are moved safely to the Recycle Bin.</value></data>
+  <data name="DuplicateReview_Reversibility" xml:space="preserve"><value>Note: merged documents are not deleted automatically. They can be restored from the Recycle Bin or via Undo.</value></data>
+  <data name="DuplicateReview_NotSet" xml:space="preserve"><value>(not set)</value></data>
+  <data name="DuplicateReview_NoTags" xml:space="preserve"><value>(none)</value></data>
+  <data name="DuplicateReview_ModifiedOn" xml:space="preserve"><value>Modified: {0}</value></data>
+  <data name="DuplicateReview_CreatedOn" xml:space="preserve"><value>Added: {0}</value></data>
+  <data name="DuplicateReview_SizeAndDate" xml:space="preserve"><value>Size: {0} | {1}</value></data>
+  <data name="Duplicate_Match_ExactPath" xml:space="preserve"><value>Matching file path ({0} documents)</value></data>
+  <data name="Duplicate_Match_SameNameAndSize" xml:space="preserve"><value>Matching name and file size ({0} documents)</value></data>
+  <data name="Duplicate_Match_ExactName" xml:space="preserve"><value>Matching name ({0} documents)</value></data>
+  <!-- オンボーディング用ショートカット一覧: キーキャップのラベル（キー名は全ロケールで同一のまま） -->
+  <data name="Onboarding_Key_F1" xml:space="preserve"><value>F1</value></data>
+  <data name="Onboarding_Key_AltLeft" xml:space="preserve"><value>Alt + Left</value></data>
+  <data name="Onboarding_Key_F5CtrlR" xml:space="preserve"><value>F5 / Ctrl + R</value></data>
+  <data name="Onboarding_Key_CtrlZ" xml:space="preserve"><value>Ctrl + Z</value></data>
+  <data name="Onboarding_Key_Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="Onboarding_Key_Space" xml:space="preserve"><value>Space</value></data>
+  <data name="Onboarding_Key_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Onboarding_Key_CtrlN" xml:space="preserve"><value>Ctrl + N</value></data>
+  <data name="Onboarding_Key_CtrlShiftI" xml:space="preserve"><value>Ctrl + Shift + I</value></data>
+  <data name="Onboarding_Key_CtrlS" xml:space="preserve"><value>Ctrl + S</value></data>
+  <data name="Onboarding_Key_CtrlF" xml:space="preserve"><value>Ctrl + F</value></data>
+  <data name="Onboarding_Key_CtrlShiftC" xml:space="preserve"><value>Ctrl + Shift + C</value></data>
+  <data name="Onboarding_Key_CtrlShiftL" xml:space="preserve"><value>Ctrl + Shift + L</value></data>
+  <data name="Onboarding_Key_CtrlShiftR" xml:space="preserve"><value>Ctrl + Shift + R</value></data>
+  <data name="Onboarding_Key_CtrlD" xml:space="preserve"><value>Ctrl + D</value></data>
+  <data name="Onboarding_Key_CtrlH" xml:space="preserve"><value>Ctrl + H</value></data>
+  <data name="DuplicateReview_RadioLabel" xml:space="preserve"><value>ID: {0} - {1}</value></data>
+  <data name="DuplicateReview_FileSize" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>Save (Document Edit only)</value></data>
+  <data name="AddEdit_DiscardTitle" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="Toast_ActionRestored" xml:space="preserve"><value>Restored</value></data>
+  <data name="RC_ErrorRestoreRollbackFailed" xml:space="preserve"><value>Restore failed, and rolling back to the original database also failed. Restore manually from a backup.</value></data>
+  <data name="AddEdit_PathDuplicateActive" xml:space="preserve"><value>A document with the same file path already exists.</value></data>
+  <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>A document with the same file path is in the recycle bin.</value></data>
+  <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>Note: merged documents can be restored from the Recycle Bin. Their collections, notes, and relations are restored only via Undo.</value></data>
+  <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>Edit document name (Enter to confirm, Esc to cancel)</value></data>
 </root>

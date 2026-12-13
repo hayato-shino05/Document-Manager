@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:StudyDocumentManager.Models"
              xmlns:loc="using:StudyDocumentManager.Markup"
+             xmlns:conv="using:StudyDocumentManager.Converters"
              x:Class="StudyDocumentManager.Views.TreeMap"
              x:DataType="vm:TreeMapModel"
              AutomationProperties.AutomationId="Screen_TreeMap"
@@ -9,7 +10,7 @@
 
     <Border Classes="page-wrapper" Background="{DynamicResource ContentBackground}" Padding="{DynamicResource PaddingPage}">
         <DockPanel>
-            <!-- Header Bar -->
+            <!-- ヘッダーバー -->
             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                     <Image Source="{DynamicResource IconTreeMap}" Width="20" Height="20" VerticalAlignment="Center"/>
@@ -22,7 +23,7 @@
                 </StackPanel>
             </DockPanel>
 
-            <!-- Mode toggle row -->
+            <!-- モード切り替え行 -->
             <Border DockPanel.Dock="Top" Background="{DynamicResource CardBackground}"
                     CornerRadius="{DynamicResource RadiusMd}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                     Padding="{DynamicResource PaddingNavItem}" Margin="0,0,0,12">
@@ -62,7 +63,7 @@
                 </Grid>
             </Border>
 
-            <!-- TreeMap grid card container -->
+            <!-- TreeMap グリッドカードコンテナー -->
             <Border Classes="card"
                     Padding="{DynamicResource PaddingCard}">
                 <Panel>
@@ -78,11 +79,11 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:TreeMapItem">
-                                    <Border MinWidth="160" MaxWidth="280" MinHeight="96"
+                                    <Border MinWidth="{Binding BlockWidth}" MinHeight="{Binding BlockHeight}"
                                             AutomationProperties.Name="{Binding DisplayText}"
                                             Margin="6" Padding="{DynamicResource PaddingCard}"
                                             CornerRadius="{DynamicResource RadiusMd}"
-                                            Background="{Binding Color}">
+                                            Background="{Binding ColorKey, Converter={x:Static conv:ThemeBrushConverter.Instance}}">
                                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="4">
                                             <TextBlock Text="{Binding Label}"
                                                        Foreground="{DynamicResource OnColorPrimaryBrush}" FontWeight="Bold" FontSize="{DynamicResource FontSizeLg}"
@@ -100,7 +101,7 @@
                         </ItemsControl>
                     </ScrollViewer>
 
-                    <!-- Empty state -->
+                    <!-- 空状態 -->
                     <StackPanel Classes="empty-state" IsVisible="{Binding !Items.Count}"
                                 HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" Margin="24">
                         <Image Source="{DynamicResource IconTreeMap}" Width="44" Height="44" Opacity="0.35" HorizontalAlignment="Center"/>

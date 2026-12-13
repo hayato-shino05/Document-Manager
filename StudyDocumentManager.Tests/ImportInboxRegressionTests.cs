@@ -1,6 +1,7 @@
 using StudyDocumentManager.Core;
 using StudyDocumentManager.Core.Entities;
 using StudyDocumentManager.Core.Interfaces;
+using StudyDocumentManager.Data.Repositories;
 using StudyDocumentManager.Models;
 using StudyDocumentManager.Services;
 using StudyDocumentManager.Tests.TestDoubles;
@@ -44,7 +45,7 @@ public sealed class ImportInboxRegressionTests
         Assert.Equal(1, inbox.AddCount);
         Assert.Equal(1, inbox.UpdateCount);
         Assert.Equal(
-            ["Add:1:Pending", "GetById:1:Pending", "Update:1:Processed"],
+            ["Add:1:Pending", "GetById:1:Pending", "UpdateState:1:Processed", "Update:1:Processed"],
             inbox.Operations);
         Assert.Equal(ImportInboxState.Pending, inbox.SnapshotsAtLookup[1].State);
         Assert.Equal(ImportInboxState.Processed, item.State);
@@ -261,10 +262,14 @@ public sealed class ImportInboxRegressionTests
             if (existing is null)
                 return false;
 
-            if (existing.State != ImportInboxState.Pending)
-                return false;
-            Operations.Add($"Update:{item.Id}:{item.State}");
-            Items[Items.IndexOf(existing)] = Clone(item);
+            // メタデータのみ更新する本番契約を写す。状態は UpdateState が所有し、
+            // 古い item.State を書き戻してはならない。
+            existing.DocumentId = item.DocumentId;
+            existing.Subject = item.Subject;
+            existing.Type = item.Type;
+            existing.FailureCode = item.FailureCode;
+            existing.DuplicateCandidate = item.DuplicateCandidate;
+            Operations.Add($"Update:{item.Id}:{existing.State}");
             return true;
         }
 
@@ -284,13 +289,18 @@ public sealed class ImportInboxRegressionTests
             UpdatedAt = item.UpdatedAt
         };
 
-        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null)
+        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null, ImportInboxState? expectedState = null)
         {
-            var item = GetById(id);
-            if (item is null)
+            var existing = Items.FirstOrDefault(candidate => candidate.Id == id);
+            if (existing is null)
                 return false;
-            item.State = state;
-            item.FailureCode = failureCode;
+            if (expectedState is not null && existing.State != expectedState)
+                return false;
+            if (!ImportInboxStateMachine.CanTransition(existing.State, state))
+                return false;
+            Operations.Add($"UpdateState:{id}:{state}");
+            existing.State = state;
+            existing.FailureCode = failureCode;
             return true;
         }
 
@@ -365,7 +375,7 @@ public sealed class ImportInboxRegressionTests
         public ImportInboxItem? GetById(int id) => null;
         public int Add(ImportInboxItem item) => throw new Microsoft.Data.Sqlite.SqliteException("db", 1);
         public bool Update(ImportInboxItem item) => true;
-        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null) => true;
+        public bool UpdateState(int id, ImportInboxState state, string? failureCode = null, ImportInboxState? expectedState = null) => true;
         public int BulkEditMetadata(IReadOnlyList<int> documentIds, BulkEditChanges changes) => documentIds.Count;
     }
 

@@ -7,7 +7,7 @@ using StudyDocumentManager.Services;
 
 namespace StudyDocumentManager.Models;
 
-public partial class ReportModel : ModelBase
+public partial class ReportModel : ModelBase, IDisposable
 {
     [ObservableProperty] private ObservableCollection<ChartDataItem> _bySubjectData = new();
     [ObservableProperty] private ObservableCollection<ChartDataItem> _byTypeData = new();
@@ -52,6 +52,9 @@ public partial class ReportModel : ModelBase
     }
 
     private void OnLanguageChanged(object? sender, EventArgs e) => RefreshStatusLabels();
+
+    // 画面を離れたら購読を外す。AttachLocalization で再購読できる。
+    public void Dispose() => DetachLocalization();
 
     private void RefreshStatusLabels()
     {
