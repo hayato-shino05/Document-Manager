@@ -24,6 +24,7 @@
                         AutomationProperties.Name="{loc:Localize Report_BtnRefresh}"
                         AutomationProperties.HelpText="{loc:Localize Report_BtnRefresh}"
                         Command="{Binding LoadAllDataCommand}"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center">

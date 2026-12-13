@@ -47,6 +47,7 @@
                                         AutomationProperties.Name="{loc:Localize SV_New}"
                                         AutomationProperties.HelpText="{loc:Localize SV_New}"
                                         Command="{Binding NewCommand}"
+                                        MinHeight="{DynamicResource HeightControl}"
                                         Padding="{DynamicResource PaddingBtnMd}">
                                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                                         <Image Source="{DynamicResource IconAddWhite}" Width="14" Height="14" VerticalAlignment="Center"/>
@@ -59,6 +60,7 @@
                                         AutomationProperties.Name="{loc:Localize Action_Refresh}"
                                         AutomationProperties.HelpText="{loc:Localize Action_Refresh}"
                                         Command="{Binding RefreshCommand}"
+                                        MinHeight="{DynamicResource HeightControl}"
                                         Padding="{DynamicResource PaddingBtnMd}">
                                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                                         <Image Source="{DynamicResource IconRefresh}" Width="14" Height="14" VerticalAlignment="Center"/>
@@ -132,6 +134,7 @@
                                         AutomationProperties.Name="{loc:Localize SV_Open}"
                                         AutomationProperties.HelpText="{loc:Localize SV_Open}"
                                         Command="{Binding OpenCommand}"
+                                        MinHeight="{DynamicResource HeightControl}"
                                         Padding="{DynamicResource PaddingBtnMd}"
                                         Margin="0,0,8,8"
                                         IsEnabled="{Binding SelectedSavedSearch, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -146,6 +149,7 @@
                                         AutomationProperties.Name="{loc:Localize SV_Edit}"
                                         AutomationProperties.HelpText="{loc:Localize SV_Edit}"
                                         Command="{Binding EditCommand}"
+                                        MinHeight="{DynamicResource HeightControl}"
                                         Padding="{DynamicResource PaddingBtnMd}"
                                         Margin="0,0,8,8"
                                         IsEnabled="{Binding SelectedSavedSearch, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -159,6 +163,7 @@
                                         AutomationProperties.Name="{loc:Localize SV_Duplicate}"
                                         AutomationProperties.HelpText="{loc:Localize SV_Duplicate}"
                                         Command="{Binding DuplicateCommand}"
+                                        MinHeight="{DynamicResource HeightControl}"
                                         Padding="{DynamicResource PaddingBtnMd}"
                                         Margin="0,0,8,8"
                                         IsEnabled="{Binding SelectedSavedSearch, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -172,6 +177,7 @@
                                         AutomationProperties.Name="{loc:Localize SV_Delete}"
                                         AutomationProperties.HelpText="{loc:Localize SV_Delete}"
                                         Command="{Binding DeleteCommand}"
+                                        MinHeight="{DynamicResource HeightControl}"
                                         Padding="{DynamicResource PaddingBtnMd}"
                                         Margin="0,0,8,8"
                                         IsEnabled="{Binding SelectedSavedSearch, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -331,6 +337,7 @@
                                                 AutomationProperties.Name="{loc:Localize Action_Save}"
                                                 AutomationProperties.HelpText="{loc:Localize Action_Save}"
                                                 Command="{Binding SaveCommand}"
+                                                MinHeight="{DynamicResource HeightControl}"
                                                 Padding="{DynamicResource PaddingBtnMd}">
                                             <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                                                 <Image Source="{DynamicResource IconSaveWhite}" Width="14" Height="14" VerticalAlignment="Center"/>
@@ -344,6 +351,7 @@
                                                 AutomationProperties.HelpText="{loc:Localize Action_Cancel}"
                                                 Command="{Binding CancelEditCommand}"
                                                 Content="{loc:Localize Action_Cancel}"
+                                                MinHeight="{DynamicResource HeightControl}"
                                                 Padding="{DynamicResource PaddingBtnMd}"/>
                                     </StackPanel>
 
