@@ -840,6 +840,8 @@
   <data name="PersonalNote_CopySuccess" xml:space="preserve"><value>Đã sao chép nội dung ghi chú vào clipboard.</value></data>
   <data name="PersonalNote_EmptyTitle" xml:space="preserve"><value>Chưa có ghi chú nào</value></data>
   <data name="PersonalNote_EmptyDesc" xml:space="preserve"><value>Nhấp 'Ghi chú mới' để thêm các ghi chú quan trọng hoặc tóm tắt cho tài liệu này.</value></data>
+  <data name="PersonalNote_CharCountFormat" xml:space="preserve"><value>{0} ký tự</value></data>
+  <data name="PersonalNote_WordCountFormat" xml:space="preserve"><value>{0} từ</value></data>
   <data name="PersonalNote_Unsaved" xml:space="preserve"><value>Chưa lưu thay đổi</value></data>
   <data name="PersonalNote_Saved" xml:space="preserve"><value>Đã lưu</value></data>
   <data name="RelatedDocs_Title" xml:space="preserve"><value>Tài liệu liên quan</value></data>
