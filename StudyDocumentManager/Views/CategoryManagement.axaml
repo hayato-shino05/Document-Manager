@@ -36,8 +36,14 @@
                 </StackPanel>
             </Border>
 
-            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                <Grid ColumnDefinitions="*,20,*">
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" FontSize="{DynamicResource FontSizeSm}"
+                       Foreground="{DynamicResource TextSecondary}"
+                       VerticalAlignment="Center"
+                       IsVisible="False"
+                       AutomationProperties.AutomationId="CategoryManagement_StatusText"
+                       AutomationProperties.LiveSetting="Polite"/>
+
+            <Grid ColumnDefinitions="*,20,*">
 
                 <Border Background="{DynamicResource CardBackground}" CornerRadius="{StaticResource RadiusMd}"
                         BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
@@ -174,15 +180,7 @@
                         </Panel>
                     </DockPanel>
                 </Border>
-                </Grid>
-            </ScrollViewer>
-
-            <TextBlock Text="{Binding StatusText}" FontSize="{DynamicResource FontSizeSm}"
-                       Foreground="{DynamicResource TextSecondary}"
-                       VerticalAlignment="Center"
-                       IsVisible="False"
-                       AutomationProperties.AutomationId="CategoryManagement_StatusText"
-                       AutomationProperties.LiveSetting="Polite"/>
+            </Grid>
         </DockPanel>
     </Border>
 </UserControl>
