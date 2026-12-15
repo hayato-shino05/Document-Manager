@@ -24,7 +24,7 @@ public sealed class Task5DashboardRecentFilesTests
         Assert.Empty(model.Documents);
         Assert.Equal(0, model.TotalDocuments);
         Assert.Equal(0, model.ImportantDocuments);
-        Assert.Contains("0", model.StatusText);
+        Assert.Equal("total:0/0/0.0", model.StatusText);
     }
 
     [Fact]
@@ -46,7 +46,8 @@ public sealed class Task5DashboardRecentFilesTests
 
         Assert.False(model.HasLoadError);
         Assert.Single(model.Documents);
-        Assert.Contains("1", model.StatusText);
+        // 数値は統計カードに集約したため、ステータスは準備完了の固定文
+        Assert.Equal("total:1/1/0.0", model.StatusText);
     }
 
     [Fact]
@@ -106,7 +107,7 @@ public sealed class Task5DashboardRecentFilesTests
         Assert.Equal(1, model.NoFileDocuments);
         Assert.False(model.IsEmptyState);
         Assert.False(model.IsFilterEmptyResult);
-        Assert.Contains("1", model.StatusText);
+        Assert.Equal("total:1/1/0.0", model.StatusText);
 
         collections.CollectionDocuments = [];
         model.FilterByCategoryCommand.Execute(new CategoryTreeItem { FilterType = "collection", FilterValue = "41" });
@@ -116,7 +117,7 @@ public sealed class Task5DashboardRecentFilesTests
         Assert.Equal(0, model.ImportantDocuments);
         // DB に文書があるのでフィルタ用空状態
         Assert.True(model.IsFilterEmptyResult);
-        Assert.Contains("0", model.StatusText);
+        Assert.Equal("total:0/0/0.0", model.StatusText);
     }
 
     [Fact]
@@ -304,7 +305,7 @@ public sealed class Task5DashboardRecentFilesTests
     {
         public string this[string key] => key switch
         {
-            "Status_TotalSummary" => "total:{0}/{1}/{2}",
+            "Status_ShownSummary" => "total:{0}/{1}/{2:F1}",
             "Dashboard_EmptyState" => "empty",
             "Dashboard_LoadError" => "load-error",
             _ => key

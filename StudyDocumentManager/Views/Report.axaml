@@ -24,6 +24,7 @@
                         AutomationProperties.Name="{loc:Localize Report_BtnRefresh}"
                         AutomationProperties.HelpText="{loc:Localize Report_BtnRefresh}"
                         Command="{Binding LoadAllDataCommand}"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center">
@@ -34,9 +35,9 @@
                 </Button>
             </DockPanel>
 
-            <!-- Scrollable Report Cards Container with Symmetrical Centering & generous bottom margin -->
+            <!-- Scrollable Report Cards Container with generous bottom margin -->
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,12,32">
-                <StackPanel MaxWidth="1040" HorizontalAlignment="Center" Spacing="16" Margin="0,0,0,32">
+                <StackPanel Spacing="16" Margin="0,0,0,32">
 
                     <!-- By Subject Card -->
                     <Border Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
@@ -60,11 +61,13 @@
                                                        ToolTip.Tip="{Binding Label}"/>
                                             <Border Grid.Column="1" Height="16" CornerRadius="{DynamicResource RadiusXs}"
                                                     Background="{DynamicResource SidebarBackground}" Margin="10,0">
-                                                <Border Height="16" CornerRadius="{DynamicResource RadiusXs}"
-                                                        Background="{DynamicResource AccentBrush}"
-                                                        HorizontalAlignment="Left"
-                                                        MinWidth="4"
-                                                        Width="{Binding BarWidth}"/>
+                                                <ProgressBar Height="16" MinWidth="0"
+                                                             Background="Transparent"
+                                                             Foreground="{DynamicResource AccentBrush}"
+                                                             Minimum="0" Maximum="100"
+                                                             Value="{Binding Percentage}"
+                                                             IsVisible="{Binding HasBar}"
+                                                             AutomationProperties.Name="{Binding Label}"/>
                                             </Border>
                                             <TextBlock Grid.Column="2" FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource AccentBrush}"
@@ -102,11 +105,13 @@
                                                        ToolTip.Tip="{Binding Label}"/>
                                             <Border Grid.Column="1" Height="16" CornerRadius="{DynamicResource RadiusXs}"
                                                     Background="{DynamicResource SidebarBackground}" Margin="10,0">
-                                                <Border Height="16" CornerRadius="{DynamicResource RadiusXs}"
-                                                        Background="{DynamicResource SuccessBrush}"
-                                                        HorizontalAlignment="Left"
-                                                        MinWidth="4"
-                                                        Width="{Binding BarWidth}"/>
+                                                <ProgressBar Height="16" MinWidth="0"
+                                                             Background="Transparent"
+                                                             Foreground="{DynamicResource SuccessBrush}"
+                                                             Minimum="0" Maximum="100"
+                                                             Value="{Binding Percentage}"
+                                                             IsVisible="{Binding HasBar}"
+                                                             AutomationProperties.Name="{Binding Label}"/>
                                             </Border>
                                             <TextBlock Grid.Column="2" FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource SuccessBrush}"
@@ -144,11 +149,13 @@
                                                        ToolTip.Tip="{Binding Label}"/>
                                             <Border Grid.Column="1" Height="16" CornerRadius="{DynamicResource RadiusXs}"
                                                     Background="{DynamicResource SidebarBackground}" Margin="10,0">
-                                                <Border Height="16" CornerRadius="{DynamicResource RadiusXs}"
-                                                        Background="{DynamicResource BrushIconCyan}"
-                                                        HorizontalAlignment="Left"
-                                                        MinWidth="4"
-                                                        Width="{Binding BarWidth}"/>
+                                                <ProgressBar Height="16" MinWidth="0"
+                                                             Background="Transparent"
+                                                             Foreground="{DynamicResource BrushIconCyan}"
+                                                             Minimum="0" Maximum="100"
+                                                             Value="{Binding Percentage}"
+                                                             IsVisible="{Binding HasBar}"
+                                                             AutomationProperties.Name="{Binding Label}"/>
                                             </Border>
                                             <TextBlock Grid.Column="2" FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource BrushIconCyan}"
@@ -183,11 +190,13 @@
                                                        ToolTip.Tip="{Binding Label}"/>
                                             <Border Grid.Column="1" Height="16" CornerRadius="{DynamicResource RadiusXs}"
                                                     Background="{DynamicResource SidebarBackground}" Margin="10,0">
-                                                <Border Height="16" CornerRadius="{DynamicResource RadiusXs}"
-                                                        Background="{DynamicResource WarningBrush}"
-                                                        HorizontalAlignment="Left"
-                                                        MinWidth="4"
-                                                        Width="{Binding BarWidth}"/>
+                                                <ProgressBar Height="16" MinWidth="0"
+                                                             Background="Transparent"
+                                                             Foreground="{DynamicResource WarningBrush}"
+                                                             Minimum="0" Maximum="100"
+                                                             Value="{Binding Percentage}"
+                                                             IsVisible="{Binding HasBar}"
+                                                             AutomationProperties.Name="{Binding Label}"/>
                                             </Border>
                                             <TextBlock Grid.Column="2" FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource WarningBrush}"
@@ -225,11 +234,13 @@
                                                        ToolTip.Tip="{Binding Label}"/>
                                             <Border Grid.Column="1" Height="16" CornerRadius="{DynamicResource RadiusXs}"
                                                     Background="{DynamicResource SidebarBackground}" Margin="10,0">
-                                                <Border Height="16" CornerRadius="{DynamicResource RadiusXs}"
-                                                        Background="{DynamicResource BrushIconIndigo}"
-                                                        HorizontalAlignment="Left"
-                                                        MinWidth="4"
-                                                        Width="{Binding BarWidth}"/>
+                                                <ProgressBar Height="16" MinWidth="0"
+                                                             Background="Transparent"
+                                                             Foreground="{DynamicResource BrushIconIndigo}"
+                                                             Minimum="0" Maximum="100"
+                                                             Value="{Binding Percentage}"
+                                                             IsVisible="{Binding HasBar}"
+                                                             AutomationProperties.Name="{Binding Label}"/>
                                             </Border>
                                             <TextBlock Grid.Column="2" FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource BrushIconIndigo}"

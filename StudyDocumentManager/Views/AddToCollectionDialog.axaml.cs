@@ -39,7 +39,14 @@ public partial class AddToCollectionDialog : Window
     {
         _loc = loc;
 
-        TitleLabel.Text = string.Format(loc["Collection_AddToTitle"], collectionName);
+        // LocalizeExtension はアタッチ時にコード側で設定済みの非空値を上書きしないため、
+        // ここで collectionName 入りのタイトルを設定し、言語変更時も同じ書式で更新する。
+        void RefreshTitle() => TitleLabel.Text = string.Format(loc["Collection_AddToTitle"], collectionName);
+        RefreshTitle();
+        loc.LanguageChanged += OnLanguageChanged;
+        Closed += (_, _) => loc.LanguageChanged -= OnLanguageChanged;
+
+        void OnLanguageChanged(object? sender, EventArgs e) => RefreshTitle();
 
         var excluded = alreadyInCollection.ToHashSet();
         var items = allDocuments
@@ -50,6 +57,16 @@ public partial class AddToCollectionDialog : Window
 
         _state = new AddToCollectionDialogState(items, loc);
         DocumentList.ItemsSource = _state.VisibleItems;
+
+        // 選択状態に依存するラベル（件数・すべて選択）も言語切替時に作り直す。
+        loc.LanguageChanged += OnSelectionLabelsChanged;
+        Closed += (_, _) => loc.LanguageChanged -= OnSelectionLabelsChanged;
+
+        void OnSelectionLabelsChanged(object? sender, EventArgs e)
+        {
+            _state.ApplyFilter(SearchBox.Text ?? string.Empty);
+            SyncStateToView();
+        }
 
         SearchBox.TextChanged += OnSearchChanged;
         SelectAllBtn.Click    += OnSelectAllClicked;

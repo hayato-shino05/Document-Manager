@@ -19,7 +19,7 @@
                         Classes="secondary"
                         Command="{Binding GoBackCommand}"
                         Padding="{DynamicResource PaddingMd}"
-                        MinHeight="36"
+                        MinHeight="{DynamicResource HeightControl}"
                         VerticalAlignment="Center"
                         AutomationProperties.AutomationId="PersonalNote_Back"
                         AutomationProperties.Name="{loc:Localize Toolbar_GoBack}"
@@ -36,27 +36,21 @@
                     </StackPanel>
                 </Button>
 
-                <StackPanel DockPanel.Dock="Right"
-                            Orientation="Horizontal"
+                <StackPanel Orientation="Horizontal"
                             Spacing="{DynamicResource Space2}"
-                            VerticalAlignment="Center">
-                    <Border Background="{DynamicResource StatBlueBg}"
-                            CornerRadius="{DynamicResource RadiusMd}"
-                            Padding="10,6">
-                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
-                            <Image Source="{DynamicResource IconNote}"
-                                   Width="16"
-                                   Height="16"
-                                   VerticalAlignment="Center"/>
-                            <TextBlock x:Name="txtPersonalNoteTitle"
-                                       AutomationProperties.AutomationId="Title_PersonalNote"
-                                       Text="{loc:Localize PersonalNote_Title}"
-                                       FontSize="{DynamicResource FontSizeLg}"
-                                       FontWeight="Bold"
-                                       Foreground="{DynamicResource StatBlueFg}"
-                                       VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
+                            VerticalAlignment="Center"
+                            Margin="12,0,0,0">
+                    <Image Source="{DynamicResource IconNote}"
+                           Width="18"
+                           Height="18"
+                           VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtPersonalNoteTitle"
+                               AutomationProperties.AutomationId="Title_PersonalNote"
+                               Text="{loc:Localize PersonalNote_Title}"
+                               FontSize="{DynamicResource FontSizeXl}"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimary}"
+                               VerticalAlignment="Center"/>
                 </StackPanel>
             </DockPanel>
 
@@ -131,7 +125,7 @@
                                         x:Name="btnNoteNew"
                                         Classes="primary"
                                         Command="{Binding NewNoteCommand}"
-                                        MinHeight="30"
+                                        MinHeight="{DynamicResource HeightControl}"
                                         Padding="10,4"
                                         AutomationProperties.AutomationId="PersonalNote_New"
                                         AutomationProperties.Name="{loc:Localize PersonalNote_BtnNew}">
@@ -154,7 +148,7 @@
                             <StackPanel>
                             <TextBox Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      Watermark="{loc:Localize PersonalNote_SearchPlaceholder}"
-                                     Height="30"
+                                     MinHeight="{DynamicResource HeightControl}"
                                      FontSize="{DynamicResource FontSizeSm}"
                                      CornerRadius="{DynamicResource RadiusSm}">
                                 <TextBox.InnerLeftContent>
@@ -167,7 +161,7 @@
                                 </TextBox.InnerLeftContent>
                             </TextBox>
                             <ComboBox Margin="0,4,0,0"
-                                      MinHeight="30"
+                                      MinHeight="{DynamicResource HeightControl}"
                                       ItemsSource="{Binding TypeFilters}"
                                       SelectedItem="{Binding SelectedTypeFilter, Mode=TwoWay}"
                                       AutomationProperties.AutomationId="PersonalNote_TypeFilter"
@@ -301,7 +295,7 @@
                                               ItemsSource="{Binding NoteTypes}"
                                               SelectedItem="{Binding SelectedNoteType, Mode=TwoWay}"
                                               MinWidth="120"
-                                              MinHeight="30"
+                                              MinHeight="{DynamicResource HeightControl}"
                                               AutomationProperties.AutomationId="PersonalNote_Type"
                                               AutomationProperties.Name="{loc:Localize PersonalNote_Type}"
                                               VerticalAlignment="Center"/>
@@ -309,7 +303,7 @@
                                             Classes.primary="{Binding IsPinned}"
                                             Classes.secondary="{Binding !IsPinned}"
                                             Command="{Binding TogglePinnedCommand}"
-                                            MinHeight="30"
+                                            MinHeight="{DynamicResource HeightControl}"
                                             Padding="8,4"
                                             AutomationProperties.AutomationId="PersonalNote_Pinned"
                                             AutomationProperties.Name="{loc:Localize PersonalNote_Pinned}"
@@ -363,7 +357,7 @@
                                             Classes="secondary"
                                             Command="{Binding CopyContentCommand}"
                                             IsEnabled="{Binding CanSaveNote}"
-                                            MinHeight="30"
+                                            MinHeight="{DynamicResource HeightControl}"
                                             Padding="8,4"
                                             AutomationProperties.AutomationId="PersonalNote_Copy"
                                             AutomationProperties.Name="{loc:Localize PersonalNote_BtnCopy}"
@@ -425,11 +419,11 @@
                                 BorderThickness="0,1,0,0">
                             <DockPanel>
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding CharCount, StringFormat='{}{0} chars'}"
+                                    <TextBlock Text="{Binding CharCount, StringFormat={loc:Localize PersonalNote_CharCountFormat}}"
                                                FontSize="{DynamicResource FontSizeXs}"
                                                Foreground="{DynamicResource TextMuted}"/>
                                     <TextBlock Text="•" Foreground="{DynamicResource CardBorder}"/>
-                                    <TextBlock Text="{Binding WordCount, StringFormat='{}{0} words'}"
+                                    <TextBlock Text="{Binding WordCount, StringFormat={loc:Localize PersonalNote_WordCountFormat}}"
                                                FontSize="{DynamicResource FontSizeXs}"
                                                Foreground="{DynamicResource TextMuted}"/>
                                 </StackPanel>
@@ -444,7 +438,7 @@
                                             Command="{Binding SaveNoteCommand}"
                                             IsEnabled="{Binding CanSaveNote}"
                                             Padding="{DynamicResource PaddingBtnLg}"
-                                            MinHeight="36"
+                                            MinHeight="{DynamicResource HeightControl}"
                                             AutomationProperties.AutomationId="PersonalNote_Save"
                                             AutomationProperties.Name="{loc:Localize PersonalNote_BtnSave}"
                                             ToolTip.Tip="{loc:Localize PersonalNote_BtnSave}">
@@ -465,7 +459,7 @@
                                             Command="{Binding DeleteNoteCommand}"
                                             IsVisible="{Binding HasExistingNote}"
                                             Padding="{DynamicResource PaddingBtnLg}"
-                                            MinHeight="36"
+                                            MinHeight="{DynamicResource HeightControl}"
                                             AutomationProperties.AutomationId="PersonalNote_Delete"
                                             AutomationProperties.Name="{loc:Localize PersonalNote_BtnDelete}"
                                             ToolTip.Tip="{loc:Localize PersonalNote_BtnDelete}">

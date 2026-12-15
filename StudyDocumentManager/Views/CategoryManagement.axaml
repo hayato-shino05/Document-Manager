@@ -7,6 +7,12 @@
              x:DataType="vm:CategoryManagementModel"
              AutomationProperties.AutomationId="Screen_CategoryManagement"
              automation:AutomationProperties.AccessibilityView="Control">
+    <UserControl.KeyBindings>
+        <KeyBinding Gesture="Ctrl+Alt+N" Command="{Binding AddSubjectCommand}"/>
+        <KeyBinding Gesture="Ctrl+Alt+T" Command="{Binding AddTypeCommand}"/>
+        <KeyBinding Gesture="F2" Command="{Binding RenameSubjectCommand}"/>
+        <KeyBinding Gesture="Shift+Delete" Command="{Binding DeleteSubjectCommand}"/>
+    </UserControl.KeyBindings>
 
     <Border Background="{DynamicResource ContentBackground}" Padding="{StaticResource PaddingPage}">
         <DockPanel>
@@ -30,8 +36,14 @@
                 </StackPanel>
             </Border>
 
-            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                <Grid ColumnDefinitions="*,20,*">
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" FontSize="{DynamicResource FontSizeSm}"
+                       Foreground="{DynamicResource TextSecondary}"
+                       VerticalAlignment="Center"
+                       IsVisible="False"
+                       AutomationProperties.AutomationId="CategoryManagement_StatusText"
+                       AutomationProperties.LiveSetting="Polite"/>
+
+            <Grid ColumnDefinitions="*,20,*">
 
                 <Border Background="{DynamicResource CardBackground}" CornerRadius="{StaticResource RadiusMd}"
                         BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
@@ -81,6 +93,7 @@
                                      SelectedItem="{Binding SelectedSubject}"
                                      SelectionMode="Multiple"
                                      SelectedItems="{Binding SelectedSubjects}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                      Padding="{StaticResource PaddingIcon}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
@@ -149,6 +162,7 @@
                                      SelectedItem="{Binding SelectedType}"
                                      SelectionMode="Multiple"
                                      SelectedItems="{Binding SelectedTypes}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                      Padding="{StaticResource PaddingIcon}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
@@ -168,9 +182,7 @@
                         </Panel>
                     </DockPanel>
                 </Border>
-                </Grid>
-            </ScrollViewer>
+            </Grid>
         </DockPanel>
     </Border>
-
 </UserControl>

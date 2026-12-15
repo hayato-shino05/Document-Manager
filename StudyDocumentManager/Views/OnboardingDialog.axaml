@@ -18,15 +18,54 @@
     </Window.Resources>
     <Window.Styles>
         <Style Selector="TabItem">
-            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="Padding" Value="16,8" />
             <Setter Property="FontSize" Value="{DynamicResource FontSizeSm}" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
+        <Style Selector="TextBlock.step-title">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeLg}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.step-desc">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeMd}" />
+            <Setter Property="LineHeight" Value="22" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+        </Style>
+        <Style Selector="TextBlock.tip-text">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeSm}" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        </Style>
+        <Style Selector="TextBlock.cat-title">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeMd}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.cat-desc">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeSm}" />
+            <Setter Property="LineHeight" Value="18" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+        </Style>
+        <Style Selector="TextBlock.keycap">
+            <Setter Property="FontFamily" Value="Consolas, monospace" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeSm}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+        </Style>
     </Window.Styles>
+
     <Grid RowDefinitions="Auto,*,Auto" Margin="24">
         <!-- ヘッダー -->
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,16" VerticalAlignment="Center">
-            <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="{DynamicResource MarginBottomMd}" VerticalAlignment="Center">
+            <StackPanel Grid.Column="0" Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
                 <TextBlock Text="{loc:Localize Onboarding_Welcome}"
                            AutomationProperties.AutomationId="Onboarding_Welcome"
                            FontSize="{DynamicResource FontSizeHeading}"
@@ -44,11 +83,14 @@
                     BorderBrush="{DynamicResource CardBorder}"
                     BorderThickness="1"
                     CornerRadius="{DynamicResource RadiusMd}"
-                    Padding="12,6"
-                    Margin="16,0,0,0"
+                    Padding="{DynamicResource PaddingSm}"
+                    Margin="{DynamicResource MarginLeftMd}"
                     VerticalAlignment="Center">
-                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Image Source="{DynamicResource IconSettings}" Width="16" Height="16" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                    <Image Source="{DynamicResource IconSettings}"
+                           Width="{DynamicResource SizeIconMd}"
+                           Height="{DynamicResource SizeIconMd}"
+                           VerticalAlignment="Center" />
                     <TextBlock Text="{loc:Localize Settings_Language}"
                                FontSize="{DynamicResource FontSizeSm}"
                                FontWeight="Medium"
@@ -56,8 +98,9 @@
                                VerticalAlignment="Center" />
                     <ComboBox ItemsSource="{Binding AvailableLanguages}"
                               SelectedItem="{Binding SelectedLanguage}"
+                              AutomationProperties.Name="{loc:Localize Settings_Language}"
                               MinWidth="120"
-                              Height="32"
+                              MinHeight="{DynamicResource HeightControl}"
                               VerticalAlignment="Center">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
@@ -71,162 +114,109 @@
         </Grid>
 
         <!-- メインタブ -->
-        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex}" Margin="0,0,0,16">
+        <TabControl Grid.Row="1" x:Name="Tabs" SelectedIndex="{Binding SelectedTabIndex}" Margin="{DynamicResource MarginBottomMd}">
             <!-- タブ 1: クイックツアー（5 ステップ） -->
             <TabItem Header="{loc:Localize Onboarding_TabTour}" AutomationProperties.AutomationId="Onboarding_Tab_Tour">
-                <Grid RowDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+                <Grid RowDefinitions="Auto,*" Margin="{DynamicResource MarginTopMd}">
                     <!-- ステップ進捗ヘッダー -->
-                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,14" VerticalAlignment="Center">
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
-                            <Border Background="{DynamicResource StatBlueBg}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusFull}" Padding="10,3">
-                                <TextBlock Text="{Binding StepNumberText}"
-                                           Foreground="{DynamicResource AccentBrush}"
-                                           FontWeight="SemiBold"
-                                           FontSize="{DynamicResource FontSizeXs}" />
-                            </Border>
-                        </StackPanel>
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="{DynamicResource MarginBottomMd}" VerticalAlignment="Center">
+                        <Border Grid.Column="0"
+                                Background="{DynamicResource StatBlueBg}"
+                                CornerRadius="{DynamicResource RadiusFull}"
+                                Padding="{DynamicResource PaddingBadgeMd}"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="{Binding StepNumberText}"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       FontWeight="SemiBold"
+                                       FontSize="{DynamicResource FontSizeXs}" />
+                        </Border>
                         <ProgressBar Grid.Column="1"
-                                     Margin="16,0"
+                                     Margin="{DynamicResource MarginLeftMd}"
                                      Value="{Binding StepProgress}"
                                      Maximum="100"
-                                     Height="6"
+                                     Height="{DynamicResource HeightProgress}"
                                      Foreground="{DynamicResource AccentBrush}"
                                      Background="{DynamicResource SidebarBackground}"
-                                     CornerRadius="3" />
+                                     CornerRadius="{DynamicResource RadiusXs}"
+                                     VerticalAlignment="Center" />
                     </Grid>
 
                     <!-- ステップカードコンテナー -->
-                    <Border Grid.Row="1" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                            BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="20">
+                    <Border Grid.Row="1"
+                            Background="{DynamicResource CardBackground}"
+                            CornerRadius="{DynamicResource RadiusMd}"
+                            BorderBrush="{DynamicResource CardBorder}"
+                            BorderThickness="1"
+                            Padding="{DynamicResource PaddingXl}">
                         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                            <Panel>
+                            <Panel VerticalAlignment="Top">
                                 <!-- ステップ 0: 検索とフィルター -->
-                                <StackPanel Spacing="14" IsVisible="{Binding IsStep0}">
-                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                        <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource StatBlueBg}">
-                                            <Image Source="{DynamicResource IconSearch}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <StackPanel Spacing="{DynamicResource Space5}" IsVisible="{Binding IsStep0}">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space4}">
+                                        <Border Width="40" Height="40" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatBlueBg}">
+                                            <Image Source="{DynamicResource IconSearch}" Width="{DynamicResource SizeIconLg}" Height="{DynamicResource SizeIconLg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
-                                        <TextBlock Text="{loc:Localize Onboarding_Step1_Title}"
-                                                   FontSize="{DynamicResource FontSizeLg}"
-                                                   FontWeight="Bold"
-                                                   Foreground="{DynamicResource TextPrimary}"
-                                                   VerticalAlignment="Center" />
+                                        <TextBlock Classes="step-title" Text="{loc:Localize Onboarding_Step1_Title}" />
                                     </StackPanel>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step1_Desc}"
-                                               FontSize="{DynamicResource FontSizeMd}"
-                                               LineHeight="22"
-                                               TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextPrimary}" />
-                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="12,10" Margin="0,6,0,0">
-                                        <TextBlock Text="{loc:Localize Onboarding_Step1_Tip}"
-                                                   FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource AccentBrush}"
-                                                   TextWrapping="Wrap"
-                                                   FontWeight="Medium" />
+                                    <TextBlock Classes="step-desc" Text="{loc:Localize Onboarding_Step1_Desc}" />
+                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingMd}">
+                                        <TextBlock Classes="tip-text" Text="{loc:Localize Onboarding_Step1_Tip}" />
                                     </Border>
                                 </StackPanel>
 
                                 <!-- ステップ 1: 文書の追加とドラッグ＆ドロップ -->
-                                <StackPanel Spacing="14" IsVisible="{Binding IsStep1}">
-                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                        <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource StatGreenBg}">
-                                            <Image Source="{DynamicResource IconAdd}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <StackPanel Spacing="{DynamicResource Space5}" IsVisible="{Binding IsStep1}">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space4}">
+                                        <Border Width="40" Height="40" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatGreenBg}">
+                                            <Image Source="{DynamicResource IconAdd}" Width="{DynamicResource SizeIconLg}" Height="{DynamicResource SizeIconLg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
-                                        <TextBlock Text="{loc:Localize Onboarding_Step2_Title}"
-                                                   FontSize="{DynamicResource FontSizeLg}"
-                                                   FontWeight="Bold"
-                                                   Foreground="{DynamicResource TextPrimary}"
-                                                   VerticalAlignment="Center" />
+                                        <TextBlock Classes="step-title" Text="{loc:Localize Onboarding_Step2_Title}" />
                                     </StackPanel>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step2_Desc}"
-                                               FontSize="{DynamicResource FontSizeMd}"
-                                               LineHeight="22"
-                                               TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextPrimary}" />
-                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="12,10" Margin="0,6,0,0">
-                                        <TextBlock Text="{loc:Localize Onboarding_Step2_Tip}"
-                                                   FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource SuccessBrush}"
-                                                   TextWrapping="Wrap"
-                                                   FontWeight="Medium" />
+                                    <TextBlock Classes="step-desc" Text="{loc:Localize Onboarding_Step2_Desc}" />
+                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingMd}">
+                                        <TextBlock Classes="tip-text" Text="{loc:Localize Onboarding_Step2_Tip}" />
                                     </Border>
                                 </StackPanel>
 
                                 <!-- ステップ 2: 専用ワークスペース -->
-                                <StackPanel Spacing="14" IsVisible="{Binding IsStep2}">
-                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                        <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource StatBlueBg}">
-                                            <Image Source="{DynamicResource IconCollection}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <StackPanel Spacing="{DynamicResource Space5}" IsVisible="{Binding IsStep2}">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space4}">
+                                        <Border Width="40" Height="40" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatBlueBg}">
+                                            <Image Source="{DynamicResource IconCollection}" Width="{DynamicResource SizeIconLg}" Height="{DynamicResource SizeIconLg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
-                                        <TextBlock Text="{loc:Localize Onboarding_Step3_Title}"
-                                                   FontSize="{DynamicResource FontSizeLg}"
-                                                   FontWeight="Bold"
-                                                   Foreground="{DynamicResource TextPrimary}"
-                                                   VerticalAlignment="Center" />
+                                        <TextBlock Classes="step-title" Text="{loc:Localize Onboarding_Step3_Title}" />
                                     </StackPanel>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step3_Desc}"
-                                               FontSize="{DynamicResource FontSizeMd}"
-                                               LineHeight="22"
-                                               TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextPrimary}" />
-                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="12,10" Margin="0,6,0,0">
-                                        <TextBlock Text="{loc:Localize Onboarding_Step3_Tip}"
-                                                   FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource AccentBrush}"
-                                                   TextWrapping="Wrap"
-                                                   FontWeight="Medium" />
+                                    <TextBlock Classes="step-desc" Text="{loc:Localize Onboarding_Step3_Desc}" />
+                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingMd}">
+                                        <TextBlock Classes="tip-text" Text="{loc:Localize Onboarding_Step3_Tip}" />
                                     </Border>
                                 </StackPanel>
 
                                 <!-- ステップ 3: 重複と整合性 -->
-                                <StackPanel Spacing="14" IsVisible="{Binding IsStep3}">
-                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                        <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource StatAmberBg}">
-                                            <Image Source="{DynamicResource IconIntegrity}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <StackPanel Spacing="{DynamicResource Space5}" IsVisible="{Binding IsStep3}">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space4}">
+                                        <Border Width="40" Height="40" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatAmberBg}">
+                                            <Image Source="{DynamicResource IconIntegrity}" Width="{DynamicResource SizeIconLg}" Height="{DynamicResource SizeIconLg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
-                                        <TextBlock Text="{loc:Localize Onboarding_Step4_Title}"
-                                                   FontSize="{DynamicResource FontSizeLg}"
-                                                   FontWeight="Bold"
-                                                   Foreground="{DynamicResource TextPrimary}"
-                                                   VerticalAlignment="Center" />
+                                        <TextBlock Classes="step-title" Text="{loc:Localize Onboarding_Step4_Title}" />
                                     </StackPanel>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step4_Desc}"
-                                               FontSize="{DynamicResource FontSizeMd}"
-                                               LineHeight="22"
-                                               TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextPrimary}" />
-                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="12,10" Margin="0,6,0,0">
-                                        <TextBlock Text="{loc:Localize Onboarding_Step4_Tip}"
-                                                   FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource WarningBrush}"
-                                                   TextWrapping="Wrap"
-                                                   FontWeight="Medium" />
+                                    <TextBlock Classes="step-desc" Text="{loc:Localize Onboarding_Step4_Desc}" />
+                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingMd}">
+                                        <TextBlock Classes="tip-text" Text="{loc:Localize Onboarding_Step4_Tip}" />
                                     </Border>
                                 </StackPanel>
 
                                 <!-- ステップ 4: ごみ箱と復旧 -->
-                                <StackPanel Spacing="14" IsVisible="{Binding IsStep4}">
-                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                        <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource StatGreenBg}">
-                                            <Image Source="{DynamicResource IconRestore}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <StackPanel Spacing="{DynamicResource Space5}" IsVisible="{Binding IsStep4}">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space4}">
+                                        <Border Width="40" Height="40" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatGreenBg}">
+                                            <Image Source="{DynamicResource IconRestore}" Width="{DynamicResource SizeIconLg}" Height="{DynamicResource SizeIconLg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
-                                        <TextBlock Text="{loc:Localize Onboarding_Step5_Title}"
-                                                   FontSize="{DynamicResource FontSizeLg}"
-                                                   FontWeight="Bold"
-                                                   Foreground="{DynamicResource TextPrimary}"
-                                                   VerticalAlignment="Center" />
+                                        <TextBlock Classes="step-title" Text="{loc:Localize Onboarding_Step5_Title}" />
                                     </StackPanel>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step5_Desc}"
-                                               FontSize="{DynamicResource FontSizeMd}"
-                                               LineHeight="22"
-                                               TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextPrimary}" />
-                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="12,10" Margin="0,6,0,0">
-                                        <TextBlock Text="{loc:Localize Onboarding_Step5_Tip}"
-                                                   FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource SuccessBrush}"
-                                                   TextWrapping="Wrap"
-                                                   FontWeight="Medium" />
+                                    <TextBlock Classes="step-desc" Text="{loc:Localize Onboarding_Step5_Desc}" />
+                                    <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingMd}">
+                                        <TextBlock Classes="tip-text" Text="{loc:Localize Onboarding_Step5_Tip}" />
                                     </Border>
                                 </StackPanel>
                             </Panel>
@@ -237,133 +227,131 @@
 
             <!-- タブ 2: 機能ガイド（カタログ） -->
             <TabItem Header="{loc:Localize Onboarding_TabCatalog}" AutomationProperties.AutomationId="Onboarding_Tab_Catalog">
-                <ScrollViewer Margin="0,12,0,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,0,0,8">
+                <ScrollViewer Margin="{DynamicResource MarginTopMd}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="0,0,0,8">
                         <!-- オフィスと学生のワークスペース -->
                         <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="14" Margin="0,0,6,10">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatBlueBg}">
-                                        <Image Source="{DynamicResource IconCollection}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingStatCard}" Margin="0,0,6,12">
+                            <StackPanel Spacing="{DynamicResource Space3}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                                    <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatBlueBg}">
+                                        <Image Source="{DynamicResource IconCollection}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step3_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
-                                               Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <TextBlock Classes="cat-title" Text="{loc:Localize Onboarding_Cat_Workspace_Title}" />
                                 </StackPanel>
-                                <TextBlock Text="{loc:Localize Onboarding_Step3_Desc}" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextSecondary}" FontSize="{DynamicResource FontSizeSm}" LineHeight="18" />
+                                <TextBlock Classes="cat-desc" Text="{loc:Localize Onboarding_Step3_Desc}" />
                             </StackPanel>
                         </Border>
 
                         <!-- 監視フォルダー -->
                         <Border Grid.Row="0" Grid.Column="1" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="14" Margin="6,0,0,10">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatBlueBg}">
-                                        <Image Source="{DynamicResource IconCategory}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingStatCard}" Margin="6,0,0,12">
+                            <StackPanel Spacing="{DynamicResource Space3}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                                    <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatBlueBg}">
+                                        <Image Source="{DynamicResource IconCategory}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Cat_WatchedFolder_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
-                                               Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <TextBlock Classes="cat-title" Text="{loc:Localize Onboarding_Cat_WatchedFolder_Title}" />
                                 </StackPanel>
-                                <TextBlock Text="{loc:Localize Onboarding_Cat_WatchedFolder_Desc}" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextSecondary}" FontSize="{DynamicResource FontSizeSm}" LineHeight="18" />
+                                <TextBlock Classes="cat-desc" Text="{loc:Localize Onboarding_Cat_WatchedFolder_Desc}" />
                             </StackPanel>
                         </Border>
 
                         <!-- インポート受信箱 -->
                         <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="14" Margin="0,0,6,10">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatGreenBg}">
-                                        <Image Source="{DynamicResource IconImport}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingStatCard}" Margin="0,0,6,12">
+                            <StackPanel Spacing="{DynamicResource Space3}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                                    <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatGreenBg}">
+                                        <Image Source="{DynamicResource IconImport}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Cat_Inbox_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
-                                               Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <TextBlock Classes="cat-title" Text="{loc:Localize Onboarding_Cat_Inbox_Title}" />
                                 </StackPanel>
-                                <TextBlock Text="{loc:Localize Onboarding_Cat_Inbox_Desc}" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextSecondary}" FontSize="{DynamicResource FontSizeSm}" LineHeight="18" />
+                                <TextBlock Classes="cat-desc" Text="{loc:Localize Onboarding_Cat_Inbox_Desc}" />
                             </StackPanel>
                         </Border>
 
                         <!-- レポートと TreeMap -->
                         <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="14" Margin="6,0,0,10">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatBlueBg}">
-                                        <Image Source="{DynamicResource IconReport}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingStatCard}" Margin="6,0,0,12">
+                            <StackPanel Spacing="{DynamicResource Space3}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                                    <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatBlueBg}">
+                                        <Image Source="{DynamicResource IconReport}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Cat_Reports_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
-                                               Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <TextBlock Classes="cat-title" Text="{loc:Localize Onboarding_Cat_Reports_Title}" />
                                 </StackPanel>
-                                <TextBlock Text="{loc:Localize Onboarding_Cat_Reports_Desc}" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextSecondary}" FontSize="{DynamicResource FontSizeSm}" LineHeight="18" />
+                                <TextBlock Classes="cat-desc" Text="{loc:Localize Onboarding_Cat_Reports_Desc}" />
                             </StackPanel>
                         </Border>
 
                         <!-- 個人メモと関連文書 -->
                         <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="14" Margin="0,0,6,10">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatBlueBg}">
-                                        <Image Source="{DynamicResource IconNote}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingStatCard}" Margin="0,0,6,12">
+                            <StackPanel Spacing="{DynamicResource Space3}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                                    <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatBlueBg}">
+                                        <Image Source="{DynamicResource IconNote}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Cat_Notes_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
-                                               Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <TextBlock Classes="cat-title" Text="{loc:Localize Onboarding_Cat_Notes_Title}" />
                                 </StackPanel>
-                                <TextBlock Text="{loc:Localize Onboarding_Cat_Notes_Desc}" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextSecondary}" FontSize="{DynamicResource FontSizeSm}" LineHeight="18" />
+                                <TextBlock Classes="cat-desc" Text="{loc:Localize Onboarding_Cat_Notes_Desc}" />
                             </StackPanel>
                         </Border>
 
                         <!-- 重複検出と整合性 -->
                         <Border Grid.Row="2" Grid.Column="1" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="14" Margin="6,0,0,10">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatAmberBg}">
-                                        <Image Source="{DynamicResource IconIntegrity}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingStatCard}" Margin="6,0,0,12">
+                            <StackPanel Spacing="{DynamicResource Space3}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                                    <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatAmberBg}">
+                                        <Image Source="{DynamicResource IconIntegrity}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step4_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
-                                               Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <TextBlock Classes="cat-title" Text="{loc:Localize Onboarding_Cat_Duplicate_Title}" />
                                 </StackPanel>
-                                <TextBlock Text="{loc:Localize Onboarding_Step4_Desc}" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextSecondary}" FontSize="{DynamicResource FontSizeSm}" LineHeight="18" />
+                                <TextBlock Classes="cat-desc" Text="{loc:Localize Onboarding_Step4_Desc}" />
                             </StackPanel>
                         </Border>
 
                         <!-- ごみ箱と復旧センター -->
                         <Border Grid.Row="3" Grid.Column="0" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="14" Margin="0,0,6,10">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatGreenBg}">
-                                        <Image Source="{DynamicResource IconRestore}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingStatCard}" Margin="0,0,6,12">
+                            <StackPanel Spacing="{DynamicResource Space3}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                                    <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatGreenBg}">
+                                        <Image Source="{DynamicResource IconRestore}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step5_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
-                                               Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <TextBlock Classes="cat-title" Text="{loc:Localize Onboarding_Cat_Recovery_Title}" />
                                 </StackPanel>
-                                <TextBlock Text="{loc:Localize Onboarding_Step5_Desc}" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextSecondary}" FontSize="{DynamicResource FontSizeSm}" LineHeight="18" />
+                                <TextBlock Classes="cat-desc" Text="{loc:Localize Onboarding_Step5_Desc}" />
                             </StackPanel>
                         </Border>
 
                         <!-- 個人文書 ZIP アーカイブ -->
                         <Border Grid.Row="3" Grid.Column="1" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="14" Margin="6,0,0,10">
-                            <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatBlueBg}">
-                                        <Image Source="{DynamicResource IconExport}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingStatCard}" Margin="6,0,0,12">
+                            <StackPanel Spacing="{DynamicResource Space3}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
+                                    <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatBlueBg}">
+                                        <Image Source="{DynamicResource IconExport}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Cat_Archive_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
-                                               Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <TextBlock Classes="cat-title" Text="{loc:Localize Onboarding_Cat_Archive_Title}" />
                                 </StackPanel>
-                                <TextBlock Text="{loc:Localize Onboarding_Cat_Archive_Desc}" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextSecondary}" FontSize="{DynamicResource FontSizeSm}" LineHeight="18" />
+                                <TextBlock Classes="cat-desc" Text="{loc:Localize Onboarding_Cat_Archive_Desc}" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 言語切り替え -->
+                        <Border Grid.Row="4" Grid.ColumnSpan="2" Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingStatCard}" Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space4}" VerticalAlignment="Center">
+                                <Border Width="32" Height="32" CornerRadius="{DynamicResource RadiusFull}" Background="{DynamicResource StatAmberBg}" VerticalAlignment="Center">
+                                    <Image Source="{DynamicResource IconSettings}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Spacing="{DynamicResource Space1}" VerticalAlignment="Center">
+                                    <TextBlock Classes="cat-title" Text="{loc:Localize Onboarding_Cat_Lang_Title}" />
+                                    <TextBlock Classes="cat-desc" Text="{loc:Localize Onboarding_Cat_Lang_Desc}" />
+                                </StackPanel>
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -372,197 +360,265 @@
 
             <!-- タブ 3: ショートカット一覧 -->
             <TabItem Header="{loc:Localize Onboarding_TabShortcuts}" AutomationProperties.AutomationId="Onboarding_Tab_Shortcuts">
-                <ScrollViewer Margin="0,12,0,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                    <StackPanel Spacing="16" Margin="0,0,0,8">
-                        <TextBlock Text="{loc:Localize Onboarding_Shortcuts_Desc}" Foreground="{DynamicResource TextSecondary}"
-                                   FontSize="{DynamicResource FontSizeSm}" />
+                <ScrollViewer Margin="{DynamicResource MarginTopMd}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="{DynamicResource Space5}" Margin="0,0,0,8">
+                        <StackPanel Spacing="{DynamicResource Space1}">
+                            <TextBlock Text="{loc:Localize Onboarding_Shortcuts_Title}"
+                                       FontWeight="Bold"
+                                       FontSize="{DynamicResource FontSizeMd}"
+                                       Foreground="{DynamicResource TextPrimary}" />
+                            <TextBlock Text="{loc:Localize Onboarding_Shortcuts_Desc}"
+                                       TextWrapping="Wrap"
+                                       FontSize="{DynamicResource FontSizeSm}"
+                                       Foreground="{DynamicResource TextSecondary}" />
+                        </StackPanel>
 
                         <!-- グループ 1: ナビゲーションとシステム -->
                         <Border Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="16">
-                            <StackPanel Spacing="10">
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingSection}">
+                            <StackPanel Spacing="{DynamicResource Space3}">
                                 <TextBlock Text="{loc:Localize Onboarding_Shortcuts_Nav}" FontWeight="Bold" FontSize="{DynamicResource FontSizeMd}"
                                            Foreground="{DynamicResource AccentBrush}" />
-                                <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,4,0,0">
+                                <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="{DynamicResource MarginTopSm}">
                                     <!-- F1 -->
                                     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_F1}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_F1}" />
                                     </Border>
                                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize Onboarding_MenuItem}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Alt+Left -->
                                     <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_AltLeft}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_AltLeft}" />
                                     </Border>
                                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{loc:Localize Nav_Dashboard}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- F5 / Ctrl+R -->
                                     <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_F5CtrlR}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_F5CtrlR}" />
                                     </Border>
                                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{loc:Localize Menu_RefreshList}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Ctrl+Z -->
                                     <Border Grid.Row="3" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlZ}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlZ}" />
                                     </Border>
                                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{loc:Localize Menu_Undo}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
                                 </Grid>
                             </StackPanel>
                         </Border>
 
                         <!-- グループ 2: 文書操作 -->
                         <Border Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="16">
-                            <StackPanel Spacing="10">
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingSection}">
+                            <StackPanel Spacing="{DynamicResource Space3}">
                                 <TextBlock Text="{loc:Localize Onboarding_Shortcuts_Doc}" FontWeight="Bold" FontSize="{DynamicResource FontSizeMd}"
                                            Foreground="{DynamicResource AccentBrush}" />
-                                <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,4,0,0">
+                                <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="{DynamicResource MarginTopSm}">
                                     <!-- Enter -->
                                     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_Enter}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_Enter}" />
                                     </Border>
                                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize Dashboard_CtxOpenFile}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Space -->
                                     <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_Space}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_Space}" />
                                     </Border>
                                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{loc:Localize Dashboard_CtxMarkImportant}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Delete -->
                                     <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_Delete}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_Delete}" />
                                     </Border>
                                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{loc:Localize Menu_DeleteDocument}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Ctrl+N -->
                                     <Border Grid.Row="3" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlN}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlN}" />
                                     </Border>
                                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{loc:Localize Menu_AddNewDocument}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Ctrl+Shift+I -->
                                     <Border Grid.Row="4" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlShiftI}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlShiftI}" />
                                     </Border>
                                     <TextBlock Grid.Row="4" Grid.Column="1" Text="{loc:Localize Menu_ImportArchive}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Ctrl+S -->
                                     <Border Grid.Row="5" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlS}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlS}" />
                                     </Border>
                                     <TextBlock Grid.Row="5" Grid.Column="1" Text="{loc:Localize Onboarding_Key_CtrlS_Scope}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
+
+                                    <!-- Ctrl+O -->
+                                    <Border Grid.Row="6" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
+                                            BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlO}" />
+                                    </Border>
+                                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{loc:Localize Menu_OpenDocument}"
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
+
+                                    <!-- Ctrl+U -->
+                                    <Border Grid.Row="7" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
+                                            BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlU}" />
+                                    </Border>
+                                    <TextBlock Grid.Row="7" Grid.Column="1" Text="{loc:Localize Menu_EditDocument}"
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
+
+                                    <!-- Ctrl+E -->
+                                    <Border Grid.Row="8" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
+                                            BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlE}" />
+                                    </Border>
+                                    <TextBlock Grid.Row="8" Grid.Column="1" Text="{loc:Localize Menu_ExportCsv}"
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
+
+                                    <!-- Ctrl+M -->
+                                    <Border Grid.Row="9" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
+                                            BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlM}" />
+                                    </Border>
+                                    <TextBlock Grid.Row="9" Grid.Column="1" Text="{loc:Localize Menu_ManageCategories}"
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
                                 </Grid>
                             </StackPanel>
                         </Border>
 
                         <!-- グループ 3: 検索とメンテナンス -->
                         <Border Background="{DynamicResource CardBackground}" CornerRadius="{DynamicResource RadiusMd}"
-                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="16">
-                            <StackPanel Spacing="10">
+                                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="{DynamicResource PaddingSection}">
+                            <StackPanel Spacing="{DynamicResource Space3}">
                                 <TextBlock Text="{loc:Localize Onboarding_Shortcuts_Tools}" FontWeight="Bold" FontSize="{DynamicResource FontSizeMd}"
                                            Foreground="{DynamicResource AccentBrush}" />
-                                <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,4,0,0">
+                                <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="{DynamicResource MarginTopSm}">
                                     <!-- Ctrl+F -->
                                     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlF}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlF}" />
                                     </Border>
                                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{loc:Localize Dashboard_BtnAdvancedFilter}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Ctrl+Shift+C -->
                                     <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlShiftC}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlShiftC}" />
                                     </Border>
                                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{loc:Localize Menu_ManageCategories}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Ctrl+Shift+L -->
                                     <Border Grid.Row="2" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlShiftL}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlShiftL}" />
                                     </Border>
                                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{loc:Localize Menu_Collections}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Ctrl+Shift+R -->
                                     <Border Grid.Row="3" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlShiftR}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlShiftR}" />
                                     </Border>
                                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{loc:Localize Menu_RecycleBin}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Ctrl+D -->
                                     <Border Grid.Row="4" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlD}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlD}" />
                                     </Border>
                                     <TextBlock Grid.Row="4" Grid.Column="1" Text="{loc:Localize Menu_FindDuplicates}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
 
                                     <!-- Ctrl+H -->
                                     <Border Grid.Row="5" Grid.Column="0" Background="{DynamicResource SidebarBackground}"
                                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
-                                            CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="0,3">
-                                        <TextBlock Text="{loc:Localize Onboarding_Key_CtrlH}" FontWeight="Bold" FontFamily="Consolas, monospace" FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource TextPrimary}"/>
+                                            CornerRadius="{DynamicResource RadiusSm}" Padding="{DynamicResource PaddingXs}"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3">
+                                        <TextBlock Classes="keycap" Text="{loc:Localize Onboarding_Key_CtrlH}" />
                                     </Border>
                                     <TextBlock Grid.Row="5" Grid.Column="1" Text="{loc:Localize Menu_FileCheck}"
-                                               Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="8,0" />
+                                               FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextPrimary}"
+                                               VerticalAlignment="Center" Margin="{DynamicResource MarginCellH}" />
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -582,39 +638,43 @@
                     AutomationProperties.HelpText="{loc:Localize Onboarding_Skip}"
                     Classes="secondary"
                     IsCancel="True"
+                    MinHeight="{DynamicResource HeightControl}"
                     Padding="{DynamicResource PaddingBtnMd}"
-                    Command="{Binding SkipCommand}" />
+                    Command="{Binding SkipCommand}" Height="{DynamicResource HeightControl}" />
 
-            <!-- 右: ステップナビゲーションと完了ボタン -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
+            <!-- 右: ステップナビゲーションと完了ボタン（ツアータブのみ） -->
+            <StackPanel Grid.Column="2" x:Name="FooterNav" Orientation="Horizontal" Spacing="{DynamicResource Space3}">
                 <Button Name="PrevButton"
                         Content="{loc:Localize Onboarding_Prev}"
                         AutomationProperties.AutomationId="Onboarding_Prev"
                         AutomationProperties.Name="{loc:Localize Onboarding_Prev}"
                         AutomationProperties.HelpText="{loc:Localize Onboarding_Prev}"
                         Classes="secondary"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         IsVisible="{Binding CanGoPrevious}"
-                        Command="{Binding PreviousStepCommand}" />
+                        Command="{Binding PreviousStepCommand}" Height="{DynamicResource HeightControl}" />
                 <Button Name="NextButton"
                         Content="{loc:Localize Onboarding_Next}"
                         AutomationProperties.AutomationId="Onboarding_Next"
                         AutomationProperties.Name="{loc:Localize Onboarding_Next}"
                         AutomationProperties.HelpText="{loc:Localize Onboarding_Next}"
                         Classes="primary"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         IsVisible="{Binding CanGoNext}"
-                        Command="{Binding NextStepCommand}" />
+                        Command="{Binding NextStepCommand}" Height="{DynamicResource HeightControl}" />
                 <Button Name="FinishButton"
                         Content="{loc:Localize Onboarding_Start}"
                         AutomationProperties.AutomationId="Onboarding_Finish"
                         AutomationProperties.Name="{loc:Localize Onboarding_Start}"
                         AutomationProperties.HelpText="{loc:Localize Onboarding_Start}"
                         Classes="primary"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         IsDefault="True"
                         IsVisible="{Binding IsLastStep}"
-                        Command="{Binding FinishCommand}" />
+                        Command="{Binding FinishCommand}" Height="{DynamicResource HeightControl}" />
             </StackPanel>
         </Grid>
     </Grid>

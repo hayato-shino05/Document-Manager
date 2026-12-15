@@ -16,12 +16,22 @@ public partial class AddDocumentDialog : Window
     public AddDocumentDraft? Result { get; private set; }
 
     private readonly string _filePath;
+    private IDisposable? _datePlaceholders;
 
     public AddDocumentDialog()
     {
         InitializeComponent();
         _filePath = string.Empty;
-        Opened += (_, _) => txtTen?.Focus();
+        Opened += (_, _) =>
+        {
+            _datePlaceholders ??= DatePickerPlaceholderResources.Attach(Resources);
+            txtTen?.Focus();
+        };
+        Closed += (_, _) =>
+        {
+            _datePlaceholders?.Dispose();
+            _datePlaceholders = null;
+        };
     }
 
     public AddDocumentDialog(string filePath, IList<string> subjects, IList<string> types) : this()

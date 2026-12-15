@@ -38,6 +38,7 @@
                             AutomationProperties.HelpText="{loc:Localize Filter_AllItems}"
                             Content="{loc:Localize Filter_AllItems}"
                             Command="{Binding ShowAllCommand}"
+                            MinHeight="{DynamicResource HeightControl}"
                             Padding="{DynamicResource PaddingBtnSm}" FontSize="{DynamicResource FontSizeSm}"
                             Margin="0,0,6,0"/>
                     <Button Grid.Column="2" Classes.primary="{Binding IsSubjectMode}"
@@ -47,6 +48,7 @@
                             AutomationProperties.HelpText="{loc:Localize TreeMap_BtnByCategory}"
                             Content="{loc:Localize TreeMap_BtnByCategory}"
                             Command="{Binding ShowBySubjectCommand}"
+                            MinHeight="{DynamicResource HeightControl}"
                             Padding="{DynamicResource PaddingBtnSm}" FontSize="{DynamicResource FontSizeSm}"
                             Margin="0,0,6,0"/>
                     <Button Grid.Column="3" Classes.primary="{Binding IsTypeMode}"
@@ -56,6 +58,7 @@
                             AutomationProperties.HelpText="{loc:Localize TreeMap_BtnByType}"
                             Content="{loc:Localize TreeMap_BtnByType}"
                             Command="{Binding ShowByTypeCommand}"
+                            MinHeight="{DynamicResource HeightControl}"
                             Padding="{DynamicResource PaddingBtnSm}" FontSize="{DynamicResource FontSizeSm}"/>
                     <TextBlock Grid.Column="5" Text="{Binding TotalDocuments, StringFormat={loc:Localize TreeMap_StatTotal}}"
                                VerticalAlignment="Center" Margin="12,0,0,0"
@@ -65,6 +68,7 @@
 
             <!-- TreeMap グリッドカードコンテナー -->
             <Border Classes="card"
+                    VerticalAlignment="Top"
                     Padding="{DynamicResource PaddingCard}">
                 <Panel>
                     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
@@ -81,6 +85,7 @@
                                 <DataTemplate x:DataType="vm:TreeMapItem">
                                     <Border MinWidth="{Binding BlockWidth}" MinHeight="{Binding BlockHeight}"
                                             AutomationProperties.Name="{Binding DisplayText}"
+                                            ToolTip.Tip="{Binding DisplayText}"
                                             Margin="6" Padding="{DynamicResource PaddingCard}"
                                             CornerRadius="{DynamicResource RadiusMd}"
                                             Background="{Binding ColorKey, Converter={x:Static conv:ThemeBrushConverter.Instance}}">
@@ -104,7 +109,7 @@
                     <!-- 空状態 -->
                     <StackPanel Classes="empty-state" IsVisible="{Binding !Items.Count}"
                                 HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" Margin="24">
-                        <Image Source="{DynamicResource IconTreeMap}" Width="44" Height="44" Opacity="0.35" HorizontalAlignment="Center"/>
+                        <Image Classes="empty-state-icon" Source="{DynamicResource IconTreeMap}"/>
                         <TextBlock Text="{loc:Localize Report_NoData}"
                                    AutomationProperties.AutomationId="TreeMap_EmptyState"
                                    AutomationProperties.LiveSetting="Polite"

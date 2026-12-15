@@ -44,6 +44,25 @@
                 Geometry="M11,7 L13,7 L13,11 L17,11 L17,13 L13,13 L13,17 L11,17 L11,13 L7,13 L7,11 L11,11 Z"/>
         </DrawingImage>
 
+        <!-- Add header: 見出し用の細い線画。緑の塗り円は成功状態に見えるため、
+             編集アイコンと同じ中立色のストロークで揃える。 -->
+        <DrawingImage x:Key="IconAddOutline">
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 L24,0 L24,24 L0,24 Z"/>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource BrushIconNeutral}" Thickness="1.8" LineCap="Round" LineJoin="Round"/>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <GeometryGroup>
+                            <LineGeometry StartPoint="12,5" EndPoint="12,19"/>
+                            <LineGeometry StartPoint="5,12" EndPoint="19,12"/>
+                        </GeometryGroup>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage>
+
         <!-- Import: download arrow -->
         <DrawingImage x:Key="IconImport">
             <DrawingGroup>
@@ -188,9 +207,9 @@
             </DrawingGroup>
         </DrawingImage>
 
-        <!-- Back -->
+        <!-- Back: 操作アイコンのため、非テキストコントラスト 3:1 を満たす中立色を使う -->
         <DrawingImage x:Key="IconBack">
-            <GeometryDrawing Brush="{StaticResource BrushIconNeutralLight}"
+            <GeometryDrawing Brush="{StaticResource BrushIconNeutral}"
                 Geometry="M15,4 L7,12 L15,20 L13,20 L5,12 L13,4 Z"/>
         </DrawingImage>
 
@@ -277,6 +296,11 @@
         <!-- Close/X -->
         <DrawingImage x:Key="IconClose">
             <GeometryDrawing Brush="{StaticResource BrushIconNeutral}"
+                Geometry="M6,4.5 L12,10.5 L18,4.5 L19.5,6 L13.5,12 L19.5,18 L18,19.5 L12,13.5 L6,19.5 L4.5,18 L10.5,12 L4.5,6 Z"/>
+        </DrawingImage>
+
+        <DrawingImage x:Key="IconCloseDanger">
+            <GeometryDrawing Brush="{StaticResource BrushIconDanger}"
                 Geometry="M6,4.5 L12,10.5 L18,4.5 L19.5,6 L13.5,12 L19.5,18 L18,19.5 L12,13.5 L6,19.5 L4.5,18 L10.5,12 L4.5,6 Z"/>
         </DrawingImage>
 
@@ -726,6 +750,15 @@
     <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="{StaticResource AccentBrushHover}"/>
     </Style>
+    <!-- キーボード フォーカスは Fluent の :focus-visible に合わせ、輪郭だけで示す -->
+    <Style Selector="Button.primary:focus-visible /template/ ContentPresenter">
+        <Setter Property="BorderBrush" Value="{StaticResource FocusRingBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+    <Style Selector="Button.primary:disabled /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource CardBorder}"/>
+        <Setter Property="TextElement.Foreground" Value="{StaticResource TextSecondary}"/>
+    </Style>
 
     <!-- ── Secondary Button ── -->
     <Style Selector="Button.secondary">
@@ -740,6 +773,14 @@
     <Style Selector="Button.secondary:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="{StaticResource SidebarBackground}"/>
     </Style>
+    <Style Selector="Button.secondary:focus-visible /template/ ContentPresenter">
+        <Setter Property="BorderBrush" Value="{StaticResource FocusRingBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+    <Style Selector="Button.secondary:disabled /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource CardBorder}"/>
+        <Setter Property="TextElement.Foreground" Value="{StaticResource TextSecondary}"/>
+    </Style>
 
     <!-- ── Danger Button ── -->
     <Style Selector="Button.danger">
@@ -748,6 +789,10 @@
         <Setter Property="CornerRadius" Value="{StaticResource RadiusSm}"/>
         <Setter Property="Padding" Value="16,8"/>
         <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.danger:disabled /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource CardBorder}"/>
+        <Setter Property="TextElement.Foreground" Value="{StaticResource TextSecondary}"/>
     </Style>
 
     <!-- ── Success Button ── -->

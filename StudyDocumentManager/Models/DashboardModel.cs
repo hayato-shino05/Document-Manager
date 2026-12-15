@@ -345,7 +345,7 @@ public partial class DashboardModel : ModelBase, IDisposable
             }
             else
             {
-                SetLocalizedStatus("Status_TotalSummary", TotalDocuments, ImportantDocuments, OverdueDocuments);
+                SetLocalizedStatus("Status_ShownSummary", Documents.Count, TotalDocuments, Documents.Sum(d => d.FileSize ?? 0));
                 NotifyStatPropertiesChanged();
                 IsEmptyState = Documents.Count == 0;
             }
@@ -442,7 +442,7 @@ public partial class DashboardModel : ModelBase, IDisposable
         // （DB 空なら従来どおり IsEmptyState、フィルタ 0 件なら IsFilterEmptyResult）
         IsEmptyState = documents.Count == 0;
         HasLoadError = false;
-        SetLocalizedStatus("Status_TotalSummary", TotalDocuments, ImportantDocuments, OverdueDocuments);
+        SetLocalizedStatus("Status_ShownSummary", Documents.Count, TotalDocuments, Documents.Sum(d => d.FileSize ?? 0));
         NotifyStatPropertiesChanged();
     }
 
@@ -735,6 +735,8 @@ public partial class DashboardModel : ModelBase, IDisposable
         OnPropertyChanged(nameof(ActiveFilterCount));
         OnPropertyChanged(nameof(HasActiveFilters));
         UpdateVisibleState(results);
+        // ステータスバーには統計カードと重複しない情報（表示件数と合計サイズ）を出す
+        SetLocalizedStatus("Status_ShownSummary", results.Count, TotalDocuments, results.Sum(d => d.FileSize ?? 0));
     }
 
     // ——— 文書操作 ———

@@ -1,29 +1,108 @@
+/* Hallmark v2.0.0 · shape: app screen (admin dashboard) · theme: custom "paper & ink" by request · genre: modern-minimal · surface: absolute · job: read operations analytics */
+/* critique: warm paper ground, one teal accent, hairline rules carry the structure; no eyebrows, no tracked caps, no gradients, no card-in-card */
+/* Hallmark · waive 7b · --surface: #ffffff is declared at :root and used by .card, .btn-secondary, .input, .alert · deliberate warm-paper/white contrast of the paper & ink theme */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: 38 33% 97%;
-  --foreground: 24 10% 13%;
-  --card: 0 0% 100%;
-  --card-foreground: 24 10% 13%;
-  --border: 30 12% 86%;
-  --muted: 36 20% 93%;
-  --muted-foreground: 25 8% 42%;
-  --primary: 174 62% 28%;
-  --primary-foreground: 0 0% 100%;
-  --warning: 32 72% 42%;
+  --bg: #f6f3ec;
+  --bg-soft: #faf7f0;
+  --surface: #ffffff;
+  --ink: #201b15;
+  --ink-2: #5b5548;
+  --ink-3: #6f6a5e;
+  --line: #e4ded1;
+  --line-strong: #cfc8b8;
+  --line-soft: #efe9dd;
+  --accent: #1b746b;
+  --accent-ink: #135a53;
+  --accent-soft: #e4f0ed;
+  --accent-line: #bcd9d3;
+  --on-accent: #ffffff;
+  --warn: #8f5e10;
+  --warn-soft: #f8efdc;
+  --warn-line: #ead9b5;
+  --focus: #1b746b;
+  --skeleton: #eae4d7;
+  --shadow-card: 0 1px 2px rgb(32 27 21 / 0.06), 0 12px 32px -16px rgb(32 27 21 / 0.18);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --container: 1120px;
+  --gutter: clamp(16px, 4vw, 32px);
 }
 
-* { box-sizing: border-box; border-color: hsl(var(--border)); }
-html { min-height: 100%; }
-body {
-  min-height: 100vh;
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-family: "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html, body { overflow-x: clip; }
+  html { min-height: 100%; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, a, input, select, summary { min-height: 44px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-a { color: inherit; text-decoration: none; }
-button, a { min-height: 44px; }
+@layer components {
+  .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding-inline: 16px; border-radius: var(--radius-md); border: 1px solid transparent; font-size: 14px; font-weight: 500; white-space: nowrap; transition: background-color 120ms ease, border-color 120ms ease; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+  .btn-ghost { color: var(--ink-2); }
+  .btn-warn { background: var(--warn); color: var(--on-accent); }
+  .input { min-height: 44px; width: 100%; padding-inline: 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface); font-size: 14px; }
+  .nav-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 12px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; color: var(--ink-2); }
+  .nav-link[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); }
+  .badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; border: 1px solid transparent; font-size: 12px; font-weight: 500; }
+  .badge-default { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent-line); }
+  .badge-warning { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); }
+  .badge-outline { border-color: var(--line-strong); color: var(--ink-2); }
+  .alert { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+  .alert-warn { background: var(--warn-soft); border-color: var(--warn-line); }
+  .skeleton { border-radius: var(--radius-md); background: var(--skeleton); }
+  .table-scroll { width: 100%; overflow: auto; overscroll-behavior: contain; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 14px; caption-side: bottom; }
+  .th { padding: 12px 16px; text-align: left; font-size: 13px; font-weight: 500; color: var(--ink-3); border-bottom: 1px solid var(--line); }
+  .th-btn { min-height: 44px; margin: -12px -16px; padding: 12px 16px; font: inherit; color: inherit; text-align: left; text-decoration: underline transparent; text-underline-offset: 4px; }
+  .td { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); color: var(--ink); vertical-align: middle; }
+  .tr { border-bottom: 1px solid var(--line-soft); transition: background-color 120ms ease; }
+  .chart-grid { stroke: var(--line); }
+  .chart-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .chart-area { fill: var(--accent); opacity: 0.07; }
+  .chart-dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+  .chart-text { fill: var(--ink-3); font-size: 11px; }
+}
+
+@media (hover: hover) {
+  .btn-primary:hover { background: var(--accent-ink); }
+  .btn-secondary:hover { background: var(--bg); }
+  .btn-ghost:hover { background: var(--bg); color: var(--ink); }
+  .btn-warn:hover { background: var(--warn); filter: brightness(0.92); }
+  .nav-link:hover { background: var(--bg); color: var(--ink); }
+  .nav-link[aria-current="page"]:hover { background: var(--accent-soft); color: var(--accent-ink); }
+  .tr:hover { background: var(--bg-soft); }
+  .th-btn:hover { text-decoration-color: var(--ink-3); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { animation: skeleton-pulse 1.6s ease-in-out infinite; }
+  @keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+}

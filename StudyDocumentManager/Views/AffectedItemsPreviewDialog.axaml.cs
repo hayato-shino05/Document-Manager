@@ -6,6 +6,8 @@ namespace StudyDocumentManager.Views;
 
 public partial class AffectedItemsPreviewDialog : Window
 {
+    internal const string AffectedNoteKey = "DeleteConfirm_AffectedItems";
+
     public bool? Result { get; private set; }
 
     private readonly ILocalizationService? _loc;
@@ -94,8 +96,17 @@ public partial class AffectedItemsPreviewDialog : Window
         if (note == null)
             return;
 
-        note.Text = _loc == null
-            ? $"Documents: {_totalCount}"
-            : string.Format(_loc["BE_PreviewAffected"], _totalCount);
+        if (_loc == null)
+        {
+            note.Text = $"Documents: {_totalCount}";
+            return;
+        }
+
+        // 削除専用の文言。リソース未反映の間は更新文言へフォールバックする。
+        var format = _loc[AffectedNoteKey];
+        if (format == $"[{AffectedNoteKey}]")
+            format = _loc["BE_PreviewAffected"];
+
+        note.Text = string.Format(format, _totalCount);
     }
 }

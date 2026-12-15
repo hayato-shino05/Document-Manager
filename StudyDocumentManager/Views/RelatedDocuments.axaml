@@ -12,7 +12,7 @@
         <DockPanel>
             <!-- Header -->
             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-                <Button Classes="secondary" Command="{Binding GoBackCommand}" Padding="{StaticResource PaddingSm}"
+                <Button Classes="secondary" Command="{Binding GoBackCommand}" MinHeight="{DynamicResource HeightControl}" Padding="{StaticResource PaddingSm}"
                         VerticalAlignment="Center"
                         AutomationProperties.AutomationId="RelatedDocs_Back"
                         AutomationProperties.Name="{loc:Localize RelatedDocs_BtnBack}"
@@ -63,13 +63,13 @@
                                             <Border Padding="{StaticResource PaddingBtnMd}" BorderBrush="{DynamicResource CardBorder}"
                                                     BorderThickness="0,0,0,1">
                                                 <DockPanel>
-                                                    <Button DockPanel.Dock="Right" Classes="danger" Padding="6,2"
+                                                    <Button DockPanel.Dock="Right" Classes="danger" MinHeight="{DynamicResource HeightControl}" MinWidth="{DynamicResource HeightControl}" Padding="6,4"
                                                             AutomationProperties.AutomationId="RelatedDocs_RemoveLink"
                                                             AutomationProperties.Name="{loc:Localize RelatedDocs_BtnRemove}"
                                                             AutomationProperties.HelpText="{loc:Localize RelatedDocs_BtnRemove}"
                                                             Command="{Binding $parent[ItemsControl].DataContext.RemoveRelationCommand}"
                                                             CommandParameter="{Binding}">
-                                                        <Image Source="{StaticResource IconDeleteWhite}" Width="10" Height="10"/>
+                                                        <Image Source="{StaticResource IconDeleteWhite}" Width="14" Height="14"/>
                                                     </Button>
                                                     <StackPanel>
                                                         <TextBlock Text="{Binding Document.Name}" FontSize="{DynamicResource FontSizeMd}"
@@ -118,9 +118,9 @@
                                                Foreground="{DynamicResource TextSecondary}"/>
                                     <ComboBox ItemsSource="{Binding RelationTypes}"
                                               SelectedItem="{Binding SelectedRelationType}"
-                                              Width="110" Height="26" FontSize="{DynamicResource FontSizeSm}"/>
+                                              Width="110" MinHeight="{DynamicResource HeightControl}" FontSize="{DynamicResource FontSizeSm}"/>
                                     <Button Classes="primary"
-                                            Command="{Binding AddRelationCommand}" Padding="{StaticResource PaddingBtnSm}"
+                                            Command="{Binding AddRelationCommand}" MinHeight="{DynamicResource HeightControl}" Padding="{StaticResource PaddingBtnSm}"
                                             AutomationProperties.AutomationId="RelatedDocs_AddLink"
                                             AutomationProperties.Name="{loc:Localize RelatedDocs_BtnAddLink}"
                                             AutomationProperties.HelpText="{loc:Localize RelatedDocs_BtnAddLink}">

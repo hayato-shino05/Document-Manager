@@ -8,21 +8,23 @@
              AutomationProperties.AccessibilityView="Control">
 
     <Border Background="{DynamicResource ContentBackground}"
-            Padding="{StaticResource PaddingPage}">
+            Padding="{DynamicResource PaddingPage}">
+        <!-- Stretch と MaxWidth の併用で 1040 を上限に中央寄せする。Center だけでは
+             内容幅まで縮み、保存バーがカードの右端と揃わなくなる。 -->
         <Grid RowDefinitions="Auto,*,Auto"
               MaxWidth="1040"
-              HorizontalAlignment="Center">
-            <StackPanel>
+              HorizontalAlignment="Stretch">
+            <StackPanel Margin="{DynamicResource MarginBottomMd}">
                 <StackPanel Orientation="Horizontal"
-                            Spacing="{StaticResource Space1}">
+                            Spacing="{DynamicResource Space1}">
                     <Image x:Name="addHeaderIcon"
-                           Source="{StaticResource IconAdd}"
+                           Source="{DynamicResource IconAddOutline}"
                            IsVisible="{Binding !IsEditing}"
                            Width="20"
                            Height="20"
                            VerticalAlignment="Center"/>
                     <Image x:Name="editHeaderIcon"
-                           Source="{StaticResource IconEdit}"
+                           Source="{DynamicResource IconEdit}"
                            IsVisible="{Binding IsEditing}"
                            Width="20"
                            Height="20"
@@ -34,36 +36,34 @@
                                Foreground="{DynamicResource TextPrimary}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
-                <Border Height="{StaticResource Space4}"/>
             </StackPanel>
 
             <ScrollViewer Grid.Row="1"
                           VerticalScrollBarVisibility="Auto">
                 <Border Background="{DynamicResource CardBackground}"
-                        CornerRadius="{StaticResource RadiusMd}"
+                        CornerRadius="{DynamicResource RadiusMd}"
                         BorderBrush="{DynamicResource CardBorder}"
                         BorderThickness="1"
-                        Padding="{StaticResource PaddingCard}"
+                        Padding="{DynamicResource PaddingCard}"
+                        Margin="{DynamicResource MarginBottomMd}"
                         VerticalAlignment="Top">
                     <Grid x:Name="formGrid"
                           ColumnDefinitions="*,*"
                           RowDefinitions="Auto,Auto,Auto,Auto">
                         <StackPanel x:Name="nameField"
                                     Grid.Row="0"
-                                    Spacing="{StaticResource Space1}"
-                                    Margin="0,0,12,8">
+                                    Spacing="{DynamicResource Space1}"
+                                    Margin="{DynamicResource MarginFormRow}">
                             <TextBlock Text="{loc:Localize AddEdit_LblDocName}"
-                                       FontSize="{DynamicResource FontSizeMd}"
-                                       FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextPrimary}"/>
+                                       Classes="field-label"/>
                             <TextBox x:Name="txtName"
                                      Text="{Binding Name, Mode=TwoWay}"
                                      TabIndex="1"
                                      AutomationProperties.Name="{loc:Localize AddEdit_LblDocName}"
                                      AutomationProperties.HelpText="{Binding NameValidationMessage}"
-                                     FontSize="{DynamicResource FontSizeLg}"
+                                     FontSize="{DynamicResource FontSizeMd}"
                                      Watermark="{loc:Localize AddEdit_PlaceholderDocName}"
-                                     Height="32"/>
+                                     Height="{DynamicResource HeightField}"/>
                             <TextBlock x:Name="txtNameError"
                                        Text="{Binding NameValidationMessage}"
                                        IsVisible="{Binding HasNameValidationError}"
@@ -75,25 +75,24 @@
 
                         <StackPanel x:Name="filePathField"
                                     Grid.Row="1"
-                                    Spacing="{StaticResource Space1}"
-                                    Margin="0,0,12,8">
+                                    Spacing="{DynamicResource Space1}"
+                                    Margin="{DynamicResource MarginFormRow}">
                             <TextBlock Text="{loc:Localize AddEdit_LblFilePath}"
-                                       FontSize="{DynamicResource FontSizeMd}"
-                                       FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextPrimary}"/>
+                                       Classes="field-label"/>
                             <DockPanel>
                                 <Border DockPanel.Dock="Right"
-                                        Width="{StaticResource Space1}"/>
+                                        Width="{DynamicResource Space1}"/>
                                 <Button x:Name="btnBrowse"
                                         DockPanel.Dock="Right"
                                         TabIndex="3"
                                         Classes="secondary"
                                         Command="{Binding BrowseFileCommand}"
                                         AutomationProperties.Name="{loc:Localize AddEdit_BtnBrowse}"
-                                        Padding="{StaticResource PaddingMd}">
+                                        Padding="{DynamicResource PaddingMd}"
+                                        MinHeight="{DynamicResource HeightField}">
                                     <StackPanel Orientation="Horizontal"
-                                                Spacing="{StaticResource Space1}">
-                                        <Image Source="{StaticResource IconOpenFile}"
+                                                Spacing="{DynamicResource Space1}">
+                                        <Image Source="{DynamicResource IconOpenFile}"
                                                Width="16"
                                                Height="16"/>
                                         <TextBlock Text="{loc:Localize AddEdit_BtnBrowse}"
@@ -106,28 +105,25 @@
                                          AutomationProperties.Name="{loc:Localize AddEdit_LblFilePath}"
                                          FontSize="{DynamicResource FontSizeMd}"
                                          Watermark="{loc:Localize AddEdit_PlaceholderFilePath}"
-                                         Height="32"/>
+                                         Height="{DynamicResource HeightField}"/>
                             </DockPanel>
                         </StackPanel>
 
                         <StackPanel x:Name="notesField"
                                     Grid.Row="2"
                                     Grid.RowSpan="2"
-                                    Spacing="{StaticResource Space1}"
-                                    Margin="0,4,12,0">
+                                    Spacing="{DynamicResource Space1}">
                             <TextBlock Text="{loc:Localize AddEdit_LblNotes}"
-                                       FontSize="{DynamicResource FontSizeMd}"
-                                       FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextPrimary}"/>
-                             <TextBox x:Name="txtNotes"
-                                      Text="{Binding Notes, Mode=TwoWay}"
-                                      TabIndex="10"
+                                       Classes="field-label"/>
+                            <TextBox x:Name="txtNotes"
+                                     Text="{Binding Notes, Mode=TwoWay}"
+                                     TabIndex="10"
                                      AutomationProperties.Name="{loc:Localize AddEdit_LblNotes}"
                                      FontSize="{DynamicResource FontSizeMd}"
                                      Watermark="{loc:Localize AddEdit_PlaceholderNotes}"
                                      AcceptsReturn="True"
                                      TextWrapping="Wrap"
-                                     MinHeight="112"
+                                     MinHeight="{DynamicResource MinHeightNotes}"
                                      VerticalContentAlignment="Top"/>
                         </StackPanel>
 
@@ -135,15 +131,12 @@
                               Grid.Column="1"
                               Grid.Row="0"
                               ColumnDefinitions="*,Auto,*"
-                              Margin="12,0,0,8">
-                            <Border Grid.Column="1"
-                                    Width="{StaticResource Space5}"/>
+                              Margin="{DynamicResource MarginFormRightRow}">
+                            <Border Grid.Column="1" Width="{DynamicResource Space5}"/>
                             <StackPanel Grid.Column="0"
-                                        Spacing="{StaticResource Space1}">
+                                        Spacing="{DynamicResource Space1}">
                                 <TextBlock Text="{loc:Localize AddEdit_LblCategory}"
-                                           FontSize="{DynamicResource FontSizeMd}"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextPrimary}"/>
+                                           Classes="field-label"/>
                                 <ComboBox x:Name="cmbCategory"
                                           ItemsSource="{Binding Subjects}"
                                           SelectedItem="{Binding Subject, Mode=TwoWay}"
@@ -152,15 +145,13 @@
                                           IsTextSearchEnabled="True"
                                           PlaceholderText="{loc:Localize AddEdit_PlaceholderCategory}"
                                           FontSize="{DynamicResource FontSizeMd}"
-                                          Height="32"
+                                          Height="{DynamicResource HeightField}"
                                           HorizontalAlignment="Stretch"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2"
-                                        Spacing="{StaticResource Space1}">
+                                        Spacing="{DynamicResource Space1}">
                                 <TextBlock Text="{loc:Localize AddEdit_LblDocType}"
-                                           FontSize="{DynamicResource FontSizeMd}"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextPrimary}"/>
+                                           Classes="field-label"/>
                                 <ComboBox x:Name="cmbType"
                                           ItemsSource="{Binding Types}"
                                           SelectedItem="{Binding Type, Mode=TwoWay}"
@@ -169,7 +160,7 @@
                                           IsTextSearchEnabled="True"
                                           PlaceholderText="{loc:Localize AddEdit_PlaceholderDocType}"
                                           FontSize="{DynamicResource FontSizeMd}"
-                                          Height="32"
+                                          Height="{DynamicResource HeightField}"
                                           HorizontalAlignment="Stretch"/>
                             </StackPanel>
                         </Grid>
@@ -178,36 +169,31 @@
                               Grid.Column="1"
                               Grid.Row="1"
                               ColumnDefinitions="*,Auto,*"
-                              Margin="12,0,0,8">
-                            <Border Grid.Column="1"
-                                    Width="{StaticResource Space5}"/>
+                              Margin="{DynamicResource MarginFormRightRow}">
+                            <Border Grid.Column="1" Width="{DynamicResource Space5}"/>
                             <StackPanel Grid.Column="0"
-                                        Spacing="{StaticResource Space1}">
+                                        Spacing="{DynamicResource Space1}">
                                 <TextBlock Text="{loc:Localize AddEdit_LblAuthor}"
-                                           FontSize="{DynamicResource FontSizeMd}"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextPrimary}"/>
+                                           Classes="field-label"/>
                                 <TextBox x:Name="txtAuthor"
                                          Text="{Binding Author, Mode=TwoWay}"
                                          TabIndex="6"
                                          AutomationProperties.Name="{loc:Localize AddEdit_LblAuthor}"
                                          FontSize="{DynamicResource FontSizeMd}"
                                          Watermark="{loc:Localize AddEdit_PlaceholderAuthor}"
-                                         Height="32"/>
+                                         Height="{DynamicResource HeightField}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2"
-                                        Spacing="{StaticResource Space1}">
+                                        Spacing="{DynamicResource Space1}">
                                 <TextBlock Text="{loc:Localize AddEdit_LblTags}"
-                                           FontSize="{DynamicResource FontSizeMd}"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextPrimary}"/>
+                                           Classes="field-label"/>
                                 <TextBox x:Name="txtTags"
                                          Text="{Binding Tags, Mode=TwoWay}"
                                          TabIndex="7"
                                          AutomationProperties.Name="{loc:Localize AddEdit_LblTags}"
                                          FontSize="{DynamicResource FontSizeMd}"
                                          Watermark="{loc:Localize AddEdit_PlaceholderTags}"
-                                         Height="32"/>
+                                         Height="{DynamicResource HeightField}"/>
                             </StackPanel>
                         </Grid>
 
@@ -215,17 +201,13 @@
                               Grid.Column="1"
                               Grid.Row="2"
                               RowDefinitions="Auto,Auto"
-                              Margin="12,4,0,0">
+                              Margin="{DynamicResource MarginFormRight}">
                             <Grid Grid.Row="0"
-                                  ColumnDefinitions="*,Auto,Auto">
-                                <Border Grid.Column="1"
-                                        Width="{StaticResource Space5}"/>
+                                  ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="{StaticResource Space1}">
+                                            Spacing="{DynamicResource Space1}">
                                     <TextBlock Text="{loc:Localize AddEdit_LblDeadline}"
-                                               FontSize="{DynamicResource FontSizeMd}"
-                                               FontWeight="SemiBold"
-                                               Foreground="{DynamicResource TextPrimary}"/>
+                                               Classes="field-label"/>
                                     <DatePicker x:Name="dateDeadline"
                                                 SelectedDate="{Binding Deadline, Mode=TwoWay}"
                                                 TabIndex="8"
@@ -238,93 +220,89 @@
                                                 DayFormat="{loc:Localize AddEdit_DateDayFormat}"
                                                 HorizontalAlignment="Stretch"/>
                                 </StackPanel>
-                                <StackPanel Grid.Column="2"
-                                            VerticalAlignment="Bottom">
-                                    <CheckBox x:Name="chkImportant"
-                                              Content="{loc:Localize AddEdit_ChkImportant}"
-                                              TabIndex="9"
-                                              AutomationProperties.Name="{loc:Localize AddEdit_ChkImportant}"
-                                              FontSize="{DynamicResource FontSizeMd}"
-                                              IsChecked="{Binding IsImportant, Mode=TwoWay}"/>
-                                    <Border Height="{StaticResource Space1}"/>
-                                </StackPanel>
+                                <CheckBox x:Name="chkImportant"
+                                          Grid.Column="1"
+                                          Margin="{DynamicResource MarginToLabel}"
+                                          Content="{loc:Localize AddEdit_ChkImportant}"
+                                          TabIndex="9"
+                                          AutomationProperties.Name="{loc:Localize AddEdit_ChkImportant}"
+                                          FontSize="{DynamicResource FontSizeMd}"
+                                          IsChecked="{Binding IsImportant, Mode=TwoWay}"
+                                          VerticalAlignment="Bottom"/>
                             </Grid>
 
                             <Grid x:Name="statusFields"
                                   Grid.Row="1"
-                                  ColumnDefinitions="*,Auto,*"
-                                  Margin="0,4,0,0">
-                                <Border Grid.Column="1"
-                                        Width="{StaticResource Space5}"/>
-                                <StackPanel Grid.Column="0"
-                                            Spacing="{StaticResource Space1}">
-                                    <TextBlock Text="{loc:Localize DS_Label_Status}"
-                                               FontSize="{DynamicResource FontSizeMd}"
-                                               FontWeight="SemiBold"
-                                               Foreground="{DynamicResource TextPrimary}"/>
-                                    <ComboBox x:Name="cmbStatus"
-                                              TabIndex="13"
-                                              AutomationProperties.Name="{loc:Localize DS_Label_Status}"
-                                              FontSize="{DynamicResource FontSizeMd}"
-                                              Height="32"
-                                              HorizontalAlignment="Stretch">
-                                        <ComboBox.ItemTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding Display}"/>
-                                            </DataTemplate>
-                                        </ComboBox.ItemTemplate>
-                                    </ComboBox>
-                                    <TextBlock x:Name="txtStatusError"
-                                               Text="{Binding StatusValidationMessage}"
-                                               IsVisible="{Binding HasStatusValidationError}"
-                                               AutomationProperties.Name="{Binding StatusValidationMessage}"
-                                               AutomationProperties.LiveSetting="Polite"
-                                               Foreground="{DynamicResource DangerBrush}"
-                                               FontSize="{DynamicResource FontSizeSm}"/>
-                                </StackPanel>
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  Margin="{DynamicResource MarginTopSm}">
+                                <TextBlock Grid.Row="0"
+                                           Text="{loc:Localize DS_Label_Status}"
+                                           Classes="field-label"/>
+                                <ComboBox x:Name="cmbStatus"
+                                          Grid.Row="1"
+                                          TabIndex="13"
+                                          AutomationProperties.Name="{loc:Localize DS_Label_Status}"
+                                          FontSize="{DynamicResource FontSizeMd}"
+                                          Height="{DynamicResource HeightField}"
+                                          HorizontalAlignment="Stretch"
+                                          Margin="{DynamicResource MarginFormRowTop}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Display}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <TextBlock x:Name="txtStatusError"
+                                           Grid.Row="2"
+                                           Text="{Binding StatusValidationMessage}"
+                                           IsVisible="{Binding HasStatusValidationError}"
+                                           AutomationProperties.Name="{Binding StatusValidationMessage}"
+                                           AutomationProperties.LiveSetting="Polite"
+                                           Foreground="{DynamicResource DangerBrush}"
+                                           FontSize="{DynamicResource FontSizeSm}"/>
                             </Grid>
                         </Grid>
                     </Grid>
                 </Border>
             </ScrollViewer>
 
-            <StackPanel Grid.Row="2">
-                <Border Height="{StaticResource Space4}"/>
-                <StackPanel Orientation="Horizontal"
-                            Spacing="{StaticResource Space1}"
-                            HorizontalAlignment="Right">
-                    <Button x:Name="btnSave"
-                        IsDefault="True"
-                        TabIndex="11"
-                        Classes="primary"
-                        Command="{Binding SaveCommand}"
-                        AutomationProperties.Name="{loc:Localize AddEdit_BtnSave}"
-                        Padding="20,8"
-                        HotKey="Ctrl+S"
-                        ToolTip.Tip="{loc:Localize AddEdit_TipSave}">
-                    <StackPanel Orientation="Horizontal"
-                                Spacing="{StaticResource Space1}">
-                        <Image Source="{StaticResource IconSaveWhite}"
-                               Width="16"
-                               Height="16"/>
-                        <TextBlock Text="{loc:Localize AddEdit_BtnSave}"
-                                   FontSize="{DynamicResource FontSizeLg}"
-                                   FontWeight="SemiBold"/>
-                    </StackPanel>
-                </Button>
+            <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        Spacing="{DynamicResource Space3}"
+                        HorizontalAlignment="Right">
                 <Button x:Name="btnCancel"
                         IsCancel="True"
                         TabIndex="12"
                         Classes="secondary"
                         Command="{Binding CancelCommand}"
                         AutomationProperties.Name="{loc:Localize AddEdit_BtnCancel}"
-                        Padding="20,8"
+                        Padding="{DynamicResource PaddingBtnLg}"
+                        MinHeight="{DynamicResource TouchTargetMinHeight}"
                         HotKey="Escape"
                         ToolTip.Tip="{loc:Localize AddEdit_TipCancel}">
                     <TextBlock Text="{loc:Localize AddEdit_BtnCancel}"
-                               FontSize="{DynamicResource FontSizeLg}"/>
+                               FontSize="{DynamicResource FontSizeMd}"/>
                 </Button>
-                </StackPanel>
+                <Button x:Name="btnSave"
+                        IsDefault="True"
+                        TabIndex="11"
+                        Classes="primary"
+                        Command="{Binding SaveCommand}"
+                        AutomationProperties.Name="{loc:Localize AddEdit_BtnSave}"
+                        Padding="{DynamicResource PaddingBtnLg}"
+                        MinHeight="{DynamicResource TouchTargetMinHeight}"
+                        HotKey="Ctrl+S"
+                        ToolTip.Tip="{loc:Localize AddEdit_TipSave}">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="{DynamicResource Space1}">
+                        <Image Source="{DynamicResource IconSaveWhite}"
+                               Width="16"
+                               Height="16"/>
+                        <TextBlock Text="{loc:Localize AddEdit_BtnSave}"
+                                   FontSize="{DynamicResource FontSizeMd}"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Grid>
     </Border>

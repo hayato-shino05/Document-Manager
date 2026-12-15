@@ -211,7 +211,6 @@ publish/
 # in these scripts will be unencrypted
 PublishScripts/
 
-screenshots/
 promo-video/
 
 # Microsoft Azure Build Output
@@ -383,3 +382,11 @@ scripts/*
 /tmp/
 /PLAN.md
 /TODO.md
+
+# verification capture output
+assets/screenshots/verify-*/
+
+
+# generated build output snapshots
+**/tmp/
+

@@ -20,6 +20,7 @@
                     <Button Classes="primary"
                             AutomationProperties.AutomationId="FileIntegrity_Scan"
                             AutomationProperties.Name="{loc:Localize FileIntegrity_BtnScan}"
+                            MinHeight="{DynamicResource HeightControl}"
                             Command="{Binding CheckIntegrityCommand}"
                             IsEnabled="{Binding !IsChecking}">
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -30,6 +31,7 @@
                     <Button Classes="secondary"
                             AutomationProperties.AutomationId="FileIntegrity_RetryMissing"
                             AutomationProperties.Name="{loc:Localize FileIntegrity_BtnRetryMissing}"
+                            MinHeight="{DynamicResource HeightControl}"
                             Command="{Binding RetryMissingCommand}"
                             IsVisible="{Binding Results.Count}"
                             IsEnabled="{Binding !IsChecking}">
@@ -38,6 +40,7 @@
                     <Button Classes="secondary"
                             AutomationProperties.AutomationId="FileIntegrity_RemoveMissing"
                             AutomationProperties.Name="{loc:Localize FileIntegrity_BtnRemoveAll}"
+                            MinHeight="{DynamicResource HeightControl}"
                             Command="{Binding RemoveMissingCommand}"
                             IsVisible="{Binding Results.Count}"
                             IsEnabled="{Binding !IsChecking}">
@@ -46,6 +49,7 @@
                     <Button Classes="secondary"
                             AutomationProperties.AutomationId="FileIntegrity_Cancel"
                             AutomationProperties.Name="{loc:Localize FileIntegrity_BtnCancel}"
+                            MinHeight="{DynamicResource HeightControl}"
                             Command="{Binding CancelCheckCommand}"
                             IsVisible="{Binding IsChecking}">
                         <TextBlock Text="{loc:Localize FileIntegrity_BtnCancel}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
@@ -114,6 +118,7 @@
                                            HorizontalAlignment="Center" TextAlignment="Center"/>
                                 <Button Classes="primary" Command="{Binding CheckIntegrityCommand}"
                                         HorizontalAlignment="Center"
+                                        MinHeight="{DynamicResource HeightControl}"
                                         Padding="{DynamicResource PaddingBtn}" Margin="0,6,0,0"
                                         AutomationProperties.AutomationId="FileIntegrity_EmptyState_ScanButton">
                                     <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -158,6 +163,7 @@
                                                                 Foreground="{DynamicResource StatRedFg}"/>
                                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                                         <Button Classes="secondary"
+                                                                MinHeight="{DynamicResource HeightControl}"
                                                                 AutomationProperties.AutomationId="FileIntegrity_OpenFolder"
                                                                 AutomationProperties.Name="{loc:Localize Integrity_OpenContainingFolder}"
                                                                 IsEnabled="{Binding !DataContext.IsChecking, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -165,6 +171,7 @@
                                                             <TextBlock Text="{loc:Localize Integrity_OpenContainingFolder}" FontSize="{DynamicResource FontSizeXs}"/>
                                                         </Button>
                                                         <Button Classes="secondary"
+                                                                MinHeight="{DynamicResource HeightControl}"
                                                                 AutomationProperties.AutomationId="FileIntegrity_CopyPath"
                                                                 AutomationProperties.Name="{loc:Localize Context_CopyPath}"
                                                                 IsEnabled="{Binding !DataContext.IsChecking, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -172,6 +179,7 @@
                                                             <TextBlock Text="{loc:Localize Context_CopyPath}" FontSize="{DynamicResource FontSizeXs}"/>
                                                         </Button>
                                                         <Button Classes="secondary"
+                                                                MinHeight="{DynamicResource HeightControl}"
                                                                 AutomationProperties.AutomationId="FileIntegrity_BtnRelink"
                                                                 AutomationProperties.Name="{loc:Localize FileIntegrity_BtnRelink}"
                                                                 IsEnabled="{Binding !DataContext.IsChecking, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -179,6 +187,7 @@
                                                             <TextBlock Text="{loc:Localize FileIntegrity_BtnRelink}" FontSize="{DynamicResource FontSizeXs}"/>
                                                         </Button>
                                                         <Button Classes="danger"
+                                                                MinHeight="{DynamicResource HeightControl}"
                                                                 AutomationProperties.AutomationId="FileIntegrity_BtnClearPath"
                                                                 AutomationProperties.Name="{loc:Localize FileIntegrity_BtnClearPath}"
                                                                 IsEnabled="{Binding !DataContext.IsChecking, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -186,6 +195,7 @@
                                                             <TextBlock Text="{loc:Localize FileIntegrity_BtnClearPath}" FontSize="{DynamicResource FontSizeXs}"/>
                                                         </Button>
                                                         <Button Classes="danger"
+                                                                MinHeight="{DynamicResource HeightControl}"
                                                                 AutomationProperties.AutomationId="FileIntegrity_BtnDelete"
                                                                 AutomationProperties.Name="{loc:Localize Action_Delete}"
                                                                 IsEnabled="{Binding !DataContext.IsChecking, RelativeSource={RelativeSource AncestorType=UserControl}}"

@@ -20,7 +20,8 @@
                                FontSize="{DynamicResource FontSizeHeading}" FontWeight="Bold"
                                Foreground="{DynamicResource TextPrimary}"
                                VerticalAlignment="Center"/>
-                    <Border Background="{DynamicResource StatBlueBg}"
+                    <!-- ghost pill: 背景を塗らず境界線のみ。重要度は前景色だけで示す -->
+                    <Border BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                             CornerRadius="{DynamicResource RadiusFull}" Padding="{DynamicResource PaddingBadgeMd}"
                             VerticalAlignment="Center">
                         <TextBlock Text="{Binding RecentFiles.Count, StringFormat={loc:Localize RecentFiles_CountFormat}}"
@@ -37,7 +38,7 @@
                         AutomationProperties.Name="{loc:Localize RecentFiles_BtnRefresh}"
                         AutomationProperties.HelpText="{loc:Localize RecentFiles_BtnRefresh}"
                         Command="{Binding RefreshCommand}"
-                        Padding="{DynamicResource PaddingBtnMd}">
+                        MinHeight="36" Padding="{DynamicResource PaddingBtnMd}">
                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                         <Image Source="{DynamicResource IconRefresh}" Width="15" Height="15" VerticalAlignment="Center"/>
                         <TextBlock Text="{loc:Localize RecentFiles_BtnRefresh}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
@@ -48,7 +49,7 @@
                         AutomationProperties.HelpText="{loc:Localize RecentFiles_BtnClear}"
                         Command="{Binding ClearHistoryCommand}"
                         IsEnabled="{Binding HasRecentFiles}"
-                        Padding="{DynamicResource PaddingBtnMd}">
+                        MinHeight="36" Padding="{DynamicResource PaddingBtnMd}">
                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                         <Image Source="{DynamicResource IconDeleteWhite}" Width="15" Height="15" VerticalAlignment="Center"/>
                         <TextBlock Text="{loc:Localize RecentFiles_BtnClear}" FontSize="{DynamicResource FontSizeSm}"
@@ -83,10 +84,26 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="{loc:Localize RecentFiles_ColSubject}" Binding="{Binding Subject}" Width="*"/>
+                            <DataGridTemplateColumn Header="{loc:Localize RecentFiles_ColSubject}" Width="*" SortMemberPath="Subject">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="vm:RecentFileItem">
+                                        <TextBlock Text="{Binding Subject}" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource TextPrimary}"
+                                                   TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Subject}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTextColumn Header="{loc:Localize RecentFiles_ColType}" Binding="{Binding FileType}" Width="90"/>
                             <DataGridTextColumn Header="{loc:Localize RecentFiles_ColOpenedAt}" Binding="{Binding OpenedAtDisplay}" Width="140"/>
-                            <DataGridTextColumn Header="{loc:Localize RecentFiles_ColStatus}" Binding="{Binding StatusDisplay}" Width="110"/>
+                            <DataGridTemplateColumn Header="{loc:Localize RecentFiles_ColStatus}" Width="110">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="vm:RecentFileItem">
+                                        <!-- 状態は文字と色の両方で示す（色だけに依存しない） -->
+                                        <TextBlock Text="{Binding StatusDisplay}" VerticalAlignment="Center"
+                                                   Foreground="{Binding FileExists, Converter={x:Static conv:RecentStatusBrushConverter.Instance}}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTemplateColumn Header="{loc:Localize RecentFiles_ColAction}" Width="100">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate x:DataType="vm:RecentFileItem">
@@ -96,6 +113,8 @@
                                                 AutomationProperties.HelpText="{loc:Localize RecentFiles_BtnOpen}"
                                                 Command="{Binding $parent[DataGrid].DataContext.OpenFileCommand}"
                                                 CommandParameter="{Binding}" IsEnabled="{Binding FileExists}"
+                                                MinHeight="{DynamicResource HeightControl}"
+                                                MinWidth="44"
                                                 Padding="{DynamicResource PaddingBtnSm}"
                                                 HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
@@ -117,6 +136,10 @@
                                    AutomationProperties.LiveSetting="Polite"
                                    Text="{loc:Localize RecentFiles_EmptyState}"
                                    FontSize="{DynamicResource FontSizeLg}" Foreground="{DynamicResource TextMuted}"/>
+                        <TextBlock Text="{loc:Localize RecentFiles_EmptyStateHint}"
+                                   FontSize="{DynamicResource FontSizeSm}" TextWrapping="Wrap"
+                                   MaxWidth="360" TextAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
                     </StackPanel>
                 </Panel>
             </Border>

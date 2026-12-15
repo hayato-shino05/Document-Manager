@@ -20,30 +20,30 @@
                 <!-- KPI 統計カード -->
                 <Grid ColumnDefinitions="*,*,*,*,*" Margin="0,2,0,0">
                     <!-- 合計 / すべて -->
-                    <Border Grid.Column="0" Background="{DynamicResource StatBlueBg}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="0,0,4,0">
+                    <Border Grid.Column="0" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="0,0,4,0">
                         <StackPanel Spacing="4">
                             <TextBlock Text="{loc:Localize Common_All}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
-                            <TextBlock Text="{Binding TotalCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{Binding TotalCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
                         </StackPanel>
                     </Border>
                     <!-- 期限切れ -->
-                    <Border Grid.Column="1" Background="{DynamicResource StatRedBg}" BorderBrush="{DynamicResource DangerBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
+                    <Border Grid.Column="1" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="{loc:Localize OW_ExpiryState_Overdue}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource DangerText}"/>
+                            <TextBlock Text="{loc:Localize OW_ExpiryState_Overdue}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                             <TextBlock Text="{Binding OverdueCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource DangerText}"/>
                         </StackPanel>
                     </Border>
                     <!-- 期限間近 -->
-                    <Border Grid.Column="2" Background="{DynamicResource StatAmberBg}" BorderBrush="{DynamicResource WarningBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
+                    <Border Grid.Column="2" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="{loc:Localize OW_ExpiryState_DueSoon}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource WarningText}"/>
+                            <TextBlock Text="{loc:Localize OW_ExpiryState_DueSoon}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                             <TextBlock Text="{Binding DueSoonCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource WarningText}"/>
                         </StackPanel>
                     </Border>
                     <!-- 有効 -->
-                    <Border Grid.Column="3" Background="{DynamicResource StatGreenBg}" BorderBrush="{DynamicResource SuccessBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
+                    <Border Grid.Column="3" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{StaticResource RadiusMd}" Padding="12,10" Margin="4,0,4,0">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="{loc:Localize OW_ExpiryState_Active}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource SuccessText}"/>
+                            <TextBlock Text="{loc:Localize OW_ExpiryState_Active}" FontSize="{DynamicResource FontSizeXs}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                             <TextBlock Text="{Binding ActiveCount}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold" Foreground="{DynamicResource SuccessText}"/>
                         </StackPanel>
                     </Border>
@@ -63,6 +63,7 @@
                              automation:AutomationProperties.AutomationId="OfficeWorkspace_Search"
                              automation:AutomationProperties.Name="{loc:Localize Search_Watermark}"
                              VerticalContentAlignment="Center"
+                             MinHeight="{DynamicResource HeightControl}"
                              Margin="0,0,8,0">
                         <TextBox.InnerLeftContent>
                             <Image Source="{StaticResource IconSearch}" Width="15" Height="15" Margin="8,0,4,0" Opacity="0.6" VerticalAlignment="Center"/>
@@ -71,6 +72,7 @@
                     <ComboBox Grid.Column="1" ItemsSource="{Binding ExpiryFilterOptions}"
                               SelectedItem="{Binding SelectedExpiryFilter, Mode=TwoWay}"
                               HorizontalAlignment="Stretch" Margin="0,0,8,0"
+                              MinHeight="{DynamicResource HeightControl}"
                               automation:AutomationProperties.AutomationId="OfficeWorkspace_ExpiryFilter"
                               automation:AutomationProperties.Name="{loc:Localize OW_FilterExpiry}">
                         <ComboBox.ItemTemplate>
@@ -82,6 +84,7 @@
                     <ComboBox Grid.Column="2" ItemsSource="{Binding ConfidentialityFilterOptions}"
                               SelectedItem="{Binding SelectedConfidentialityFilter, Mode=TwoWay}"
                               HorizontalAlignment="Stretch" Margin="0,0,8,0"
+                              MinHeight="{DynamicResource HeightControl}"
                               automation:AutomationProperties.AutomationId="OfficeWorkspace_ConfidentialityFilter"
                               automation:AutomationProperties.Name="{loc:Localize OW_FilterConfidentiality}">
                         <ComboBox.ItemTemplate>
@@ -92,6 +95,7 @@
                     </ComboBox>
                     <Button Grid.Column="3" Command="{Binding RefreshCommand}"
                             Classes="secondary"
+                            MinHeight="{DynamicResource HeightControl}"
                             automation:AutomationProperties.AutomationId="OfficeWorkspace_Refresh"
                             automation:AutomationProperties.Name="{loc:Localize Action_Refresh}">
                         <StackPanel Orientation="Horizontal" Spacing="5">
@@ -199,6 +203,7 @@
                                     <StackPanel Spacing="4">
                                         <TextBlock Text="{loc:Localize OW_DocumentNumber}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <TextBox Text="{Binding EditingDocumentNumber, Mode=TwoWay}"
+                                                 MinHeight="{DynamicResource HeightControl}"
                                                  automation:AutomationProperties.AutomationId="OfficeWorkspace_DocNumber"
                                                  automation:AutomationProperties.Name="{loc:Localize OW_DocumentNumber}"/>
                                     </StackPanel>
@@ -207,6 +212,7 @@
                                     <StackPanel Spacing="4">
                                         <TextBlock Text="{loc:Localize OW_OrganizationOrProject}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <TextBox Text="{Binding EditingOrganizationOrProject, Mode=TwoWay}"
+                                                 MinHeight="{DynamicResource HeightControl}"
                                                  automation:AutomationProperties.AutomationId="OfficeWorkspace_Org"
                                                  automation:AutomationProperties.Name="{loc:Localize OW_OrganizationOrProject}"/>
                                     </StackPanel>
@@ -215,6 +221,7 @@
                                     <StackPanel Spacing="4">
                                         <TextBlock Text="{loc:Localize OW_ContactName}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <TextBox Text="{Binding EditingContactName, Mode=TwoWay}"
+                                                 MinHeight="{DynamicResource HeightControl}"
                                                  automation:AutomationProperties.AutomationId="OfficeWorkspace_Contact"
                                                  automation:AutomationProperties.Name="{loc:Localize OW_ContactName}"/>
                                     </StackPanel>
@@ -224,7 +231,7 @@
                                         <TextBlock Text="{loc:Localize OW_EffectiveDate}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <DatePicker SelectedDate="{Binding EditingEffectiveDate, Mode=TwoWay}"
                                                     DayFormat="{loc:Localize AddEdit_DateDayFormat}" MonthFormat="{loc:Localize AddEdit_DateMonthFormat}" YearFormat="{loc:Localize AddEdit_DateYearFormat}"
-                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalAlignment="Stretch" MinHeight="{DynamicResource HeightControl}"
                                                     automation:AutomationProperties.AutomationId="OfficeWorkspace_EffectiveDate"
                                                     automation:AutomationProperties.Name="{loc:Localize OW_EffectiveDate}"/>
                                     </StackPanel>
@@ -234,7 +241,7 @@
                                         <TextBlock Text="{loc:Localize OW_ExpiryDate}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"/>
                                         <DatePicker SelectedDate="{Binding EditingExpiryDate, Mode=TwoWay}"
                                                     DayFormat="{loc:Localize AddEdit_DateDayFormat}" MonthFormat="{loc:Localize AddEdit_DateMonthFormat}" YearFormat="{loc:Localize AddEdit_DateYearFormat}"
-                                                    HorizontalAlignment="Stretch"
+                                                    HorizontalAlignment="Stretch" MinHeight="{DynamicResource HeightControl}"
                                                     automation:AutomationProperties.AutomationId="OfficeWorkspace_ExpiryDate"
                                                     automation:AutomationProperties.Name="{loc:Localize OW_ExpiryDate}"/>
                                     </StackPanel>
@@ -245,7 +252,7 @@
                                         <ComboBox ItemsSource="{Binding ConfidentialityLevelOptions}"
                                                   SelectedValueBinding="{Binding Key}"
                                                   SelectedValue="{Binding EditingConfidentialityLevel, Mode=TwoWay}"
-                                                  HorizontalAlignment="Stretch"
+                                                  HorizontalAlignment="Stretch" MinHeight="{DynamicResource HeightControl}"
                                                   automation:AutomationProperties.AutomationId="OfficeWorkspace_Confidentiality"
                                                   automation:AutomationProperties.Name="{loc:Localize OW_Confidentiality}">
                                             <ComboBox.ItemTemplate>
@@ -265,7 +272,7 @@
                                             <DockPanel IsEnabled="{Binding EditingReminderEnabled}">
                                                 <TextBlock Text="{loc:Localize OW_DaysRemaining}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeXs}" Foreground="{DynamicResource TextSecondary}"/>
                                                 <NumericUpDown Value="{Binding EditingReminderDaysBefore, Mode=TwoWay}" Minimum="1" Maximum="365"
-                                                               HorizontalAlignment="Right" Width="100"
+                                                               HorizontalAlignment="Right" Width="100" MinHeight="{DynamicResource HeightControl}"
                                                                automation:AutomationProperties.AutomationId="OfficeWorkspace_ReminderDays"
                                                                automation:AutomationProperties.Name="{loc:Localize OW_DaysRemaining}"/>
                                             </DockPanel>

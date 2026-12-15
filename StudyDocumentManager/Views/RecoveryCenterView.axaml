@@ -27,7 +27,7 @@
                            HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Button Classes="primary" AutomationProperties.AutomationId="Recovery_CreateBackup"
                             AutomationProperties.Name="{loc:Localize RC_CreateBackup}"
-                            Command="{Binding CreateBackupCommand}" Padding="{DynamicResource PaddingMd}" Margin="0,0,8,0">
+                            Command="{Binding CreateBackupCommand}" MinHeight="{DynamicResource HeightControl}" Padding="{DynamicResource PaddingMd}" Margin="0,0,8,0">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <Image Source="{DynamicResource IconSaveWhite}" Width="16" Height="16"/>
                             <TextBlock Text="{loc:Localize RC_CreateBackup}" FontSize="{DynamicResource FontSizeMd}"/>
@@ -35,7 +35,7 @@
                     </Button>
                     <Button Classes="danger" AutomationProperties.AutomationId="Recovery_RestoreSelected"
                             AutomationProperties.Name="{loc:Localize RC_Restore}"
-                            Command="{Binding RestoreSelectedCommand}" IsEnabled="{Binding CanRestoreSelected}" Padding="{DynamicResource PaddingMd}" Margin="0,0,8,0">
+                            Command="{Binding RestoreSelectedCommand}" IsEnabled="{Binding CanRestoreSelected}" MinHeight="{DynamicResource HeightControl}" Padding="{DynamicResource PaddingMd}" Margin="0,0,8,0">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <Image Source="{DynamicResource IconRestoreWhite}" Width="16" Height="16"/>
                             <TextBlock Text="{loc:Localize RC_Restore}" FontSize="{DynamicResource FontSizeMd}"/>
@@ -43,7 +43,7 @@
                     </Button>
                     <Button Classes="secondary" AutomationProperties.AutomationId="Recovery_OpenFolder"
                             AutomationProperties.Name="{loc:Localize RC_OpenFolder}"
-                            Command="{Binding OpenBackupFolderCommand}" Padding="{DynamicResource PaddingMd}" Margin="0,0,8,0">
+                            Command="{Binding OpenBackupFolderCommand}" MinHeight="{DynamicResource HeightControl}" Padding="{DynamicResource PaddingMd}" Margin="0,0,8,0">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <Image Source="{DynamicResource IconHDD}" Width="16" Height="16"/>
                             <TextBlock Text="{loc:Localize RC_OpenFolder}" FontSize="{DynamicResource FontSizeMd}"/>
@@ -51,7 +51,7 @@
                     </Button>
                     <Button Classes="secondary" AutomationProperties.AutomationId="Recovery_RestoreFromFile"
                             AutomationProperties.Name="{loc:Localize RC_RestoreFromFile}"
-                            Command="{Binding RestoreFromFileCommand}" Padding="{DynamicResource PaddingMd}">
+                            Command="{Binding RestoreFromFileCommand}" MinHeight="{DynamicResource HeightControl}" Padding="{DynamicResource PaddingMd}">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <Image Source="{DynamicResource IconOpenFile}" Width="16" Height="16"/>
                             <TextBlock Text="{loc:Localize RC_RestoreFromFile}" FontSize="{DynamicResource FontSizeMd}"/>
@@ -91,10 +91,12 @@
                                 <TextBlock Text="{loc:Localize RC_Retention}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"/>
                                 <NumericUpDown Minimum="1" Maximum="100" Increment="1" Width="110"
                                                AutomationProperties.AutomationId="Recovery_RetentionCount"
+                                               MinHeight="{DynamicResource HeightControl}"
                                                Value="{Binding RetentionCount}"/>
                                 <Button Classes="secondary" AutomationProperties.AutomationId="Recovery_SaveRetention"
                                         AutomationProperties.Name="{loc:Localize RC_SaveRetention}"
                                         Command="{Binding SaveRetentionCommand}"
+                                        MinHeight="{DynamicResource HeightControl}"
                                         Content="{loc:Localize RC_SaveRetention}"/>
                             </StackPanel>
                         </StackPanel>
@@ -169,9 +171,11 @@
                             <TextBlock Text="{loc:Localize RC_RecoveryPaths}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"/>
                             <Button Classes="secondary" AutomationProperties.AutomationId="Recovery_GoRecycleBin"
                                     Command="{Binding GoToRecycleBinCommand}"
+                                    MinHeight="{DynamicResource HeightControl}"
                                     Content="{loc:Localize Menu_RecycleBin}"/>
                             <Button Classes="secondary" AutomationProperties.AutomationId="Recovery_GoIntegrity"
                                     Command="{Binding GoToFileIntegrityCommand}"
+                                    MinHeight="{DynamicResource HeightControl}"
                                     Content="{loc:Localize Menu_FileCheck}"/>
                         </StackPanel>
                     </Border>

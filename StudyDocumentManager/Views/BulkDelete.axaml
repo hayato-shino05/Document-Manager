@@ -28,10 +28,10 @@
                     <TextBox AutomationProperties.AutomationId="BulkDelete_Search"
                              AutomationProperties.Name="{loc:Localize Search_Label}"
                              Text="{Binding SearchKeyword, Mode=TwoWay}" Width="220" FontSize="{DynamicResource FontSizeMd}"
-                             Height="28"/>
+                             MinHeight="{DynamicResource HeightControl}"/>
                     <Button Classes="secondary" AutomationProperties.AutomationId="BulkDelete_SearchButton"
                             AutomationProperties.Name="{loc:Localize Search_BtnSearch}"
-                            Command="{Binding SearchCommand}" Padding="12,5">
+                            Command="{Binding SearchCommand}" MinHeight="{DynamicResource HeightControl}" Padding="12,5">
                         <StackPanel Orientation="Horizontal" Spacing="4">
                             <Image Source="{DynamicResource IconSearch}" Width="16" Height="16"/>
                             <TextBlock Text="{loc:Localize Search_BtnSearch}" FontSize="{DynamicResource FontSizeSm}"/>
@@ -43,7 +43,7 @@
                     <Button Classes="secondary" Command="{Binding UndoLastCommand}"
                             AutomationProperties.AutomationId="BulkDelete_Undo"
                             AutomationProperties.Name="{loc:Localize BE_Undo}"
-                            Padding="12,5">
+                            MinHeight="{DynamicResource HeightControl}" Padding="12,5">
                         <TextBlock Text="{loc:Localize BE_Undo}" FontSize="{DynamicResource FontSizeSm}"/>
                     </Button>
 
@@ -51,11 +51,11 @@
 
                     <TextBlock Text="{loc:Localize Dashboard_LblCategory}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextSecondary}"/>
-                    <ComboBox Name="cboSubject" Width="130" FontSize="{DynamicResource FontSizeSm}" Height="28" VerticalAlignment="Center"/>
+                    <ComboBox Name="cboSubject" Width="130" FontSize="{DynamicResource FontSizeSm}" MinHeight="{DynamicResource HeightControl}" VerticalAlignment="Center"/>
 
                     <TextBlock Text="{loc:Localize AddEdit_LblType}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextSecondary}"/>
-                    <ComboBox Name="cboType" Width="110" FontSize="{DynamicResource FontSizeSm}" Height="28" VerticalAlignment="Center"/>
+                    <ComboBox Name="cboType" Width="110" FontSize="{DynamicResource FontSizeSm}" MinHeight="{DynamicResource HeightControl}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
@@ -71,7 +71,7 @@
                             <CheckBox AutomationProperties.AutomationId="BulkEdit_EnableSubject"
                                       Content="{loc:Localize BulkDelete_ColSubject}"
                                       IsChecked="{Binding EnableSubject}"/>
-                            <TextBox Height="28" Text="{Binding NewSubject, Mode=TwoWay}"
+                            <TextBox MinHeight="{DynamicResource HeightControl}" Text="{Binding NewSubject, Mode=TwoWay}"
                                      IsEnabled="{Binding EnableSubject}"
                                      AutomationProperties.AutomationId="BulkEdit_NewSubject"
                                      AutomationProperties.Name="{loc:Localize BulkDelete_ColSubject}"/>
@@ -80,7 +80,7 @@
                             <CheckBox AutomationProperties.AutomationId="BulkEdit_EnableType"
                                       Content="{loc:Localize BE_Field_Type}"
                                       IsChecked="{Binding EnableType}"/>
-                            <TextBox Height="28" Text="{Binding NewType, Mode=TwoWay}"
+                            <TextBox MinHeight="{DynamicResource HeightControl}" Text="{Binding NewType, Mode=TwoWay}"
                                      IsEnabled="{Binding EnableType}"
                                      AutomationProperties.AutomationId="BulkEdit_NewType"
                                      AutomationProperties.Name="{loc:Localize BE_Field_Type}"/>
@@ -89,7 +89,7 @@
                             <CheckBox AutomationProperties.AutomationId="BulkEdit_EnableTags"
                                       Content="{loc:Localize BE_Field_Tags}"
                                       IsChecked="{Binding EnableTags}"/>
-                            <TextBox Height="28" Text="{Binding NewTags, Mode=TwoWay}"
+                            <TextBox MinHeight="{DynamicResource HeightControl}" Text="{Binding NewTags, Mode=TwoWay}"
                                      IsEnabled="{Binding EnableTags}"
                                      AutomationProperties.AutomationId="BulkEdit_NewTags"
                                      AutomationProperties.Name="{loc:Localize BE_Field_Tags}"/>
@@ -172,6 +172,7 @@
                         <Button Classes="secondary" Command="{Binding SelectAllCommand}"
                                 AutomationProperties.AutomationId="BulkDelete_SelectAll"
                                 AutomationProperties.Name="{loc:Localize Bulk_BtnSelectAll}"
+                                MinHeight="{DynamicResource HeightControl}"
                                 Margin="0,0,8,8" Padding="{DynamicResource PaddingBtnMd}">
                             <StackPanel Orientation="Horizontal" Spacing="4">
                                 <Image Source="{DynamicResource IconCheck}" Width="14" Height="14"/>
@@ -182,6 +183,7 @@
                                 AutomationProperties.AutomationId="BulkDelete_DeselectAll"
                                 AutomationProperties.Name="{loc:Localize Bulk_BtnDeselectAll}"
                                 IsEnabled="{Binding HasSelection}"
+                                MinHeight="{DynamicResource HeightControl}"
                                 Margin="0,0,8,8" Padding="{DynamicResource PaddingBtnMd}">
                             <StackPanel Orientation="Horizontal" Spacing="4">
                                 <Image Source="{DynamicResource IconClose}" Width="14" Height="14"/>
@@ -195,7 +197,7 @@
                             <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                                 <Button AutomationProperties.AutomationId="BulkDelete_MarkImportant"
                                         AutomationProperties.Name="{loc:Localize BulkDelete_BtnMarkImportant}"
-                                        Padding="{DynamicResource PaddingBtnMd}" Command="{Binding MarkImportantCommand}"
+                                        MinHeight="{DynamicResource HeightControl}" Padding="{DynamicResource PaddingBtnMd}" Command="{Binding MarkImportantCommand}"
                                         IsEnabled="{Binding HasSelection}" Classes="secondary">
                                     <StackPanel Orientation="Horizontal" Spacing="4">
                                         <Image Source="{DynamicResource IconStar}" Width="13" Height="13"/>
@@ -207,10 +209,10 @@
 
                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                     <TextBlock Text="{loc:Localize Dashboard_LblCategory}" FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
-                                    <ComboBox Name="cboNewSubject" Width="140" FontSize="{DynamicResource FontSizeSm}" Height="28" VerticalAlignment="Center"/>
+                                    <ComboBox Name="cboNewSubject" Width="140" FontSize="{DynamicResource FontSizeSm}" MinHeight="{DynamicResource HeightControl}" VerticalAlignment="Center"/>
                                     <Button AutomationProperties.AutomationId="BulkDelete_ChangeSubject"
                                             AutomationProperties.Name="{loc:Localize BulkDelete_BtnChangeSubject}"
-                                            Padding="{DynamicResource PaddingBtnMd}" Command="{Binding ChangeSubjectCommand}"
+                                            MinHeight="{DynamicResource HeightControl}" Padding="{DynamicResource PaddingBtnMd}" Command="{Binding ChangeSubjectCommand}"
                                             IsEnabled="{Binding HasSelection}" Classes="secondary">
                                         <StackPanel Orientation="Horizontal" Spacing="4">
                                             <Image Source="{DynamicResource IconCategory}" Width="13" Height="13"/>

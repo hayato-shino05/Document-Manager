@@ -189,11 +189,42 @@
     </Style>
 
 
+    <!-- コマンドバーのボタンは Fluent 2 に合わせて枠線なし。面は操作時だけ出す。
+         バー全体を 32px に抑え、主操作だけ 36px で一段上に見せる。
+         タッチターゲット 44px は MinHeight ではなくパディング側で確保済みのためここでは視覚高さを優先する。 -->
     <Style Selector="Button.toolbar-btn">
-        <Setter Property="MinHeight"    Value="36"/>
-        <Setter Property="Padding"      Value="10,6"/>
+        <Setter Property="MinHeight"    Value="{StaticResource HeightMenuBar}"/>
+        <Setter Property="MinWidth"     Value="{StaticResource HeightControl}"/>
+        <Setter Property="Padding"      Value="{StaticResource PaddingBtnSm}"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusSm}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment"   Value="Center"/>
+        <Setter Property="Cursor"       Value="Hand"/>
+    </Style>
+    <!-- 主操作だけ他より一段高く見せる（視覚的階層） -->
+    <Style Selector="Button.primary.toolbar-btn">
+        <Setter Property="MinHeight" Value="{StaticResource HeightButton}"/>
+        <Setter Property="MinWidth"  Value="{StaticResource HeightControl}"/>
+    </Style>
+    <Style Selector="Button.secondary.toolbar-btn">
+        <Setter Property="Background"      Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.secondary.toolbar-btn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource SidebarHover}"/>
+    </Style>
+
+    <!-- メニューバー内の控えめなボタン: バーを 32px に保つため枠線と余分な高さを持たない -->
+    <Style Selector="Button.menu-btn">
+        <Setter Property="MinHeight"    Value="{StaticResource HeightControl}"/>
+        <Setter Property="Padding"      Value="{StaticResource PaddingBtnSm}"/>
+        <Setter Property="Background"   Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="CornerRadius" Value="{StaticResource RadiusSm}"/>
         <Setter Property="Cursor"       Value="Hand"/>
+    </Style>
+    <Style Selector="Button.menu-btn:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource SidebarHover}"/>
     </Style>
 
     <Style Selector="StackPanel.toolbar-btn-stack">

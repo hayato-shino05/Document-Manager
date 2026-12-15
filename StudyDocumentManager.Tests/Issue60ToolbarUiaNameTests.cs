@@ -37,8 +37,9 @@ public sealed class Issue60ToolbarUiaNameTests
         Assert.Contains("AutomationProperties.Name=\"{loc:Localize Toolbar_Export}\"", toolbar);
         Assert.Contains("AutomationProperties.HelpText=\"{loc:Localize Menu_ExportCsv}\"", toolbar);
 
-        Assert.Contains("AutomationProperties.Name=\"{loc:Localize Action_Refresh}\"", toolbar);
-        Assert.Contains("AutomationProperties.HelpText=\"{loc:Localize Menu_RefreshList}\"", toolbar);
+        // Refresh ボタンは廃止。F5 / Ctrl+R の KeyBinding と File メニューから実行する
+        Assert.DoesNotContain("Toolbar_Refresh", toolbar);
+        Assert.Contains("Gesture=\"F5\" Command=\"{Binding RefreshCommand}\"", mainWindow);
 
         Assert.Contains("AutomationProperties.Name=\"{loc:Localize Action_Import}\"", toolbar);
         Assert.Contains("AutomationProperties.HelpText=\"{loc:Localize Menu_BatchImport}\"", toolbar);

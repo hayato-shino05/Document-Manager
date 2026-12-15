@@ -11,6 +11,13 @@
         CanResize="True"
         Background="{DynamicResource ContentBackground}">
 
+    <Window.Styles>
+        <!-- Fluent の :disabled はテンプレート内 ContentPresenter の Foreground を上書きするため、同じ部位を指定する。 -->
+        <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+        </Style>
+    </Window.Styles>
+
     <Grid RowDefinitions="Auto,Auto,*,Auto">
 
 
@@ -38,7 +45,7 @@
                          AutomationProperties.AutomationId="AddToCollection_Search"
                          AutomationProperties.Name="{loc:Localize AddToCollection_SearchPlaceholder}"
                          Watermark="{loc:Localize AddToCollection_SearchPlaceholder}"
-                         Height="30" VerticalContentAlignment="Center"
+                         MinHeight="{DynamicResource HeightControl}" VerticalContentAlignment="Center"
                          Padding="12,4,10,4"
                          FontSize="{DynamicResource FontSizeMd}">
                     <TextBox.InnerLeftContent>
@@ -58,6 +65,7 @@
                         AutomationProperties.AutomationId="AddToCollection_SelectAll"
                         AutomationProperties.Name="{loc:Localize Bulk_BtnSelectAll}"
                         Content="{loc:Localize Bulk_BtnSelectAll}" FontSize="{DynamicResource FontSizeSm}"
+                        MinHeight="{DynamicResource HeightControl}"
                         Padding="{StaticResource PaddingChip}" VerticalAlignment="Center"
                         Classes="secondary" Margin="4,0,0,0"/>
             </Grid>
@@ -186,18 +194,18 @@
   
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8"
                             HorizontalAlignment="Right">
-                    <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="ConfirmButton"
-                            AutomationProperties.AutomationId="AddToCollection_Confirm"
-                            AutomationProperties.Name="{loc:Localize AddToCollection_BtnAdd}"
-                            Content="{loc:Localize AddToCollection_BtnAdd}"
-                            Classes="primary" Padding="{StaticResource PaddingBtnLg}" FontSize="{DynamicResource FontSizeMd}"
-                            IsDefault="True" IsEnabled="False"/>
                     <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="CancelButton"
                             AutomationProperties.AutomationId="AddToCollection_Cancel"
                             AutomationProperties.Name="{loc:Localize AddEdit_BtnCancel}"
                             Content="{loc:Localize AddEdit_BtnCancel}"
                             Classes="secondary" Padding="{StaticResource PaddingBtnLg}" FontSize="{DynamicResource FontSizeMd}"
                             IsCancel="True"/>
+                    <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="ConfirmButton"
+                            AutomationProperties.AutomationId="AddToCollection_Confirm"
+                            AutomationProperties.Name="{loc:Localize AddToCollection_BtnAdd}"
+                            Content="{loc:Localize AddToCollection_BtnAdd}"
+                            Classes="primary" Padding="{StaticResource PaddingBtnLg}" FontSize="{DynamicResource FontSizeMd}"
+                            IsDefault="True" IsEnabled="False"/>
                 </StackPanel>
             </DockPanel>
         </Border>

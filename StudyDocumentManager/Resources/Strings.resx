@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -119,8 +119,10 @@
 
   <!-- ステータス -->
   <data name="Status_Ready" xml:space="preserve"><value>準備完了</value></data>
+  <data name="Status_ShownSummary" xml:space="preserve"><value>表示 {0}/{1}件 | 合計 {2:F1} MB</value></data>
   <data name="Status_Loading" xml:space="preserve"><value>読み込み中...</value></data>
-  <data name="Status_TotalSummary" xml:space="preserve"><value>合計: {0}件 | 重要: {1}件 | 期限切れ: {2}件</value></data>
+  <data name="Status_TotalSummary" xml:space="preserve"><value>重要: {1}件 | 期限切れ: {2}件</value></data>
+  <data name="Status_ImportantOverdue" xml:space="preserve"><value>準備完了。左のツリーから絞り込めます</value></data>
   <data name="Status_Showing" xml:space="preserve"><value>{0}件表示中</value></data>
   <data name="Status_CategorySummary" xml:space="preserve"><value>合計: {0}件 | カテゴリ: {1} | 種類: {2}</value></data>
   <data name="Status_CheckingUpdate" xml:space="preserve"><value>アップデート確認中...</value></data>
@@ -212,6 +214,12 @@
   <data name="Category_AlreadyExists" xml:space="preserve"><value>'{0}' は既に存在します</value></data>
   <data name="Category_AddedSubject" xml:space="preserve"><value>カテゴリ '{0}' を追加しました</value></data>
   <data name="Category_AddedType" xml:space="preserve"><value>種類 '{0}' を追加しました</value></data>
+  <data name="Category_RenameSubjectFailed" xml:space="preserve"><value>カテゴリ名の変更に失敗しました。名前が既に存在するか、無効な文字が含まれている可能性があります。</value></data>
+  <data name="Category_RenameTypeFailed" xml:space="preserve"><value>種類名の変更に失敗しました。名前が既に存在するか、無効な文字が含まれている可能性があります。</value></data>
+  <data name="Category_DeleteSubjectFailed" xml:space="preserve"><value>カテゴリの削除に失敗しました。データベースエラーが発生しました。</value></data>
+  <data name="Category_DeleteTypeFailed" xml:space="preserve"><value>種類の削除に失敗しました。データベースエラーが発生しました。</value></data>
+  <data name="Category_AddSubjectFailed" xml:space="preserve"><value>カテゴリの追加に失敗しました。名前が既に存在するか、無効な文字が含まれている可能性があります。</value></data>
+  <data name="Category_AddTypeFailed" xml:space="preserve"><value>種類の追加に失敗しました。名前が既に存在するか、無効な文字が含まれている可能性があります。</value></data>
 
   <!-- コレクション管理 -->
   <data name="Collection_CreateTitle" xml:space="preserve"><value>コレクション作成</value></data>
@@ -257,13 +265,13 @@
   <data name="Dashboard_AddedToCollection" xml:space="preserve"><value>'{0}' をコレクション '{1}' に追加しました</value></data>
   <data name="Dashboard_AlreadyInCollection" xml:space="preserve"><value>この文書は既にコレクション '{0}' に含まれています</value></data>
   <data name="Dashboard_FileMissingMessage" xml:space="preserve"><value>ファイルが見つかりません。ファイル整合性を開いてパスを再リンクまたはクリアしますか？</value></data>
-  <data name="Dashboard_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/study-document-manager</value></data>
+  <data name="Dashboard_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/document-manager</value></data>
 
   <!-- メインウィンドウ -->
   <data name="Main_UpdateTitle" xml:space="preserve"><value>アップデート</value></data>
   <data name="Main_CannotConnect" xml:space="preserve"><value>サーバーに接続できません。&#xA;ネットワーク接続を確認してください。</value></data>
   <data name="Main_AlreadyLatest" xml:space="preserve"><value>最新バージョン (v{0}) をご利用中です。</value></data>
-  <data name="Main_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/study-document-manager</value></data>
+  <data name="Main_About" xml:space="preserve"><value>Document Manager v{0}&#xA;&#xA;個人向け文書管理アプリケーション&#xA;Framework: Avalonia UI (.NET 9)&#xA;Database: SQLite (local)&#xA;&#xA;© 2025 hayato-shino05&#xA;GitHub: github.com/hayato-shino05/document-manager</value></data>
 
   <!-- コレクション選択ダイアログ -->
   <data name="SelectCollection_None" xml:space="preserve"><value>コレクションが未選択です</value></data>
@@ -489,7 +497,7 @@
   <data name="AddToCollection_DocInfo" xml:space="preserve"><value>文書情報</value></data>
   <data name="AddToCollection_SelectCollection" xml:space="preserve"><value>コレクションを選択:</value></data>
   <data name="AddToCollection_BtnAdd" xml:space="preserve"><value>追加</value></data>
-  <data name="AddToCollection_Subtitle" xml:space="preserve"><value>選択した文書を追加するコレクションを選択</value></data>
+  <data name="AddToCollection_Subtitle" xml:space="preserve"><value>このコレクションに追加する文書を選択</value></data>
   <data name="AddToCollection_SearchPlaceholder" xml:space="preserve"><value>文書を検索...</value></data>
   <data name="Bulk_BtnSelectAll" xml:space="preserve"><value>すべて選択</value></data>
   <data name="Bulk_Selected" xml:space="preserve"><value>選択</value></data>
@@ -538,6 +546,7 @@
   <data name="Dashboard_LoadError" xml:space="preserve"><value>文書を読み込めません。再試行してください</value></data>
   <data name="Dashboard_BtnRetry" xml:space="preserve"><value>再試行</value></data>
   <data name="RecentFiles_EmptyState" xml:space="preserve"><value>最近開いたファイルはありません</value></data>
+  <data name="RecentFiles_EmptyStateHint" xml:space="preserve"><value>文書を開くと、ここに最近の履歴が表示されます</value></data>
 
   <!-- ゴミ箱ビュー（追加） -->
   <data name="RecycleBin_EmptyState" xml:space="preserve"><value>ゴミ箱は空です</value></data>
@@ -663,6 +672,8 @@
   <data name="PersonalNote_CopySuccess" xml:space="preserve"><value>メモの内容をクリップボードにコピーしました。</value></data>
   <data name="PersonalNote_EmptyTitle" xml:space="preserve"><value>メモがまだありません</value></data>
   <data name="PersonalNote_EmptyDesc" xml:space="preserve"><value>「新規メモ」をクリックして、この文書に関する重要な記録や要約を追加しましょう。</value></data>
+  <data name="PersonalNote_CharCountFormat" xml:space="preserve"><value>{0} 文字</value></data>
+  <data name="PersonalNote_WordCountFormat" xml:space="preserve"><value>{0} 語</value></data>
   <data name="PersonalNote_Unsaved" xml:space="preserve"><value>未保存の変更</value></data>
   <data name="PersonalNote_Saved" xml:space="preserve"><value>保存済み</value></data>
 
@@ -678,14 +689,14 @@
   <data name="TreeMap_Title" xml:space="preserve"><value>文書構成マップ</value></data>
 
   <!-- 文書追加・編集ビュー -->
-  <data name="AddEdit_LblName" xml:space="preserve"><value>文書名:</value></data>
-  <data name="AddEdit_LblSubject" xml:space="preserve"><value>科目:</value></data>
-  <data name="AddEdit_LblType" xml:space="preserve"><value>種類:</value></data>
-  <data name="AddEdit_LblAuthor" xml:space="preserve"><value>著者:</value></data>
-  <data name="AddEdit_LblFilePath" xml:space="preserve"><value>ファイルパス:</value></data>
-  <data name="AddEdit_LblNotes" xml:space="preserve"><value>メモ:</value></data>
-  <data name="AddEdit_LblTags" xml:space="preserve"><value>タグ:</value></data>
-  <data name="AddEdit_LblDeadline" xml:space="preserve"><value>期限:</value></data>
+  <data name="AddEdit_LblName" xml:space="preserve"><value>文書名</value></data>
+  <data name="AddEdit_LblSubject" xml:space="preserve"><value>科目</value></data>
+  <data name="AddEdit_LblType" xml:space="preserve"><value>種類</value></data>
+  <data name="AddEdit_LblAuthor" xml:space="preserve"><value>著者</value></data>
+  <data name="AddEdit_LblFilePath" xml:space="preserve"><value>ファイルパス</value></data>
+  <data name="AddEdit_LblNotes" xml:space="preserve"><value>メモ</value></data>
+  <data name="AddEdit_LblTags" xml:space="preserve"><value>タグ</value></data>
+  <data name="AddEdit_LblDeadline" xml:space="preserve"><value>期限</value></data>
   <data name="AddEdit_DateYearFormat" xml:space="preserve"><value>yyyy年</value></data>
   <data name="AddEdit_DateMonthFormat" xml:space="preserve"><value>M月</value></data>
   <data name="AddEdit_DateDayFormat" xml:space="preserve"><value>d日</value></data>
@@ -760,7 +771,7 @@
   <data name="TreeMap_BtnByCategory" xml:space="preserve"><value>カテゴリ別</value></data>
   <data name="TreeMap_BtnByType" xml:space="preserve"><value>種類別</value></data>
   <data name="TreeMap_StatTotal" xml:space="preserve"><value>合計: {0}件</value></data>
-  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0}件</value></data>
+  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} 件</value></data>
 
   <!-- ダッシュボードのツールチップ（追加） -->
   <data name="Dashboard_TipCategoryItem" xml:space="preserve"><value>この項目でフィルタ</value></data>
@@ -804,6 +815,8 @@
   <data name="BatchImport_ColPath" xml:space="preserve"><value>パス</value></data>
   <data name="BatchImport_ColSize" xml:space="preserve"><value>サイズ</value></data>
   <data name="BatchImport_ColFailure" xml:space="preserve"><value>失敗理由</value></data>
+  <data name="BatchImport_ColStatus" xml:space="preserve"><value>状態</value></data>
+  <data name="BatchImport_ColType" xml:space="preserve"><value>種類</value></data>
   <data name="BatchImport_ItemFailed" xml:space="preserve"><value>インポートに失敗しました</value></data>
   <data name="BatchImport_FileError" xml:space="preserve"><value>ファイルの読み込みに失敗しました</value></data>
   <data name="BatchImport_PermissionError" xml:space="preserve"><value>アクセス権限がありません</value></data>
@@ -812,6 +825,8 @@
   <data name="BatchImport_LblFolder" xml:space="preserve"><value>フォルダ</value></data>
   <data name="BatchImport_BtnRetryFailed" xml:space="preserve"><value>失敗を再試行</value></data>
   <data name="BatchImport_ProgressLabel" xml:space="preserve"><value>進捗:</value></data>
+  <data name="BatchImport_ProgressSummary" xml:space="preserve"><value>{0} / {1} 件 完了・失敗 {2} 件</value></data>
+  <data name="BatchImport_EmptyStateCta" xml:space="preserve"><value>フォルダを選択してファイルを読み込む</value></data>
   <data name="BatchImport_Cancelled" xml:space="preserve"><value>{1}件中{0}件を処理した時点でインポートをキャンセルしました。</value></data>
   <data name="Bulk_BtnDeselectAll" xml:space="preserve"><value>すべて解除</value></data>
   <data name="BulkDelete_ColDateAdded" xml:space="preserve"><value>追加日</value></data>
@@ -1020,15 +1035,15 @@
   <data name="WF_ItemStatus_Unknown" xml:space="preserve"><value>未確定</value></data>
   <data name="WF_Error_WatcherFault" xml:space="preserve"><value>フォルダー監視で致命的なエラーが発生しました</value></data>
   <data name="WF_IncludeSub" xml:space="preserve"><value>サブフォルダを含める</value></data>
-  <data name="Onboarding_Title" xml:space="preserve"><value>初回セットアップ</value></data>
-  <data name="Onboarding_Welcome" xml:space="preserve"><value>Document Managerへようこそ</value></data>
-  <data name="Onboarding_Intro" xml:space="preserve"><value>この短い案内で、文書管理の基本を確認できます。</value></data>
-  <data name="Onboarding_StepStorage" xml:space="preserve"><value>保存先: 文書と設定はこの端末のローカルデータベースに保存されます。</value></data>
-  <data name="Onboarding_StepAdd" xml:space="preserve"><value>文書追加: ファイルを追加し、名前、科目、種類などを登録できます。</value></data>
-  <data name="Onboarding_StepOrganize" xml:space="preserve"><value>整理: カテゴリ、コレクション、検索、フィルターで文書を整理できます。</value></data>
-  <data name="Onboarding_StepBackup" xml:space="preserve"><value>バックアップ: ファイルメニューからデータベースをバックアップできます。</value></data>
-  <data name="Onboarding_StepRecovery" xml:space="preserve"><value>復旧: リカバリーセンターでバックアップの確認、復元、ファイルの再リンクができます。</value></data>
-  <data name="Onboarding_StepLanguage" xml:space="preserve"><value>言語: 右上の言語メニューから表示言語を変更できます。</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>使い方ガイド</value></data>
+  <data name="Onboarding_Welcome" xml:space="preserve"><value>Document Manager へようこそ</value></data>
+  <data name="Onboarding_Intro" xml:space="preserve"><value>5つのステップで基本操作を確認できます。</value></data>
+  <data name="Onboarding_StepStorage" xml:space="preserve"><value>文書と設定は、この端末のローカルデータベースに保存されます。</value></data>
+  <data name="Onboarding_StepAdd" xml:space="preserve"><value>ファイルを追加し、名前・科目・種類を登録できます。</value></data>
+  <data name="Onboarding_StepOrganize" xml:space="preserve"><value>カテゴリ・コレクション・検索・フィルターで整理できます。</value></data>
+  <data name="Onboarding_StepBackup" xml:space="preserve"><value>「ファイル」メニューからデータベースをバックアップできます。</value></data>
+  <data name="Onboarding_StepRecovery" xml:space="preserve"><value>リカバリーセンターでバックアップの復元とファイルの再リンクができます。</value></data>
+  <data name="Onboarding_StepLanguage" xml:space="preserve"><value>右上のメニューから表示言語を変更できます。</value></data>
   <data name="Onboarding_Skip" xml:space="preserve"><value>スキップ</value></data>
   <data name="Onboarding_Finish" xml:space="preserve"><value>始める</value></data>
   <data name="Onboarding_MenuItem" xml:space="preserve"><value>使い方ガイド</value></data>
@@ -1062,44 +1077,44 @@
   <data name="SW_EmptyAssignments" xml:space="preserve"><value>課題がありません</value></data>
   <data name="SW_EmptyAssignmentSelect" xml:space="preserve"><value>課題を選択するか「課題追加」で作成してください</value></data>
   <data name="OW_Error_FileNotFound" xml:space="preserve"><value>ファイルが見つかりません: {0}</value></data>
-  <data name="Onboarding_TabTour" xml:space="preserve"><value>クイックツアー (5ステップ)</value></data>
+  <data name="Onboarding_TabTour" xml:space="preserve"><value>クイックツアー</value></data>
   <data name="Onboarding_TabCatalog" xml:space="preserve"><value>機能ガイド</value></data>
-  <data name="Onboarding_TabShortcuts" xml:space="preserve"><value>ショートカット一覧</value></data>
-  <data name="Onboarding_Step1_Title" xml:space="preserve"><value>1. 検索とクイックフィルター</value></data>
-  <data name="Onboarding_Step1_Desc" xml:space="preserve"><value>ダッシュボードでは時間帯ごとの挨拶・重要/期限間近の集計や、最近開いた文書へ1クリックで再アクセスできます。タイトル・著者・タグの検索やクイックフィルターにも対応しています。</value></data>
-  <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>ヒント: リスト上では Enter（開く）、Space（重要フラグ切替）、Delete（ごみ箱）のキーボード操作が可能です。</value></data>
-  <data name="Onboarding_Step2_Title" xml:space="preserve"><value>2. 文書の追加とドラッグ＆ドロップ</value></data>
-  <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>「文書追加」ボタン（Ctrl+N）のほか、エクスプローラーやLinuxファイルマネージャーからファイルを直接画面にドラッグ＆ドロップして即座に登録できます（PDF、Word、Excel、画像などに対応）。</value></data>
-  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>ヒント: 複数ファイルを一度に登録したい場合は「一括インポート」（Ctrl+Shift+I）が便利です。</value></data>
-  <data name="Onboarding_Step3_Title" xml:space="preserve"><value>3. 専用ワークスペース（業務・学習）</value></data>
-  <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>用途に合わせて2つの専門ワークスペースを活用できます：&#x0a;・Office Workspace: 機密レベル区分（公開・社内・機密・極秘）や期日リマインダーを管理。&#x0a;・Student Workspace: 科目、学期、課題提出期限と進捗を管理。</value></data>
-  <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>ヒント: ワークスペースメニューからワンクリックで切り替えられます。</value></data>
-  <data name="Onboarding_Step4_Title" xml:space="preserve"><value>4. 重複検出と整合性チェック</value></data>
-  <data name="Onboarding_Step4_Desc" xml:space="preserve"><value>「重複検出」（Ctrl+D）で同一内容のファイルを整理・マージできます。「整合性チェック」（Ctrl+H）ではSHA-256ハッシュを用いてファイルの欠損や破損を素早く発見します。</value></data>
-  <data name="Onboarding_Step4_Tip" xml:space="preserve"><value>ヒント: 整理後は不要なファイルを安全に整理してディスク容量を節約できます。</value></data>
-  <data name="Onboarding_Step5_Title" xml:space="preserve"><value>5. ごみ箱・復元とZIPアーカイブ</value></data>
-  <data name="Onboarding_Step5_Desc" xml:space="preserve"><value>削除した文書は「ごみ箱」（Ctrl+Shift+R）で安全に保持され、複数選択で一括復元できます。「リカバリーセンター」ではデータベースの世代バックアップと復元、さらに個人文書全体のZIPエクスポート／インポートにも対応しています。</value></data>
-  <data name="Onboarding_Step5_Tip" xml:space="preserve"><value>ヒント: 大切なデータは定期的にリカバリーセンターでバックアップを作成しましょう。</value></data>
+  <data name="Onboarding_TabShortcuts" xml:space="preserve"><value>ショートカット</value></data>
+  <data name="Onboarding_Step1_Title" xml:space="preserve"><value>検索とクイックフィルター</value></data>
+  <data name="Onboarding_Step1_Desc" xml:space="preserve"><value>ダッシュボード上部の検索ボックスで、名前・メモ・著者・タグから目的の文書をすぐ見つけられます。</value></data>
+  <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>リスト上では Enter で開く、Space で重要フラグ、Delete でごみ箱へ送れます。</value></data>
+  <data name="Onboarding_Step2_Title" xml:space="preserve"><value>文書の追加とドラッグ＆ドロップ</value></data>
+  <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>ツールバーの「追加」（Ctrl+N）を使うか、ファイルをウィンドウへドラッグ＆ドロップするだけで登録できます。PDF・Word・Excel・画像に対応しています。</value></data>
+  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>複数ファイルをまとめて登録するには「インポート」の「一括インポート」を使います（Ctrl+Shift+I はアーカイブのインポートです）。</value></data>
+  <data name="Onboarding_Step3_Title" xml:space="preserve"><value>業務・学習ワークスペース</value></data>
+  <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>「整理」メニューから、個人業務・契約管理（機密区分・期日リマインダー）と学生ワークスペース（科目・学期・課題）を開けます。</value></data>
+  <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>どちらのワークスペースも、入力内容はローカルのデータベースに保存されます。</value></data>
+  <data name="Onboarding_Step4_Title" xml:space="preserve"><value>重複検出とファイル整合性</value></data>
+  <data name="Onboarding_Step4_Desc" xml:space="preserve"><value>「重複検出」（Ctrl+D）で重複を整理・マージし、「ファイル整合性」（Ctrl+H）は SHA-256 で欠損や破損を検出します。</value></data>
+  <data name="Onboarding_Step4_Tip" xml:space="preserve"><value>マージを実行する前に、プレビュー画面で対象の文書を確認できます。</value></data>
+  <data name="Onboarding_Step5_Title" xml:space="preserve"><value>ゴミ箱・復元とZIPアーカイブ</value></data>
+  <data name="Onboarding_Step5_Desc" xml:space="preserve"><value>削除した文書は「ゴミ箱」（Ctrl+Shift+R）から一括で復元できます。リカバリーセンターではバックアップと、個人文書の ZIP エクスポート／インポートを扱えます。</value></data>
+  <data name="Onboarding_Step5_Tip" xml:space="preserve"><value>大切なデータは定期的にバックアップしましょう。</value></data>
   <data name="Onboarding_Next" xml:space="preserve"><value>次へ</value></data>
   <data name="Onboarding_Prev" xml:space="preserve"><value>戻る</value></data>
   <data name="Onboarding_Start" xml:space="preserve"><value>始める</value></data>
-  <data name="Onboarding_Cat_WatchedFolder_Title" xml:space="preserve"><value>フォルダ自動監視 (Watched Folder)</value></data>
-  <data name="Onboarding_Cat_WatchedFolder_Desc" xml:space="preserve"><value>指定したフォルダを常時監視し、新しいファイルが追加されると自動的に検知して登録候補とします。</value></data>
-  <data name="Onboarding_Cat_Inbox_Title" xml:space="preserve"><value>インポート受信トレイ (Import Inbox)</value></data>
-  <data name="Onboarding_Cat_Inbox_Desc" xml:space="preserve"><value>自動取り込みされた文書のメタデータ（カテゴリやタグ）を本登録前に確認・編集する専用スペースです。</value></data>
-  <data name="Onboarding_Cat_Reports_Title" xml:space="preserve"><value>レポートとツリーマップ (Reports &amp; TreeMap)</value></data>
-  <data name="Onboarding_Cat_Reports_Desc" xml:space="preserve"><value>文書のカテゴリ別・種類別の容量や件数分布を視覚的なグラフとカラーツリーマップで直感的に把握できます。</value></data>
-  <data name="Onboarding_Cat_Notes_Title" xml:space="preserve"><value>個人メモと関連文書 (Personal Notes &amp; Relations)</value></data>
-  <data name="Onboarding_Cat_Notes_Desc" xml:space="preserve"><value>文書ごとにプライベートなメモを記録したり、関連する文書同士を直接リンクして双方向に行き来できます。</value></data>
-  <data name="Onboarding_Cat_Archive_Title" xml:space="preserve"><value>個人文書ZIPアーカイブ (Archive Service)</value></data>
-  <data name="Onboarding_Cat_Archive_Desc" xml:space="preserve"><value>文書実体とマニフェスト情報を1つのZIPファイルへ完全にエクスポートし、別のPCへ安全に移送・インポートできます。</value></data>
-  <data name="Onboarding_Cat_Lang_Title" xml:space="preserve"><value>4言語リアルタイム切り替え (Localization)</value></data>
-  <data name="Onboarding_Cat_Lang_Desc" xml:space="preserve"><value>日本語、English、Tiếng Việt、中文 の4言語に対応し、右上のメニューからいつでも即時切り替えが可能です。</value></data>
-  <data name="Onboarding_Shortcuts_Title" xml:space="preserve"><value>操作効率を高めるグローバルショートカット</value></data>
-  <data name="Onboarding_Shortcuts_Desc" xml:space="preserve"><value>キーボード操作だけで主要な全画面へ瞬時にアクセスできます。</value></data>
-  <data name="Onboarding_Shortcuts_Nav" xml:space="preserve"><value>ナビゲーション・一般</value></data>
-  <data name="Onboarding_Shortcuts_Doc" xml:space="preserve"><value>文書操作・ワークスペース</value></data>
-  <data name="Onboarding_Shortcuts_Tools" xml:space="preserve"><value>検索・保守ツール</value></data>
+  <data name="Onboarding_Cat_WatchedFolder_Title" xml:space="preserve"><value>監視フォルダ</value></data>
+  <data name="Onboarding_Cat_WatchedFolder_Desc" xml:space="preserve"><value>指定したフォルダを監視し、新しく追加されたファイルを自動で検出します。</value></data>
+  <data name="Onboarding_Cat_Inbox_Title" xml:space="preserve"><value>インポート受信箱</value></data>
+  <data name="Onboarding_Cat_Inbox_Desc" xml:space="preserve"><value>取り込み待ちの文書を、本登録の前にカテゴリやタグを付けて確認できます。</value></data>
+  <data name="Onboarding_Cat_Reports_Title" xml:space="preserve"><value>レポートとツリーマップ</value></data>
+  <data name="Onboarding_Cat_Reports_Desc" xml:space="preserve"><value>カテゴリ別・種類別の件数と容量を、グラフとツリーマップで確認できます。</value></data>
+  <data name="Onboarding_Cat_Notes_Title" xml:space="preserve"><value>個人メモと関連文書</value></data>
+  <data name="Onboarding_Cat_Notes_Desc" xml:space="preserve"><value>文書に非公開のメモを付け、関連する文書同士をリンクできます。</value></data>
+  <data name="Onboarding_Cat_Archive_Title" xml:space="preserve"><value>個人文書のZIPアーカイブ</value></data>
+  <data name="Onboarding_Cat_Archive_Desc" xml:space="preserve"><value>文書とマニフェストを1つの ZIP にまとめ、別の PC へ移せます。</value></data>
+  <data name="Onboarding_Cat_Lang_Title" xml:space="preserve"><value>4言語の切り替え</value></data>
+  <data name="Onboarding_Cat_Lang_Desc" xml:space="preserve"><value>日本語・英語・ベトナム語・中国語を、右上のメニューから即時に切り替えられます。</value></data>
+  <data name="Onboarding_Shortcuts_Title" xml:space="preserve"><value>グローバルショートカット</value></data>
+  <data name="Onboarding_Shortcuts_Desc" xml:space="preserve"><value>キーボードだけで主要な画面を開けます。</value></data>
+  <data name="Onboarding_Shortcuts_Nav" xml:space="preserve"><value>ナビゲーション</value></data>
+  <data name="Onboarding_Shortcuts_Doc" xml:space="preserve"><value>文書とワークスペース</value></data>
+  <data name="Onboarding_Shortcuts_Tools" xml:space="preserve"><value>検索とメンテナンス</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>表示言語</value></data>
   <data name="Dashboard_GreetingMorning" xml:space="preserve"><value>おはようございます</value></data>
   <data name="Dashboard_GreetingAfternoon" xml:space="preserve"><value>こんにちは</value></data>
@@ -1151,7 +1166,7 @@
   <data name="Onboarding_Key_CtrlH" xml:space="preserve"><value>Ctrl + H</value></data>
   <data name="DuplicateReview_RadioLabel" xml:space="preserve"><value>ID: {0} - {1}</value></data>
   <data name="DuplicateReview_FileSize" xml:space="preserve"><value>{0} MB</value></data>
-  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>保存（文書編集画面のみ）</value></data>
+  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>編集画面での保存</value></data>
   <data name="AddEdit_DiscardTitle" xml:space="preserve"><value>未保存の変更</value></data>
   <data name="Toast_ActionRestored" xml:space="preserve"><value>復元しました</value></data>
   <data name="RC_ErrorRestoreRollbackFailed" xml:space="preserve"><value>復元に失敗し、元のデータベースへの切り戻しにも失敗しました。バックアップから手動で復元してください。</value></data>
@@ -1159,6 +1174,19 @@
   <data name="AddEdit_PathDuplicateInBin" xml:space="preserve"><value>同じファイルパスの文書がごみ箱にあります。</value></data>
   <data name="DuplicateReview_ReversibilityMergeOnly" xml:space="preserve"><value>※ マージした文書はゴミ箱から復元できます。コレクション・メモ・関連文書の引き継ぎは「元に戻す」でのみ復元されます。</value></data>
   <data name="Dashboard_TipInlineRename" xml:space="preserve"><value>文書名を編集（Enter で確定、Esc でキャンセル）</value></data>
+  <data name="AddEdit_DatePickerYearPlaceholder" xml:space="preserve"><value>年</value></data>
+  <data name="AddEdit_DatePickerMonthPlaceholder" xml:space="preserve"><value>月</value></data>
+  <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>日</value></data>
+  <data name="RecycleBin_EmptyStateHint" xml:space="preserve"><value>削除した文書はここに表示され、復元できます</value></data>
+  <data name="DeleteConfirm_AffectedItems" xml:space="preserve"><value>{0} 件の文書が削除されます</value></data>
+  <data name="Onboarding_Cat_Workspace_Title" xml:space="preserve"><value>業務・学習ワークスペース</value></data>
+  <data name="Onboarding_Cat_Duplicate_Title" xml:space="preserve"><value>重複検出と整合性チェック</value></data>
+  <data name="Onboarding_Cat_Recovery_Title" xml:space="preserve"><value>ごみ箱・復元とZIPアーカイブ</value></data>
+  <data name="DuplicateReview_InstructionNoRecycle" xml:space="preserve"><value>残す文書（代表レコード）を1つ選択してください。統合対象のタグ・コレクション・個人メモ・関連文書は代表レコードへ引き継がれます。</value></data>
+  <data name="Onboarding_Key_CtrlO" xml:space="preserve"><value>Ctrl + O</value></data>
+  <data name="Onboarding_Key_CtrlU" xml:space="preserve"><value>Ctrl + U</value></data>
+  <data name="Onboarding_Key_CtrlE" xml:space="preserve"><value>Ctrl + E</value></data>
+  <data name="Onboarding_Key_CtrlM" xml:space="preserve"><value>Ctrl + M</value></data>
 </root>
 
 

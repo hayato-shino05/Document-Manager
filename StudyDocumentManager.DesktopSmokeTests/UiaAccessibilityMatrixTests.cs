@@ -38,7 +38,6 @@ public sealed class UiaAccessibilityMatrixTests
             ("Toolbar_Add", ControlType.Button),
             ("Toolbar_Open", ControlType.Button),
             ("Toolbar_Import", ControlType.Button),
-            ("Toolbar_Refresh", ControlType.Button),
             ("Toolbar_Language", ControlType.Button),
             ("Menu_File", ControlType.MenuItem),
             ("Menu_Organize", ControlType.MenuItem),
