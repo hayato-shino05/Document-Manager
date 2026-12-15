@@ -75,14 +75,6 @@
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Spacing="8" Margin="0,8,0,0">
-            <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="OkButton"
-                    AutomationProperties.AutomationId="ChangeCategory_Save"
-                    AutomationProperties.Name="{loc:Localize ChangeCategory_BtnSave}"
-                    Content="{loc:Localize ChangeCategory_BtnSave}"
-                    Classes="primary"
-                    IsDefault="True"
-                    MinWidth="110"
-                    HorizontalContentAlignment="Center"/>
             <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="CancelButton"
                     AutomationProperties.AutomationId="ChangeCategory_Cancel"
                     AutomationProperties.Name="{loc:Localize AddEdit_BtnCancel}"
@@ -90,6 +82,14 @@
                     Classes="secondary"
                     IsCancel="True"
                     MinWidth="80"
+                    HorizontalContentAlignment="Center"/>
+            <Button MinHeight="{DynamicResource TouchTargetMinHeight}" x:Name="OkButton"
+                    AutomationProperties.AutomationId="ChangeCategory_Save"
+                    AutomationProperties.Name="{loc:Localize ChangeCategory_BtnSave}"
+                    Content="{loc:Localize ChangeCategory_BtnSave}"
+                    Classes="primary"
+                    IsDefault="True"
+                    MinWidth="110"
                     HorizontalContentAlignment="Center"/>
         </StackPanel>
         </StackPanel>

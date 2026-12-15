@@ -70,6 +70,7 @@
                         Content="{loc:Localize BE_Cancel}"
                         Classes="secondary"
                         IsCancel="True"
+                        Height="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         MinWidth="90"
                         HorizontalContentAlignment="Center"/>
@@ -79,6 +80,7 @@
                         AutomationProperties.HelpText="{loc:Localize BE_ConfirmApply}"
                         Content="{loc:Localize BE_ConfirmApply}"
                         Classes="primary"
+                        Height="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         MinWidth="120"
                         HorizontalContentAlignment="Center"/>

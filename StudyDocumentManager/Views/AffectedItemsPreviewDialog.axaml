@@ -19,15 +19,15 @@
                        Foreground="{DynamicResource TextPrimary}"
                        TextWrapping="Wrap"/>
 
-            <!-- Affected Count Banner -->
-            <Border Background="{DynamicResource StatAmberBg}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
+            <!-- Affected Count Banner (destructive action) -->
+            <Border Background="{DynamicResource StatRedBg}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"
                     CornerRadius="{DynamicResource RadiusMd}" Padding="12,10">
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Image Source="{DynamicResource IconWarning}" Width="16" Height="16" VerticalAlignment="Center"/>
+                    <Image Source="{DynamicResource IconDelete}" Width="16" Height="16" VerticalAlignment="Center"/>
                     <TextBlock x:Name="AffectedNote"
                                AutomationProperties.AutomationId="AffectedPreview_Affected"
                                FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
-                               Foreground="{DynamicResource WarningText}"
+                               Foreground="{DynamicResource DangerText}"
                                TextWrapping="Wrap"
                                VerticalAlignment="Center"/>
                 </StackPanel>
@@ -66,6 +66,7 @@
                         Content="{loc:Localize BE_Cancel}"
                         Classes="secondary"
                         IsCancel="True"
+                        Height="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         MinWidth="90"
                         HorizontalContentAlignment="Center"/>
@@ -74,6 +75,7 @@
                         AutomationProperties.Name="{loc:Localize Action_Delete}"
                         AutomationProperties.HelpText="{loc:Localize BE_ConfirmApply}"
                         Classes="danger"
+                        Height="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         MinWidth="110"
                         HorizontalContentAlignment="Center"/>

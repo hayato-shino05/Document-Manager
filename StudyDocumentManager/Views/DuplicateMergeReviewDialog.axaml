@@ -9,6 +9,18 @@
         CanResize="True"
         ShowInTaskbar="False"
         Background="{DynamicResource ContentBackground}">
+    <Window.Styles>
+        <!-- マージは元文書を失う操作のため、danger 色の枠線で警告する。Fluent はホバー時に ContentPresenter の前景色を上書きする。 -->
+        <Style Selector="Button.danger-outline /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource DangerText}"/>
+        </Style>
+        <Style Selector="Button.danger-outline:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource StatRedBg}"/>
+            <Setter Property="Foreground" Value="{DynamicResource DangerText}"/>
+        </Style>
+    </Window.Styles>
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20" Spacing="12">
             <!-- Header -->
@@ -21,17 +33,20 @@
             <!-- Reason Banner -->
             <Border Background="{DynamicResource StatBlueBg}" CornerRadius="{StaticResource RadiusSm}"
                     Padding="12,10" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1">
-                <StackPanel Spacing="4">
-                    <TextBlock x:Name="MatchReasonText"
-                               AutomationProperties.AutomationId="DuplicateReview_MatchReason"
-                               FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
-                               Foreground="{DynamicResource TextPrimary}"
-                               TextWrapping="Wrap"/>
-                    <TextBlock x:Name="InstructionText"
-                               AutomationProperties.AutomationId="DuplicateReview_Instruction"
-                               FontSize="{DynamicResource FontSizeXs}"
-                               Foreground="{DynamicResource TextSecondary}"
-                               TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Image Source="{DynamicResource IconInfo}" Width="16" Height="16" VerticalAlignment="Top"/>
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="MatchReasonText"
+                                   AutomationProperties.AutomationId="DuplicateReview_MatchReason"
+                                   FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock x:Name="InstructionText"
+                                   AutomationProperties.AutomationId="DuplicateReview_Instruction"
+                                   FontSize="{DynamicResource FontSizeSm}"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
                 </StackPanel>
             </Border>
 
@@ -100,26 +115,40 @@
                     Padding="10,8">
                 <TextBlock x:Name="ReversibilityNote"
                            AutomationProperties.AutomationId="DuplicateReview_ReversibilityNote"
-                           FontSize="{DynamicResource FontSizeXs}"
+                           FontSize="{DynamicResource FontSizeSm}"
                            Foreground="{DynamicResource TextMuted}"
                            TextWrapping="Wrap"/>
             </Border>
 
-            <!-- Action Buttons -->
+            <!-- Action Buttons: Cancel left, Merge (destructive) right -->
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Right"
                         Spacing="8" Margin="0,8,0,0">
-                <Button x:Name="MergeButton"
-                        AutomationProperties.AutomationId="DuplicateReview_ConfirmMerge"
-                        Classes="primary"
-                        MinWidth="120"
-                        HorizontalContentAlignment="Center"/>
                 <Button x:Name="CancelButton"
                         AutomationProperties.AutomationId="DuplicateReview_Cancel"
+                        AutomationProperties.Name="{loc:Localize Action_Cancel}"
+                        Content="{loc:Localize Action_Cancel}"
                         Classes="secondary"
                         IsCancel="True"
+                        Height="{DynamicResource HeightControl}"
+                        Padding="{DynamicResource PaddingBtnMd}"
                         MinWidth="80"
                         HorizontalContentAlignment="Center"/>
+                <Button x:Name="MergeButton"
+                        AutomationProperties.AutomationId="DuplicateReview_ConfirmMerge"
+                        AutomationProperties.Name="{loc:Localize Duplicate_Merge}"
+                        Classes="danger-outline"
+                        BorderThickness="1"
+                        Height="{DynamicResource HeightControl}"
+                        Padding="{DynamicResource PaddingBtnMd}"
+                        MinWidth="120"
+                        HorizontalContentAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Image Source="{DynamicResource IconDelete}" Width="12" Height="12"/>
+                        <TextBlock Text="{loc:Localize Duplicate_Merge}"
+                                   FontSize="{DynamicResource FontSizeMd}"/>
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

@@ -104,6 +104,9 @@ public partial class DuplicateMergeReviewDialog : Window
     // 実際のマージ undo 契約を表す新しいキー。全 resx ファイルに反映されるまでは DuplicateReview_Reversibility にフォールバックする。
     internal const string ReversibilityKey = "DuplicateReview_ReversibilityMergeOnly";
 
+    // ゴミ箱への移動は直下の ReversibilityNote が説明するため、指示文からは重複を除いた短縮版を使う。
+    internal const string InstructionKey = "DuplicateReview_InstructionNoRecycle";
+
     public int? SelectedSurvivorId { get; private set; }
 
     private readonly IReadOnlyList<DuplicateReviewItemViewModel> _viewModels = [];
@@ -146,7 +149,11 @@ public partial class DuplicateMergeReviewDialog : Window
         var instructionBlock = this.FindControl<TextBlock>("InstructionText");
         if (instructionBlock != null)
         {
-            instructionBlock.Text = _loc["DuplicateReview_Instruction"];
+            var instruction = _loc[InstructionKey];
+            // 新しいキーが 4 つのリソースファイルすべてに反映されるまでは以前の文言を維持するフォールバック。
+            instructionBlock.Text = instruction == $"[{InstructionKey}]"
+                ? _loc["DuplicateReview_Instruction"]
+                : instruction;
         }
 
         var reversibilityBlock = this.FindControl<TextBlock>("ReversibilityNote");
@@ -160,7 +167,6 @@ public partial class DuplicateMergeReviewDialog : Window
         var mergeBtn = this.FindControl<Button>("MergeButton");
         if (mergeBtn != null)
         {
-            mergeBtn.Content = _loc["Duplicate_Merge"];
             mergeBtn.Click += (_, _) =>
             {
                 var selected = _viewModels.FirstOrDefault(vm => vm.IsSelectedSurvivor) ?? _viewModels.FirstOrDefault();
@@ -172,7 +178,6 @@ public partial class DuplicateMergeReviewDialog : Window
         var cancelBtn = this.FindControl<Button>("CancelButton");
         if (cancelBtn != null)
         {
-            cancelBtn.Content = _loc["Action_Cancel"];
             cancelBtn.Click += (_, _) =>
             {
                 SelectedSurvivorId = null;

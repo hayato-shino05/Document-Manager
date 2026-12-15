@@ -4,8 +4,8 @@
                 x:Class="StudyDocumentManager.Views.AddDocumentDialog"
         AutomationProperties.AutomationId="Dialog_AddDocument"
         Title="{loc:Localize AddDocDialog_Title}"
-        Width="520" Height="560"
-        MinWidth="450" MinHeight="440"
+        Width="520" MinWidth="450" MinHeight="440" MaxHeight="720"
+        SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False"
         CanResize="True"
@@ -39,24 +39,26 @@
 
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="10"
                         HorizontalAlignment="Right" Margin="0,16,0,0">
-                <Button Classes="primary" Name="btnSave"
-                        AutomationProperties.AutomationId="Dialog_AddDocument_Save"
-                        AutomationProperties.Name="{loc:Localize AddEdit_BtnSave}"
-                        Click="OnSaveClick" Padding="20,8"
-                        IsDefault="True">
-                    <StackPanel Orientation="Horizontal" Spacing="5">
-                        <Image Source="{StaticResource IconCheck}" Width="16" Height="16"/>
-                        <TextBlock Text="{loc:Localize AddEdit_BtnSave}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"/>
-                    </StackPanel>
-                </Button>
                 <Button Classes="secondary" Name="btnCancel"
                         AutomationProperties.AutomationId="Dialog_AddDocument_Cancel"
                         AutomationProperties.Name="{loc:Localize AddEdit_BtnCancel}"
-                        Click="OnCancelClick" Padding="20,8"
+                        Click="OnCancelClick" Padding="{DynamicResource PaddingBtnMd}"
+                        Height="{DynamicResource HeightControl}"
                         IsCancel="True">
                     <StackPanel Orientation="Horizontal" Spacing="5">
                         <Image Source="{StaticResource IconClose}" Width="14" Height="14"/>
                         <TextBlock Text="{loc:Localize AddEdit_BtnCancel}" FontSize="{DynamicResource FontSizeMd}"/>
+                    </StackPanel>
+                </Button>
+                <Button Classes="primary" Name="btnSave"
+                        AutomationProperties.AutomationId="Dialog_AddDocument_Save"
+                        AutomationProperties.Name="{loc:Localize AddEdit_BtnSave}"
+                        Click="OnSaveClick" Padding="{DynamicResource PaddingBtnMd}"
+                        Height="{DynamicResource HeightControl}"
+                        IsDefault="True">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <Image Source="{StaticResource IconCheck}" Width="16" Height="16"/>
+                        <TextBlock Text="{loc:Localize AddEdit_BtnSave}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
