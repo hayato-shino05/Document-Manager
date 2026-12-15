@@ -386,3 +386,7 @@ scripts/*
 # verification capture output
 assets/screenshots/verify-*/
 
+
+# generated build output snapshots
+**/tmp/
+
