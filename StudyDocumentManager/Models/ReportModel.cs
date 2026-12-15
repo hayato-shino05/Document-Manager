@@ -68,10 +68,10 @@ public partial class ReportModel : ModelBase, IDisposable
     private void LoadAllData()
     {
         BySubjectData = CreateChartData(
-            _reportRepo.GetBySubject().Select(x => new ChartDataItem { Label = x.Label, Value = x.Count }));
+            _reportRepo.GetBySubject().Select(x => new ChartDataItem { Label = LocalizeLabel(x.Label), Value = x.Count }));
 
         ByTypeData = CreateChartData(
-            _reportRepo.GetByType().Select(x => new ChartDataItem { Label = x.Label, Value = x.Count }));
+            _reportRepo.GetByType().Select(x => new ChartDataItem { Label = LocalizeLabel(x.Label), Value = x.Count }));
 
         ByDayData = CreateChartData(
             _reportRepo.GetByDay(7).Select(x => new ChartDataItem { Label = x.Label, Value = x.Count }));
@@ -120,6 +120,10 @@ public partial class ReportModel : ModelBase, IDisposable
 
     private string Loc(string key) => _loc?[key] ?? key;
 
+    // リポジトリは COALESCE(subject, 'Unknown') を返すため、表示時だけローカライズする。
+    private string LocalizeLabel(string label)
+        => label == "Unknown" && _loc != null ? _loc["Report_Unknown"] : label;
+
     private static ObservableCollection<ChartDataItem> CreateChartData(IEnumerable<ChartDataItem> items)
     {
         var list = items.ToList();
@@ -143,6 +147,9 @@ public class ChartDataItem
 
     // For bar chart visualization (proportional width, max ~300px)
     public double BarWidth => Ratio * 300.0;
+
+    // 0 件の行はバーを描かない。4px の残骸はデータ欠損に見えるため。
+    public bool HasBar => Value > 0;
 }
 
 public class StatusCountItem
@@ -156,4 +163,6 @@ public class StatusCountItem
     public double Percentage => Ratio * 100.0;
 
     public double BarWidth => Ratio * 300.0;
+
+    public bool HasBar => Value > 0;
 }

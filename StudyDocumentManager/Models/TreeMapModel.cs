@@ -11,6 +11,7 @@ public partial class TreeMapModel : ModelBase
     private readonly INavigationService _navigationService;
     private readonly IDocumentRepository _documentRepository;
     private readonly IReportRepository _reportRepo;
+    private readonly ILocalizationService? _loc;
 
     [ObservableProperty] private ObservableCollection<TreeMapItem> _items = new();
     [ObservableProperty] private string _selectedMode = "subject";
@@ -26,11 +27,13 @@ public partial class TreeMapModel : ModelBase
     public TreeMapModel(
         INavigationService navigationService,
         IDocumentRepository documentRepository,
-        IReportRepository reportRepo)
+        IReportRepository reportRepo,
+        ILocalizationService? localizationService = null)
     {
         _navigationService = navigationService;
         _documentRepository = documentRepository;
         _reportRepo = reportRepo;
+        _loc = localizationService;
         LoadData();
     }
 
@@ -54,8 +57,8 @@ public partial class TreeMapModel : ModelBase
             "all" => _documentRepository.GetAll()
                 .Select(document => (Label: document.Name, Count: 1))
                 .ToList(),
-            "type" => _reportRepo.GetByType(),
-            _ => _reportRepo.GetBySubject()
+            "type" => LocalizeLabels(_reportRepo.GetByType()),
+            _ => LocalizeLabels(_reportRepo.GetBySubject())
         };
 
         TotalDocuments = data.Sum(item => item.Count);
@@ -77,6 +80,14 @@ public partial class TreeMapModel : ModelBase
 
         Items = list;
     }
+
+    // リポジトリは COALESCE(subject, 'Unknown') を返すため、表示時だけローカライズする。
+    private List<(string Label, int Count)> LocalizeLabels(List<(string Label, int Count)> data)
+        => _loc == null
+            ? data
+            : data.Select(item => item.Label == "Unknown"
+                ? (Label: _loc["Report_Unknown"], Count: item.Count)
+                : item).ToList();
 
     [RelayCommand]
     private void ShowAll()

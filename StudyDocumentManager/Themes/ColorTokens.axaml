@@ -179,22 +179,22 @@
         <SolidColorBrush x:Key="GradientCyan"    Color="{StaticResource IconCyan}"/>
 
 
-        <!-- 文書分布ブロック: 白いラベル文字が各色の上で 4.92:1 以上を保つ -->
-        <Color x:Key="TreeMapBlock1">#1D4ED8</Color>
-        <Color x:Key="TreeMapBlock2">#B91C1C</Color>
-        <Color x:Key="TreeMapBlock3">#15803D</Color>
-        <Color x:Key="TreeMapBlock4">#B45309</Color>
-        <Color x:Key="TreeMapBlock5">#0E7490</Color>
-        <Color x:Key="TreeMapBlock6">#0F766E</Color>
-        <Color x:Key="TreeMapBlock7">#C2410C</Color>
-        <Color x:Key="TreeMapBlock8">#4D7C0F</Color>
-        <Color x:Key="TreeMapBlock9">#0369A1</Color>
-        <Color x:Key="TreeMapBlock10">#A16207</Color>
-        <Color x:Key="TreeMapBlock11">#9A3412</Color>
-        <Color x:Key="TreeMapBlock12">#166534</Color>
-        <Color x:Key="TreeMapBlock13">#075985</Color>
-        <Color x:Key="TreeMapBlock14">#92400E</Color>
-        <Color x:Key="TreeMapBlock15">#7F1D1D</Color>
+        <!-- 文書分布ブロック: 順位に応じた単色ブルーランプ。白いラベル文字が各色の上で 5.13:1 以上を保つ -->
+        <Color x:Key="TreeMapBlock1">#173D63</Color>
+        <Color x:Key="TreeMapBlock2">#184169</Color>
+        <Color x:Key="TreeMapBlock3">#1A446F</Color>
+        <Color x:Key="TreeMapBlock4">#1B4875</Color>
+        <Color x:Key="TreeMapBlock5">#1D4C7B</Color>
+        <Color x:Key="TreeMapBlock6">#1E4F81</Color>
+        <Color x:Key="TreeMapBlock7">#205387</Color>
+        <Color x:Key="TreeMapBlock8">#21578D</Color>
+        <Color x:Key="TreeMapBlock9">#225A92</Color>
+        <Color x:Key="TreeMapBlock10">#245E98</Color>
+        <Color x:Key="TreeMapBlock11">#25619E</Color>
+        <Color x:Key="TreeMapBlock12">#2765A4</Color>
+        <Color x:Key="TreeMapBlock13">#2869AA</Color>
+        <Color x:Key="TreeMapBlock14">#2A6CB0</Color>
+        <Color x:Key="TreeMapBlock15">#2B70B6</Color>
 
         <SolidColorBrush x:Key="TreeMapBlock1Brush"  Color="{StaticResource TreeMapBlock1}"/>
         <SolidColorBrush x:Key="TreeMapBlock2Brush"  Color="{StaticResource TreeMapBlock2}"/>
