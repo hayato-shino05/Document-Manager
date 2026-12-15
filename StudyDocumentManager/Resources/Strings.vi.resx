@@ -318,7 +318,7 @@
     <value>Thêm</value>
   </data>
   <data name="AddToCollection_Subtitle" xml:space="preserve">
-    <value>Chọn bộ sưu tập để thêm tài liệu đã chọn</value>
+    <value>Chọn các tài liệu để thêm vào bộ sưu tập này</value>
   </data>
   <data name="AddToCollection_SearchPlaceholder" xml:space="preserve">
     <value>Tìm tài liệu...</value>
@@ -1196,7 +1196,7 @@
   <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>Mẹo: Trên danh sách, bạn có thể nhấn Enter (Mở tệp), Space (Bật/Tắt quan trọng) và Delete (Xóa vào thùng rác) cực kỳ tiện lợi.</value></data>
   <data name="Onboarding_Step2_Title" xml:space="preserve"><value>2. Thêm tài liệu &amp; Kéo thả tệp</value></data>
   <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>Bấm nút 'Thêm tài liệu' (Ctrl+N) hoặc chỉ cần kéo và thả trực tiếp tệp (PDF, Word, Excel, hình ảnh...) từ máy tính vào cửa sổ ứng dụng (hỗ trợ mượt mà trên cả Windows và Linux).</value></data>
-  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>Mẹo: Để nhập hàng loạt nhiều tệp cùng lúc, hãy dùng tính năng 'Nhập hàng loạt' (Ctrl+Shift+I).</value></data>
+  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>Mẹo: Để thêm nhiều tệp cùng lúc, dùng 'Nhập hàng loạt' trong menu Nhập (Ctrl+Shift+I dùng để nhập gói lưu trữ).</value></data>
   <data name="Onboarding_Step3_Title" xml:space="preserve"><value>3. Không gian làm việc chuyên biệt (Nghiệp vụ &amp; Học tập)</value></data>
   <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>Chuyển đổi linh hoạt giữa 2 không gian làm việc chuyên biệt theo nhu cầu:&#x0a;・Office Workspace: Quản lý cấp độ bảo mật (Công khai, Nội bộ, Mật, Tối mật) và thông báo nhắc hạn.&#x0a;・Student Workspace: Quản lý môn học, học kỳ, bài tập lớn và tiến độ nộp bài.</value></data>
   <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>Mẹo: Chuyển đổi nhanh chóng từ menu Workspaces.</value></data>
@@ -1288,4 +1288,10 @@
   <data name="AddEdit_DatePickerYearPlaceholder" xml:space="preserve"><value>Năm</value></data>
   <data name="AddEdit_DatePickerMonthPlaceholder" xml:space="preserve"><value>Tháng</value></data>
   <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>Ngày</value></data>
+  <data name="RecycleBin_EmptyStateHint" xml:space="preserve"><value>Tài liệu đã xóa sẽ xuất hiện ở đây và có thể khôi phục</value></data>
+  <data name="DeleteConfirm_AffectedItems" xml:space="preserve"><value>Sẽ xóa {0} tài liệu</value></data>
+  <data name="Onboarding_Cat_Workspace_Title" xml:space="preserve"><value>Không gian làm việc chuyên biệt (Nghiệp vụ &amp; Học tập)</value></data>
+  <data name="Onboarding_Cat_Duplicate_Title" xml:space="preserve"><value>Phát hiện trùng lặp &amp; Kiểm tra toàn vẹn</value></data>
+  <data name="Onboarding_Cat_Recovery_Title" xml:space="preserve"><value>Thùng rác, Phục hồi &amp; Gói lưu trữ ZIP</value></data>
+  <data name="DuplicateReview_InstructionNoRecycle" xml:space="preserve"><value>Chọn một tài liệu để giữ lại làm bản chính. Thẻ, bộ sưu tập, ghi chú cá nhân và tài liệu liên quan của các tài liệu được gộp sẽ được chuyển sang bản chính.</value></data>
 </root>

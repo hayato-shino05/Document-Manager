@@ -444,7 +444,7 @@ Please check your network connection.</value></data>
   <data name="AddToCollection_DocInfo" xml:space="preserve"><value>Document Info</value></data>
   <data name="AddToCollection_SelectCollection" xml:space="preserve"><value>Select collection:</value></data>
   <data name="AddToCollection_BtnAdd" xml:space="preserve"><value>Add</value></data>
-  <data name="AddToCollection_Subtitle" xml:space="preserve"><value>Select a collection to add the selected document</value></data>
+  <data name="AddToCollection_Subtitle" xml:space="preserve"><value>Select the documents to add to this collection</value></data>
   <data name="AddToCollection_SearchPlaceholder" xml:space="preserve"><value>Search documents...</value></data>
   <data name="Bulk_BtnSelectAll" xml:space="preserve"><value>Select All</value></data>
   <data name="Bulk_Selected" xml:space="preserve"><value>Selected</value></data>
@@ -661,7 +661,7 @@ Please check your network connection.</value></data>
   <data name="TreeMap_BtnByCategory" xml:space="preserve"><value>By Category</value></data>
   <data name="TreeMap_BtnByType" xml:space="preserve"><value>By Type</value></data>
   <data name="TreeMap_StatTotal" xml:space="preserve"><value>Total: {0}</value></data>
-  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} item(s)</value></data>
+  <data name="TreeMap_ItemCount" xml:space="preserve"><value>{0} documents</value></data>
   <data name="Dashboard_TipCategoryItem" xml:space="preserve"><value>Filter by this item</value></data>
   <data name="Dashboard_TipCopyPath" xml:space="preserve"><value>Copy selected document path</value></data>
   <data name="Dashboard_TipOpenFolder" xml:space="preserve"><value>Open folder of selected document</value></data>
@@ -977,7 +977,7 @@ Please check your network connection.</value></data>
   <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>Tip: On the document list, use Enter (Open), Space (Toggle Important), and Delete (Trash) for fast keyboard navigation.</value></data>
   <data name="Onboarding_Step2_Title" xml:space="preserve"><value>2. Add Documents &amp; Drag &amp; Drop</value></data>
   <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>Click 'Add Document' (Ctrl+N) or simply drag and drop files (PDF, Word, Excel, images) directly from your file manager onto the app window (supported on both Windows and Linux).</value></data>
-  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>Tip: To import multiple files at once, use 'Batch Import' (Ctrl+Shift+I).</value></data>
+  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>Tip: To add multiple files at once, use 'Batch Import' from the Import menu (Ctrl+Shift+I imports an archive).</value></data>
   <data name="Onboarding_Step3_Title" xml:space="preserve"><value>3. Dedicated Workspaces (Office &amp; Student)</value></data>
   <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>Switch between two specialized workspaces tailored to your needs:&#x0a;- Office Workspace: Manage confidentiality classifications (Public, Internal, Confidential, Restricted) and expiration reminders.&#x0a;- Student Workspace: Track courses, semesters, assignments, and submission deadlines.</value></data>
   <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>Tip: Switch easily from the Workspaces menu.</value></data>
@@ -1069,4 +1069,10 @@ Please check your network connection.</value></data>
   <data name="AddEdit_DatePickerYearPlaceholder" xml:space="preserve"><value>Year</value></data>
   <data name="AddEdit_DatePickerMonthPlaceholder" xml:space="preserve"><value>Month</value></data>
   <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>Day</value></data>
+  <data name="RecycleBin_EmptyStateHint" xml:space="preserve"><value>Deleted documents appear here and can be restored</value></data>
+  <data name="DeleteConfirm_AffectedItems" xml:space="preserve"><value>{0} documents will be deleted</value></data>
+  <data name="Onboarding_Cat_Workspace_Title" xml:space="preserve"><value>Dedicated Workspaces (Office &amp; Student)</value></data>
+  <data name="Onboarding_Cat_Duplicate_Title" xml:space="preserve"><value>Duplicate Detection &amp; File Integrity</value></data>
+  <data name="Onboarding_Cat_Recovery_Title" xml:space="preserve"><value>Recycle Bin, Recovery &amp; ZIP Archive</value></data>
+  <data name="DuplicateReview_InstructionNoRecycle" xml:space="preserve"><value>Select one document to keep as the surviving record. Tags, collections, personal notes, and related documents from the merged documents are carried over to the survivor.</value></data>
 </root>

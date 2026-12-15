@@ -497,7 +497,7 @@
   <data name="AddToCollection_DocInfo" xml:space="preserve"><value>文書情報</value></data>
   <data name="AddToCollection_SelectCollection" xml:space="preserve"><value>コレクションを選択:</value></data>
   <data name="AddToCollection_BtnAdd" xml:space="preserve"><value>追加</value></data>
-  <data name="AddToCollection_Subtitle" xml:space="preserve"><value>選択した文書を追加するコレクションを選択</value></data>
+  <data name="AddToCollection_Subtitle" xml:space="preserve"><value>このコレクションに追加する文書を選択</value></data>
   <data name="AddToCollection_SearchPlaceholder" xml:space="preserve"><value>文書を検索...</value></data>
   <data name="Bulk_BtnSelectAll" xml:space="preserve"><value>すべて選択</value></data>
   <data name="Bulk_Selected" xml:space="preserve"><value>選択</value></data>
@@ -1085,7 +1085,7 @@
   <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>ヒント: リスト上では Enter（開く）、Space（重要フラグ切替）、Delete（ごみ箱）のキーボード操作が可能です。</value></data>
   <data name="Onboarding_Step2_Title" xml:space="preserve"><value>2. 文書の追加とドラッグ＆ドロップ</value></data>
   <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>「文書追加」ボタン（Ctrl+N）のほか、エクスプローラーやLinuxファイルマネージャーからファイルを直接画面にドラッグ＆ドロップして即座に登録できます（PDF、Word、Excel、画像などに対応）。</value></data>
-  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>ヒント: 複数ファイルを一度に登録したい場合は「一括インポート」（Ctrl+Shift+I）が便利です。</value></data>
+  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>ヒント: 複数ファイルを一度に登録するには「インポート」メニューの「一括インポート」を使います（Ctrl+Shift+I はアーカイブのインポート）。</value></data>
   <data name="Onboarding_Step3_Title" xml:space="preserve"><value>3. 専用ワークスペース（業務・学習）</value></data>
   <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>用途に合わせて2つの専門ワークスペースを活用できます：&#x0a;・Office Workspace: 機密レベル区分（公開・社内・機密・極秘）や期日リマインダーを管理。&#x0a;・Student Workspace: 科目、学期、課題提出期限と進捗を管理。</value></data>
   <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>ヒント: ワークスペースメニューからワンクリックで切り替えられます。</value></data>
@@ -1177,6 +1177,12 @@
   <data name="AddEdit_DatePickerYearPlaceholder" xml:space="preserve"><value>年</value></data>
   <data name="AddEdit_DatePickerMonthPlaceholder" xml:space="preserve"><value>月</value></data>
   <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>日</value></data>
+  <data name="RecycleBin_EmptyStateHint" xml:space="preserve"><value>削除した文書はここに表示され、復元できます</value></data>
+  <data name="DeleteConfirm_AffectedItems" xml:space="preserve"><value>{0} 件の文書が削除されます</value></data>
+  <data name="Onboarding_Cat_Workspace_Title" xml:space="preserve"><value>専用ワークスペース（業務・学習）</value></data>
+  <data name="Onboarding_Cat_Duplicate_Title" xml:space="preserve"><value>重複検出と整合性チェック</value></data>
+  <data name="Onboarding_Cat_Recovery_Title" xml:space="preserve"><value>ごみ箱・復元とZIPアーカイブ</value></data>
+  <data name="DuplicateReview_InstructionNoRecycle" xml:space="preserve"><value>残す文書（代表レコード）を1つ選択してください。統合対象のタグ・コレクション・個人メモ・関連文書は代表レコードへ引き継がれます。</value></data>
 </root>
 
 

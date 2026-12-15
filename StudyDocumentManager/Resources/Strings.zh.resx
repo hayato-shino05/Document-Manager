@@ -318,7 +318,7 @@
     <value>添加</value>
   </data>
   <data name="AddToCollection_Subtitle" xml:space="preserve">
-    <value>选择一个收藏集以添加所选文档</value>
+    <value>选择要添加到此收藏集的文档</value>
   </data>
   <data name="AddToCollection_SearchPlaceholder" xml:space="preserve">
     <value>搜索文档...</value>
@@ -1196,7 +1196,7 @@
   <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>提示：在文档列表上，可使用 Enter（打开）、Space（标记重要）、Delete（移至回收站）进行纯键盘极速操作。</value></data>
   <data name="Onboarding_Step2_Title" xml:space="preserve"><value>2. 添加文档与拖放文件</value></data>
   <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>点击“添加文档”（Ctrl+N）或直接将文件（PDF、Word、Excel、图片等）从文件管理器拖放到应用窗口中（Windows 和 Linux 均完美支持）。</value></data>
-  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>提示：如需一次性导入多个文件，请使用“批量导入”（Ctrl+Shift+I）。</value></data>
+  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>提示：如需一次添加多个文件，请使用“导入”菜单中的“批量导入”（Ctrl+Shift+I 用于导入归档包）。</value></data>
   <data name="Onboarding_Step3_Title" xml:space="preserve"><value>3. 专用工作区（办公与学习）</value></data>
   <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>根据需求在两个专用工作区之间切换：&#x0a;・办公工作区：管理保密级别（公开、内部、机密、绝密）和到期提醒。&#x0a;・学生工作区：跟踪课程、学期、作业和提交截止日期。</value></data>
   <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>提示：从工作区菜单一键轻松切换。</value></data>
@@ -1288,4 +1288,10 @@
   <data name="AddEdit_DatePickerYearPlaceholder" xml:space="preserve"><value>年</value></data>
   <data name="AddEdit_DatePickerMonthPlaceholder" xml:space="preserve"><value>月</value></data>
   <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>日</value></data>
+  <data name="RecycleBin_EmptyStateHint" xml:space="preserve"><value>已删除的文档会显示在这里，并可恢复</value></data>
+  <data name="DeleteConfirm_AffectedItems" xml:space="preserve"><value>将删除 {0} 个文档</value></data>
+  <data name="Onboarding_Cat_Workspace_Title" xml:space="preserve"><value>专用工作区（办公与学习）</value></data>
+  <data name="Onboarding_Cat_Duplicate_Title" xml:space="preserve"><value>重复检测与完整性检查</value></data>
+  <data name="Onboarding_Cat_Recovery_Title" xml:space="preserve"><value>回收站、恢复中心与ZIP归档</value></data>
+  <data name="DuplicateReview_InstructionNoRecycle" xml:space="preserve"><value>请选择一份要保留为代表记录的文档。被合并文档的标签、收藏集、个人笔记和相关文档将转移到代表文档。</value></data>
 </root>
