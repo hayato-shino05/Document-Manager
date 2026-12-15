@@ -777,6 +777,10 @@
         <Setter Property="BorderBrush" Value="{StaticResource FocusRingBrush}"/>
         <Setter Property="BorderThickness" Value="2"/>
     </Style>
+    <Style Selector="Button.secondary:disabled /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource CardBorder}"/>
+        <Setter Property="TextElement.Foreground" Value="{StaticResource TextSecondary}"/>
+    </Style>
 
     <!-- ── Danger Button ── -->
     <Style Selector="Button.danger">
@@ -785,6 +789,10 @@
         <Setter Property="CornerRadius" Value="{StaticResource RadiusSm}"/>
         <Setter Property="Padding" Value="16,8"/>
         <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.danger:disabled /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource CardBorder}"/>
+        <Setter Property="TextElement.Foreground" Value="{StaticResource TextSecondary}"/>
     </Style>
 
     <!-- ── Success Button ── -->
