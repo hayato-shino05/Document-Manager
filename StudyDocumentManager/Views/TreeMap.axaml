@@ -68,6 +68,7 @@
 
             <!-- TreeMap グリッドカードコンテナー -->
             <Border Classes="card"
+                    VerticalAlignment="Top"
                     Padding="{DynamicResource PaddingCard}">
                 <Panel>
                     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
@@ -84,6 +85,7 @@
                                 <DataTemplate x:DataType="vm:TreeMapItem">
                                     <Border MinWidth="{Binding BlockWidth}" MinHeight="{Binding BlockHeight}"
                                             AutomationProperties.Name="{Binding DisplayText}"
+                                            ToolTip.Tip="{Binding DisplayText}"
                                             Margin="6" Padding="{DynamicResource PaddingCard}"
                                             CornerRadius="{DynamicResource RadiusMd}"
                                             Background="{Binding ColorKey, Converter={x:Static conv:ThemeBrushConverter.Instance}}">
@@ -107,7 +109,7 @@
                     <!-- 空状態 -->
                     <StackPanel Classes="empty-state" IsVisible="{Binding !Items.Count}"
                                 HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" Margin="24">
-                        <Image Source="{DynamicResource IconTreeMap}" Width="44" Height="44" Opacity="0.35" HorizontalAlignment="Center"/>
+                        <Image Classes="empty-state-icon" Source="{DynamicResource IconTreeMap}"/>
                         <TextBlock Text="{loc:Localize Report_NoData}"
                                    AutomationProperties.AutomationId="TreeMap_EmptyState"
                                    AutomationProperties.LiveSetting="Polite"

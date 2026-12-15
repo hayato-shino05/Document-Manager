@@ -181,22 +181,22 @@
         <SolidColorBrush x:Key="GradientCyan"    Color="{StaticResource IconCyan}"/>
 
 
-        <!-- 文書分布ブロック: 白いラベル文字が各色の上で 4.5:1 以上を保つ。基本4色(Accent/Success/Warning/Danger)の濃淡バリエーション -->
-        <Color x:Key="TreeMapBlock1">#0054A6</Color>
-        <Color x:Key="TreeMapBlock2">#C42B1C</Color>
-        <Color x:Key="TreeMapBlock3">#107C10</Color>
-        <Color x:Key="TreeMapBlock4">#9A6300</Color>
-        <Color x:Key="TreeMapBlock5">#0067C0</Color>
-        <Color x:Key="TreeMapBlock6">#DC2626</Color>
-        <Color x:Key="TreeMapBlock7">#16803F</Color>
-        <Color x:Key="TreeMapBlock8">#7A4F00</Color>
-        <Color x:Key="TreeMapBlock9">#004E8C</Color>
-        <Color x:Key="TreeMapBlock10">#8F1D12</Color>
-        <Color x:Key="TreeMapBlock11">#0B5C0B</Color>
-        <Color x:Key="TreeMapBlock12">#6E4400</Color>
-        <Color x:Key="TreeMapBlock13">#003D73</Color>
-        <Color x:Key="TreeMapBlock14">#751710</Color>
-        <Color x:Key="TreeMapBlock15">#084A08</Color>
+        <!-- 文書分布ブロック: 順位に応じた単色ブルーランプ。白いラベル文字が各色の上で 5.13:1 以上を保つ -->
+        <Color x:Key="TreeMapBlock1">#173D63</Color>
+        <Color x:Key="TreeMapBlock2">#184169</Color>
+        <Color x:Key="TreeMapBlock3">#1A446F</Color>
+        <Color x:Key="TreeMapBlock4">#1B4875</Color>
+        <Color x:Key="TreeMapBlock5">#1D4C7B</Color>
+        <Color x:Key="TreeMapBlock6">#1E4F81</Color>
+        <Color x:Key="TreeMapBlock7">#205387</Color>
+        <Color x:Key="TreeMapBlock8">#21578D</Color>
+        <Color x:Key="TreeMapBlock9">#225A92</Color>
+        <Color x:Key="TreeMapBlock10">#245E98</Color>
+        <Color x:Key="TreeMapBlock11">#25619E</Color>
+        <Color x:Key="TreeMapBlock12">#2765A4</Color>
+        <Color x:Key="TreeMapBlock13">#2869AA</Color>
+        <Color x:Key="TreeMapBlock14">#2A6CB0</Color>
+        <Color x:Key="TreeMapBlock15">#2B70B6</Color>
 
         <SolidColorBrush x:Key="TreeMapBlock1Brush"  Color="{StaticResource TreeMapBlock1}"/>
         <SolidColorBrush x:Key="TreeMapBlock2Brush"  Color="{StaticResource TreeMapBlock2}"/>
