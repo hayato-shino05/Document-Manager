@@ -54,12 +54,12 @@
                         AutomationProperties.HelpText="{loc:Localize Menu_ChangeLanguage}"
                         ToolTip.Tip="{loc:Localize Menu_ChangeLanguage}">
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}">
-                        <Image Source="{DynamicResource IconLanguage}" Width="15" Height="15" Classes="toolbar-btn-icon"/>
+                        <Image Source="{DynamicResource IconLanguage}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" Classes="toolbar-btn-icon"/>
                         <TextBlock Text="{Binding SelectedLanguage, Converter={StaticResource LangDisplayConverter}}"
                                    VerticalAlignment="Center"
                                    FontSize="{DynamicResource FontSizeSm}"/>
                         <Image Source="{DynamicResource IconChevronDown}"
-                               Width="9" Height="9"
+                               Width="{DynamicResource SizeIconXxs}" Height="{DynamicResource SizeIconXxs}"
                                VerticalAlignment="Center"
                                Opacity="{DynamicResource OpacityIconMuted}"
                                Margin="{DynamicResource MarginIconXs}"/>
@@ -82,7 +82,7 @@
                     </Button.Flyout>
                 </Button>
 
-                <Menu Background="Transparent" Padding="4,0" VerticalAlignment="Center">
+                <Menu Background="Transparent" Padding="{DynamicResource PaddingMenuItem}" VerticalAlignment="Center">
                     <MenuItem Header="{loc:Localize Menu_File}"
                               AutomationProperties.AutomationId="Menu_File">
                         <MenuItem Header="{loc:Localize Menu_AddNewDocument}" Command="{Binding NavigateCommand}" CommandParameter="add" InputGesture="Ctrl+N"/>

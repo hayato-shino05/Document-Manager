@@ -358,6 +358,23 @@
         <x:Double x:Key="OpacityIconFaint">0.4</x:Double>
         <x:Double x:Key="OpacityTextHeader">0.8</x:Double>
 
+        <x:Double x:Key="SizeIconLg">20</x:Double>
+        <x:Double x:Key="SizeIconMd">16</x:Double>
+        <x:Double x:Key="SizeIconSm">14</x:Double>
+        <x:Double x:Key="SizeIconXs">12</x:Double>
+        <x:Double x:Key="SizeIconXxs">9</x:Double>
+        <x:Double x:Key="TouchTargetMinWidth">44</x:Double>
+        <x:Double x:Key="MaxWidthEmptyHint">360</x:Double>
+        <x:Double x:Key="HeightChartBar">16</x:Double>
+        <Thickness x:Key="MarginRightMd">0,0,8,0</Thickness>
+        <Thickness x:Key="MarginLeftMd">12,0,0,0</Thickness>
+        <Thickness x:Key="MarginBlock">6</Thickness>
+        <Thickness x:Key="MarginBlockLg">24</Thickness>
+        <Thickness x:Key="MarginBottomXl">0,0,0,32</Thickness>
+        <Thickness x:Key="MarginChartBar">10,0</Thickness>
+        <Thickness x:Key="PaddingMenuItem">4,0</Thickness>
+        <Thickness x:Key="PaddingReportScroll">0,0,12,32</Thickness>
+
     </Styles.Resources>
 
 </Styles>

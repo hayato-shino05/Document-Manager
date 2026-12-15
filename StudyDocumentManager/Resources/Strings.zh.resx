@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -1146,18 +1146,18 @@
   <data name="WF_ItemStatus_Unknown" xml:space="preserve"><value>未确定</value></data>
   <data name="WF_Error_WatcherFault" xml:space="preserve"><value>监视文件夹时发生严重错误。</value></data>
   <data name="WF_IncludeSub" xml:space="preserve"><value>包含子文件夹</value></data>
-  <data name="Onboarding_Title" xml:space="preserve"><value>首次设置</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>使用指南</value></data>
   <data name="Onboarding_Welcome" xml:space="preserve"><value>欢迎使用 Document Manager</value></data>
-  <data name="Onboarding_Intro" xml:space="preserve"><value>本指南将介绍文档管理的基本操作。</value></data>
-  <data name="Onboarding_StepStorage" xml:space="preserve"><value>存储：文档和设置保存在此设备的本地数据库中。</value></data>
-  <data name="Onboarding_StepAdd" xml:space="preserve"><value>添加文档：添加文件并记录名称、科目、类型等信息。</value></data>
-  <data name="Onboarding_StepOrganize" xml:space="preserve"><value>整理：使用分类、收藏集、搜索和筛选来整理文档。</value></data>
-  <data name="Onboarding_StepBackup" xml:space="preserve"><value>备份：使用“文件”菜单创建数据库备份。</value></data>
-  <data name="Onboarding_StepRecovery" xml:space="preserve"><value>恢复：使用恢复中心检查或恢复备份，并重新链接文件。</value></data>
-  <data name="Onboarding_StepLanguage" xml:space="preserve"><value>语言：从右上角的语言菜单更改显示语言。</value></data>
+  <data name="Onboarding_Intro" xml:space="preserve"><value>五个步骤了解基本操作。</value></data>
+  <data name="Onboarding_StepStorage" xml:space="preserve"><value>文档和设置保存在本机的本地数据库中。</value></data>
+  <data name="Onboarding_StepAdd" xml:space="preserve"><value>添加文件并记录名称、科目和类型。</value></data>
+  <data name="Onboarding_StepOrganize" xml:space="preserve"><value>使用分类、收藏集、搜索和筛选整理文档。</value></data>
+  <data name="Onboarding_StepBackup" xml:space="preserve"><value>从“文件”菜单备份数据库。</value></data>
+  <data name="Onboarding_StepRecovery" xml:space="preserve"><value>在恢复中心恢复备份并重新链接文件。</value></data>
+  <data name="Onboarding_StepLanguage" xml:space="preserve"><value>从右上角菜单更改显示语言。</value></data>
   <data name="Onboarding_Skip" xml:space="preserve"><value>跳过</value></data>
   <data name="Onboarding_Finish" xml:space="preserve"><value>开始使用</value></data>
-  <data name="Onboarding_MenuItem" xml:space="preserve"><value>入门指南</value></data>
+  <data name="Onboarding_MenuItem" xml:space="preserve"><value>使用指南</value></data>
   <data name="OW_Title" xml:space="preserve"><value>个人业务与合同管理</value></data>
   <data name="OW_ExpiryState_Overdue" xml:space="preserve"><value>已逾期</value></data>
   <data name="OW_ExpiryState_DueSoon" xml:space="preserve"><value>即将到期</value></data>
@@ -1188,43 +1188,43 @@
   <data name="SW_EmptyAssignments" xml:space="preserve"><value>暂无作业</value></data>
   <data name="SW_EmptyAssignmentSelect" xml:space="preserve"><value>请选择一个作业或点击“添加作业”进行创建</value></data>
   <data name="OW_Error_FileNotFound" xml:space="preserve"><value>找不到文件: {0}</value></data>
-  <data name="Onboarding_TabTour" xml:space="preserve"><value>快速教程 (5步)</value></data>
+  <data name="Onboarding_TabTour" xml:space="preserve"><value>快速教程</value></data>
   <data name="Onboarding_TabCatalog" xml:space="preserve"><value>功能指南</value></data>
-  <data name="Onboarding_TabShortcuts" xml:space="preserve"><value>快捷键列表</value></data>
-  <data name="Onboarding_Step1_Title" xml:space="preserve"><value>1. 搜索与快速筛选</value></data>
-  <data name="Onboarding_Step1_Desc" xml:space="preserve"><value>仪表板提供时段问候、重要/临期文档智能摘要，以及一键重开最近文档的快捷入口。支持按关键词极速搜索与状态过滤。</value></data>
-  <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>提示：在文档列表上，可使用 Enter（打开）、Space（标记重要）、Delete（移至回收站）进行纯键盘极速操作。</value></data>
-  <data name="Onboarding_Step2_Title" xml:space="preserve"><value>2. 添加文档与拖放文件</value></data>
-  <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>点击“添加文档”（Ctrl+N）或直接将文件（PDF、Word、Excel、图片等）从文件管理器拖放到应用窗口中（Windows 和 Linux 均完美支持）。</value></data>
-  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>提示：如需一次添加多个文件，请使用“导入”菜单中的“批量导入”（Ctrl+Shift+I 用于导入归档包）。</value></data>
-  <data name="Onboarding_Step3_Title" xml:space="preserve"><value>3. 专用工作区（办公与学习）</value></data>
-  <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>根据需求在两个专用工作区之间切换：&#x0a;・办公工作区：管理保密级别（公开、内部、机密、绝密）和到期提醒。&#x0a;・学生工作区：跟踪课程、学期、作业和提交截止日期。</value></data>
-  <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>提示：从工作区菜单一键轻松切换。</value></data>
-  <data name="Onboarding_Step4_Title" xml:space="preserve"><value>4. 重复检测与完整性检查</value></data>
-  <data name="Onboarding_Step4_Desc" xml:space="preserve"><value>使用“重复检测”（Ctrl+D）查找并合并重复文档。使用带有 SHA-256 哈希的“完整性检查”（Ctrl+H）即时发现缺失或损坏的文件。</value></data>
-  <data name="Onboarding_Step4_Tip" xml:space="preserve"><value>提示：保持工作区整洁并安全节省磁盘空间。</value></data>
-  <data name="Onboarding_Step5_Title" xml:space="preserve"><value>5. 回收站、恢复中心与ZIP归档</value></data>
-  <data name="Onboarding_Step5_Desc" xml:space="preserve"><value>删除的文档保存在“回收站”（Ctrl+Shift+R）中，支持多选批量恢复。“恢复中心”提供数据库备份与恢复，并支持个人文档 ZIP 导出/导入。</value></data>
-  <data name="Onboarding_Step5_Tip" xml:space="preserve"><value>提示：定期在恢复中心创建数据库快照以确保数据安全。</value></data>
+  <data name="Onboarding_TabShortcuts" xml:space="preserve"><value>快捷键</value></data>
+  <data name="Onboarding_Step1_Title" xml:space="preserve"><value>搜索与快速筛选</value></data>
+  <data name="Onboarding_Step1_Desc" xml:space="preserve"><value>仪表板上方的搜索框可按名称、备注、作者或标签快速找到文档。</value></data>
+  <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>在列表中，Enter 打开文档，Space 切换重要标记，Delete 移至回收站。</value></data>
+  <data name="Onboarding_Step2_Title" xml:space="preserve"><value>添加文档与拖放</value></data>
+  <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>点击工具栏上的“添加”（Ctrl+N），或将文件从文件管理器直接拖入窗口。支持 PDF、Word、Excel 和图片。</value></data>
+  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>如需一次添加多个文件，请使用“导入”菜单中的“批量导入”。Ctrl+Shift+I 用于导入归档包，而非批量导入。</value></data>
+  <data name="Onboarding_Step3_Title" xml:space="preserve"><value>办公与学习工作区</value></data>
+  <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>从“整理”菜单打开个人业务与合同管理（保密级别、到期提醒）和学生工作区（课程、学期、作业）。</value></data>
+  <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>两个工作区的数据都保存在本地数据库中。</value></data>
+  <data name="Onboarding_Step4_Title" xml:space="preserve"><value>重复检测与文件完整性</value></data>
+  <data name="Onboarding_Step4_Desc" xml:space="preserve"><value>“查找重复项”（Ctrl+D）合并重复文件，“文件完整性检查”（Ctrl+H）通过 SHA-256 发现缺失或损坏的文件。</value></data>
+  <data name="Onboarding_Step4_Tip" xml:space="preserve"><value>合并前可在预览对话框中确认受影响的文档。</value></data>
+  <data name="Onboarding_Step5_Title" xml:space="preserve"><value>回收站、恢复与 ZIP 归档</value></data>
+  <data name="Onboarding_Step5_Desc" xml:space="preserve"><value>删除的文档保存在“回收站”（Ctrl+Shift+R）中，可批量恢复。“恢复中心”负责备份以及完整 ZIP 导出和导入。</value></data>
+  <data name="Onboarding_Step5_Tip" xml:space="preserve"><value>请定期备份重要数据。</value></data>
   <data name="Onboarding_Next" xml:space="preserve"><value>下一步</value></data>
   <data name="Onboarding_Prev" xml:space="preserve"><value>返回</value></data>
   <data name="Onboarding_Start" xml:space="preserve"><value>开始使用</value></data>
-  <data name="Onboarding_Cat_WatchedFolder_Title" xml:space="preserve"><value>文件夹自动监控 (Watched Folder)</value></data>
-  <data name="Onboarding_Cat_WatchedFolder_Desc" xml:space="preserve"><value>在后台持续监控指定文件夹，发现新文件时自动将其列入导入候选。</value></data>
-  <data name="Onboarding_Cat_Inbox_Title" xml:space="preserve"><value>导入收件箱 (Import Inbox)</value></data>
-  <data name="Onboarding_Cat_Inbox_Desc" xml:space="preserve"><value>用于在正式归档前检查并编辑新导入文档的分类与标签。</value></data>
-  <data name="Onboarding_Cat_Reports_Title" xml:space="preserve"><value>报表与树状图统计 (Reports &amp; TreeMap)</value></data>
-  <data name="Onboarding_Cat_Reports_Desc" xml:space="preserve"><value>通过直观的图表和色彩树状图分析各分类与格式文档的存储占用及分布。</value></data>
+  <data name="Onboarding_Cat_WatchedFolder_Title" xml:space="preserve"><value>文件夹监控</value></data>
+  <data name="Onboarding_Cat_WatchedFolder_Desc" xml:space="preserve"><value>监控指定文件夹，自动发现新增文件。</value></data>
+  <data name="Onboarding_Cat_Inbox_Title" xml:space="preserve"><value>导入收件箱</value></data>
+  <data name="Onboarding_Cat_Inbox_Desc" xml:space="preserve"><value>正式入库前，查看新导入的文件并补充分类或标签。</value></data>
+  <data name="Onboarding_Cat_Reports_Title" xml:space="preserve"><value>报表与树状图</value></data>
+  <data name="Onboarding_Cat_Reports_Desc" xml:space="preserve"><value>通过图表和树状图查看各分类与类型的数量和存储占用。</value></data>
   <data name="Onboarding_Cat_Notes_Title" xml:space="preserve"><value>个人笔记与关联文档</value></data>
-  <data name="Onboarding_Cat_Notes_Desc" xml:space="preserve"><value>为每份文档添加私密笔记，并建立关联文档的双向跳转。</value></data>
-  <data name="Onboarding_Cat_Archive_Title" xml:space="preserve"><value>个人文档 ZIP 归档包 (Archive Service)</value></data>
-  <data name="Onboarding_Cat_Archive_Desc" xml:space="preserve"><value>将文档实体与元数据清单打包为单个 ZIP 文件，以便安全备份或迁移。</value></data>
-  <data name="Onboarding_Cat_Lang_Title" xml:space="preserve"><value>多语言实时切换 (Localization)</value></data>
-  <data name="Onboarding_Cat_Lang_Desc" xml:space="preserve"><value>支持日语、英语、越南语、中文，可在右上角菜单即时切换。</value></data>
+  <data name="Onboarding_Cat_Notes_Desc" xml:space="preserve"><value>为文档添加私密笔记，并链接相关文档。</value></data>
+  <data name="Onboarding_Cat_Archive_Title" xml:space="preserve"><value>文档 ZIP 归档</value></data>
+  <data name="Onboarding_Cat_Archive_Desc" xml:space="preserve"><value>将文档与清单打包为一个 ZIP，用于备份或迁移。</value></data>
+  <data name="Onboarding_Cat_Lang_Title" xml:space="preserve"><value>四种语言</value></data>
+  <data name="Onboarding_Cat_Lang_Desc" xml:space="preserve"><value>可在右上角菜单中即时切换日语、英语、越南语和中文。</value></data>
   <data name="Onboarding_Shortcuts_Title" xml:space="preserve"><value>全局快捷键</value></data>
-  <data name="Onboarding_Shortcuts_Desc" xml:space="preserve"><value>通过键盘快捷键快速访问核心功能，全面提升日常办公效率。</value></data>
-  <data name="Onboarding_Shortcuts_Nav" xml:space="preserve"><value>导航与常规</value></data>
-  <data name="Onboarding_Shortcuts_Doc" xml:space="preserve"><value>文档操作与工作区</value></data>
+  <data name="Onboarding_Shortcuts_Desc" xml:space="preserve"><value>仅用键盘即可打开主要界面。</value></data>
+  <data name="Onboarding_Shortcuts_Nav" xml:space="preserve"><value>导航</value></data>
+  <data name="Onboarding_Shortcuts_Doc" xml:space="preserve"><value>文档与工作区</value></data>
   <data name="Onboarding_Shortcuts_Tools" xml:space="preserve"><value>搜索与维护</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>显示语言</value></data>
   <data name="Dashboard_GreetingMorning" xml:space="preserve"><value>早上好</value></data>
@@ -1277,7 +1277,7 @@
   <data name="Onboarding_Key_CtrlH" xml:space="preserve"><value>Ctrl + H</value></data>
   <data name="DuplicateReview_RadioLabel" xml:space="preserve"><value>ID: {0} - {1}</value></data>
   <data name="DuplicateReview_FileSize" xml:space="preserve"><value>{0} MB</value></data>
-  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>保存（仅文档编辑界面）</value></data>
+  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>在编辑界面中保存</value></data>
   <data name="AddEdit_DiscardTitle" xml:space="preserve"><value>未保存的更改</value></data>
   <data name="Toast_ActionRestored" xml:space="preserve"><value>已恢复</value></data>
   <data name="RC_ErrorRestoreRollbackFailed" xml:space="preserve"><value>还原失败，且回退到原始数据库也失败。请从备份手动还原。</value></data>
@@ -1290,8 +1290,12 @@
   <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>日</value></data>
   <data name="RecycleBin_EmptyStateHint" xml:space="preserve"><value>已删除的文档会显示在这里，并可恢复</value></data>
   <data name="DeleteConfirm_AffectedItems" xml:space="preserve"><value>将删除 {0} 个文档</value></data>
-  <data name="Onboarding_Cat_Workspace_Title" xml:space="preserve"><value>专用工作区（办公与学习）</value></data>
+  <data name="Onboarding_Cat_Workspace_Title" xml:space="preserve"><value>办公与学习工作区</value></data>
   <data name="Onboarding_Cat_Duplicate_Title" xml:space="preserve"><value>重复检测与完整性检查</value></data>
-  <data name="Onboarding_Cat_Recovery_Title" xml:space="preserve"><value>回收站、恢复中心与ZIP归档</value></data>
+  <data name="Onboarding_Cat_Recovery_Title" xml:space="preserve"><value>回收站、恢复与 ZIP 归档</value></data>
   <data name="DuplicateReview_InstructionNoRecycle" xml:space="preserve"><value>请选择一份要保留为代表记录的文档。被合并文档的标签、收藏集、个人笔记和相关文档将转移到代表文档。</value></data>
+  <data name="Onboarding_Key_CtrlO" xml:space="preserve"><value>Ctrl + O</value></data>
+  <data name="Onboarding_Key_CtrlU" xml:space="preserve"><value>Ctrl + U</value></data>
+  <data name="Onboarding_Key_CtrlE" xml:space="preserve"><value>Ctrl + E</value></data>
+  <data name="Onboarding_Key_CtrlM" xml:space="preserve"><value>Ctrl + M</value></data>
 </root>

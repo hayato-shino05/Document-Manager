@@ -29,7 +29,7 @@
                 <!-- 左側: 検索とドロップダウンフィルター -->
                 <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}" VerticalAlignment="Center">
-                    <Image Source="{DynamicResource IconSearch}" Width="16" Height="16"
+                    <Image Source="{DynamicResource IconSearch}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}"
                            VerticalAlignment="Center"/>
                     <TextBox Width="{DynamicResource WidthSearchBox}" Height="{DynamicResource HeightControl}" FontSize="{DynamicResource FontSizeSm}"
                              AutomationProperties.AutomationId="Dashboard_SearchInput"
@@ -44,7 +44,7 @@
                             Padding="{DynamicResource PaddingBtn}" Height="{DynamicResource HeightControl}" VerticalAlignment="Center"
                             ToolTip.Tip="{loc:Localize Dashboard_TipSearch}">
                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpaceIcon}" VerticalAlignment="Center">
-                            <Image Source="{DynamicResource IconSearchWhite}" Width="15" Height="15" VerticalAlignment="Center"/>
+                            <Image Source="{DynamicResource IconSearchWhite}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" VerticalAlignment="Center"/>
                             <TextBlock Text="{loc:Localize Dashboard_BtnSearch}" FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
                                        Foreground="{DynamicResource OnColorPrimaryBrush}" VerticalAlignment="Center"/>
                         </StackPanel>
@@ -102,13 +102,13 @@
                         Command="{Binding ToggleAdvancedFilterCommand}"
                         ToolTip.Tip="{loc:Localize Dashboard_TipAdvancedFilter}">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
-                        <Image Source="{DynamicResource IconFilter}" Width="14" Height="14"
+                        <Image Source="{DynamicResource IconFilter}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"
                                VerticalAlignment="Center"/>
                         <TextBlock Text="{loc:Localize Dashboard_BtnAdvancedFilter}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
-                        <Image Width="9" Height="9" VerticalAlignment="Center"
+                        <Image Width="{DynamicResource SizeIconXxs}" Height="{DynamicResource SizeIconXxs}" VerticalAlignment="Center"
                                IsVisible="{Binding IsAdvancedFilterVisible}"
                                Source="{DynamicResource IconChevronUp}"/>
-                        <Image Width="9" Height="9" VerticalAlignment="Center"
+                        <Image Width="{DynamicResource SizeIconXxs}" Height="{DynamicResource SizeIconXxs}" VerticalAlignment="Center"
                                IsVisible="{Binding !IsAdvancedFilterVisible}"
                                Source="{DynamicResource IconChevronDown}"/>
                         <Border IsVisible="{Binding HasActiveFilters}"
@@ -146,7 +146,7 @@
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space2}">
                                 <CheckBox IsChecked="{Binding IsDateFilterEnabled}"
                                           VerticalAlignment="Center"/>
-                                <Image Source="{DynamicResource IconCalendar}" Width="14" Height="14"
+                                <Image Source="{DynamicResource IconCalendar}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"
                                        VerticalAlignment="Center"/>
                                 <TextBlock Text="{loc:Localize Dashboard_LblDateRange}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
@@ -176,7 +176,7 @@
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space2}">
                                 <CheckBox IsChecked="{Binding IsSizeFilterEnabled}"
                                           VerticalAlignment="Center"/>
-                                <Image Source="{DynamicResource IconSize}" Width="14" Height="14"
+                                <Image Source="{DynamicResource IconSize}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"
                                        VerticalAlignment="Center"/>
                                 <TextBlock Text="{loc:Localize Dashboard_LblFileSize}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
@@ -189,7 +189,7 @@
                                 <NumericUpDown Width="{DynamicResource WidthInputSm}" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControl}"
                                                Value="{Binding FilterMinSize}"
                                                Minimum="0" FormatString="F1"/>
-                                <Image Source="{DynamicResource IconChevronRight}" Width="10" Height="10"
+                                <Image Source="{DynamicResource IconChevronRight}" Width="{DynamicResource SizeIconXs}" Height="{DynamicResource SizeIconXs}"
                                        VerticalAlignment="Center" Margin="{DynamicResource MarginIconXs}" Opacity="{DynamicResource OpacityIconMuted}"/>
                                 <NumericUpDown Width="{DynamicResource WidthInputSm}" FontSize="{DynamicResource FontSizeSm}" Height="{DynamicResource HeightControl}"
                                                Value="{Binding FilterMaxSize}"
@@ -204,7 +204,7 @@
                                 <CheckBox IsChecked="{Binding IsImportantOnly}"
                                           VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space1}">
-                                        <Image Source="{DynamicResource IconStar}" Width="13" Height="13"
+                                        <Image Source="{DynamicResource IconStar}" Width="{DynamicResource SizeIconXs}" Height="{DynamicResource SizeIconXs}"
                                                VerticalAlignment="Center"/>
                                         <TextBlock Text="{loc:Localize Dashboard_LblImportantOnly}" FontSize="{DynamicResource FontSizeSm}"
                                                    Foreground="{DynamicResource TextPrimary}"/>
@@ -224,7 +224,7 @@
                                 Padding="{DynamicResource PaddingBtnFilter}" Height="{DynamicResource HeightControl}" HorizontalAlignment="Stretch"
                                 ToolTip.Tip="{loc:Localize Dashboard_TipApplyFilter}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource SpaceIcon}" HorizontalAlignment="Center">
-                                <Image Source="{DynamicResource IconCheck}" Width="12" Height="12"/>
+                                <Image Source="{DynamicResource IconCheck}" Width="{DynamicResource SizeIconXs}" Height="{DynamicResource SizeIconXs}"/>
                                 <TextBlock Text="{loc:Localize Dashboard_BtnApplyFilter}" FontSize="{DynamicResource FontSizeSm}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource OnColorPrimaryBrush}"/>
                             </StackPanel>
@@ -236,7 +236,7 @@
                                 Padding="{DynamicResource PaddingBtnFilter}" Height="{DynamicResource HeightControl}" HorizontalAlignment="Stretch"
                                 ToolTip.Tip="{loc:Localize Dashboard_TipClearFilter}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource SpaceIcon}" HorizontalAlignment="Center">
-                                <Image Source="{DynamicResource IconClose}" Width="10" Height="10"/>
+                                <Image Source="{DynamicResource IconClose}" Width="{DynamicResource SizeIconXs}" Height="{DynamicResource SizeIconXs}"/>
                                 <TextBlock Text="{loc:Localize Dashboard_BtnClearFilter}" FontSize="{DynamicResource FontSizeSm}"/>
                             </StackPanel>
                         </Button>
@@ -311,7 +311,7 @@
                             BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,0,1"
                             Padding="{DynamicResource PaddingNavItem}">
                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space3}" VerticalAlignment="Center">
-                            <Image Source="{DynamicResource IconCategory}" Width="16" Height="16"/>
+                            <Image Source="{DynamicResource IconCategory}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}"/>
                             <TextBlock Text="{loc:Localize Dashboard_LblClassification}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
                         </StackPanel>
@@ -340,7 +340,7 @@
                                                 CommandParameter="{Binding}"
                                                 ToolTip.Tip="{loc:Localize Dashboard_TipCategoryItem}">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space3}">
-                                                <Image Source="{Binding ResolvedIconSource}" Width="15" Height="15"
+                                                <Image Source="{Binding ResolvedIconSource}" Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}"
                                                        VerticalAlignment="Center"/>
                                                 <TextBlock Text="{Binding DisplayText}" FontSize="{DynamicResource FontSizeMd}"
                                                            Foreground="{DynamicResource TextPrimary}"
@@ -393,7 +393,7 @@
                                             AutomationProperties.Name="{loc:Localize Dashboard_RecentQuickAccess}"
                                             ToolTip.Tip="{loc:Localize Dashboard_RecentQuickAccess}">
                                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}" VerticalAlignment="Center">
-                                            <Image Source="{DynamicResource IconClock}" Width="14" Height="14" VerticalAlignment="Center"/>
+                                            <Image Source="{DynamicResource IconClock}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}" VerticalAlignment="Center"/>
                                             <TextBlock Text="{loc:Localize Dashboard_RecentQuickAccess}" FontSize="{DynamicResource FontSizeSm}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button>
@@ -530,19 +530,19 @@
                                               Command="{Binding $parent[UserControl].DataContext.OpenFileCommand}"
                                               InputGesture="Enter"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipOpenFile}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconDocPage}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconDocPage}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_EditDocument"
                                               Header="{loc:Localize Dashboard_CtxEditDoc}"
                                               Command="{Binding $parent[UserControl].DataContext.EditDocumentCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipEditDoc}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconEdit}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconEdit}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_ChangeCategory"
                                               Header="{loc:Localize Dashboard_CtxChangeCategory}"
                                               Command="{Binding $parent[UserControl].DataContext.ChangeCategoryCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipChangeCategory}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconCategory}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconCategory}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_DeleteToTrash"
                                               Classes="danger"
@@ -550,7 +550,7 @@
                                               Command="{Binding $parent[UserControl].DataContext.DeleteDocumentCommand}"
                                               InputGesture="Delete"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipDeleteToTrash}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconDelete}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconDelete}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
                                     <!-- コピーと開く -->
@@ -558,19 +558,19 @@
                                               Header="{loc:Localize Dashboard_CtxCopyName}"
                                               Command="{Binding $parent[UserControl].DataContext.CopyNameCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipCopyName}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconClipboard}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconClipboard}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_CopyPath"
                                               Header="{loc:Localize Dashboard_CtxCopyPath}"
                                               Command="{Binding $parent[UserControl].DataContext.CopyPathCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipCopyPath}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconExport}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconExport}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_OpenFolder"
                                               Header="{loc:Localize Dashboard_CtxOpenFolder}"
                                               Command="{Binding $parent[UserControl].DataContext.OpenFolderCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipOpenFolder}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconOpenFile}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconOpenFile}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
                                     <!-- 非表示フィールドのクイック編集 -->
@@ -578,7 +578,7 @@
                                               Header="{loc:Localize Dashboard_CtxEditTags}"
                                               Command="{Binding $parent[UserControl].DataContext.QuickEditTagsCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipEditTags}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconTag}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconTag}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
                                     <!-- マークと管理 -->
@@ -586,26 +586,26 @@
                                               Header="{Binding $parent[UserControl].DataContext.ImportantToggleHeaderText}"
                                               Command="{Binding $parent[UserControl].DataContext.ToggleImportantCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipMarkImportant}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconStar}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconStar}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_PersonalNote"
                                               Header="{loc:Localize Dashboard_CtxPersonalNote}"
                                               Command="{Binding $parent[UserControl].DataContext.OpenPersonalNoteCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipPersonalNote}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconNote}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconNote}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <MenuItem AutomationProperties.AutomationId="Context_AddToCollection"
                                               Header="{loc:Localize Dashboard_CtxAddToCollection}"
                                               Command="{Binding $parent[UserControl].DataContext.AddToCollectionCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipAddToCollection}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconAdd}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconAdd}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                     <Separator/>
                                     <MenuItem AutomationProperties.AutomationId="Context_RelatedDocuments"
                                               Header="{loc:Localize Dashboard_CtxRelatedDocs}"
                                               Command="{Binding $parent[UserControl].DataContext.OpenRelatedDocumentsCommand}"
                                               ToolTip.Tip="{loc:Localize Dashboard_TipRelatedDocs}">
-                                        <MenuItem.Icon><Image Source="{DynamicResource IconRelatedDocs}" Width="14" Height="14"/></MenuItem.Icon>
+                                        <MenuItem.Icon><Image Source="{DynamicResource IconRelatedDocs}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"/></MenuItem.Icon>
                                     </MenuItem>
                                 </ContextMenu>
                             </DataGrid.ContextMenu>
@@ -615,7 +615,7 @@
                                         <DataTemplate DataType="{x:Type core:StudyDocument}">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="{DynamicResource Space3}" Margin="{DynamicResource MarginCellH}">
                                                 <Image Source="{Binding Type, Converter={x:Static conv:DocumentTypeIconConverter.Instance}}"
-                                                       Width="16" Height="16" VerticalAlignment="Center" />
+                                                       Width="{DynamicResource SizeIconMd}" Height="{DynamicResource SizeIconMd}" VerticalAlignment="Center" />
                                                 <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                                            Foreground="{DynamicResource TextPrimary}"
                                                            TextDecorations="{Binding Status, Converter={x:Static conv:CompletedTextDecorationConverter.Instance}}"
@@ -652,7 +652,7 @@
                                     Binding="{Binding FileSize, Mode=OneWay, Converter={x:Static conv:FileSizeTextConverter.Instance}}" Width="90" SortMemberPath="FileSize" IsReadOnly="True"/>
                                 <DataGridTemplateColumn Width="40" IsReadOnly="True">
                                     <DataGridTemplateColumn.Header>
-                                        <Image Source="{DynamicResource IconStar}" Width="13" Height="13" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        <Image Source="{DynamicResource IconStar}" Width="{DynamicResource SizeIconXs}" Height="{DynamicResource SizeIconXs}" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                AutomationProperties.Name="{loc:Localize Dashboard_LblImportantOnly}"/>
                                     </DataGridTemplateColumn.Header>
                                     <DataGridTemplateColumn.CellTemplate>
@@ -665,9 +665,9 @@
                                                     Command="{Binding $parent[UserControl].DataContext.ToggleImportantInlineCommand, FallbackValue={x:Null}}"
                                                     CommandParameter="{Binding}">
                                                 <Panel>
-                                                    <Image Source="{DynamicResource IconStar}" Width="14" Height="14"
+                                                    <Image Source="{DynamicResource IconStar}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"
                                                            IsVisible="{Binding IsImportant}"/>
-                                                    <Image Source="{DynamicResource IconStarOutline}" Width="14" Height="14"
+                                                    <Image Source="{DynamicResource IconStarOutline}" Width="{DynamicResource SizeIconSm}" Height="{DynamicResource SizeIconSm}"
                                                            IsVisible="{Binding !IsImportant}"
                                                            Opacity="{DynamicResource OpacityIconFaint}"
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -754,10 +754,7 @@
                                                 <!-- 画像ファイルの場合は実際のサムネイルを表示し、それ以外は種別アイコン -->
                                                 <Image Source="{Binding $parent[UserControl].DataContext.PreviewThumbnail}"
                                                        Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                <Image Source="{DynamicResource IconDocPage}" Width="40" Height="40"
-                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                       Opacity="{DynamicResource OpacityIconMuted}"
-                                                       IsVisible="{Binding $parent[UserControl].DataContext.PreviewThumbnail, Converter={x:Static ObjectConverters.IsNull}}"/>
+                                                <Image Source="{DynamicResource IconDocPage}" Width="40" Height="40"/>
                                             </Panel>
                                         </Border>
 

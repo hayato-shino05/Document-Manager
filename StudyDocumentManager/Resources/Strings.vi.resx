@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -1146,18 +1146,18 @@
   <data name="WF_ItemStatus_Unknown" xml:space="preserve"><value>Chưa xác định</value></data>
   <data name="WF_Error_WatcherFault" xml:space="preserve"><value>Đã xảy ra lỗi nghiêm trọng khi theo dõi thư mục.</value></data>
   <data name="WF_IncludeSub" xml:space="preserve"><value>Bao gồm thư mục con</value></data>
-  <data name="Onboarding_Title" xml:space="preserve"><value>Thiết lập lần đầu</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Hướng dẫn sử dụng</value></data>
   <data name="Onboarding_Welcome" xml:space="preserve"><value>Chào mừng đến với Document Manager</value></data>
-  <data name="Onboarding_Intro" xml:space="preserve"><value>Hướng dẫn ngắn này giới thiệu các thao tác quản lý tài liệu cơ bản.</value></data>
-  <data name="Onboarding_StepStorage" xml:space="preserve"><value>Lưu trữ: Tài liệu và cài đặt được lưu trong cơ sở dữ liệu cục bộ trên thiết bị này.</value></data>
-  <data name="Onboarding_StepAdd" xml:space="preserve"><value>Thêm tài liệu: Thêm tệp và lưu tên, môn học, loại cùng các thông tin khác.</value></data>
-  <data name="Onboarding_StepOrganize" xml:space="preserve"><value>Sắp xếp: Dùng danh mục, bộ sưu tập, tìm kiếm và bộ lọc để sắp xếp tài liệu.</value></data>
-  <data name="Onboarding_StepBackup" xml:space="preserve"><value>Sao lưu: Dùng menu Tệp để tạo bản sao lưu cơ sở dữ liệu.</value></data>
-  <data name="Onboarding_StepRecovery" xml:space="preserve"><value>Khôi phục: Dùng Trung tâm Khôi phục để kiểm tra, khôi phục bản sao lưu và liên kết lại tệp.</value></data>
-  <data name="Onboarding_StepLanguage" xml:space="preserve"><value>Ngôn ngữ: Đổi ngôn ngữ hiển thị từ menu ngôn ngữ ở góc trên bên phải.</value></data>
+  <data name="Onboarding_Intro" xml:space="preserve"><value>Năm bước để nắm các thao tác cơ bản.</value></data>
+  <data name="Onboarding_StepStorage" xml:space="preserve"><value>Tài liệu và cài đặt được lưu trong cơ sở dữ liệu cục bộ trên thiết bị này.</value></data>
+  <data name="Onboarding_StepAdd" xml:space="preserve"><value>Thêm tệp và ghi lại tên, môn học và loại tài liệu.</value></data>
+  <data name="Onboarding_StepOrganize" xml:space="preserve"><value>Sắp xếp bằng danh mục, bộ sưu tập, tìm kiếm và bộ lọc.</value></data>
+  <data name="Onboarding_StepBackup" xml:space="preserve"><value>Sao lưu cơ sở dữ liệu từ menu Tệp.</value></data>
+  <data name="Onboarding_StepRecovery" xml:space="preserve"><value>Khôi phục bản sao lưu và liên kết lại tệp trong Trung tâm Khôi phục.</value></data>
+  <data name="Onboarding_StepLanguage" xml:space="preserve"><value>Đổi ngôn ngữ hiển thị từ menu ở góc trên bên phải.</value></data>
   <data name="Onboarding_Skip" xml:space="preserve"><value>Bỏ qua</value></data>
   <data name="Onboarding_Finish" xml:space="preserve"><value>Bắt đầu</value></data>
-  <data name="Onboarding_MenuItem" xml:space="preserve"><value>Hướng dẫn bắt đầu</value></data>
+  <data name="Onboarding_MenuItem" xml:space="preserve"><value>Hướng dẫn sử dụng</value></data>
   <data name="OW_Title" xml:space="preserve"><value>Nghiệp vụ cá nhân &amp; Hợp đồng</value></data>
   <data name="OW_ExpiryState_Overdue" xml:space="preserve"><value>Quá hạn</value></data>
   <data name="OW_ExpiryState_DueSoon" xml:space="preserve"><value>Sắp đến hạn</value></data>
@@ -1188,44 +1188,44 @@
   <data name="SW_EmptyAssignments" xml:space="preserve"><value>Không có bài tập nào</value></data>
   <data name="SW_EmptyAssignmentSelect" xml:space="preserve"><value>Chọn một bài tập hoặc nhấn 'Thêm bài tập' để tạo mới</value></data>
   <data name="OW_Error_FileNotFound" xml:space="preserve"><value>Không tìm thấy tệp: {0}</value></data>
-  <data name="Onboarding_TabTour" xml:space="preserve"><value>Hướng dẫn từng bước (5 Bước)</value></data>
+  <data name="Onboarding_TabTour" xml:space="preserve"><value>Hướng dẫn nhanh</value></data>
   <data name="Onboarding_TabCatalog" xml:space="preserve"><value>Cẩm nang tính năng</value></data>
-  <data name="Onboarding_TabShortcuts" xml:space="preserve"><value>Bảng phím tắt</value></data>
-  <data name="Onboarding_Step1_Title" xml:space="preserve"><value>1. Tìm kiếm &amp; Bộ lọc nhanh</value></data>
-  <data name="Onboarding_Step1_Desc" xml:space="preserve"><value>Bảng điều khiển hiển thị lời chào theo buổi, tóm tắt thông minh các tài liệu quan trọng/sắp đến hạn, cùng nút truy cập nhanh tài liệu mở gần đây. Bạn có thể tìm kiếm siêu tốc và lọc trạng thái dễ dàng.</value></data>
-  <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>Mẹo: Trên danh sách, bạn có thể nhấn Enter (Mở tệp), Space (Bật/Tắt quan trọng) và Delete (Xóa vào thùng rác) cực kỳ tiện lợi.</value></data>
-  <data name="Onboarding_Step2_Title" xml:space="preserve"><value>2. Thêm tài liệu &amp; Kéo thả tệp</value></data>
-  <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>Bấm nút 'Thêm tài liệu' (Ctrl+N) hoặc chỉ cần kéo và thả trực tiếp tệp (PDF, Word, Excel, hình ảnh...) từ máy tính vào cửa sổ ứng dụng (hỗ trợ mượt mà trên cả Windows và Linux).</value></data>
-  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>Mẹo: Để thêm nhiều tệp cùng lúc, dùng 'Nhập hàng loạt' trong menu Nhập (Ctrl+Shift+I dùng để nhập gói lưu trữ).</value></data>
-  <data name="Onboarding_Step3_Title" xml:space="preserve"><value>3. Không gian làm việc chuyên biệt (Nghiệp vụ &amp; Học tập)</value></data>
-  <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>Chuyển đổi linh hoạt giữa 2 không gian làm việc chuyên biệt theo nhu cầu:&#x0a;・Office Workspace: Quản lý cấp độ bảo mật (Công khai, Nội bộ, Mật, Tối mật) và thông báo nhắc hạn.&#x0a;・Student Workspace: Quản lý môn học, học kỳ, bài tập lớn và tiến độ nộp bài.</value></data>
-  <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>Mẹo: Chuyển đổi nhanh chóng từ menu Workspaces.</value></data>
-  <data name="Onboarding_Step4_Title" xml:space="preserve"><value>4. Phát hiện trùng lặp &amp; Kiểm tra toàn vẹn</value></data>
-  <data name="Onboarding_Step4_Desc" xml:space="preserve"><value>Dùng 'Phát hiện trùng lặp' (Ctrl+D) để tìm và gộp các tệp trùng nhau. Dùng 'Kiểm tra toàn vẹn' (Ctrl+H) với mã băm SHA-256 để phát hiện ngay các tệp bị lỗi hoặc bị đổi vị trí.</value></data>
-  <data name="Onboarding_Step4_Tip" xml:space="preserve"><value>Mẹo: Giữ cho kho tài liệu luôn gọn gàng và tiết kiệm dung lượng ổ đĩa.</value></data>
-  <data name="Onboarding_Step5_Title" xml:space="preserve"><value>5. Thùng rác, Phục hồi &amp; Gói lưu trữ ZIP</value></data>
-  <data name="Onboarding_Step5_Desc" xml:space="preserve"><value>Tài liệu khi xóa được giữ an toàn trong 'Thùng rác' (Ctrl+Shift+R) với tính năng khôi phục hàng loạt. 'Trung tâm Phục hồi' giúp sao lưu CSDL, cùng tính năng xuất/nhập gói ZIP lưu trữ cá nhân tiện lợi.</value></data>
-  <data name="Onboarding_Step5_Tip" xml:space="preserve"><value>Mẹo: Thường xuyên tạo bản sao lưu trong Trung tâm Phục hồi để an tâm tuyệt đối.</value></data>
+  <data name="Onboarding_TabShortcuts" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Onboarding_Step1_Title" xml:space="preserve"><value>Tìm kiếm và bộ lọc nhanh</value></data>
+  <data name="Onboarding_Step1_Desc" xml:space="preserve"><value>Ô tìm kiếm ở đầu bảng điều khiển giúp tìm tài liệu theo tên, ghi chú, tác giả hoặc thẻ.</value></data>
+  <data name="Onboarding_Step1_Tip" xml:space="preserve"><value>Trong danh sách, Enter để mở, Space để bật/tắt quan trọng và Delete để chuyển vào thùng rác.</value></data>
+  <data name="Onboarding_Step2_Title" xml:space="preserve"><value>Thêm tài liệu và kéo thả tệp</value></data>
+  <data name="Onboarding_Step2_Desc" xml:space="preserve"><value>Bấm Thêm trên thanh công cụ (Ctrl+N) hoặc kéo tệp từ trình quản lý tệp vào cửa sổ. Hỗ trợ PDF, Word, Excel và hình ảnh.</value></data>
+  <data name="Onboarding_Step2_Tip" xml:space="preserve"><value>Để thêm nhiều tệp cùng lúc, dùng Nhập hàng loạt trong menu Nhập. Ctrl+Shift+I dùng để nhập gói lưu trữ, không phải nhập hàng loạt.</value></data>
+  <data name="Onboarding_Step3_Title" xml:space="preserve"><value>Không gian làm việc nghiệp vụ và học tập</value></data>
+  <data name="Onboarding_Step3_Desc" xml:space="preserve"><value>Mở Nghiệp vụ cá nhân &amp; Hợp đồng (cấp bảo mật, nhắc hạn) và Không gian học tập (môn học, học kỳ, bài tập) từ menu Sắp xếp.</value></data>
+  <data name="Onboarding_Step3_Tip" xml:space="preserve"><value>Cả hai không gian làm việc đều lưu dữ liệu trong cơ sở dữ liệu cục bộ.</value></data>
+  <data name="Onboarding_Step4_Title" xml:space="preserve"><value>Phát hiện trùng lặp và kiểm tra toàn vẹn</value></data>
+  <data name="Onboarding_Step4_Desc" xml:space="preserve"><value>Tìm tài liệu trùng lặp (Ctrl+D) gộp các tệp trùng nhau; Kiểm tra tính toàn vẹn của tệp (Ctrl+H) dùng SHA-256 để tìm tệp bị thiếu hoặc hỏng.</value></data>
+  <data name="Onboarding_Step4_Tip" xml:space="preserve"><value>Kiểm tra tài liệu bị ảnh hưởng trong hộp thoại xem trước khi gộp.</value></data>
+  <data name="Onboarding_Step5_Title" xml:space="preserve"><value>Thùng rác, phục hồi và gói ZIP</value></data>
+  <data name="Onboarding_Step5_Desc" xml:space="preserve"><value>Tài liệu đã xóa nằm trong Thùng rác (Ctrl+Shift+R) để khôi phục hàng loạt. Trung tâm Khôi phục quản lý sao lưu và xuất/nhập ZIP toàn bộ.</value></data>
+  <data name="Onboarding_Step5_Tip" xml:space="preserve"><value>Hãy sao lưu dữ liệu quan trọng định kỳ.</value></data>
   <data name="Onboarding_Next" xml:space="preserve"><value>Tiếp theo</value></data>
   <data name="Onboarding_Prev" xml:space="preserve"><value>Quay lại</value></data>
-  <data name="Onboarding_Start" xml:space="preserve"><value>Bắt đầu sử dụng</value></data>
-  <data name="Onboarding_Cat_WatchedFolder_Title" xml:space="preserve"><value>Thư mục tự động quét (Watched Folder)</value></data>
-  <data name="Onboarding_Cat_WatchedFolder_Desc" xml:space="preserve"><value>Tự động giám sát thư mục trên máy, phát hiện khi có tệp mới xuất hiện để đưa vào hệ thống.</value></data>
-  <data name="Onboarding_Cat_Inbox_Title" xml:space="preserve"><value>Hộp thư nhập liệu (Import Inbox)</value></data>
-  <data name="Onboarding_Cat_Inbox_Desc" xml:space="preserve"><value>Nơi tạm giữ các tệp vừa nhập tự động để bạn bổ sung Danh mục, Thẻ tag trước khi lưu kho chính.</value></data>
-  <data name="Onboarding_Cat_Reports_Title" xml:space="preserve"><value>Báo cáo &amp; Biểu đồ TreeMap</value></data>
-  <data name="Onboarding_Cat_Reports_Desc" xml:space="preserve"><value>Trực quan hóa dung lượng, tỉ lệ phân bố tài liệu theo Danh mục và Định dạng tệp bằng biểu đồ màu.</value></data>
-  <data name="Onboarding_Cat_Notes_Title" xml:space="preserve"><value>Ghi chú &amp; Liên kết tài liệu</value></data>
-  <data name="Onboarding_Cat_Notes_Desc" xml:space="preserve"><value>Ghi chú điểm quan trọng cho từng tài liệu và tạo liên kết trực tiếp giữa các tài liệu liên quan.</value></data>
-  <data name="Onboarding_Cat_Archive_Title" xml:space="preserve"><value>Gói lưu trữ ZIP cá nhân (Archive Service)</value></data>
-  <data name="Onboarding_Cat_Archive_Desc" xml:space="preserve"><value>Đóng gói toàn bộ tài liệu và manifest thành file ZIP duy nhất để backup hoặc chuyển máy an toàn.</value></data>
-  <data name="Onboarding_Cat_Lang_Title" xml:space="preserve"><value>Chuyển đổi 4 ngôn ngữ (Localization)</value></data>
-  <data name="Onboarding_Cat_Lang_Desc" xml:space="preserve"><value>Chuyển đổi mượt mà ngay trên menu giữa Tiếng Việt, Tiếng Nhật, Tiếng Anh, Tiếng Trung.</value></data>
-  <data name="Onboarding_Shortcuts_Title" xml:space="preserve"><value>Bảng phím tắt toàn năng</value></data>
-  <data name="Onboarding_Shortcuts_Desc" xml:space="preserve"><value>Tăng tốc thao tác hàng ngày với các phím tắt nhanh đến mọi màn hình chính.</value></data>
-  <data name="Onboarding_Shortcuts_Nav" xml:space="preserve"><value>Điều hướng &amp; Hệ thống</value></data>
-  <data name="Onboarding_Shortcuts_Doc" xml:space="preserve"><value>Thao tác tài liệu &amp; Không gian làm việc</value></data>
-  <data name="Onboarding_Shortcuts_Tools" xml:space="preserve"><value>Tìm kiếm &amp; Bảo trì</value></data>
+  <data name="Onboarding_Start" xml:space="preserve"><value>Bắt đầu</value></data>
+  <data name="Onboarding_Cat_WatchedFolder_Title" xml:space="preserve"><value>Theo dõi thư mục</value></data>
+  <data name="Onboarding_Cat_WatchedFolder_Desc" xml:space="preserve"><value>Theo dõi các thư mục bạn chọn và tự động phát hiện tệp mới.</value></data>
+  <data name="Onboarding_Cat_Inbox_Title" xml:space="preserve"><value>Hộp thư nhập</value></data>
+  <data name="Onboarding_Cat_Inbox_Desc" xml:space="preserve"><value>Xem lại tệp mới nhập và thêm danh mục hoặc thẻ trước khi lưu.</value></data>
+  <data name="Onboarding_Cat_Reports_Title" xml:space="preserve"><value>Báo cáo và tree map</value></data>
+  <data name="Onboarding_Cat_Reports_Desc" xml:space="preserve"><value>Xem số lượng và dung lượng theo danh mục, loại qua biểu đồ và tree map.</value></data>
+  <data name="Onboarding_Cat_Notes_Title" xml:space="preserve"><value>Ghi chú và tài liệu liên quan</value></data>
+  <data name="Onboarding_Cat_Notes_Desc" xml:space="preserve"><value>Gắn ghi chú riêng cho tài liệu và liên kết các tài liệu liên quan.</value></data>
+  <data name="Onboarding_Cat_Archive_Title" xml:space="preserve"><value>Gói ZIP tài liệu</value></data>
+  <data name="Onboarding_Cat_Archive_Desc" xml:space="preserve"><value>Đóng gói tài liệu và manifest vào một tệp ZIP để sao lưu hoặc chuyển máy.</value></data>
+  <data name="Onboarding_Cat_Lang_Title" xml:space="preserve"><value>Bốn ngôn ngữ</value></data>
+  <data name="Onboarding_Cat_Lang_Desc" xml:space="preserve"><value>Chuyển ngay giữa tiếng Nhật, tiếng Anh, tiếng Việt và tiếng Trung từ menu góc trên bên phải.</value></data>
+  <data name="Onboarding_Shortcuts_Title" xml:space="preserve"><value>Phím tắt toàn cục</value></data>
+  <data name="Onboarding_Shortcuts_Desc" xml:space="preserve"><value>Mở các màn hình chính chỉ bằng bàn phím.</value></data>
+  <data name="Onboarding_Shortcuts_Nav" xml:space="preserve"><value>Điều hướng</value></data>
+  <data name="Onboarding_Shortcuts_Doc" xml:space="preserve"><value>Tài liệu và không gian làm việc</value></data>
+  <data name="Onboarding_Shortcuts_Tools" xml:space="preserve"><value>Tìm kiếm và bảo trì</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Ngôn ngữ hiển thị</value></data>
   <data name="Dashboard_GreetingMorning" xml:space="preserve"><value>Chào buổi sáng</value></data>
   <data name="Dashboard_GreetingAfternoon" xml:space="preserve"><value>Chào buổi chiều</value></data>
@@ -1277,7 +1277,7 @@
   <data name="Onboarding_Key_CtrlH" xml:space="preserve"><value>Ctrl + H</value></data>
   <data name="DuplicateReview_RadioLabel" xml:space="preserve"><value>ID: {0} - {1}</value></data>
   <data name="DuplicateReview_FileSize" xml:space="preserve"><value>{0} MB</value></data>
-  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>Lưu (chỉ trong màn sửa tài liệu)</value></data>
+  <data name="Onboarding_Key_CtrlS_Scope" xml:space="preserve"><value>Lưu trong màn hình chỉnh sửa</value></data>
   <data name="AddEdit_DiscardTitle" xml:space="preserve"><value>Thay đổi chưa lưu</value></data>
   <data name="Toast_ActionRestored" xml:space="preserve"><value>Đã khôi phục</value></data>
   <data name="RC_ErrorRestoreRollbackFailed" xml:space="preserve"><value>Khôi phục thất bại và việc hoàn nguyên về cơ sở dữ liệu gốc cũng thất bại. Hãy khôi phục thủ công từ bản sao lưu.</value></data>
@@ -1290,8 +1290,12 @@
   <data name="AddEdit_DatePickerDayPlaceholder" xml:space="preserve"><value>Ngày</value></data>
   <data name="RecycleBin_EmptyStateHint" xml:space="preserve"><value>Tài liệu đã xóa sẽ xuất hiện ở đây và có thể khôi phục</value></data>
   <data name="DeleteConfirm_AffectedItems" xml:space="preserve"><value>Sẽ xóa {0} tài liệu</value></data>
-  <data name="Onboarding_Cat_Workspace_Title" xml:space="preserve"><value>Không gian làm việc chuyên biệt (Nghiệp vụ &amp; Học tập)</value></data>
-  <data name="Onboarding_Cat_Duplicate_Title" xml:space="preserve"><value>Phát hiện trùng lặp &amp; Kiểm tra toàn vẹn</value></data>
-  <data name="Onboarding_Cat_Recovery_Title" xml:space="preserve"><value>Thùng rác, Phục hồi &amp; Gói lưu trữ ZIP</value></data>
+  <data name="Onboarding_Cat_Workspace_Title" xml:space="preserve"><value>Không gian làm việc nghiệp vụ và học tập</value></data>
+  <data name="Onboarding_Cat_Duplicate_Title" xml:space="preserve"><value>Phát hiện trùng lặp và kiểm tra toàn vẹn</value></data>
+  <data name="Onboarding_Cat_Recovery_Title" xml:space="preserve"><value>Thùng rác, phục hồi và gói ZIP</value></data>
   <data name="DuplicateReview_InstructionNoRecycle" xml:space="preserve"><value>Chọn một tài liệu để giữ lại làm bản chính. Thẻ, bộ sưu tập, ghi chú cá nhân và tài liệu liên quan của các tài liệu được gộp sẽ được chuyển sang bản chính.</value></data>
+  <data name="Onboarding_Key_CtrlO" xml:space="preserve"><value>Ctrl + O</value></data>
+  <data name="Onboarding_Key_CtrlU" xml:space="preserve"><value>Ctrl + U</value></data>
+  <data name="Onboarding_Key_CtrlE" xml:space="preserve"><value>Ctrl + E</value></data>
+  <data name="Onboarding_Key_CtrlM" xml:space="preserve"><value>Ctrl + M</value></data>
 </root>
