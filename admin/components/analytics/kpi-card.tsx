@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 type KpiCardProps = {
   label: string;
@@ -9,13 +9,13 @@ type KpiCardProps = {
 export function KpiCard({ label, value, description }: KpiCardProps) {
   return (
     <Card>
-      <CardHeader>
-        <CardDescription>{label}</CardDescription>
-        <CardTitle className="text-3xl tabular-nums">{value === null ? "Not reported" : value.toLocaleString()}</CardTitle>
+      <CardHeader className="gap-0">
+        <CardDescription className="text-[13px] font-medium text-faint">{label}</CardDescription>
+        <CardTitle className="mt-2 text-[32px] font-semibold leading-none tabular-nums tracking-tight text-ink">
+          {value === null ? <span className="text-xl font-medium text-faint">Not reported</span> : value.toLocaleString()}
+        </CardTitle>
       </CardHeader>
-      <CardContent>
-        <p className="text-sm text-stone-600">{description}</p>
-      </CardContent>
+      <p className="px-6 pb-5 text-[13px] leading-6 text-faint">{description}</p>
     </Card>
   );
 }

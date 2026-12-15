@@ -37,7 +37,7 @@ export function MonthlyReportTable({ rows }: MonthlyReportTableProps) {
   }
 
   function heading(label: string, key: SortKey, className = "") {
-    return <TableHead scope="col" aria-sort={sortLabel(key)} className={className}><button type="button" className="min-h-11 text-left font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50" onClick={() => sortBy(key)}>{label}</button></TableHead>;
+    return <TableHead aria-sort={sortLabel(key)} className={className}><button type="button" className="th-btn font-medium" onClick={() => sortBy(key)}>{label}</button></TableHead>;
   }
 
   const hasData = rows.some((row) => row.eventCount > 0 || row.activeInstallations > 0 || row.sessions !== null);
@@ -46,10 +46,10 @@ export function MonthlyReportTable({ rows }: MonthlyReportTableProps) {
     <Card>
       <CardHeader><CardTitle>Monthly activity</CardTitle><CardDescription>UTC calendar months. Event change compares with the preceding displayed month; sessions are only shown when the API reports them.</CardDescription></CardHeader>
       <CardContent>
-        {!hasData ? <p className="py-6 text-sm text-stone-500">No analytics events were reported for this range.</p> : (
+        {!hasData ? <p className="py-6 text-sm text-faint">No analytics events were reported for this range.</p> : (
           <Table>
             <TableHeader><TableRow>{heading("Month", "month")}{heading("Active installations", "activeInstallations", "text-right")}{heading("Sessions", "sessions", "text-right")}{heading("Events", "eventCount", "text-right")}{heading("Event change", "eventChange", "text-right")}</TableRow></TableHeader>
-            <TableBody>{sortedRows.map((row) => <TableRow key={row.month}><TableCell className="whitespace-nowrap font-medium">{formatMonth(row.month)}</TableCell><TableCell className="text-right tabular-nums">{row.activeInstallations.toLocaleString()}</TableCell><TableCell className="text-right tabular-nums">{row.sessions === null ? "Not reported" : row.sessions.toLocaleString()}</TableCell><TableCell className="text-right tabular-nums">{row.eventCount.toLocaleString()}</TableCell><TableCell className="text-right tabular-nums">{formatChange(row.eventChange)}</TableCell></TableRow>)}</TableBody>
+            <TableBody>{sortedRows.map((row) => <TableRow key={row.month}><TableCell className="whitespace-nowrap font-medium text-ink">{formatMonth(row.month)}</TableCell><TableCell className="text-right tabular-nums">{row.activeInstallations.toLocaleString()}</TableCell><TableCell className="text-right tabular-nums">{row.sessions === null ? "Not reported" : row.sessions.toLocaleString()}</TableCell><TableCell className="text-right tabular-nums">{row.eventCount.toLocaleString()}</TableCell><TableCell className="text-right tabular-nums">{formatChange(row.eventChange)}</TableCell></TableRow>)}</TableBody>
           </Table>
         )}
       </CardContent>

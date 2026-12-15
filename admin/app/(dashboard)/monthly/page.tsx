@@ -78,16 +78,19 @@ function MonthlyReportContent() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-8">
-      <div className="space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><p className="text-sm font-medium text-teal-800">Monthly report</p><h1 className="mt-1 text-3xl font-semibold tracking-tight text-stone-900">Calendar-month activity</h1><p className="mt-2 max-w-2xl text-sm text-stone-600">Review real event activity received from connected Study Document Manager installations.</p></div>
+    <main className="container flex-1 py-10">
+      <div className="space-y-10">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div className="max-w-xl">
+            <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-ink">Calendar-month activity</h1>
+            <p className="mt-2 text-[15px] leading-7 text-muted">Review real event activity received from connected Study Document Manager installations.</p>
+          </div>
           <Button type="button" variant="secondary" onClick={() => void load()} disabled={loading}>Refresh</Button>
         </div>
 
         <Card>
           <CardHeader><CardTitle>UTC month range</CardTitle><CardDescription>Choose up to one year of calendar months. The selection is preserved in the URL.</CardDescription></CardHeader>
-          <CardContent><div className="flex flex-wrap items-end gap-4"><label className="grid gap-1 text-sm font-medium text-stone-700">From (UTC)<input type="month" value={startMonth} onChange={(event) => applyRange(event.target.value, endMonth)} className="min-h-11 rounded-md border border-stone-300 bg-white px-3 font-normal text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50" /></label><label className="grid gap-1 text-sm font-medium text-stone-700">To (UTC)<input type="month" value={endMonth} onChange={(event) => applyRange(startMonth, event.target.value)} className="min-h-11 rounded-md border border-stone-300 bg-white px-3 font-normal text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50" /></label></div></CardContent>
+          <CardContent><div className="flex flex-wrap items-end gap-4"><label className="grid gap-1 text-sm font-medium text-muted">From (UTC)<input type="month" value={startMonth} onChange={(event) => applyRange(event.target.value, endMonth)} className="input" /></label><label className="grid gap-1 text-sm font-medium text-muted">To (UTC)<input type="month" value={endMonth} onChange={(event) => applyRange(startMonth, event.target.value)} className="input" /></label></div></CardContent>
         </Card>
 
         {loading ? <DashboardLoading /> : error ? <DashboardError onRetry={() => void load()} /> : <MonthlyReportTable rows={rows} />}
@@ -98,5 +101,5 @@ function MonthlyReportContent() {
 
 
 export default function MonthlyPage() {
-  return <Suspense fallback={<main className="mx-auto max-w-7xl px-6 py-8"><DashboardLoading /></main>}><MonthlyReportContent /></Suspense>;
+  return <Suspense fallback={<main className="container flex-1 py-10"><DashboardLoading /></main>}><MonthlyReportContent /></Suspense>;
 }

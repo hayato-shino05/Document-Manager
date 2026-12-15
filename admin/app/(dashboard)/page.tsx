@@ -65,13 +65,12 @@ export default function OverviewPage() {
   const hasEvents = Boolean(data && (data.daily_series.length > 0 || data.kpis.events_today > 0));
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-8">
-      <div className="space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-medium text-teal-800">Overview</p>
-            <h1 className="mt-1 text-3xl font-semibold tracking-tight text-stone-900">Analytics at a glance</h1>
-            <p className="mt-2 max-w-2xl text-sm text-stone-600">A local-only view of activity received from connected Study Document Manager installations.</p>
+    <main className="container flex-1 py-10">
+      <div className="space-y-10">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div className="max-w-xl">
+            <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-ink">Analytics at a glance</h1>
+            <p className="mt-2 text-[15px] leading-7 text-muted">A local-only view of activity received from connected Study Document Manager installations.</p>
           </div>
           <Button type="button" variant="secondary" onClick={() => void load()} disabled={loading}>Refresh</Button>
         </div>
@@ -80,8 +79,11 @@ export default function OverviewPage() {
 
         {!loading && !error && data ? (
           <>
-            <section aria-labelledby="kpi-heading">
-              <div className="mb-3 flex items-baseline justify-between gap-4"><h2 id="kpi-heading" className="text-lg font-semibold text-stone-900">Key measures</h2><p className="text-xs text-stone-500">Range: {data.start_date} to {data.end_date}</p></div>
+            <section aria-labelledby="kpi-heading" className="space-y-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h2 id="kpi-heading" className="text-lg font-semibold text-ink">Key measures</h2>
+                <p className="text-[13px] text-faint">Range: {data.start_date} to {data.end_date}</p>
+              </div>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
                 <KpiCard label="DAU" value={data.kpis.daily_active_installations} description="Unique installations active today." />
                 <KpiCard label="WAU" value={data.kpis.weekly_active_installations} description="Unique installations active in seven days." />
@@ -91,15 +93,21 @@ export default function OverviewPage() {
               </div>
             </section>
 
-            <section aria-labelledby="trend-heading" className="space-y-6">
-              <div><h2 id="trend-heading" className="text-lg font-semibold text-stone-900">Activity trends</h2><p className="mt-1 text-sm text-stone-600">Events reported by day and month. Values are sourced directly from the analytics API.</p></div>
+            <section aria-labelledby="trend-heading" className="space-y-4">
+              <div>
+                <h2 id="trend-heading" className="text-lg font-semibold text-ink">Activity trends</h2>
+                <p className="mt-1 text-sm leading-6 text-muted">Events reported by day and month, sourced directly from the analytics API.</p>
+              </div>
               <TrendChart title="Daily activity" description="Event count by UTC day" points={dailyPoints} valueLabel="Events" />
               <div id="monthly-report"><TrendChart title="Monthly trend" description="Event count by UTC month" points={monthlyPoints} valueLabel="Events" /></div>
             </section>
 
             <section aria-labelledby="breakdown-heading" className="space-y-4">
-              <div><h2 id="breakdown-heading" className="text-lg font-semibold text-stone-900">Breakdowns</h2><p className="mt-1 text-sm text-stone-600">These dimensions appear when the API provides breakdown rows.</p></div>
-              <div className="grid gap-6 xl:grid-cols-3">
+              <div>
+                <h2 id="breakdown-heading" className="text-lg font-semibold text-ink">Breakdowns</h2>
+                <p className="mt-1 text-sm leading-6 text-muted">These dimensions appear when the API provides breakdown rows.</p>
+              </div>
+              <div className="grid gap-4 min-[900px]:grid-cols-3">
                 <BreakdownTable title="App version" description="Events by reported version" rows={data.version_breakdown} />
                 <BreakdownTable title="Platform" description="Events by reported platform" rows={data.platform_breakdown} />
                 <BreakdownTable title="Country" description="Events by reported country" rows={data.country_breakdown} />
@@ -108,7 +116,10 @@ export default function OverviewPage() {
 
             <Card>
               <CardHeader><CardTitle>Data freshness</CardTitle><CardDescription>Use this timestamp to confirm the latest event visible to the dashboard.</CardDescription></CardHeader>
-              <CardContent className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-stone-700"><span className="font-medium">Last event:</span> {formatTimestamp(data.kpis.last_event_at)}</p><p className="text-sm text-stone-500">Dashboard generated {formatTimestamp(data.generated_at)}</p></CardContent>
+              <CardContent className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-ink"><span className="font-medium">Last event:</span> {formatTimestamp(data.kpis.last_event_at)}</p>
+                <p className="text-sm text-faint">Dashboard generated {formatTimestamp(data.generated_at)}</p>
+              </CardContent>
             </Card>
           </>
         ) : null}
