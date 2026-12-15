@@ -71,7 +71,7 @@
         </Grid>
 
         <!-- メインタブ -->
-        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex}" Margin="0,0,0,16">
+        <TabControl Grid.Row="1" x:Name="Tabs" SelectedIndex="{Binding SelectedTabIndex}" Margin="0,0,0,16">
             <!-- タブ 1: クイックツアー（5 ステップ） -->
             <TabItem Header="{loc:Localize Onboarding_TabTour}" AutomationProperties.AutomationId="Onboarding_Tab_Tour">
                 <Grid RowDefinitions="Auto,*,Auto" Margin="0,12,0,0">
@@ -146,7 +146,7 @@
                                     <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="12,10" Margin="0,6,0,0">
                                         <TextBlock Text="{loc:Localize Onboarding_Step2_Tip}"
                                                    FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource SuccessBrush}"
+                                                   Foreground="{DynamicResource AccentBrush}"
                                                    TextWrapping="Wrap"
                                                    FontWeight="Medium" />
                                     </Border>
@@ -198,7 +198,7 @@
                                     <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="12,10" Margin="0,6,0,0">
                                         <TextBlock Text="{loc:Localize Onboarding_Step4_Tip}"
                                                    FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource WarningBrush}"
+                                                   Foreground="{DynamicResource AccentBrush}"
                                                    TextWrapping="Wrap"
                                                    FontWeight="Medium" />
                                     </Border>
@@ -224,7 +224,7 @@
                                     <Border Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource RadiusSm}" Padding="12,10" Margin="0,6,0,0">
                                         <TextBlock Text="{loc:Localize Onboarding_Step5_Tip}"
                                                    FontSize="{DynamicResource FontSizeSm}"
-                                                   Foreground="{DynamicResource SuccessBrush}"
+                                                   Foreground="{DynamicResource AccentBrush}"
                                                    TextWrapping="Wrap"
                                                    FontWeight="Medium" />
                                     </Border>
@@ -247,7 +247,7 @@
                                     <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatBlueBg}">
                                         <Image Source="{DynamicResource IconCollection}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step3_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
+                                    <TextBlock Text="{loc:Localize Onboarding_Cat_Workspace_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
                                                Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
                                 </StackPanel>
                                 <TextBlock Text="{loc:Localize Onboarding_Step3_Desc}" TextWrapping="Wrap"
@@ -327,7 +327,7 @@
                                     <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatAmberBg}">
                                         <Image Source="{DynamicResource IconIntegrity}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step4_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
+                                    <TextBlock Text="{loc:Localize Onboarding_Cat_Duplicate_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
                                                Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
                                 </StackPanel>
                                 <TextBlock Text="{loc:Localize Onboarding_Step4_Desc}" TextWrapping="Wrap"
@@ -343,7 +343,7 @@
                                     <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource StatGreenBg}">
                                         <Image Source="{DynamicResource IconRestore}" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="{loc:Localize Onboarding_Step5_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
+                                    <TextBlock Text="{loc:Localize Onboarding_Cat_Recovery_Title}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeMd}"
                                                Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" VerticalAlignment="Center" />
                                 </StackPanel>
                                 <TextBlock Text="{loc:Localize Onboarding_Step5_Desc}" TextWrapping="Wrap"
@@ -584,10 +584,10 @@
                     IsCancel="True"
                     MinHeight="{DynamicResource HeightControl}"
                     Padding="{DynamicResource PaddingBtnMd}"
-                    Command="{Binding SkipCommand}" />
+                    Command="{Binding SkipCommand}" Height="{DynamicResource HeightControl}" />
 
-            <!-- 右: ステップナビゲーションと完了ボタン -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
+            <!-- 右: ステップナビゲーションと完了ボタン（ツアータブのみ） -->
+            <StackPanel Grid.Column="2" x:Name="FooterNav" Orientation="Horizontal" Spacing="10">
                 <Button Name="PrevButton"
                         Content="{loc:Localize Onboarding_Prev}"
                         AutomationProperties.AutomationId="Onboarding_Prev"
@@ -597,7 +597,7 @@
                         MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         IsVisible="{Binding CanGoPrevious}"
-                        Command="{Binding PreviousStepCommand}" />
+                        Command="{Binding PreviousStepCommand}" Height="{DynamicResource HeightControl}" />
                 <Button Name="NextButton"
                         Content="{loc:Localize Onboarding_Next}"
                         AutomationProperties.AutomationId="Onboarding_Next"
@@ -607,7 +607,7 @@
                         MinHeight="{DynamicResource HeightControl}"
                         Padding="{DynamicResource PaddingBtnMd}"
                         IsVisible="{Binding CanGoNext}"
-                        Command="{Binding NextStepCommand}" />
+                        Command="{Binding NextStepCommand}" Height="{DynamicResource HeightControl}" />
                 <Button Name="FinishButton"
                         Content="{loc:Localize Onboarding_Start}"
                         AutomationProperties.AutomationId="Onboarding_Finish"
@@ -618,7 +618,7 @@
                         Padding="{DynamicResource PaddingBtnMd}"
                         IsDefault="True"
                         IsVisible="{Binding IsLastStep}"
-                        Command="{Binding FinishCommand}" />
+                        Command="{Binding FinishCommand}" Height="{DynamicResource HeightControl}" />
             </StackPanel>
         </Grid>
     </Grid>

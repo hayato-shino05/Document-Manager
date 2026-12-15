@@ -1,92 +1,79 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="using:StudyDocumentManager.Markup"
-        x:Class="StudyDocumentManager.Views.AddDocumentDialog"
+                x:Class="StudyDocumentManager.Views.AddDocumentDialog"
         AutomationProperties.AutomationId="Dialog_AddDocument"
         Title="{loc:Localize AddDocDialog_Title}"
-        Width="520" Height="560"
-        MinWidth="450" MinHeight="440"
+        Width="520" MinWidth="450" MinHeight="440" MaxHeight="720"
+        SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False"
         CanResize="True"
         Background="{DynamicResource ContentBackground}">
 
-    <Border Padding="{DynamicResource PaddingPage}">
+    <Border Padding="{StaticResource PaddingPage}">
         <DockPanel>
 
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"
-                        Spacing="{DynamicResource Space3}"
-                        Margin="{DynamicResource MarginBottomMd}">
-                <Image Source="{DynamicResource IconAddOutline}" Width="20" Height="20"/>
-                <TextBlock Text="{loc:Localize AddDocDialog_Title}"
-                           FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold"
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,16">
+                <Image Source="{StaticResource IconAdd}" Width="20" Height="20"/>
+                <TextBlock Text="{loc:Localize AddDocDialog_Title}" FontSize="{DynamicResource FontSizeXl}" FontWeight="Bold"
                            Foreground="{DynamicResource TextPrimary}"/>
             </StackPanel>
 
-            <!-- 取り込み対象のパスは状態色ではなく中立のサーフェスで示し、
-                 アクセント色は保存ボタンだけに残す -->
-            <Border DockPanel.Dock="Top"
-                    Background="{DynamicResource CardBackground}"
-                    BorderBrush="{DynamicResource CardBorder}"
-                    BorderThickness="1"
-                    CornerRadius="{DynamicResource RadiusSm}"
-                    Padding="{DynamicResource PaddingSm}"
-                    Margin="{DynamicResource MarginBottomMd}">
+
+            <Border DockPanel.Dock="Top" Classes="info-banner">
                 <Grid ColumnDefinitions="Auto,*">
-                    <Image Source="{DynamicResource IconOpenFile}" Width="16" Height="16"/>
+                    <Image Source="{StaticResource IconOpenFile}" Width="16" Height="16"/>
                     <TextBlock Grid.Column="1"
-                               Margin="{DynamicResource MarginToLabel}"
                                Name="txtFilePath"
                                AutomationProperties.AutomationId="Dialog_AddDocument_FilePath"
                                AutomationProperties.Name="{loc:Localize AddEdit_LblFilePath}"
                                FontSize="{DynamicResource FontSizeSm}"
                                Foreground="{DynamicResource TextSecondary}"
+                               Margin="6,0,0,0"
                                TextTrimming="CharacterEllipsis"
                                HorizontalAlignment="Stretch"/>
                 </Grid>
             </Border>
 
-            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
-                        Spacing="{DynamicResource Space3}"
-                        HorizontalAlignment="Right"
-                        Margin="{DynamicResource MarginTopMd}">
+
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="10"
+                        HorizontalAlignment="Right" Margin="0,16,0,0">
                 <Button Classes="secondary" Name="btnCancel"
                         AutomationProperties.AutomationId="Dialog_AddDocument_Cancel"
                         AutomationProperties.Name="{loc:Localize AddEdit_BtnCancel}"
-                        Click="OnCancelClick"
-                        Padding="{DynamicResource PaddingBtnLg}"
-                        MinHeight="{DynamicResource TouchTargetMinHeight}"
+                        Click="OnCancelClick" Padding="{DynamicResource PaddingBtnMd}"
+                        Height="{DynamicResource HeightControl}"
                         IsCancel="True">
-                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
-                        <Image Source="{DynamicResource IconClose}" Width="14" Height="14"/>
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <Image Source="{StaticResource IconClose}" Width="14" Height="14"/>
                         <TextBlock Text="{loc:Localize AddEdit_BtnCancel}" FontSize="{DynamicResource FontSizeMd}"/>
                     </StackPanel>
                 </Button>
                 <Button Classes="primary" Name="btnSave"
                         AutomationProperties.AutomationId="Dialog_AddDocument_Save"
                         AutomationProperties.Name="{loc:Localize AddEdit_BtnSave}"
-                        Click="OnSaveClick"
-                        Padding="{DynamicResource PaddingBtnLg}"
-                        MinHeight="{DynamicResource TouchTargetMinHeight}"
+                        Click="OnSaveClick" Padding="{DynamicResource PaddingBtnMd}"
+                        Height="{DynamicResource HeightControl}"
                         IsDefault="True">
-                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource Space2}">
-                        <Image Source="{DynamicResource IconCheck}" Width="16" Height="16"/>
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <Image Source="{StaticResource IconCheck}" Width="16" Height="16"/>
                         <TextBlock Text="{loc:Localize AddEdit_BtnSave}" FontSize="{DynamicResource FontSizeMd}" FontWeight="SemiBold"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
 
+
             <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                           VerticalScrollBarVisibility="Auto">
-                <StackPanel Spacing="{DynamicResource Space5}">
+                <StackPanel Spacing="10">
 
-                    <StackPanel Spacing="{DynamicResource Space1}">
+                    <StackPanel Spacing="3">
                         <TextBlock Text="{loc:Localize AddEdit_LblName}" Classes="field-label"/>
                         <TextBox Name="txtTen"
                                  AutomationProperties.AutomationId="Dialog_AddDocument_Name"
                                  AutomationProperties.Name="{loc:Localize AddEdit_LblName}"
-                                 FontSize="{DynamicResource FontSizeMd}"
-                                 Height="{DynamicResource HeightField}"/>
+                                 FontSize="{DynamicResource FontSizeMd}"/>
                         <TextBlock Name="txtNameError"
                                    AutomationProperties.AutomationId="Dialog_AddDocument_NameError"
                                    AutomationProperties.LiveSetting="Polite"
@@ -95,79 +82,70 @@
                                    FontSize="{DynamicResource FontSizeSm}"/>
                     </StackPanel>
 
-                    <Grid ColumnDefinitions="*,Auto,*">
-                        <Border Grid.Column="1" Width="{DynamicResource Space4}"/>
-                        <StackPanel Grid.Column="0" Spacing="{DynamicResource Space1}">
-                            <TextBlock Text="{loc:Localize AddEdit_LblCategory}" Classes="field-label"/>
+
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="{loc:Localize AddEdit_LblSubject}" Classes="field-label"/>
                             <ComboBox Name="cboMonHoc"
                                       AutomationProperties.AutomationId="Dialog_AddDocument_Subject"
-                                      AutomationProperties.Name="{loc:Localize AddEdit_LblCategory}"
+                                      AutomationProperties.Name="{loc:Localize AddEdit_LblSubject}"
                                       IsTextSearchEnabled="True"
                                       FontSize="{DynamicResource FontSizeMd}"
-                                      Height="{DynamicResource HeightField}"
-                                      PlaceholderText="{loc:Localize AddEdit_PlaceholderCategory}"
                                       HorizontalAlignment="Stretch"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="2" Spacing="{DynamicResource Space1}">
-                            <TextBlock Text="{loc:Localize AddEdit_LblDocType}" Classes="field-label"/>
+                        <StackPanel Grid.Column="2" Spacing="3">
+                            <TextBlock Text="{loc:Localize AddEdit_LblType}" Classes="field-label"/>
                             <ComboBox Name="cboLoai"
                                       AutomationProperties.AutomationId="Dialog_AddDocument_Type"
-                                      AutomationProperties.Name="{loc:Localize AddEdit_LblDocType}"
+                                      AutomationProperties.Name="{loc:Localize AddEdit_LblType}"
                                       IsTextSearchEnabled="True"
                                       FontSize="{DynamicResource FontSizeMd}"
-                                      Height="{DynamicResource HeightField}"
-                                      PlaceholderText="{loc:Localize AddEdit_PlaceholderDocType}"
                                       HorizontalAlignment="Stretch"/>
                         </StackPanel>
                     </Grid>
 
-                    <Grid ColumnDefinitions="*,Auto,*">
-                        <Border Grid.Column="1" Width="{DynamicResource Space4}"/>
-                        <StackPanel Grid.Column="0" Spacing="{DynamicResource Space1}">
+
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Spacing="3">
                             <TextBlock Text="{loc:Localize AddEdit_LblAuthor}" Classes="field-label"/>
                             <TextBox Name="txtTacGia"
-                                     AutomationProperties.AutomationId="Dialog_AddDocument_Author"
-                                     AutomationProperties.Name="{loc:Localize AddEdit_LblAuthor}"
-                                     FontSize="{DynamicResource FontSizeMd}"
-                                     Height="{DynamicResource HeightField}"/>
+                                 AutomationProperties.AutomationId="Dialog_AddDocument_Author"
+                                 AutomationProperties.Name="{loc:Localize AddEdit_LblAuthor}"
+                                 FontSize="{DynamicResource FontSizeMd}"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="2" Spacing="{DynamicResource Space1}">
+                        <StackPanel Grid.Column="2" Spacing="3">
                             <TextBlock Text="{loc:Localize AddEdit_LblTags}" Classes="field-label"/>
                             <TextBox Name="txtTags"
-                                     AutomationProperties.AutomationId="Dialog_AddDocument_Tags"
-                                     AutomationProperties.Name="{loc:Localize AddEdit_LblTags}"
-                                     Watermark="{loc:Localize AddEdit_PlaceholderTags}"
-                                     FontSize="{DynamicResource FontSizeMd}"
-                                     Height="{DynamicResource HeightField}"/>
+                                 AutomationProperties.AutomationId="Dialog_AddDocument_Tags"
+                                 AutomationProperties.Name="{loc:Localize AddEdit_LblTags}"
+                                 Watermark="{loc:Localize AddEdit_PlaceholderTags}" FontSize="{DynamicResource FontSizeMd}"/>
                         </StackPanel>
                     </Grid>
 
-                    <StackPanel Spacing="{DynamicResource Space1}">
+
+                    <StackPanel Spacing="3">
                         <TextBlock Text="{loc:Localize AddEdit_LblNotes}" Classes="field-label"/>
                         <TextBox Name="txtGhiChu"
                                  AutomationProperties.AutomationId="Dialog_AddDocument_Notes"
                                  AutomationProperties.Name="{loc:Localize AddEdit_LblNotes}"
                                  FontSize="{DynamicResource FontSizeMd}"
-                                 AcceptsReturn="True" TextWrapping="Wrap"
-                                 Height="{DynamicResource HeightNotesSm}"/>
+                                 AcceptsReturn="True" TextWrapping="Wrap" Height="60"/>
                     </StackPanel>
 
-                    <Grid ColumnDefinitions="*,Auto">
-                        <StackPanel Grid.Column="0" Spacing="{DynamicResource Space1}">
-                            <TextBlock Text="{loc:Localize AddEdit_LblDeadline}" Classes="field-label"/>
-                            <DatePicker Name="dpDeadline"
-                                        AutomationProperties.AutomationId="Dialog_AddDocument_Deadline"
-                                        AutomationProperties.Name="{loc:Localize AddEdit_LblDeadline}"
-                                        FontSize="{DynamicResource FontSizeMd}"
-                                        HorizontalAlignment="Stretch"/>
-                        </StackPanel>
-                        <CheckBox Grid.Column="1" Name="chkQuanTrong"
-                                  Margin="{DynamicResource MarginToLabel}"
+
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                        <CheckBox Name="chkQuanTrong"
                                   AutomationProperties.AutomationId="Dialog_AddDocument_Important"
                                   AutomationProperties.Name="{loc:Localize AddEdit_LblImportant}"
-                                  Content="{loc:Localize AddEdit_LblImportant}"
-                                  FontSize="{DynamicResource FontSizeMd}"
-                                  VerticalAlignment="Bottom"/>
+                                  Content="{loc:Localize AddEdit_LblImportant}" FontSize="{DynamicResource FontSizeMd}"
+                                  VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="2" Text="{loc:Localize AddEdit_LblDeadline}" FontSize="{DynamicResource FontSizeSm}"
+                                   VerticalAlignment="Center" Margin="0,0,6,0"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <DatePicker Grid.Column="3" Name="dpDeadline"
+                                    AutomationProperties.AutomationId="Dialog_AddDocument_Deadline"
+                                    AutomationProperties.Name="{loc:Localize AddEdit_LblDeadline}"
+                                    FontSize="{DynamicResource FontSizeMd}"/>
                     </Grid>
                 </StackPanel>
             </ScrollViewer>

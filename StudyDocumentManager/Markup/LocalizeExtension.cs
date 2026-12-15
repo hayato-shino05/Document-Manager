@@ -29,12 +29,27 @@ public class LocalizeExtension : MarkupExtension
             && pvt.TargetObject is AvaloniaObject ao
             && pvt.TargetProperty is AvaloniaProperty ap)
         {
+            // この拡張が最後に適用した値。コードビハインドが独自の値を設定した場合は
+            // 現在値が一致しないため、アタッチ時や言語変更時に上書きしない。
+            object? applied = loc[Key];
+
+            void ApplyLocalizedValue()
+            {
+                var current = ao.GetValue(ap);
+                if (current is not null && (current is not string || ((string)current).Length > 0)
+                    && !Equals(current, applied))
+                    return;
+
+                applied = loc[Key];
+                ao.SetValue(ap, (object)applied);
+            }
+
             void OnLanguageChanged(object? sender, EventArgs e)
             {
                 if (Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
-                    ao.SetValue(ap, (object)loc[Key]);
+                    ApplyLocalizedValue();
                 else
-                    Avalonia.Threading.Dispatcher.UIThread.Post(() => ao.SetValue(ap, (object)loc[Key]));
+                    Avalonia.Threading.Dispatcher.UIThread.Post(ApplyLocalizedValue);
             }
 
             loc.LanguageChanged += OnLanguageChanged;
@@ -46,7 +61,7 @@ public class LocalizeExtension : MarkupExtension
                 {
                     loc.LanguageChanged -= OnLanguageChanged;
                     loc.LanguageChanged += OnLanguageChanged;
-                    ao.SetValue(ap, (object)loc[Key]);
+                    ApplyLocalizedValue();
                 };
             }
         }

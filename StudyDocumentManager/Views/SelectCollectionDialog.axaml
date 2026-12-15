@@ -10,6 +10,13 @@
         ShowInTaskbar="False"
         Background="{DynamicResource ContentBackground}">
 
+    <Window.Styles>
+        <!-- Fluent の :disabled はテンプレート内 ContentPresenter の Foreground を上書きするため、同じ部位を指定する。 -->
+        <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+        </Style>
+    </Window.Styles>
+
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24" Spacing="12">
 
@@ -88,10 +95,20 @@
                    FontSize="{DynamicResource FontSizeSm}" Foreground="{DynamicResource TextSecondary}"
                    Text="{loc:Localize SelectCollDialog_NoneSelected}"/>
 
-        <!-- Buttons: OK first, then Cancel -->
+        <!-- Buttons: Cancel first, primary action on the right -->
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Spacing="8" Margin="0,8,0,0">
+            <Button x:Name="CancelButton"
+                    AutomationProperties.AutomationId="SelectCollection_Cancel"
+                    AutomationProperties.Name="{loc:Localize Action_Cancel}"
+                    Content="{loc:Localize Action_Cancel}"
+                    Classes="secondary"
+                    IsCancel="True"
+                    Height="{DynamicResource HeightControl}"
+                    Padding="{DynamicResource PaddingBtnMd}"
+                    MinWidth="80"
+                    HorizontalContentAlignment="Center"/>
             <Button x:Name="OkButton"
                     AutomationProperties.AutomationId="SelectCollection_Confirm"
                     AutomationProperties.Name="{loc:Localize SelectCollDialog_BtnAdd}"
@@ -99,17 +116,9 @@
                     Classes="primary"
                     IsDefault="True"
                     IsEnabled="False"
-                    MinHeight="{DynamicResource HeightControl}"
+                    Height="{DynamicResource HeightControl}"
+                    Padding="{DynamicResource PaddingBtnMd}"
                     MinWidth="100"
-                    HorizontalContentAlignment="Center"/>
-            <Button x:Name="CancelButton"
-                    AutomationProperties.AutomationId="SelectCollection_Cancel"
-                    AutomationProperties.Name="{loc:Localize Action_Cancel}"
-                    Content="{loc:Localize Action_Cancel}"
-                    Classes="secondary"
-                    IsCancel="True"
-                    MinHeight="{DynamicResource HeightControl}"
-                    MinWidth="80"
                     HorizontalContentAlignment="Center"/>
         </StackPanel>
         </StackPanel>
