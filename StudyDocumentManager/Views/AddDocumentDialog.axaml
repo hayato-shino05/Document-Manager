@@ -159,6 +159,7 @@
                                         AutomationProperties.AutomationId="Dialog_AddDocument_Deadline"
                                         AutomationProperties.Name="{loc:Localize AddEdit_LblDeadline}"
                                         FontSize="{DynamicResource FontSizeMd}"
+                                        Height="{DynamicResource HeightField}"
                                         HorizontalAlignment="Stretch"/>
                         </StackPanel>
                         <CheckBox Grid.Column="1" Name="chkQuanTrong"

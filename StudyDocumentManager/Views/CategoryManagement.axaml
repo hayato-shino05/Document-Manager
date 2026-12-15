@@ -93,6 +93,7 @@
                                      SelectedItem="{Binding SelectedSubject}"
                                      SelectionMode="Multiple"
                                      SelectedItems="{Binding SelectedSubjects}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                      Padding="{StaticResource PaddingIcon}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
@@ -161,6 +162,7 @@
                                      SelectedItem="{Binding SelectedType}"
                                      SelectionMode="Multiple"
                                      SelectedItems="{Binding SelectedTypes}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                      Padding="{StaticResource PaddingIcon}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
